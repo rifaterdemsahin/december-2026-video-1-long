@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.66.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.3.0` (§16.3 Notes page added; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -64,6 +64,7 @@
 | `🔁 Retro` after the ad ends: performance (organic + paid) vs the Why goals, guided questions, tagged learnings, verdict, copyable AI-analysis prompt | §6.3 | `public/retro.html`, `/api/retro`, `defaultRetro()` | v0.3.0 |
 | 🔎 Research top menu group + collapsible left side menu on every page | §5 | `public/assets/nav.js` (`groups`, `mountSideNav`), `public/assets/site.css` | v0.4.0 |
 | `❔ Questions` page: three columns: questions (starters generated from the script, status, answers, AI prompt) · infographics · the current script | §16.1 | `public/questions.html`, `/api/questions`, `sanitizeQuestions()` | v0.4.0 |
+| `🗒️ Notes` page: the creator's working docs (files in `public/notes/`, list in `public/data/notes.json`, preview + download), linked from `/research` | §16.3 | `public/notes.html`, `public/data/notes.json`, `public/notes/` | v0.3.0 |
 | `😀 Emojis` page: emoji dictionary (one concept = one emoji) + usage across plan, script and menu + consistency check | §16.2 | `public/emojis.html`, `/api/emojis`, `sanitizeEmojis()`, `defaultEmojis()` | v0.5.0 |
 | `💸 Cost` ledger: 📣 ads (live from `/api/ads`) · ⏳ time · 🎨 AI generation · 🤖 AI subscriptions · 🏗️ infrastructure | §18.1 | `public/cost.html`, `/api/cost`, `sanitizeCost()`, `defaultCost()` | v0.5.0 |
 | `📄 Export PDF` on every page (print dialog → Save as PDF, light print theme, overlays hidden, dated file name) | §5.1 | `public/assets/nav.js` `mountPdfExport()`, `public/assets/site.css` `@media print` | v0.6.0 |
@@ -204,7 +205,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mirrored by a **collapsible left side menu**:
 
 1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🖖 Focus view` (`/script?view=focus`, black-and-white script only, select-to-annotate + 🔊, §20) · `🎨 Design` (`/design`) · `😀 Emojis` (`/emojis`: emoji dictionary + consistency check; §16.2) · `🎥 Shotlist` (`/shotlist`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
-2. **🔎 Research**: `🔎 Research` (`/research`) · `❔ Questions` (`/questions`: ask about the current script, infographics, the script; §16.1) · `🧭 Framework` (`/framework`) · `🆚 Competitor` (`/competitor`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync)
+2. **🔎 Research**: `🔎 Research` (`/research`) · `❔ Questions` (`/questions`: ask about the current script, infographics, the script; §16.1) · `🗒️ Notes` (`/notes`: the creator's working docs, preview + download; §16.3) · `🧭 Framework` (`/framework`) · `🆚 Competitor` (`/competitor`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync)
 3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
 4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
 5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
@@ -533,6 +534,17 @@ Saves are quiet autosaves (600 ms debounce, read-back verify) to `/api/questions
 3. **🎬 Emojis on screen:** every emoji in the animation plan, the latest script version and the menu, with its count, the words after it and its sources (filter chips).
 
 The page edits only the dictionary; fixes go into the source files. Reuse: copy `public/emojis.html` + the two routes, change the seeds.
+
+### 16.3 Notes page: the creator's working docs (reusable pattern, v0.3.0)
+
+`/notes` (🔎 Research, after ❔ Questions) keeps the creator's own working documents for the video (drafts, study notes, exports, slides) in the workspace, next to the research they feed.
+
+- **Files:** `public/notes/<file>`, served as static files (PDF, Markdown, text, images, MP4, Office files; `MIME` in `server.mjs` carries `.docx`, `.pptx`, `.xlsx`, `.csv`).
+- **List:** `public/data/notes.json` → `{ docs: [{ file, title, added: YYYY-MM-DD, bytes, tags: [], note, usedIn }] }`. `note` says what the doc is for; `usedIn` names the scenes or pages it feeds. Data, not code: no API, no store key.
+- **Page:** a card per doc (icon by type, size, date, tags, note, used-in), a filter, ⬇ download, and 👁️ preview: PDF/HTML in a frame, images and video inline, Markdown/text/JSON/CSV as text with selection feedback on (`data-feedback`, `data-fb-section="notes:<file>"`, §16). Other types download.
+- **Linked from** `/research` (header line) and the 🔎 Research menu.
+- **Adding docs:** copy into `public/notes/`, add the entry (with `bytes` from `stat`), commit → push → deploy. Personal or private docs stay out: the site has no login.
+- **To reuse:** copy `public/notes.html`, register `notes` (CLEAN_PAGES, nav, critic), start `notes.json` with `{ "docs": [] }`.
 
 ## 17. Kokoro listening, diagnostics and the Mac tunnel (reusable pattern)
 

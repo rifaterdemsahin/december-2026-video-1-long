@@ -1,6 +1,29 @@
 {
-  "updatedAt": "[CONFIRM: date]",
+  "updatedAt": "2026-12-15T10:26:45.987Z",
   "entries": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-15",
+      "at": "2026-12-15T10:26:45.971Z",
+      "title": "🗒️ Notes page for working docs (MASTER_SPEC §16.3)",
+      "items": [
+        "New /notes page in the 🔎 Research menu, linked from /research: Erdem's working docs from public/notes/, listed in public/data/notes.json, with filter, download and in-page preview.",
+        "MIME serves .docx, .pptx, .xlsx, .csv, .jpeg.",
+        "Spec: new reusable pattern §16.3, §0 feature index, §5 nav, REUSABLE_PATTERNS.md, AGENTS.md."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "at": "2026-12-15T10:01:59.000Z",
+      "title": "Initial render from the screenplay (initial-format-v1)",
+      "items": [
+        "spec/render/screenplay.mjs: Erdem's screenplay as 9 scenes (3 acts), spoken text verbatim, one beat list per scene (which visual shows from which sentence).",
+        "tools/kokoro/kokoro-onnx-vo.py: Kokoro v1.0 voice-over without Docker (kokoro-onnx, voice bm_daniel), writing the §6 <ID>.mp3 + <ID>.words.json contract.",
+        "tools/render/slides.mjs + tools/render/initial-format-render.mjs: HTML slides screenshotted by Chromium (A-roll placeholders, comic panels, eras diagram, three engines, Pearson VUE sketch, domain lower thirds, MCP JSO…",
+        "Render initial-format-v1 (10:09, 57 shots, 186 cues) is the current render on /review; /frames has 86 sentence frames."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "[CONFIRM: date]",

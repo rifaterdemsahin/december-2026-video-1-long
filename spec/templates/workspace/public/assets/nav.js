@@ -27,6 +27,7 @@
       items: [
         { href: '/research', label: '🔎 Research', key: 'research' },
         { href: '/questions', label: '❔ Questions', key: 'questions' },
+        { href: '/notes', label: '🗒️ Notes', key: 'notes' },
         { href: '/framework', label: '🧭 Framework', key: 'framework' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
         { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },

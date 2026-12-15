@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.3.0 · 🗒️ Notes page for working docs (MASTER_SPEC §16.3)
+
+- New `/notes` page in the 🔎 Research menu, linked from `/research`: Erdem's working docs from `public/notes/`, listed in `public/data/notes.json`, with filter, download and in-page preview.
+- `MIME` serves `.docx`, `.pptx`, `.xlsx`, `.csv`, `.jpeg`.
+- Spec: new reusable pattern §16.3, §0 feature index, §5 nav, `REUSABLE_PATTERNS.md`, `AGENTS.md`.
+
 ## 0.2.0 · Initial render from the screenplay (initial-format-v1)
 
 - `spec/render/screenplay.mjs`: Erdem's screenplay as 9 scenes (3 acts), spoken text verbatim, one beat list per scene (which visual shows from which sentence).
