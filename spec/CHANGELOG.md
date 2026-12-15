@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.4.0 · Thumbnail with Erdem's face (MASTER_SPEC §6)
+
+- `/review` and `/videos` show the new YouTube thumbnail: PROMPTS ❌ → AGENTS + MCP ✅ · PASSED 92%, with Erdem's cut-out face in place of the silhouette (no #OPENTOWORK ring, no YouTube icon).
+- New `tools/render/compose-thumbnail.py` (rembg cut-out + clean-up + composite); sources in `public/video/assets/thumbnail/`.
+
 ## 0.3.0 · 🗒️ Notes page for working docs (MASTER_SPEC §16.3)
 
 - New `/notes` page in the 🔎 Research menu, linked from `/research`: Erdem's working docs from `public/notes/`, listed in `public/data/notes.json`, with filter, download and in-page preview.
