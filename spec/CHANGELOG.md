@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.5.0 · Frames first, Skool + LinkedIn screens in the shot list
+
+- Spec §6: review `/frames?v=<render>` before the render on `/review`; new workflow task `frames-review`.
+- Captured in Erdem's Chrome: Delivery Pilot classroom certification courses, CCA Module 3, the Error handoff formatting lesson, and the LinkedIn certifications panel (cropped: no ads, no other people). In `public/video/assets/broll/screens/` and the shot list (S1 certificate proof, S5, S7, S8).
+- `/shotlist` shows a B-roll entry's still, source and capture date; `public/video/scenes.json` now carries the 9 scenes of initial-format-v1.
+
 ## 0.4.3 · Solid green on the thumbnail
 
 - "92%" and the tick are kept whole in front of the shadow (the text mask now includes green letters), so they no longer look patchy.
