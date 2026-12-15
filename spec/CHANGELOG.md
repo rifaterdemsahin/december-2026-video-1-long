@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.8 · Simple frames print, arrow keys
+
+- 🖨️ Review PDF: a simple A4 print, four frames a page with big timecodes, the spoken line, your notes and a tick box (23 pages, 2.9 MB, was 87 pages / 11 MB). The detailed deck is still there as ⬇ X-sheet PDF. Browser print of `/frames` is now white and two-column.
+- ↓ / ↑ move between frames anywhere on the page; Space plays the current one with sound. Spec §6.
+
 ## 0.6.7 · Player waits for the sound
 
 - The cell player shows "⏳ Loading…" and holds the picture until the audio is ready, so the first play no longer jumps back. Frame images carry the extraction time in the URL, so re-extracted frames show at once despite the browser cache.
