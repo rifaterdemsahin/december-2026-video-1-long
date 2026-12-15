@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-15T10:31:00.201Z",
+  "updatedAt": "2026-12-15T10:35:36.027Z",
   "entries": [
+    {
+      "version": "0.4.1",
+      "date": "2026-12-15",
+      "at": "2026-12-15T10:35:36.014Z",
+      "title": "Thumbnail fixes",
+      "items": [
+        "The shoulder no longer covers the \"P\" of PASSED: panels and headline sit in front of the face.",
+        "No hard jacket edge on the left (the hidden shoulder is rebuilt) and no fade in mid-air (the body runs off the bottom edge).",
+        "No dashed outline left around the face."
+      ]
+    },
     {
       "version": "0.4.0",
       "date": "2026-12-15",

@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.4.1 · Thumbnail fixes
+
+- The shoulder no longer covers the "P" of PASSED: panels and headline sit in front of the face.
+- No hard jacket edge on the left (the hidden shoulder is rebuilt) and no fade in mid-air (the body runs off the bottom edge).
+- No dashed outline left around the face.
+
 ## 0.4.0 · Thumbnail with Erdem's face (MASTER_SPEC §6)
 
 - `/review` and `/videos` show the new YouTube thumbnail: PROMPTS ❌ → AGENTS + MCP ✅ · PASSED 92%, with Erdem's cut-out face in place of the silhouette (no #OPENTOWORK ring, no YouTube icon).
