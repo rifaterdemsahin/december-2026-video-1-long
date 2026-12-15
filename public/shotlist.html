@@ -135,6 +135,7 @@
   </main>
   <footer>Shotlist for the I Passed the Claude Architect Exam. Here’s What It Actually Tests video · built from <code>/video/scenes.json</code> and the previs manifest.</footer>
   <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script src="/assets/media-modal.js?v={{APP_VERSION}}"></script>
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const tc = (v) => { const t = Number.isFinite(Number(v)) ? Number(v) : 0; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0')}`; };

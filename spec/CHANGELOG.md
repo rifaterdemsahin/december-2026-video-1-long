@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.3 · Frames card layout, media in a modal
+
+- `/frames` card: the X-sheet panel moves directly under the frame still and gets a wider 4-column grid (every field visible without scrolling); the START / MID / END strip moves to the right column under the feedback box.
+- Images and videos open in a modal popup on `/frames` and `/shotlist` (`public/assets/media-modal.js`): shot strip, B-roll stills, ▶ Full render. Spec §5.2 + §6.
+
 ## 0.6.2 · Lettered comic panels
 
 - The three S1 comic panels were regenerated text-free at 1920×1088 (fal.ai) and lettered in `tools/render/letter-comics.py` (banner, REJECTED / DENIED stamps, THUD!, BOING!, "AI Agents & MCP", "Syllabus 2014"). They replace the first drafts on `/frames?v=initial-format-v2` as 🟣 proposed.
