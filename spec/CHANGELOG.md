@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.5.1 · Cleaner Skool screens
+
+- Skool screenshots cropped to the content: no unread badges, no other community icons; the "todo: video would be placed here" line removed from both lesson screens.
+
 ## 0.5.0 · Frames first, Skool + LinkedIn screens in the shot list
 
 - Spec §6: review `/frames?v=<render>` before the render on `/review`; new workflow task `frames-review`.
