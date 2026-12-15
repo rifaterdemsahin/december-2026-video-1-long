@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T10:37:57.269Z",
+  "updatedAt": "2026-12-15T10:39:46.150Z",
   "entries": [
+    {
+      "version": "0.4.3",
+      "date": "2026-12-15",
+      "at": "2026-12-15T10:39:46.140Z",
+      "title": "Solid green on the thumbnail",
+      "items": [
+        "\"92%\" and the tick are kept whole in front of the shadow (the text mask now includes green letters), so they no longer look patchy."
+      ]
+    },
     {
       "version": "0.4.2",
       "date": "2026-12-15",

@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.4.3 · Solid green on the thumbnail
+
+- "92%" and the tick are kept whole in front of the shadow (the text mask now includes green letters), so they no longer look patchy.
+
 ## 0.4.2 · Thumbnail polish
 
 - Jacket fades out sideways before the headline (no hard vertical edge); PASSED letters sit on top with a soft shadow (no square notch).
