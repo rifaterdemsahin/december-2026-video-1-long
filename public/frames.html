@@ -235,6 +235,8 @@
         fetch(`/data/animation-plan.json?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({ frames: {} })),
       ]);
       data = framesRes;
+      { const bust = (u) => (u && !u.includes('?') ? `${u}?c=${encodeURIComponent(Date.parse(data.createdAt || 0).toString(36))}` : u);
+        data.frames.forEach((f) => { f.img = bust(f.img); f.thumb = bust(f.thumb); }); }
       meta = await fetch(String(data.render).replace(/\.mp4$/, '.json') + `?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({}));
       fb = fbRes.items || {};
       manualItems = manualRes.items || [];
@@ -389,17 +391,33 @@
       }
       cpDraw(t); cp.raf = requestAnimationFrame(cpTick);
     }
-    function cpPlay(from) {
-      const card = cp.card, au = cpAudio();
-      cp.playing = true; card.querySelector('.cp-go').textContent = '⏸ Pause';
-      cp.t0 = from; cp.clock0 = performance.now(); cp.useAudio = false;
+    // Hold the picture until the sound is at `from` (first play has to fetch the audio), so motion and
+    // sound start together; after 4 s without audio the silent clock starts instead.
+    async function cpPlay(from) {
+      const card = cp.card, au = cpAudio(), token = (cp.token = (cp.token || 0) + 1);
+      cp.playing = true; cp.useAudio = false; cancelAnimationFrame(cp.raf);
+      const btn = card.querySelector('.cp-go'); btn.textContent = '⏳ Loading…';
+      cpDraw(from);
       au.playbackRate = Number(card.querySelector('.cp-rate').value);
-      try { au.currentTime = from; } catch (e) { /* not loaded yet */ }
-      au.play().then(() => { if (cp.playing) { cp.useAudio = true; try { if (Math.abs(au.currentTime - from) > 0.3) au.currentTime = from; } catch (e) {} } }).catch(() => { cp.useAudio = false; });
-      cancelAnimationFrame(cp.raf); cp.raf = requestAnimationFrame(cpTick);
+      const ready = new Promise((res) => {
+        const done = () => res(true);
+        if (au.readyState >= 1) { try { au.currentTime = from; } catch (e) {} }
+        else au.addEventListener('loadedmetadata', () => { try { au.currentTime = from; } catch (e) {} }, { once: true });
+        au.addEventListener('seeked', done, { once: true });
+        au.load && au.readyState === 0 && au.load();
+        setTimeout(() => res(false), 4000);
+      });
+      const ok = await ready;
+      if (token !== cp.token || !cp.playing) return;
+      let audible = false;
+      if (ok) { try { await au.play(); audible = true; } catch (e) { audible = false; } }
+      if (token !== cp.token || !cp.playing) { au.pause(); return; }
+      cp.useAudio = audible; cp.t0 = audible ? au.currentTime : from; cp.clock0 = performance.now();
+      btn.textContent = audible ? '⏸ Pause' : '⏸ Pause (no sound)';
+      cp.raf = requestAnimationFrame(cpTick);
     }
     function cpStop() {
-      cp.playing = false; cancelAnimationFrame(cp.raf);
+      cp.playing = false; cp.token = (cp.token || 0) + 1; cancelAnimationFrame(cp.raf);
       if (cp.audio) cp.audio.pause();
       if (cp.card) cp.card.querySelector('.cp-go').textContent = '▶ Play with audio';
     }

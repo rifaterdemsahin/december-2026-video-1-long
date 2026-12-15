@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T11:26:15.743Z",
+  "updatedAt": "2026-12-15T11:32:15.336Z",
   "entries": [
+    {
+      "version": "0.6.7",
+      "date": "2026-12-15",
+      "at": "2026-12-15T11:32:15.326Z",
+      "title": "Player waits for the sound",
+      "items": [
+        "The cell player shows \"⏳ Loading…\" and holds the picture until the audio is ready, so the first play no longer jumps back."
+      ]
+    },
     {
       "version": "0.6.6",
       "date": "2026-12-15",

@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.7 · Player waits for the sound
+
+- The cell player shows "⏳ Loading…" and holds the picture until the audio is ready, so the first play no longer jumps back. Frame images carry the extraction time in the URL, so re-extracted frames show at once despite the browser cache.
+
 ## 0.6.6 · Cell player, faster frames
 
 - `/frames`: each card gets a cell player under START / MID / END: live view, ▶ Play with audio, scrub with START / MID / END markers, 0.5×/1×, Loop, ±1.5 s around the cut.
