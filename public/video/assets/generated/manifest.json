@@ -47,5 +47,19 @@
     "generator": "fal-ai/flux/dev",
     "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man wearing a yellow hard hat presents a flip chart with simple shapes to a university committee of old dinosaurs in academic robes who have all fallen fast asleep, eyes closed, heads down on the table, beside a thick dusty closed binder with a blank cover. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
     "created": "2026-12-15T11:08:21Z"
+  },
+  {
+    "file": "s1-attempt1-rejected-fal-v3.jpg",
+    "scene": "S1",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Bold comic-book style panel, halftone shading, action lines. Close-up slapstick gag: a giant wooden rubber stamp with a round handle, mid-slam, pressing flat onto the cartoon man's forehead, impact lines bursting around it, the man's eyes crossed, his blazer rumpled, a glowing blue blueprint flying from his hand. The stamp is gripped by the clawed hand of a grumpy dinosaur dean in navy academic robes. Plain stone university gate behind, no flags. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
+    "created": "2026-12-15T11:09:53Z"
+  },
+  {
+    "file": "s1-attempt2-denied-fal-v3.jpg",
+    "scene": "S1",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Bold comic-book style panel, halftone shading, action lines. Slapstick gag: a committee of old dinosaurs in navy academic robes slumped fully asleep across a long wooden table, heads lying on the table, eyes shut, mouths open, drool, one snoring with a big bubble from its nose. Behind them a cartoon man in a yellow hard hat stands beside a plain blank white flip chart, looking exasperated. A thick dusty closed binder with a blank cover on the table. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
+    "created": "2026-12-15T11:10:03Z"
   }
 ]
