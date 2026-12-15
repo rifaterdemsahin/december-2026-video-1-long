@@ -1,7 +1,7 @@
 {
   "version": "initial-format-v2",
   "render": "/video/renders/initial-format-v2.mp4",
-  "createdAt": "2026-12-15T10:59:05.794Z",
+  "createdAt": "2026-12-15T11:12:04.707Z",
   "totalDuration": 609.21,
   "scenes": [
     {
@@ -28,24 +28,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -273,24 +273,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -327,24 +327,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -381,24 +381,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -435,24 +435,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -489,24 +489,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -543,24 +543,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -597,24 +597,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -651,24 +651,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -705,24 +705,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -759,24 +759,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -813,24 +813,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
@@ -867,24 +867,24 @@
           {
             "id": "gen-trex",
             "title": "🦖 Generated: T-Rex professor lecture hall",
-            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
-            "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+            "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai 1920×1088, generated text-free (tweed jacket, reading glasses, podium, clean flowchart), then lettered by tools/render/letter-comics.py: banner \"The dinosaur era of education\". The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-trex-lecture-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt1",
             "title": "🚫 Generated: University attempt #1, REJECTED",
-            "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
-            "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+            "desc": "Comic panel for \"I actually tried twice…\". fal.ai 1920×1088 text-free (giant stamp mid-slam with impact lines), lettered: \"University attempt #1\" banner, REJECTED stamp, THUD!, and an \"AI Agents & MCP\" label over the garbled paper. The stamp lands just short of the forehead. The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt1-rejected-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           },
           {
             "id": "gen-attempt2",
             "title": "😴 Generated: University attempt #2, DENIED",
-            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
-            "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+            "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". fal.ai text-free (committee nodding off, one snore bubble), cropped to remove the white strips and the corner signature, lettered: \"University attempt #2\" banner, DENIED stamp on the chart, \"Syllabus 2014\" binder, Zzz, BOING! The cartoon man is drawn differently in each panel.",
+            "img": "/video/assets/generated/s1-attempt2-denied-lettered.jpg",
             "status": "proposed",
             "generator": "fal.ai"
           }
