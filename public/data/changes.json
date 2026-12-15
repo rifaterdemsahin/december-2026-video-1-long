@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T11:47:09.825Z",
+  "updatedAt": "2026-12-15T16:08:03.616Z",
   "entries": [
+    {
+      "version": "0.7.0",
+      "date": "2026-12-15",
+      "at": "2026-12-15T16:08:03.609Z",
+      "title": "Prompter",
+      "items": [
+        "New 🎙️ Prompter page in the Previs & B-roll menu: a teleprompter on the latest script version, one sentence a line, scene headings with framing notes, speed in words per minute, size, mirror, full screen and keyboard…"
+      ]
+    },
     {
       "version": "0.6.9",
       "date": "2026-12-15",

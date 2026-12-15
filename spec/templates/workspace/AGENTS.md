@@ -55,6 +55,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - **Export PDF (spec §5.1):** every page gets 📄 Export PDF from `nav.js` (print dialog → Save as PDF, light theme from `site.css` `@media print`). New fixed overlays are hidden automatically; a page that needs a special print layout adds its own `@media print` rules.
 - **Cost ledger (spec §18.1):** `/cost` splits cost into 📣 ads (live from `/api/ads`), ⏳ time, 🎨 AI generation, 🤖 AI subscriptions and 🏗️ infrastructure through `/api/cost`. When you run a paid API, add or update its 🎨 line; never invent a price (leave 0 + `[CONFIRM]`).
 - **Frames first (spec §6):** after every render, review `/frames?v=<render>` before the MP4 on `/review`, and link both in that order.
+- **Prompter (spec §5.3):** `/prompter` (Previs & B-roll menu) always reads the latest `/api/scripts?doc=ours` version; never paste a copy of the script into it.
 - **Media modal (spec §5.2):** load `/assets/media-modal.js` after `nav.js` on any page with images or videos; links to media open in a popup, never a new tab.
 - **Frames card (spec §6):** left = still + X-sheet panel; right = line, feedback, then the START/MID/END strip. Keep both columns free of dead space.
 - **Online gate (spec §6):** never upload, post or publish a render until `GET /api/review-signoff` shows the creator confirmed its Review PDF (button on `/frames`); never press that button yourself.
