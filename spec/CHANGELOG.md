@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.5 · Title and thumbnail on the frames
+
+- `/frames` opens with a title & thumbnail card: the video title (with character count), the YouTube thumbnail at full and search-result size, and frame 1, plus a feedback box for them. Spec §6.
+
 ## 0.6.4 · START / MID / END open in the modal
 
 - Clicking a START, MID or END pose on `/frames` opens it large in the media modal (live pose at that time, caption with timecode, frame and line; ◀ ▶ through the three). `MediaModal.openNode()` added. Spec §5.2.
