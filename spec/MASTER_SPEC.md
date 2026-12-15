@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.3.0` (§16.3 Notes page added; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.4.0` (§6 presenter-face thumbnail; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -53,6 +53,7 @@
 | Destructive actions confirm first (`/review` 🗑️ Clear all) | §6 | `public/review.html` | v0.58.1 |
 | Review notes → next render loop (every note on `/review` becomes a numbered fix in the next version) | §6 | `/review`, `spec/animation/plan.json`, `critique.json` | v0.59 |
 | YouTube thumbnail card (1280×720) generated with the cards, shown on `/review` and `/videos` | §6 | `make-cards.py` (`youtube-thumbnail.png`), `public/review.html`, `public/videos.html` | v0.59.1 |
+| Presenter face on a designed thumbnail: cut out the headshot (rembg), strip profile-photo extras (green #OPENTOWORK band, side letters, logos), cover the placeholder silhouette, rim glow | §6 | `tools/render/compose-thumbnail.py`, `public/video/assets/thumbnail/` (base + headshot) → `public/video/assets/cards/youtube-thumbnail.png` | v0.4.0 |
 | Native 1080p plates and frames; `dim` with `alpha` | §6 | `extract-frames.mjs`, `animatic.js`, `sanitizeMotion`, `build-animation-plan.mjs` | v0.60 |
 | YouTube publish package on `/videos` (title, chaptered description, thumbnail, embed) | §6 | `public/videos.html` | v0.60.1 |
 | External AI critique: prompt + versioned answers per render on `/critic` | §6 | `critique.json` `externalReviews`, `public/critic.html` | v0.61 |
@@ -266,6 +267,7 @@ Every page's top bar has **📄 Export PDF** (`mountPdfExport()` in `nav.js`). I
 - **Native 1080p (v0.60):** plates, slides and frames are extracted at 1920×1080 (`-q:v 2`), never upscaled from 960 px. `dim` takes `alpha` (0–1) so a diagram can be spotlit over a darker background; a new fx key goes in the four places listed in AGENTS.md.
 - **External AI critique (v0.61):** `/critic` keeps an **🤖 AI Critique Prompt & Versioned Answers** panel from `critique.json` `externalReviews: [{version, date, prompt, summary, missing, improvements}]` (one entry per render version): upload the render to an external model with the stored prompt, add its answer as a new entry, and turn it into fixes. The workflow task `critic-ingest` makes it a step of every render.
 - **Publish package (v0.59.1–v0.62.1):** `make-cards.py` also renders the 1280×720 **YouTube thumbnail** (high-curiosity headline + presenter + the frame-1 visual) shown at the top of `/review` with a download button. `/videos` (menu: `📺 YouTube Publish`) holds the copyable title, the chaptered description (chapters from scene start times), the thumbnail and the embed of the published video. Entering the `publish` stage pins it to ⭐ Favorites.
+- **Presenter face on a designed thumbnail (v0.4.0):** when the thumbnail is designed elsewhere (e.g. an AI image with a placeholder silhouette), `python3 tools/render/compose-thumbnail.py <base> <headshot> public/video/assets/cards/youtube-thumbnail.png` cuts the face out with rembg (`isnet-general-use`), removes profile-photo extras (green band pixels, letters outside the person, the photo background with any logo), covers the silhouette with the background gradient, adds a cyan rim glow and writes the 1280×720 PNG plus a `-full.jpg`. Keep the face clear of the headline panels; tune `scale` and the offset in the script. Sources live in `public/video/assets/thumbnail/`.
 - **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
 - **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
 
