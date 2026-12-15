@@ -75,6 +75,11 @@ scene, print-clean; MASTER_SPEC §20), `/why`
 same shape: static HTML → small JSON API → store state → activity entry. See §16 and §12;
 `critic.js` supplies the scores and `nav.js` the % pills.
 
+**`/notes` (MASTER_SPEC §16.3):** the creator's working docs. Files in `public/notes/`, list in
+`public/data/notes.json` (`{docs:[{file,title,added,bytes,tags,note,usedIn}]}`), no API. Cards with
+filter, download and in-page preview (PDF/HTML frame, image, video, text with selection feedback).
+Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, start with `{"docs":[]}`.
+
 ---
 
 ## 5. Render and media tooling
