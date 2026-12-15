@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "initial-format-v3",
+      "render": "/video/renders/initial-format-v3.mp4",
+      "frames": 86,
+      "totalDuration": 606.01,
+      "createdAt": "2026-12-15T16:34:08.491Z"
+    },
+    {
       "version": "initial-format-v2",
       "render": "/video/renders/initial-format-v2.mp4",
       "frames": 86,

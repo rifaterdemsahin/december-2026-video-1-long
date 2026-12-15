@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-15T16:08:03.616Z",
+  "updatedAt": "2026-12-15T16:34:30.103Z",
   "entries": [
+    {
+      "version": "0.7.1",
+      "date": "2026-12-15",
+      "at": "2026-12-15T16:34:30.097Z",
+      "title": "Prompter PDF, script dependency map",
+      "items": [
+        "🎙️ Prompter: ⬇ PDF button, a big-type A4 reading copy of the latest script (/api/prompter.pdf, follows the scene filter and framing toggle).",
+        "New 🕸️ Script dependencies page in the Spec & Ops menu: a live map of every place the script feeds (screenplay, seed JSON, live script, voice-over, render, frames + Review PDF, sign-off, publish), each box in sync or…",
+        "Script edits from the prompter feedback: S1 \"…work with universities, which failed both times.\", S2 \"real agents with AI\", S9 \"watch the upcoming video for it.\" S1, S2 and S9 re-voiced; new render initial-format-v3 wi…"
+      ]
+    },
     {
       "version": "0.7.0",
       "date": "2026-12-15",

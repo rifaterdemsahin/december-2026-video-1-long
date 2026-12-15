@@ -1,0 +1,1115 @@
+{
+ "render": "initial-format-v3",
+ "cues": [
+  {
+   "scene": "S1",
+   "start": 0.35,
+   "end": 3.59,
+   "text": "I just passed Anthropic’s Claude Architect exam, and if you"
+  },
+  {
+   "scene": "S1",
+   "start": 3.54,
+   "end": 6.78,
+   "text": "go into this test thinking it’s about writing clever system"
+  },
+  {
+   "scene": "S1",
+   "start": 6.73,
+   "end": 10.24,
+   "text": "prompts or memorizing few-shot templates, you are going to fail."
+  },
+  {
+   "scene": "S1",
+   "start": 12.39,
+   "end": 15.63,
+   "text": "Look, I’m coming from the dinosaur era of education."
+  },
+  {
+   "scene": "S1",
+   "start": 15.86,
+   "end": 19.32,
+   "text": "Sitting in passive lecture halls where one professor talked at"
+  },
+  {
+   "scene": "S1",
+   "start": 19.27,
+   "end": 22.3,
+   "text": "a room full of people, and you memorized static theory"
+  },
+  {
+   "scene": "S1",
+   "start": 22.25,
+   "end": 25.17,
+   "text": "that was already outdated by the time you graduated."
+  },
+  {
+   "scene": "S1",
+   "start": 25.4,
+   "end": 29.72,
+   "text": "I actually tried twice to work with universities, which failed both times."
+  },
+  {
+   "scene": "S1",
+   "start": 29.95,
+   "end": 33.37,
+   "text": "Honestly, trying to move an academic curriculum feels like trying"
+  },
+  {
+   "scene": "S1",
+   "start": 33.32,
+   "end": 35.57,
+   "text": "to turn a cruise ship with a canoe paddle."
+  },
+  {
+   "scene": "S1",
+   "start": 35.8,
+   "end": 37.08,
+   "text": "And you know what?"
+  },
+  {
+   "scene": "S1",
+   "start": 37.31,
+   "end": 40.79,
+   "text": "Failing twice with the universities was the best wake-up call I"
+  },
+  {
+   "scene": "S1",
+   "start": 40.74,
+   "end": 44.07,
+   "text": "could have gotten, because we are already moving out of that"
+  },
+  {
+   "scene": "S1",
+   "start": 44.02,
+   "end": 47.13,
+   "text": "one-way lecture model into a far more interactive world."
+  },
+  {
+   "scene": "S1",
+   "start": 47.36,
+   "end": 50,
+   "text": "Today, the tutor is shifting from a lecturer at"
+  },
+  {
+   "scene": "S1",
+   "start": 49.95,
+   "end": 52.43,
+   "text": "a podium to an AI tutor sitting right beside"
+  },
+  {
+   "scene": "S1",
+   "start": 52.38,
+   "end": 55.24,
+   "text": "you: a partner where you can constantly ask, learn,"
+  },
+  {
+   "scene": "S1",
+   "start": 55.19,
+   "end": 57.73,
+   "text": "build, and iterate together at your own pace."
+  },
+  {
+   "scene": "S1",
+   "start": 57.96,
+   "end": 60.95,
+   "text": "And unlike cramming for an exam just to forget the"
+  },
+  {
+   "scene": "S1",
+   "start": 60.9,
+   "end": 64.24,
+   "text": "material a week later, learning how to architect with AI"
+  },
+  {
+   "scene": "S1",
+   "start": 64.19,
+   "end": 67.41,
+   "text": "isn’t a disposable skill you discard after graduation."
+  },
+  {
+   "scene": "S1",
+   "start": 67.64,
+   "end": 70.16,
+   "text": "It’s a compounding capability you are going to"
+  },
+  {
+   "scene": "S1",
+   "start": 70.11,
+   "end": 72.05,
+   "text": "use every single day in the future."
+  },
+  {
+   "scene": "S1",
+   "start": 72.28,
+   "end": 74.71,
+   "text": "That’s why getting this certification at my"
+  },
+  {
+   "scene": "S1",
+   "start": 74.66,
+   "end": 76.39,
+   "text": "age made complete sense to me."
+  },
+  {
+   "scene": "S1",
+   "start": 76.62,
+   "end": 78.72,
+   "text": "And if you are looking for a job right"
+  },
+  {
+   "scene": "S1",
+   "start": 78.67,
+   "end": 82.1,
+   "text": "now, pay close attention, because this architectural mindset is"
+  },
+  {
+   "scene": "S1",
+   "start": 82.05,
+   "end": 84.84,
+   "text": "the exact foundation for the jobs that are actually"
+  },
+  {
+   "scene": "S1",
+   "start": 84.79,
+   "end": 86.95,
+   "text": "going to exist over the next few years."
+  },
+  {
+   "scene": "S2",
+   "start": 87.85,
+   "end": 90.63,
+   "text": "Before we dive into the exam domains, you need to"
+  },
+  {
+   "scene": "S2",
+   "start": 90.58,
+   "end": 94.29,
+   "text": "understand the mental model Anthropic is testing for, because it’s"
+  },
+  {
+   "scene": "S2",
+   "start": 94.24,
+   "end": 96.74,
+   "text": "the exact same shift I had to figure out the"
+  },
+  {
+   "scene": "S2",
+   "start": 96.7,
+   "end": 99.31,
+   "text": "hard way when building my own production bots."
+  },
+  {
+   "scene": "S2",
+   "start": 99.54,
+   "end": 103.25,
+   "text": "For the last twenty years, we lived in the reactive computing era."
+  },
+  {
+   "scene": "S2",
+   "start": 103.48,
+   "end": 106.57,
+   "text": "A user clicked a button, an API fired, a deterministic"
+  },
+  {
+   "scene": "S2",
+   "start": 106.52,
+   "end": 109.28,
+   "text": "function ran, and the system went back to sleep."
+  },
+  {
+   "scene": "S2",
+   "start": 109.51,
+   "end": 112.86,
+   "text": "You paid for compute once per transaction, and your software"
+  },
+  {
+   "scene": "S2",
+   "start": 112.81,
+   "end": 116.04,
+   "text": "stayed frozen until a human developer pushed a new commit."
+  },
+  {
+   "scene": "S2",
+   "start": 116.27,
+   "end": 117.8,
+   "text": "That era is over."
+  },
+  {
+   "scene": "S2",
+   "start": 118.03,
+   "end": 120.4,
+   "text": "When you build real agents with AI, you"
+  },
+  {
+   "scene": "S2",
+   "start": 120.35,
+   "end": 122.95,
+   "text": "are operating in a proactive computing era."
+  },
+  {
+   "scene": "S2",
+   "start": 123.18,
+   "end": 126.52,
+   "text": "And here is the financial and architectural reality that"
+  },
+  {
+   "scene": "S2",
+   "start": 126.47,
+   "end": 130.56,
+   "text": "dinosaur-era lectures aren’t preparing students for: in the proactive"
+  },
+  {
+   "scene": "S2",
+   "start": 130.51,
+   "end": 133.1,
+   "text": "era, you spend money on a continuous basis."
+  },
+  {
+   "scene": "S2",
+   "start": 133.33,
+   "end": 136.5,
+   "text": "You aren’t just paying a one-time development cost anymore."
+  },
+  {
+   "scene": "S2",
+   "start": 136.73,
+   "end": 140.39,
+   "text": "You are continuously funding three engines running in the background."
+  },
+  {
+   "scene": "S2",
+   "start": 140.62,
+   "end": 142.58,
+   "text": "First, iterative learning loops."
+  },
+  {
+   "scene": "S2",
+   "start": 142.81,
+   "end": 144.41,
+   "text": "Your bots aren’t static."
+  },
+  {
+   "scene": "S2",
+   "start": 144.64,
+   "end": 148.54,
+   "text": "Every failure mode, edge case, and user correction feeds back into"
+  },
+  {
+   "scene": "S2",
+   "start": 148.49,
+   "end": 153.32,
+   "text": "evaluation datasets, dynamic context retrieval, and prompt or routing refinements."
+  },
+  {
+   "scene": "S2",
+   "start": 153.55,
+   "end": 156.21,
+   "text": "You are paying for tokens to evaluate tokens."
+  },
+  {
+   "scene": "S2",
+   "start": 156.44,
+   "end": 158.61,
+   "text": "Second, security adaptation."
+  },
+  {
+   "scene": "S2",
+   "start": 158.84,
+   "end": 163.18,
+   "text": "In a deterministic app, you patch a SQL injection vulnerability once."
+  },
+  {
+   "scene": "S2",
+   "start": 163.41,
+   "end": 166.86,
+   "text": "In an agentic system connected to live tools and MCP"
+  },
+  {
+   "scene": "S2",
+   "start": 166.81,
+   "end": 171.67,
+   "text": "servers, prompt injection and data exfiltration vectors evolve constantly."
+  },
+  {
+   "scene": "S2",
+   "start": 171.9,
+   "end": 176.39,
+   "text": "Security isn’t a one-time audit; it’s a continuous, runtime guardrail layer"
+  },
+  {
+   "scene": "S2",
+   "start": 176.34,
+   "end": 180.43,
+   "text": "that inspects inputs and tool permissions on every single execution."
+  },
+  {
+   "scene": "S2",
+   "start": 180.66,
+   "end": 183.03,
+   "text": "Third, continuous training and upskilling."
+  },
+  {
+   "scene": "S2",
+   "start": 183.26,
+   "end": 186.74,
+   "text": "Because the underlying models, tool schemas, and orchestration"
+  },
+  {
+   "scene": "S2",
+   "start": 186.69,
+   "end": 189.52,
+   "text": "patterns shift every few months, neither your team"
+  },
+  {
+   "scene": "S2",
+   "start": 189.47,
+   "end": 192.02,
+   "text": "nor your system architecture can stand still."
+  },
+  {
+   "scene": "S2",
+   "start": 192.25,
+   "end": 194.48,
+   "text": "Once I saw how my own bots relied on"
+  },
+  {
+   "scene": "S2",
+   "start": 194.43,
+   "end": 197.66,
+   "text": "these three continuous loops just to stay reliable in"
+  },
+  {
+   "scene": "S2",
+   "start": 197.61,
+   "end": 201.49,
+   "text": "production, the Claude Architect exam suddenly made total sense."
+  },
+  {
+   "scene": "S2",
+   "start": 201.72,
+   "end": 203.93,
+   "text": "It isn’t testing whether you can write a"
+  },
+  {
+   "scene": "S2",
+   "start": 203.88,
+   "end": 206.79,
+   "text": "poetic prompt; it’s testing whether you can architect"
+  },
+  {
+   "scene": "S2",
+   "start": 206.74,
+   "end": 209.23,
+   "text": "a system that survives in this proactive era."
+  },
+  {
+   "scene": "S3",
+   "start": 210.13,
+   "end": 213.19,
+   "text": "Now, before we get into the technical domains, here is"
+  },
+  {
+   "scene": "S3",
+   "start": 213.14,
+   "end": 216.1,
+   "text": "a massive tactical tip about how you take this exam:"
+  },
+  {
+   "scene": "S3",
+   "start": 216.05,
+   "end": 218.45,
+   "text": "do not take it online if you can avoid it."
+  },
+  {
+   "scene": "S3",
+   "start": 218.68,
+   "end": 221.69,
+   "text": "Book it in person at a Pearson VUE test center."
+  },
+  {
+   "scene": "S3",
+   "start": 221.92,
+   "end": 224.53,
+   "text": "When you take a proctored exam online from home,"
+  },
+  {
+   "scene": "S3",
+   "start": 224.48,
+   "end": 227.56,
+   "text": "you’re locked into staring at your screen: no scratchpad,"
+  },
+  {
+   "scene": "S3",
+   "start": 227.51,
+   "end": 229.76,
+   "text": "no looking away, no sketching things out."
+  },
+  {
+   "scene": "S3",
+   "start": 229.99,
+   "end": 232.29,
+   "text": "At a Pearson VUE center, they hand you"
+  },
+  {
+   "scene": "S3",
+   "start": 232.24,
+   "end": 234.72,
+   "text": "actual pen and paper before you sit down."
+  },
+  {
+   "scene": "S3",
+   "start": 234.95,
+   "end": 237.52,
+   "text": "For an architect exam, being able to physically"
+  },
+  {
+   "scene": "S3",
+   "start": 237.47,
+   "end": 239.93,
+   "text": "abstract and draw out the questions saved me."
+  },
+  {
+   "scene": "S3",
+   "start": 240.16,
+   "end": 242.3,
+   "text": "You are going to be hit with dense,"
+  },
+  {
+   "scene": "S3",
+   "start": 242.25,
+   "end": 246.6,
+   "text": "multi-layered system scenarios: multiple sub-agents, MCP servers, context"
+  },
+  {
+   "scene": "S3",
+   "start": 246.55,
+   "end": 249.86,
+   "text": "boundaries, and fallback paths all interacting at once."
+  },
+  {
+   "scene": "S3",
+   "start": 250.09,
+   "end": 252.86,
+   "text": "Trying to hold that entire topology in your head"
+  },
+  {
+   "scene": "S3",
+   "start": 252.81,
+   "end": 256.91,
+   "text": "while reading four subtly different architectural answers is exhausting."
+  },
+  {
+   "scene": "S3",
+   "start": 257.14,
+   "end": 260.37,
+   "text": "Being able to quickly sketch the boxes, draw the arrows for"
+  },
+  {
+   "scene": "S3",
+   "start": 260.32,
+   "end": 264.13,
+   "text": "state flow, and map out where the bottleneck or security vulnerability"
+  },
+  {
+   "scene": "S3",
+   "start": 264.08,
+   "end": 266.56,
+   "text": "sits made the right answer jump off the page."
+  },
+  {
+   "scene": "S4",
+   "start": 267.46,
+   "end": 270.4,
+   "text": "With that strategy in mind, let’s look at the first"
+  },
+  {
+   "scene": "S4",
+   "start": 270.35,
+   "end": 274.29,
+   "text": "major pillar the exam hammers on: Agent Design, specifically, knowing"
+  },
+  {
+   "scene": "S4",
+   "start": 274.24,
+   "end": 276.74,
+   "text": "when not to build a fully autonomous agent."
+  },
+  {
+   "scene": "S4",
+   "start": 276.97,
+   "end": 279.67,
+   "text": "When I first started building bots, I made the"
+  },
+  {
+   "scene": "S4",
+   "start": 279.62,
+   "end": 282.67,
+   "text": "classic mistake: I gave one massive prompt access to"
+  },
+  {
+   "scene": "S4",
+   "start": 282.62,
+   "end": 285.61,
+   "text": "fifteen tools and told it to figure everything out."
+  },
+  {
+   "scene": "S4",
+   "start": 285.84,
+   "end": 287.89,
+   "text": "In demos, it looked like magic."
+  },
+  {
+   "scene": "S4",
+   "start": 288.12,
+   "end": 290.69,
+   "text": "In production, it got stuck in infinite loops,"
+  },
+  {
+   "scene": "S4",
+   "start": 290.64,
+   "end": 293.33,
+   "text": "burned through API credits, and failed silently."
+  },
+  {
+   "scene": "S4",
+   "start": 293.56,
+   "end": 296.73,
+   "text": "The exam tests your discipline around control flow."
+  },
+  {
+   "scene": "S4",
+   "start": 296.96,
+   "end": 301.6,
+   "text": "Workflows versus autonomous agents: knowing when to use deterministic routing"
+  },
+  {
+   "scene": "S4",
+   "start": 301.55,
+   "end": 305.36,
+   "text": "in code versus letting Claude dynamically decide its next step."
+  },
+  {
+   "scene": "S4",
+   "start": 305.59,
+   "end": 310.44,
+   "text": "State and memory management: passing context between sub-agents via summarization"
+  },
+  {
+   "scene": "S4",
+   "start": 310.39,
+   "end": 314.84,
+   "text": "checkpoints and external state stores without bloating the context window."
+  },
+  {
+   "scene": "S4",
+   "start": 315.07,
+   "end": 319.64,
+   "text": "Termination conditions: guaranteeing an agent stops cleanly when a tool fails"
+  },
+  {
+   "scene": "S4",
+   "start": 319.59,
+   "end": 323.23,
+   "text": "three times in a row, rather than hallucinating a workaround."
+  },
+  {
+   "scene": "S5",
+   "start": 324.13,
+   "end": 328.15,
+   "text": "The second domain, and honestly the most practical part of the"
+  },
+  {
+   "scene": "S5",
+   "start": 328.1,
+   "end": 332.37,
+   "text": "exam, is Tool Use and Model Context Protocol, or MCP, integration."
+  },
+  {
+   "scene": "S5",
+   "start": 332.6,
+   "end": 336.89,
+   "text": "This is another area where traditional university courses fall flat,"
+  },
+  {
+   "scene": "S5",
+   "start": 336.84,
+   "end": 341.08,
+   "text": "because academic exercises rarely deal with messy third-party APIs."
+  },
+  {
+   "scene": "S5",
+   "start": 341.31,
+   "end": 344.93,
+   "text": "When your bot interacts with the real world through MCP servers,"
+  },
+  {
+   "scene": "S5",
+   "start": 344.88,
+   "end": 347.89,
+   "text": "the tool schema is your user interface for the model."
+  },
+  {
+   "scene": "S5",
+   "start": 348.12,
+   "end": 350.91,
+   "text": "Here is what the exam expects you to know cold."
+  },
+  {
+   "scene": "S5",
+   "start": 351.14,
+   "end": 354.7,
+   "text": "Schema precision: refactoring overlapping tool descriptions so"
+  },
+  {
+   "scene": "S5",
+   "start": 354.65,
+   "end": 356.65,
+   "text": "Claude never picks the wrong tool."
+  },
+  {
+   "scene": "S5",
+   "start": 356.88,
+   "end": 360.09,
+   "text": "Actionable error payloads: never dumping a raw 500"
+  },
+  {
+   "scene": "S5",
+   "start": 360.04,
+   "end": 363.3,
+   "text": "Internal Server Error stack trace into the context."
+  },
+  {
+   "scene": "S5",
+   "start": 363.53,
+   "end": 366.66,
+   "text": "Instead, returning structured errors that tell Claude why"
+  },
+  {
+   "scene": "S5",
+   "start": 366.61,
+   "end": 368.31,
+   "text": "it failed and what to do next."
+  },
+  {
+   "scene": "S5",
+   "start": 368.54,
+   "end": 372.86,
+   "text": "Context budgeting: dynamically loading MCP tools per task instead"
+  },
+  {
+   "scene": "S5",
+   "start": 372.81,
+   "end": 376.35,
+   "text": "of stuffing fifty schemas into every single API call."
+  },
+  {
+   "scene": "S6",
+   "start": 377.25,
+   "end": 379.75,
+   "text": "The third pillar brings us right back to those"
+  },
+  {
+   "scene": "S6",
+   "start": 379.7,
+   "end": 383.61,
+   "text": "continuous spending loops I mentioned earlier: Reliability in Production."
+  },
+  {
+   "scene": "S6",
+   "start": 383.84,
+   "end": 387.29,
+   "text": "An architecture isn’t finished when it works once on your laptop."
+  },
+  {
+   "scene": "S6",
+   "start": 387.52,
+   "end": 389.3,
+   "text": "The exam tests how you prove it"
+  },
+  {
+   "scene": "S6",
+   "start": 389.25,
+   "end": 391.19,
+   "text": "works ten thousand times in a row."
+  },
+  {
+   "scene": "S6",
+   "start": 391.42,
+   "end": 398.2,
+   "text": "Evals over vibes: deterministic grading scripts, LLM-as-a-judge pipelines, and automated regression suites."
+  },
+  {
+   "scene": "S6",
+   "start": 398.43,
+   "end": 402.58,
+   "text": "Model tier routing: routing simple classification steps to fast, cheap"
+  },
+  {
+   "scene": "S6",
+   "start": 402.53,
+   "end": 406.5,
+   "text": "tiers while reserving heavy reasoning models for complex synthesis."
+  },
+  {
+   "scene": "S6",
+   "start": 406.73,
+   "end": 412.05,
+   "text": "Runtime guardrails: preventing prompt injection coming back from external tools, enforcing"
+  },
+  {
+   "scene": "S6",
+   "start": 412,
+   "end": 417.72,
+   "text": "least-privilege MCP permissions, and placing human-in-the-loop gates before irreversible actions."
+  },
+  {
+   "scene": "S7",
+   "start": 418.62,
+   "end": 421.56,
+   "text": "Now, after failing twice to get universities to adopt"
+  },
+  {
+   "scene": "S7",
+   "start": 421.51,
+   "end": 423.91,
+   "text": "this, I didn’t just pass this exam and keep"
+  },
+  {
+   "scene": "S7",
+   "start": 423.86,
+   "end": 426.21,
+   "text": "the notes locked away in a private folder."
+  },
+  {
+   "scene": "S7",
+   "start": 426.44,
+   "end": 430.25,
+   "text": "I built out the exact study pages, architecture breakdowns, and"
+  },
+  {
+   "scene": "S7",
+   "start": 430.2,
+   "end": 434.18,
+   "text": "interactive AI-assisted labs inside our Skool community so you can"
+  },
+  {
+   "scene": "S7",
+   "start": 434.13,
+   "end": 437.41,
+   "text": "learn, build, and iterate alongside your own AI tutor."
+  },
+  {
+   "scene": "S7",
+   "start": 437.64,
+   "end": 439.99,
+   "text": "Let me show you what this looks like right now."
+  },
+  {
+   "scene": "S7",
+   "start": 440.22,
+   "end": 443.04,
+   "text": "Here on the main curriculum page, we mapped out"
+  },
+  {
+   "scene": "S7",
+   "start": 442.99,
+   "end": 446.74,
+   "text": "every single exam domain alongside the actual bot architectures"
+  },
+  {
+   "scene": "S7",
+   "start": 446.69,
+   "end": 449.85,
+   "text": "we’re building: no fluff, just the exact patterns for"
+  },
+  {
+   "scene": "S7",
+   "start": 449.8,
+   "end": 453.03,
+   "text": "agent state, MCP error handling, and production evals."
+  },
+  {
+   "scene": "S7",
+   "start": 453.26,
+   "end": 457.2,
+   "text": "Down here, we have the interactive checklists and scenario breakdowns"
+  },
+  {
+   "scene": "S7",
+   "start": 457.15,
+   "end": 460.7,
+   "text": "so you can practice sketching out these architectures on paper"
+  },
+  {
+   "scene": "S7",
+   "start": 460.65,
+   "end": 463.36,
+   "text": "before you ever walk into a Pearson VUE center."
+  },
+  {
+   "scene": "S7",
+   "start": 463.59,
+   "end": 466.01,
+   "text": "And the best part isn’t just the pages; it’s"
+  },
+  {
+   "scene": "S7",
+   "start": 465.96,
+   "end": 469,
+   "text": "seeing members actually put this into practice and pass."
+  },
+  {
+   "scene": "S7",
+   "start": 469.23,
+   "end": 471.38,
+   "text": "Look at these posts from the community"
+  },
+  {
+   "scene": "S7",
+   "start": 471.33,
+   "end": 473.27,
+   "text": "feed just over the last few weeks."
+  },
+  {
+   "scene": "S7",
+   "start": 473.5,
+   "end": 477.26,
+   "text": "You’ve got members coming from traditional software backgrounds, and"
+  },
+  {
+   "scene": "S7",
+   "start": 477.21,
+   "end": 479.74,
+   "text": "folks at every stage of their career who were"
+  },
+  {
+   "scene": "S7",
+   "start": 479.69,
+   "end": 482.76,
+   "text": "tired of passive tutorials, using these pages to build,"
+  },
+  {
+   "scene": "S7",
+   "start": 482.71,
+   "end": 485.78,
+   "text": "iterate with AI, and walk out with their certification."
+  },
+  {
+   "scene": "S7",
+   "start": 486.01,
+   "end": 488.46,
+   "text": "This isn’t knowledge you throw away after test"
+  },
+  {
+   "scene": "S7",
+   "start": 488.41,
+   "end": 490.61,
+   "text": "day; it’s the exact skill set you’ll rely"
+  },
+  {
+   "scene": "S7",
+   "start": 490.56,
+   "end": 492.25,
+   "text": "on for the rest of your career."
+  },
+  {
+   "scene": "S8",
+   "start": 493.15,
+   "end": 496.1,
+   "text": "And if you’re watching this because you’re looking for a"
+  },
+  {
+   "scene": "S8",
+   "start": 496.05,
+   "end": 498.74,
+   "text": "job, or trying to figure out where your career fits"
+  },
+  {
+   "scene": "S8",
+   "start": 498.69,
+   "end": 501.69,
+   "text": "as AI reshapes tech, this certification sits right at the"
+  },
+  {
+   "scene": "S8",
+   "start": 501.64,
+   "end": 503.88,
+   "text": "heart of the roles that are emerging next."
+  },
+  {
+   "scene": "S8",
+   "start": 504.11,
+   "end": 506.03,
+   "text": "In our community, we’ve mapped out a"
+  },
+  {
+   "scene": "S8",
+   "start": 505.98,
+   "end": 508.56,
+   "text": "clear two-step progression for this exact future."
+  },
+  {
+   "scene": "S8",
+   "start": 508.79,
+   "end": 510.85,
+   "text": "First is the Delivery Pilot."
+  },
+  {
+   "scene": "S8",
+   "start": 511.08,
+   "end": 513.8,
+   "text": "Getting certified is a core milestone here."
+  },
+  {
+   "scene": "S8",
+   "start": 514.03,
+   "end": 516.62,
+   "text": "As a Delivery Pilot, your job is to take an"
+  },
+  {
+   "scene": "S8",
+   "start": 516.57,
+   "end": 520.09,
+   "text": "AI system from concept to working delivery: sorting out the"
+  },
+  {
+   "scene": "S8",
+   "start": 520.04,
+   "end": 524.55,
+   "text": "architecture, getting the initial agent workflows and MCP tools functioning,"
+  },
+  {
+   "scene": "S8",
+   "start": 524.5,
+   "end": 527.44,
+   "text": "and proving the use case works in the real world."
+  },
+  {
+   "scene": "S8",
+   "start": 527.67,
+   "end": 530.29,
+   "text": "Second is the Forward Deployed Engineer."
+  },
+  {
+   "scene": "S8",
+   "start": 530.53,
+   "end": 533.72,
+   "text": "Once you master delivery, this is the next evolution."
+  },
+  {
+   "scene": "S8",
+   "start": 533.95,
+   "end": 536.57,
+   "text": "In this new era, AI itself sorts out much of"
+  },
+  {
+   "scene": "S8",
+   "start": 536.52,
+   "end": 540.96,
+   "text": "the boilerplate integration, writing the glue code and connecting endpoints."
+  },
+  {
+   "scene": "S8",
+   "start": 541.19,
+   "end": 544.7,
+   "text": "What companies desperately need are engineers embedded on the"
+  },
+  {
+   "scene": "S8",
+   "start": 544.66,
+   "end": 547.95,
+   "text": "front lines who focus on ongoing deployment: tuning those"
+  },
+  {
+   "scene": "S8",
+   "start": 547.9,
+   "end": 552.2,
+   "text": "iterative learning loops, adapting runtime security, and keeping production"
+  },
+  {
+   "scene": "S8",
+   "start": 552.15,
+   "end": 555.44,
+   "text": "systems reliable week after week as the business evolves."
+  },
+  {
+   "scene": "S8",
+   "start": 555.67,
+   "end": 559.38,
+   "text": "Simply put: Pilots sort out the delivery, and Forward Deployed"
+  },
+  {
+   "scene": "S8",
+   "start": 559.33,
+   "end": 563.04,
+   "text": "Engineers deploy and evolve those systems on an ongoing basis."
+  },
+  {
+   "scene": "S8",
+   "start": 563.27,
+   "end": 567.2,
+   "text": "Universities aren’t training people for either of those roles yet, which"
+  },
+  {
+   "scene": "S8",
+   "start": 567.15,
+   "end": 570.39,
+   "text": "means if you build these skills now, you’re stepping into a"
+  },
+  {
+   "scene": "S8",
+   "start": 570.34,
+   "end": 573.64,
+   "text": "market with massive demand and very little real competition."
+  },
+  {
+   "scene": "S9",
+   "start": 574.54,
+   "end": 577.73,
+   "text": "If you want access to the exact study pages, checklists, and"
+  },
+  {
+   "scene": "S9",
+   "start": 577.68,
+   "end": 581.03,
+   "text": "the community of builders who are already passing this exam and"
+  },
+  {
+   "scene": "S9",
+   "start": 580.98,
+   "end": 583.97,
+   "text": "stepping into these roles, I’ve put the link to join our"
+  },
+  {
+   "scene": "S9",
+   "start": 583.92,
+   "end": 586.7,
+   "text": "Skool community right at the top of the description."
+  },
+  {
+   "scene": "S9",
+   "start": 586.93,
+   "end": 589.37,
+   "text": "And if you want to go deeper into that second"
+  },
+  {
+   "scene": "S9",
+   "start": 589.32,
+   "end": 593.01,
+   "text": "step, what a Forward Deployed Engineer actually does day-to-day, what"
+  },
+  {
+   "scene": "S9",
+   "start": 592.96,
+   "end": 595.61,
+   "text": "the job ads look like, and why nobody is training"
+  },
+  {
+   "scene": "S9",
+   "start": 595.56,
+   "end": 597.96,
+   "text": "you for it, watch the upcoming video for it."
+  }
+ ]
+}

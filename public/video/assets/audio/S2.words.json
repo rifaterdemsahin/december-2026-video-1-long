@@ -1,8 +1,8 @@
 {
  "scene": "S2",
- "text": "Before we dive into the exam domains, you need to understand the mental model Anthropic is testing for, because it\u2019s the exact same shift I had to figure out the hard way when building my own production bots. For the last twenty years, we lived in the reactive computing era. A user clicked a button, an API fired, a deterministic function ran, and the system went back to sleep. You paid for compute once per transaction, and your software stayed frozen until a human developer pushed a new commit. That era is over. When you build real agents with Claude, you are operating in a proactive computing era. And here is the financial and architectural reality that dinosaur-era lectures aren\u2019t preparing students for: in the proactive era, you spend money on a continuous basis. You aren\u2019t just paying a one-time development cost anymore. You are continuously funding three engines running in the background. First, iterative learning loops. Your bots aren\u2019t static. Every failure mode, edge case, and user correction feeds back into evaluation datasets, dynamic context retrieval, and prompt or routing refinements. You are paying for tokens to evaluate tokens. Second, security adaptation. In a deterministic app, you patch a SQL injection vulnerability once. In an agentic system connected to live tools and MCP servers, prompt injection and data exfiltration vectors evolve constantly. Security isn\u2019t a one-time audit; it\u2019s a continuous, runtime guardrail layer that inspects inputs and tool permissions on every single execution. Third, continuous training and upskilling. Because the underlying models, tool schemas, and orchestration patterns shift every few months, neither your team nor your system architecture can stand still. Once I saw how my own bots relied on these three continuous loops just to stay reliable in production, the Claude Architect exam suddenly made total sense. It isn\u2019t testing whether you can write a poetic prompt; it\u2019s testing whether you can architect a system that survives in this proactive era.",
+ "text": "Before we dive into the exam domains, you need to understand the mental model Anthropic is testing for, because it\u2019s the exact same shift I had to figure out the hard way when building my own production bots. For the last twenty years, we lived in the reactive computing era. A user clicked a button, an API fired, a deterministic function ran, and the system went back to sleep. You paid for compute once per transaction, and your software stayed frozen until a human developer pushed a new commit. That era is over. When you build real agents with AI, you are operating in a proactive computing era. And here is the financial and architectural reality that dinosaur-era lectures aren\u2019t preparing students for: in the proactive era, you spend money on a continuous basis. You aren\u2019t just paying a one-time development cost anymore. You are continuously funding three engines running in the background. First, iterative learning loops. Your bots aren\u2019t static. Every failure mode, edge case, and user correction feeds back into evaluation datasets, dynamic context retrieval, and prompt or routing refinements. You are paying for tokens to evaluate tokens. Second, security adaptation. In a deterministic app, you patch a SQL injection vulnerability once. In an agentic system connected to live tools and MCP servers, prompt injection and data exfiltration vectors evolve constantly. Security isn\u2019t a one-time audit; it\u2019s a continuous, runtime guardrail layer that inspects inputs and tool permissions on every single execution. Third, continuous training and upskilling. Because the underlying models, tool schemas, and orchestration patterns shift every few months, neither your team nor your system architecture can stand still. Once I saw how my own bots relied on these three continuous loops just to stay reliable in production, the Claude Architect exam suddenly made total sense. It isn\u2019t testing whether you can write a poetic prompt; it\u2019s testing whether you can architect a system that survives in this proactive era.",
  "voice": "kokoro-onnx bm_daniel",
- "audioDuration": 122.218,
+ "audioDuration": 122.279,
  "timing": "sentence spans exact; word times estimated by characters",
  "words": [
   {
@@ -473,1152 +473,1152 @@
   {
    "w": "When",
    "start": 30.536,
-   "end": 30.809
+   "end": 30.825
   },
   {
    "w": "you",
-   "start": 30.809,
-   "end": 31.027
+   "start": 30.825,
+   "end": 31.057
   },
   {
    "w": "build",
-   "start": 31.027,
-   "end": 31.355
+   "start": 31.057,
+   "end": 31.405
   },
   {
    "w": "real",
-   "start": 31.355,
-   "end": 31.628
+   "start": 31.405,
+   "end": 31.694
   },
   {
    "w": "agents",
-   "start": 31.628,
-   "end": 32.01
+   "start": 31.694,
+   "end": 32.1
   },
   {
    "w": "with",
-   "start": 32.01,
-   "end": 32.283
+   "start": 32.1,
+   "end": 32.39
   },
   {
-   "w": "Claude,",
-   "start": 32.283,
-   "end": 32.72
+   "w": "AI,",
+   "start": 32.39,
+   "end": 32.621
   },
   {
    "w": "you",
-   "start": 32.72,
-   "end": 32.938
+   "start": 32.621,
+   "end": 32.853
   },
   {
    "w": "are",
-   "start": 32.938,
-   "end": 33.157
+   "start": 32.853,
+   "end": 33.085
   },
   {
    "w": "operating",
-   "start": 33.157,
-   "end": 33.703
+   "start": 33.085,
+   "end": 33.664
   },
   {
    "w": "in",
-   "start": 33.703,
-   "end": 33.867
+   "start": 33.664,
+   "end": 33.838
   },
   {
    "w": "a",
-   "start": 33.867,
-   "end": 33.976
+   "start": 33.838,
+   "end": 33.954
   },
   {
    "w": "proactive",
-   "start": 33.976,
-   "end": 34.522
+   "start": 33.954,
+   "end": 34.533
   },
   {
    "w": "computing",
-   "start": 34.522,
-   "end": 35.068
+   "start": 34.533,
+   "end": 35.113
   },
   {
    "w": "era.",
-   "start": 35.068,
-   "end": 35.341
+   "start": 35.113,
+   "end": 35.402
   },
   {
    "w": "And",
-   "start": 35.621,
-   "end": 35.852
+   "start": 35.682,
+   "end": 35.913
   },
   {
    "w": "here",
-   "start": 35.852,
-   "end": 36.141
+   "start": 35.913,
+   "end": 36.202
   },
   {
    "w": "is",
-   "start": 36.141,
-   "end": 36.314
+   "start": 36.202,
+   "end": 36.375
   },
   {
    "w": "the",
-   "start": 36.314,
-   "end": 36.545
+   "start": 36.375,
+   "end": 36.606
   },
   {
    "w": "financial",
-   "start": 36.545,
-   "end": 37.122
+   "start": 36.606,
+   "end": 37.184
   },
   {
    "w": "and",
-   "start": 37.122,
-   "end": 37.353
+   "start": 37.184,
+   "end": 37.415
   },
   {
    "w": "architectural",
-   "start": 37.353,
-   "end": 38.162
+   "start": 37.415,
+   "end": 38.223
   },
   {
    "w": "reality",
-   "start": 38.162,
-   "end": 38.624
+   "start": 38.223,
+   "end": 38.685
   },
   {
    "w": "that",
-   "start": 38.624,
-   "end": 38.912
+   "start": 38.685,
+   "end": 38.974
   },
   {
    "w": "dinosaur-era",
-   "start": 38.912,
-   "end": 39.663
+   "start": 38.974,
+   "end": 39.724
   },
   {
    "w": "lectures",
-   "start": 39.663,
-   "end": 40.183
+   "start": 39.724,
+   "end": 40.244
   },
   {
    "w": "aren\u2019t",
-   "start": 40.183,
-   "end": 40.587
+   "start": 40.244,
+   "end": 40.648
   },
   {
    "w": "preparing",
-   "start": 40.587,
-   "end": 41.164
+   "start": 40.648,
+   "end": 41.225
   },
   {
    "w": "students",
-   "start": 41.164,
-   "end": 41.684
+   "start": 41.225,
+   "end": 41.745
   },
   {
    "w": "for:",
-   "start": 41.684,
-   "end": 41.973
+   "start": 41.745,
+   "end": 42.034
   },
   {
    "w": "in",
-   "start": 41.973,
-   "end": 42.146
+   "start": 42.034,
+   "end": 42.207
   },
   {
    "w": "the",
-   "start": 42.146,
-   "end": 42.377
+   "start": 42.207,
+   "end": 42.438
   },
   {
    "w": "proactive",
-   "start": 42.377,
-   "end": 42.954
+   "start": 42.438,
+   "end": 43.015
   },
   {
    "w": "era,",
-   "start": 42.954,
-   "end": 43.243
+   "start": 43.015,
+   "end": 43.304
   },
   {
    "w": "you",
-   "start": 43.243,
-   "end": 43.474
+   "start": 43.304,
+   "end": 43.535
   },
   {
    "w": "spend",
-   "start": 43.474,
-   "end": 43.82
+   "start": 43.535,
+   "end": 43.881
   },
   {
    "w": "money",
-   "start": 43.82,
-   "end": 44.167
+   "start": 43.881,
+   "end": 44.228
   },
   {
    "w": "on",
-   "start": 44.167,
-   "end": 44.34
+   "start": 44.228,
+   "end": 44.401
   },
   {
    "w": "a",
-   "start": 44.34,
-   "end": 44.455
+   "start": 44.401,
+   "end": 44.517
   },
   {
    "w": "continuous",
-   "start": 44.455,
-   "end": 45.091
+   "start": 44.517,
+   "end": 45.152
   },
   {
    "w": "basis.",
-   "start": 45.091,
-   "end": 45.495
+   "start": 45.152,
+   "end": 45.556
   },
   {
    "w": "You",
-   "start": 45.775,
-   "end": 45.983
+   "start": 45.836,
+   "end": 46.044
   },
   {
    "w": "aren\u2019t",
-   "start": 45.983,
-   "end": 46.346
+   "start": 46.044,
+   "end": 46.407
   },
   {
    "w": "just",
-   "start": 46.346,
-   "end": 46.606
+   "start": 46.407,
+   "end": 46.667
   },
   {
    "w": "paying",
-   "start": 46.606,
-   "end": 46.97
+   "start": 46.667,
+   "end": 47.031
   },
   {
    "w": "a",
-   "start": 46.97,
-   "end": 47.074
+   "start": 47.031,
+   "end": 47.135
   },
   {
    "w": "one-time",
-   "start": 47.074,
-   "end": 47.541
+   "start": 47.135,
+   "end": 47.602
   },
   {
    "w": "development",
-   "start": 47.541,
-   "end": 48.165
+   "start": 47.602,
+   "end": 48.226
   },
   {
    "w": "cost",
-   "start": 48.165,
-   "end": 48.424
+   "start": 48.226,
+   "end": 48.486
   },
   {
    "w": "anymore.",
-   "start": 48.424,
-   "end": 48.892
+   "start": 48.486,
+   "end": 48.953
   },
   {
    "w": "You",
-   "start": 49.172,
-   "end": 49.378
+   "start": 49.233,
+   "end": 49.439
   },
   {
    "w": "are",
-   "start": 49.378,
-   "end": 49.584
+   "start": 49.439,
+   "end": 49.645
   },
   {
    "w": "continuously",
-   "start": 49.584,
-   "end": 50.253
+   "start": 49.645,
+   "end": 50.315
   },
   {
    "w": "funding",
-   "start": 50.253,
-   "end": 50.665
+   "start": 50.315,
+   "end": 50.727
   },
   {
    "w": "three",
-   "start": 50.665,
-   "end": 50.974
+   "start": 50.727,
+   "end": 51.035
   },
   {
    "w": "engines",
-   "start": 50.974,
-   "end": 51.386
+   "start": 51.035,
+   "end": 51.447
   },
   {
    "w": "running",
-   "start": 51.386,
-   "end": 51.798
+   "start": 51.447,
+   "end": 51.859
   },
   {
    "w": "in",
-   "start": 51.798,
-   "end": 51.953
+   "start": 51.859,
+   "end": 52.014
   },
   {
    "w": "the",
-   "start": 51.953,
-   "end": 52.159
+   "start": 52.014,
+   "end": 52.22
   },
   {
    "w": "background.",
-   "start": 52.159,
-   "end": 52.777
+   "start": 52.22,
+   "end": 52.838
   },
   {
    "w": "First,",
-   "start": 53.057,
-   "end": 53.462
+   "start": 53.118,
+   "end": 53.523
   },
   {
    "w": "iterative",
-   "start": 53.462,
-   "end": 54.041
+   "start": 53.523,
+   "end": 54.102
   },
   {
    "w": "learning",
-   "start": 54.041,
-   "end": 54.562
+   "start": 54.102,
+   "end": 54.623
   },
   {
    "w": "loops.",
-   "start": 54.562,
-   "end": 54.967
+   "start": 54.623,
+   "end": 55.028
   },
   {
    "w": "Your",
-   "start": 55.247,
-   "end": 55.557
+   "start": 55.308,
+   "end": 55.618
   },
   {
    "w": "bots",
-   "start": 55.557,
-   "end": 55.868
+   "start": 55.618,
+   "end": 55.929
   },
   {
    "w": "aren\u2019t",
-   "start": 55.868,
-   "end": 56.302
+   "start": 55.929,
+   "end": 56.363
   },
   {
    "w": "static.",
-   "start": 56.302,
-   "end": 56.798
+   "start": 56.363,
+   "end": 56.859
   },
   {
    "w": "Every",
-   "start": 57.078,
-   "end": 57.424
+   "start": 57.139,
+   "end": 57.485
   },
   {
    "w": "failure",
-   "start": 57.424,
-   "end": 57.884
+   "start": 57.485,
+   "end": 57.945
   },
   {
    "w": "mode,",
-   "start": 57.884,
-   "end": 58.23
+   "start": 57.945,
+   "end": 58.291
   },
   {
    "w": "edge",
-   "start": 58.23,
-   "end": 58.518
+   "start": 58.291,
+   "end": 58.579
   },
   {
    "w": "case,",
-   "start": 58.518,
-   "end": 58.863
+   "start": 58.579,
+   "end": 58.924
   },
   {
    "w": "and",
-   "start": 58.863,
-   "end": 59.093
+   "start": 58.924,
+   "end": 59.154
   },
   {
    "w": "user",
-   "start": 59.093,
-   "end": 59.381
+   "start": 59.154,
+   "end": 59.442
   },
   {
    "w": "correction",
-   "start": 59.381,
-   "end": 60.014
+   "start": 59.442,
+   "end": 60.075
   },
   {
    "w": "feeds",
-   "start": 60.014,
-   "end": 60.36
+   "start": 60.075,
+   "end": 60.421
   },
   {
    "w": "back",
-   "start": 60.36,
-   "end": 60.648
+   "start": 60.421,
+   "end": 60.709
   },
   {
    "w": "into",
-   "start": 60.648,
-   "end": 60.935
+   "start": 60.709,
+   "end": 60.997
   },
   {
    "w": "evaluation",
-   "start": 60.935,
-   "end": 61.569
+   "start": 60.997,
+   "end": 61.63
   },
   {
    "w": "datasets,",
-   "start": 61.569,
-   "end": 62.144
+   "start": 61.63,
+   "end": 62.206
   },
   {
    "w": "dynamic",
-   "start": 62.144,
-   "end": 62.605
+   "start": 62.206,
+   "end": 62.666
   },
   {
    "w": "context",
-   "start": 62.605,
-   "end": 63.066
+   "start": 62.666,
+   "end": 63.127
   },
   {
    "w": "retrieval,",
-   "start": 63.066,
-   "end": 63.699
+   "start": 63.127,
+   "end": 63.76
   },
   {
    "w": "and",
-   "start": 63.699,
-   "end": 63.929
+   "start": 63.76,
+   "end": 63.99
   },
   {
    "w": "prompt",
-   "start": 63.929,
-   "end": 64.332
+   "start": 63.99,
+   "end": 64.393
   },
   {
    "w": "or",
-   "start": 64.332,
-   "end": 64.505
+   "start": 64.393,
+   "end": 64.566
   },
   {
    "w": "routing",
-   "start": 64.505,
-   "end": 64.965
+   "start": 64.566,
+   "end": 65.026
   },
   {
    "w": "refinements.",
-   "start": 64.965,
-   "end": 65.714
+   "start": 65.026,
+   "end": 65.775
   },
   {
    "w": "You",
-   "start": 65.994,
-   "end": 66.221
+   "start": 66.055,
+   "end": 66.282
   },
   {
    "w": "are",
-   "start": 66.221,
-   "end": 66.448
+   "start": 66.282,
+   "end": 66.509
   },
   {
    "w": "paying",
-   "start": 66.448,
-   "end": 66.845
+   "start": 66.509,
+   "end": 66.906
   },
   {
    "w": "for",
-   "start": 66.845,
-   "end": 67.072
+   "start": 66.906,
+   "end": 67.133
   },
   {
    "w": "tokens",
-   "start": 67.072,
-   "end": 67.469
+   "start": 67.133,
+   "end": 67.53
   },
   {
    "w": "to",
-   "start": 67.469,
-   "end": 67.639
+   "start": 67.53,
+   "end": 67.7
   },
   {
    "w": "evaluate",
-   "start": 67.639,
-   "end": 68.15
+   "start": 67.7,
+   "end": 68.211
   },
   {
    "w": "tokens.",
-   "start": 68.15,
-   "end": 68.604
+   "start": 68.211,
+   "end": 68.665
   },
   {
    "w": "Second,",
-   "start": 68.884,
-   "end": 69.469
+   "start": 68.945,
+   "end": 69.53
   },
   {
    "w": "security",
-   "start": 69.469,
-   "end": 70.128
+   "start": 69.53,
+   "end": 70.189
   },
   {
    "w": "adaptation.",
-   "start": 70.128,
-   "end": 71.006
+   "start": 70.189,
+   "end": 71.067
   },
   {
    "w": "In",
-   "start": 71.286,
-   "end": 71.469
+   "start": 71.347,
+   "end": 71.53
   },
   {
    "w": "a",
-   "start": 71.469,
-   "end": 71.592
+   "start": 71.53,
+   "end": 71.653
   },
   {
    "w": "deterministic",
-   "start": 71.592,
-   "end": 72.448
+   "start": 71.653,
+   "end": 72.51
   },
   {
    "w": "app,",
-   "start": 72.448,
-   "end": 72.754
+   "start": 72.51,
+   "end": 72.816
   },
   {
    "w": "you",
-   "start": 72.754,
-   "end": 72.999
+   "start": 72.816,
+   "end": 73.06
   },
   {
    "w": "patch",
-   "start": 72.999,
-   "end": 73.367
+   "start": 73.06,
+   "end": 73.428
   },
   {
    "w": "a",
-   "start": 73.367,
-   "end": 73.489
+   "start": 73.428,
+   "end": 73.55
   },
   {
    "w": "SQL",
-   "start": 73.489,
-   "end": 73.734
+   "start": 73.55,
+   "end": 73.795
   },
   {
    "w": "injection",
-   "start": 73.734,
-   "end": 74.346
+   "start": 73.795,
+   "end": 74.407
   },
   {
    "w": "vulnerability",
-   "start": 74.346,
-   "end": 75.203
+   "start": 74.407,
+   "end": 75.264
   },
   {
    "w": "once.",
-   "start": 75.203,
-   "end": 75.57
+   "start": 75.264,
+   "end": 75.631
   },
   {
    "w": "In",
-   "start": 75.85,
-   "end": 76.042
+   "start": 75.911,
+   "end": 76.104
   },
   {
    "w": "an",
-   "start": 76.042,
-   "end": 76.235
+   "start": 76.104,
+   "end": 76.296
   },
   {
    "w": "agentic",
-   "start": 76.235,
-   "end": 76.748
+   "start": 76.296,
+   "end": 76.809
   },
   {
    "w": "system",
-   "start": 76.748,
-   "end": 77.197
+   "start": 76.809,
+   "end": 77.259
   },
   {
    "w": "connected",
-   "start": 77.197,
-   "end": 77.839
+   "start": 77.259,
+   "end": 77.9
   },
   {
    "w": "to",
-   "start": 77.839,
-   "end": 78.031
+   "start": 77.9,
+   "end": 78.093
   },
   {
    "w": "live",
-   "start": 78.031,
-   "end": 78.352
+   "start": 78.093,
+   "end": 78.413
   },
   {
    "w": "tools",
-   "start": 78.352,
-   "end": 78.737
+   "start": 78.413,
+   "end": 78.798
   },
   {
    "w": "and",
-   "start": 78.737,
-   "end": 78.994
+   "start": 78.798,
+   "end": 79.055
   },
   {
    "w": "MCP",
-   "start": 78.994,
-   "end": 79.251
+   "start": 79.055,
+   "end": 79.312
   },
   {
    "w": "servers,",
-   "start": 79.251,
-   "end": 79.828
+   "start": 79.312,
+   "end": 79.889
   },
   {
    "w": "prompt",
-   "start": 79.828,
-   "end": 80.277
+   "start": 79.889,
+   "end": 80.338
   },
   {
    "w": "injection",
-   "start": 80.277,
-   "end": 80.919
+   "start": 80.338,
+   "end": 80.98
   },
   {
    "w": "and",
-   "start": 80.919,
-   "end": 81.175
+   "start": 80.98,
+   "end": 81.236
   },
   {
    "w": "data",
-   "start": 81.175,
-   "end": 81.496
+   "start": 81.236,
+   "end": 81.557
   },
   {
    "w": "exfiltration",
-   "start": 81.496,
-   "end": 82.33
+   "start": 81.557,
+   "end": 82.391
   },
   {
    "w": "vectors",
-   "start": 82.33,
-   "end": 82.844
+   "start": 82.391,
+   "end": 82.905
   },
   {
    "w": "evolve",
-   "start": 82.844,
-   "end": 83.293
+   "start": 82.905,
+   "end": 83.354
   },
   {
    "w": "constantly.",
-   "start": 83.293,
-   "end": 84.063
+   "start": 83.354,
+   "end": 84.124
   },
   {
    "w": "Security",
-   "start": 84.343,
-   "end": 84.869
+   "start": 84.404,
+   "end": 84.93
   },
   {
    "w": "isn\u2019t",
-   "start": 84.869,
-   "end": 85.22
+   "start": 84.93,
+   "end": 85.281
   },
   {
    "w": "a",
-   "start": 85.22,
-   "end": 85.337
+   "start": 85.281,
+   "end": 85.398
   },
   {
    "w": "one-time",
-   "start": 85.337,
-   "end": 85.863
+   "start": 85.398,
+   "end": 85.924
   },
   {
    "w": "audit;",
-   "start": 85.863,
-   "end": 86.272
+   "start": 85.924,
+   "end": 86.333
   },
   {
    "w": "it\u2019s",
-   "start": 86.272,
-   "end": 86.564
+   "start": 86.333,
+   "end": 86.625
   },
   {
    "w": "a",
-   "start": 86.564,
-   "end": 86.681
+   "start": 86.625,
+   "end": 86.742
   },
   {
    "w": "continuous,",
-   "start": 86.681,
-   "end": 87.383
+   "start": 86.742,
+   "end": 87.444
   },
   {
    "w": "runtime",
-   "start": 87.383,
-   "end": 87.851
+   "start": 87.444,
+   "end": 87.912
   },
   {
    "w": "guardrail",
-   "start": 87.851,
-   "end": 88.435
+   "start": 87.912,
+   "end": 88.496
   },
   {
    "w": "layer",
-   "start": 88.435,
-   "end": 88.786
+   "start": 88.496,
+   "end": 88.847
   },
   {
    "w": "that",
-   "start": 88.786,
-   "end": 89.078
+   "start": 88.847,
+   "end": 89.139
   },
   {
    "w": "inspects",
-   "start": 89.078,
-   "end": 89.605
+   "start": 89.139,
+   "end": 89.666
   },
   {
    "w": "inputs",
-   "start": 89.605,
-   "end": 90.014
+   "start": 89.666,
+   "end": 90.075
   },
   {
    "w": "and",
-   "start": 90.014,
-   "end": 90.248
+   "start": 90.075,
+   "end": 90.309
   },
   {
    "w": "tool",
-   "start": 90.248,
-   "end": 90.54
+   "start": 90.309,
+   "end": 90.601
   },
   {
    "w": "permissions",
-   "start": 90.54,
-   "end": 91.242
+   "start": 90.601,
+   "end": 91.303
   },
   {
    "w": "on",
-   "start": 91.242,
-   "end": 91.417
+   "start": 91.303,
+   "end": 91.478
   },
   {
    "w": "every",
-   "start": 91.417,
-   "end": 91.768
+   "start": 91.478,
+   "end": 91.829
   },
   {
    "w": "single",
-   "start": 91.768,
-   "end": 92.177
+   "start": 91.829,
+   "end": 92.238
   },
   {
    "w": "execution.",
-   "start": 92.177,
-   "end": 92.82
+   "start": 92.238,
+   "end": 92.881
   },
   {
    "w": "Third,",
-   "start": 93.1,
-   "end": 93.478
+   "start": 93.161,
+   "end": 93.539
   },
   {
    "w": "continuous",
-   "start": 93.478,
-   "end": 94.07
+   "start": 93.539,
+   "end": 94.132
   },
   {
    "w": "training",
-   "start": 94.07,
-   "end": 94.556
+   "start": 94.132,
+   "end": 94.617
   },
   {
    "w": "and",
-   "start": 94.556,
-   "end": 94.771
+   "start": 94.617,
+   "end": 94.832
   },
   {
    "w": "upskilling.",
-   "start": 94.771,
-   "end": 95.418
+   "start": 94.832,
+   "end": 95.479
   },
   {
    "w": "Because",
-   "start": 95.698,
-   "end": 96.134
+   "start": 95.759,
+   "end": 96.195
   },
   {
    "w": "the",
-   "start": 96.134,
-   "end": 96.352
+   "start": 96.195,
+   "end": 96.413
   },
   {
    "w": "underlying",
-   "start": 96.352,
-   "end": 96.951
+   "start": 96.413,
+   "end": 97.012
   },
   {
    "w": "models,",
-   "start": 96.951,
-   "end": 97.387
+   "start": 97.012,
+   "end": 97.448
   },
   {
    "w": "tool",
-   "start": 97.387,
-   "end": 97.659
+   "start": 97.448,
+   "end": 97.72
   },
   {
    "w": "schemas,",
-   "start": 97.659,
-   "end": 98.15
+   "start": 97.72,
+   "end": 98.211
   },
   {
    "w": "and",
-   "start": 98.15,
-   "end": 98.368
+   "start": 98.211,
+   "end": 98.429
   },
   {
    "w": "orchestration",
-   "start": 98.368,
-   "end": 99.13
+   "start": 98.429,
+   "end": 99.191
   },
   {
    "w": "patterns",
-   "start": 99.13,
-   "end": 99.621
+   "start": 99.191,
+   "end": 99.682
   },
   {
    "w": "shift",
-   "start": 99.621,
-   "end": 99.947
+   "start": 99.682,
+   "end": 100.009
   },
   {
    "w": "every",
-   "start": 99.947,
-   "end": 100.274
+   "start": 100.009,
+   "end": 100.335
   },
   {
    "w": "few",
-   "start": 100.274,
-   "end": 100.492
+   "start": 100.335,
+   "end": 100.553
   },
   {
    "w": "months,",
-   "start": 100.492,
-   "end": 100.928
+   "start": 100.553,
+   "end": 100.989
   },
   {
    "w": "neither",
-   "start": 100.928,
-   "end": 101.364
+   "start": 100.989,
+   "end": 101.425
   },
   {
    "w": "your",
-   "start": 101.364,
-   "end": 101.636
+   "start": 101.425,
+   "end": 101.698
   },
   {
    "w": "team",
-   "start": 101.636,
-   "end": 101.909
+   "start": 101.698,
+   "end": 101.97
   },
   {
    "w": "nor",
-   "start": 101.909,
-   "end": 102.127
+   "start": 101.97,
+   "end": 102.188
   },
   {
    "w": "your",
-   "start": 102.127,
-   "end": 102.399
+   "start": 102.188,
+   "end": 102.46
   },
   {
    "w": "system",
-   "start": 102.399,
-   "end": 102.781
+   "start": 102.46,
+   "end": 102.842
   },
   {
    "w": "architecture",
-   "start": 102.781,
-   "end": 103.489
+   "start": 102.842,
+   "end": 103.55
   },
   {
    "w": "can",
-   "start": 103.489,
-   "end": 103.707
+   "start": 103.55,
+   "end": 103.768
   },
   {
    "w": "stand",
-   "start": 103.707,
-   "end": 104.034
+   "start": 103.768,
+   "end": 104.095
   },
   {
    "w": "still.",
-   "start": 104.034,
-   "end": 104.415
+   "start": 104.095,
+   "end": 104.476
   },
   {
    "w": "Once",
-   "start": 104.695,
-   "end": 104.989
+   "start": 104.756,
+   "end": 105.05
   },
   {
    "w": "I",
-   "start": 104.989,
-   "end": 105.107
+   "start": 105.05,
+   "end": 105.168
   },
   {
    "w": "saw",
-   "start": 105.107,
-   "end": 105.342
+   "start": 105.168,
+   "end": 105.404
   },
   {
    "w": "how",
-   "start": 105.342,
-   "end": 105.578
+   "start": 105.404,
+   "end": 105.639
   },
   {
    "w": "my",
-   "start": 105.578,
-   "end": 105.754
+   "start": 105.639,
+   "end": 105.816
   },
   {
    "w": "own",
-   "start": 105.754,
-   "end": 105.99
+   "start": 105.816,
+   "end": 106.051
   },
   {
    "w": "bots",
-   "start": 105.99,
-   "end": 106.284
+   "start": 106.051,
+   "end": 106.345
   },
   {
    "w": "relied",
-   "start": 106.284,
-   "end": 106.696
+   "start": 106.345,
+   "end": 106.757
   },
   {
    "w": "on",
-   "start": 106.696,
-   "end": 106.873
+   "start": 106.757,
+   "end": 106.934
   },
   {
    "w": "these",
-   "start": 106.873,
-   "end": 107.226
+   "start": 106.934,
+   "end": 107.287
   },
   {
    "w": "three",
-   "start": 107.226,
-   "end": 107.579
+   "start": 107.287,
+   "end": 107.64
   },
   {
    "w": "continuous",
-   "start": 107.579,
-   "end": 108.226
+   "start": 107.64,
+   "end": 108.288
   },
   {
    "w": "loops",
-   "start": 108.226,
-   "end": 108.58
+   "start": 108.288,
+   "end": 108.641
   },
   {
    "w": "just",
-   "start": 108.58,
-   "end": 108.874
+   "start": 108.641,
+   "end": 108.935
   },
   {
    "w": "to",
-   "start": 108.874,
-   "end": 109.05
+   "start": 108.935,
+   "end": 109.112
   },
   {
    "w": "stay",
-   "start": 109.05,
-   "end": 109.345
+   "start": 109.112,
+   "end": 109.406
   },
   {
    "w": "reliable",
-   "start": 109.345,
-   "end": 109.874
+   "start": 109.406,
+   "end": 109.936
   },
   {
    "w": "in",
-   "start": 109.874,
-   "end": 110.051
+   "start": 109.936,
+   "end": 110.112
   },
   {
    "w": "production,",
-   "start": 110.051,
-   "end": 110.757
+   "start": 110.112,
+   "end": 110.818
   },
   {
    "w": "the",
-   "start": 110.757,
-   "end": 110.993
+   "start": 110.818,
+   "end": 111.054
   },
   {
    "w": "Claude",
-   "start": 110.993,
-   "end": 111.405
+   "start": 111.054,
+   "end": 111.466
   },
   {
    "w": "Architect",
-   "start": 111.405,
-   "end": 111.993
+   "start": 111.466,
+   "end": 112.054
   },
   {
    "w": "exam",
-   "start": 111.993,
-   "end": 112.288
+   "start": 112.054,
+   "end": 112.349
   },
   {
    "w": "suddenly",
-   "start": 112.288,
-   "end": 112.817
+   "start": 112.349,
+   "end": 112.878
   },
   {
    "w": "made",
-   "start": 112.817,
-   "end": 113.112
+   "start": 112.878,
+   "end": 113.173
   },
   {
    "w": "total",
-   "start": 113.112,
-   "end": 113.465
+   "start": 113.173,
+   "end": 113.526
   },
   {
    "w": "sense.",
-   "start": 113.465,
-   "end": 113.877
+   "start": 113.526,
+   "end": 113.938
   },
   {
    "w": "It",
-   "start": 114.157,
-   "end": 114.315
+   "start": 114.218,
+   "end": 114.377
   },
   {
    "w": "isn\u2019t",
-   "start": 114.315,
-   "end": 114.633
+   "start": 114.377,
+   "end": 114.694
   },
   {
    "w": "testing",
-   "start": 114.633,
-   "end": 115.056
+   "start": 114.694,
+   "end": 115.117
   },
   {
    "w": "whether",
-   "start": 115.056,
-   "end": 115.48
+   "start": 115.117,
+   "end": 115.541
   },
   {
    "w": "you",
-   "start": 115.48,
-   "end": 115.691
+   "start": 115.541,
+   "end": 115.752
   },
   {
    "w": "can",
-   "start": 115.691,
-   "end": 115.903
+   "start": 115.752,
+   "end": 115.964
   },
   {
    "w": "write",
-   "start": 115.903,
-   "end": 116.22
+   "start": 115.964,
+   "end": 116.282
   },
   {
    "w": "a",
-   "start": 116.22,
-   "end": 116.326
+   "start": 116.282,
+   "end": 116.387
   },
   {
    "w": "poetic",
-   "start": 116.326,
-   "end": 116.697
+   "start": 116.387,
+   "end": 116.758
   },
   {
    "w": "prompt;",
-   "start": 116.697,
-   "end": 117.12
+   "start": 116.758,
+   "end": 117.181
   },
   {
    "w": "it\u2019s",
-   "start": 117.12,
-   "end": 117.385
+   "start": 117.181,
+   "end": 117.446
   },
   {
    "w": "testing",
-   "start": 117.385,
-   "end": 117.808
+   "start": 117.446,
+   "end": 117.869
   },
   {
    "w": "whether",
-   "start": 117.808,
-   "end": 118.231
+   "start": 117.869,
+   "end": 118.292
   },
   {
    "w": "you",
-   "start": 118.231,
-   "end": 118.443
+   "start": 118.292,
+   "end": 118.504
   },
   {
    "w": "can",
-   "start": 118.443,
-   "end": 118.655
+   "start": 118.504,
+   "end": 118.716
   },
   {
    "w": "architect",
-   "start": 118.655,
-   "end": 119.184
+   "start": 118.716,
+   "end": 119.245
   },
   {
    "w": "a",
-   "start": 119.184,
-   "end": 119.29
+   "start": 119.245,
+   "end": 119.351
   },
   {
    "w": "system",
-   "start": 119.29,
-   "end": 119.66
+   "start": 119.351,
+   "end": 119.721
   },
   {
    "w": "that",
-   "start": 119.66,
-   "end": 119.925
+   "start": 119.721,
+   "end": 119.986
   },
   {
    "w": "survives",
-   "start": 119.925,
-   "end": 120.401
+   "start": 119.986,
+   "end": 120.462
   },
   {
    "w": "in",
-   "start": 120.401,
-   "end": 120.56
+   "start": 120.462,
+   "end": 120.621
   },
   {
    "w": "this",
-   "start": 120.56,
-   "end": 120.824
+   "start": 120.621,
+   "end": 120.885
   },
   {
    "w": "proactive",
-   "start": 120.824,
-   "end": 121.353
+   "start": 120.885,
+   "end": 121.414
   },
   {
    "w": "era.",
-   "start": 121.353,
-   "end": 121.618
+   "start": 121.414,
+   "end": 121.679
   }
  ],
  "sentences": [
@@ -1649,82 +1649,82 @@
   },
   {
    "start": 30.536,
-   "end": 35.341,
-   "text": "When you build real agents with Claude, you are operating in a proactive computing era."
+   "end": 35.402,
+   "text": "When you build real agents with AI, you are operating in a proactive computing era."
   },
   {
-   "start": 35.621,
-   "end": 45.495,
+   "start": 35.682,
+   "end": 45.556,
    "text": "And here is the financial and architectural reality that dinosaur-era lectures aren\u2019t preparing students for: in the proactive era, you spend money on a continuous basis."
   },
   {
-   "start": 45.775,
-   "end": 48.892,
+   "start": 45.836,
+   "end": 48.953,
    "text": "You aren\u2019t just paying a one-time development cost anymore."
   },
   {
-   "start": 49.172,
-   "end": 52.777,
+   "start": 49.233,
+   "end": 52.838,
    "text": "You are continuously funding three engines running in the background."
   },
   {
-   "start": 53.057,
-   "end": 54.967,
+   "start": 53.118,
+   "end": 55.028,
    "text": "First, iterative learning loops."
   },
   {
-   "start": 55.247,
-   "end": 56.798,
+   "start": 55.308,
+   "end": 56.859,
    "text": "Your bots aren\u2019t static."
   },
   {
-   "start": 57.078,
-   "end": 65.714,
+   "start": 57.139,
+   "end": 65.775,
    "text": "Every failure mode, edge case, and user correction feeds back into evaluation datasets, dynamic context retrieval, and prompt or routing refinements."
   },
   {
-   "start": 65.994,
-   "end": 68.604,
+   "start": 66.055,
+   "end": 68.665,
    "text": "You are paying for tokens to evaluate tokens."
   },
   {
-   "start": 68.884,
-   "end": 71.006,
+   "start": 68.945,
+   "end": 71.067,
    "text": "Second, security adaptation."
   },
   {
-   "start": 71.286,
-   "end": 75.57,
+   "start": 71.347,
+   "end": 75.631,
    "text": "In a deterministic app, you patch a SQL injection vulnerability once."
   },
   {
-   "start": 75.85,
-   "end": 84.063,
+   "start": 75.911,
+   "end": 84.124,
    "text": "In an agentic system connected to live tools and MCP servers, prompt injection and data exfiltration vectors evolve constantly."
   },
   {
-   "start": 84.343,
-   "end": 92.82,
+   "start": 84.404,
+   "end": 92.881,
    "text": "Security isn\u2019t a one-time audit; it\u2019s a continuous, runtime guardrail layer that inspects inputs and tool permissions on every single execution."
   },
   {
-   "start": 93.1,
-   "end": 95.418,
+   "start": 93.161,
+   "end": 95.479,
    "text": "Third, continuous training and upskilling."
   },
   {
-   "start": 95.698,
-   "end": 104.415,
+   "start": 95.759,
+   "end": 104.476,
    "text": "Because the underlying models, tool schemas, and orchestration patterns shift every few months, neither your team nor your system architecture can stand still."
   },
   {
-   "start": 104.695,
-   "end": 113.877,
+   "start": 104.756,
+   "end": 113.938,
    "text": "Once I saw how my own bots relied on these three continuous loops just to stay reliable in production, the Claude Architect exam suddenly made total sense."
   },
   {
-   "start": 114.157,
-   "end": 121.618,
+   "start": 114.218,
+   "end": 121.679,
    "text": "It isn\u2019t testing whether you can write a poetic prompt; it\u2019s testing whether you can architect a system that survives in this proactive era."
   }
  ]

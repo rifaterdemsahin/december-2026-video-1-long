@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.1 · Prompter PDF, script dependency map
+
+- 🎙️ Prompter: **⬇ PDF** button, a big-type A4 reading copy of the latest script (`/api/prompter.pdf`, follows the scene filter and framing toggle). Spec §5.3.
+- New 🕸️ Script dependencies page in the Spec & Ops menu: a live map of every place the script feeds (screenplay, seed JSON, live script, voice-over, render, frames + Review PDF, sign-off, publish), each box in sync or stale, with its update command (`/api/dependencies`). New `tools/script/push-script-version.mjs` saves the edited script as a new version on the site. Spec §5.4, AGENTS.md.
+- Script edits from the prompter feedback: S1 "…work with universities, which failed both times.", S2 "real agents with AI", S9 "watch the upcoming video for it." S1, S2 and S9 re-voiced; new render initial-format-v3 with frames as the frames candidate.
+
 ## 0.7.0 · Prompter
 
 - New 🎙️ Prompter page in the Previs & B-roll menu: a teleprompter on the latest script version, one sentence a line, scene headings with framing notes, speed in words per minute, size, mirror, full screen and keyboard control. Spec §5.3.

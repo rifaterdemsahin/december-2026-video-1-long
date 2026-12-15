@@ -1,8 +1,8 @@
 {
  "scene": "S9",
- "text": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I\u2019ve put the link to join our Skool community right at the top of the description. And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next.",
+ "text": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I\u2019ve put the link to join our Skool community right at the top of the description. And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch the upcoming video for it.",
  "voice": "kokoro-onnx bm_daniel",
- "audioDuration": 24.438,
+ "audioDuration": 24.318,
  "timing": "sentence spans exact; word times estimated by characters",
  "words": [
   {
@@ -218,197 +218,197 @@
   {
    "w": "And",
    "start": 12.739,
-   "end": 12.949
+   "end": 12.948
   },
   {
    "w": "if",
-   "start": 12.949,
-   "end": 13.106
+   "start": 12.948,
+   "end": 13.104
   },
   {
    "w": "you",
-   "start": 13.106,
-   "end": 13.315
+   "start": 13.104,
+   "end": 13.312
   },
   {
    "w": "want",
-   "start": 13.315,
-   "end": 13.577
+   "start": 13.312,
+   "end": 13.572
   },
   {
    "w": "to",
-   "start": 13.577,
-   "end": 13.734
+   "start": 13.572,
+   "end": 13.728
   },
   {
    "w": "go",
-   "start": 13.734,
-   "end": 13.891
+   "start": 13.728,
+   "end": 13.884
   },
   {
    "w": "deeper",
-   "start": 13.891,
-   "end": 14.258
+   "start": 13.884,
+   "end": 14.248
   },
   {
    "w": "into",
-   "start": 14.258,
-   "end": 14.519
+   "start": 14.248,
+   "end": 14.508
   },
   {
    "w": "that",
-   "start": 14.519,
-   "end": 14.781
+   "start": 14.508,
+   "end": 14.769
   },
   {
    "w": "second",
-   "start": 14.781,
-   "end": 15.148
+   "start": 14.769,
+   "end": 15.133
   },
   {
    "w": "step,",
-   "start": 15.148,
-   "end": 15.462
+   "start": 15.133,
+   "end": 15.445
   },
   {
    "w": "what",
-   "start": 15.462,
-   "end": 15.724
+   "start": 15.445,
+   "end": 15.705
   },
   {
    "w": "a",
-   "start": 15.724,
-   "end": 15.828
+   "start": 15.705,
+   "end": 15.809
   },
   {
    "w": "Forward",
-   "start": 15.828,
-   "end": 16.247
+   "start": 15.809,
+   "end": 16.226
   },
   {
    "w": "Deployed",
-   "start": 16.247,
-   "end": 16.718
+   "start": 16.226,
+   "end": 16.694
   },
   {
    "w": "Engineer",
-   "start": 16.718,
-   "end": 17.189
+   "start": 16.694,
+   "end": 17.162
   },
   {
    "w": "actually",
-   "start": 17.189,
-   "end": 17.661
+   "start": 17.162,
+   "end": 17.63
   },
   {
    "w": "does",
-   "start": 17.661,
-   "end": 17.922
+   "start": 17.63,
+   "end": 17.891
   },
   {
    "w": "day-to-day,",
-   "start": 17.922,
-   "end": 18.551
+   "start": 17.891,
+   "end": 18.515
   },
   {
    "w": "what",
-   "start": 18.551,
-   "end": 18.812
+   "start": 18.515,
+   "end": 18.775
   },
   {
    "w": "the",
-   "start": 18.812,
-   "end": 19.022
+   "start": 18.775,
+   "end": 18.983
   },
   {
    "w": "job",
-   "start": 19.022,
-   "end": 19.231
+   "start": 18.983,
+   "end": 19.191
   },
   {
    "w": "ads",
-   "start": 19.231,
-   "end": 19.441
+   "start": 19.191,
+   "end": 19.399
   },
   {
    "w": "look",
-   "start": 19.441,
-   "end": 19.702
+   "start": 19.399,
+   "end": 19.66
   },
   {
    "w": "like,",
-   "start": 19.702,
-   "end": 20.016
+   "start": 19.66,
+   "end": 19.972
   },
   {
    "w": "and",
-   "start": 20.016,
-   "end": 20.226
+   "start": 19.972,
+   "end": 20.18
   },
   {
    "w": "why",
-   "start": 20.226,
-   "end": 20.435
+   "start": 20.18,
+   "end": 20.388
   },
   {
    "w": "nobody",
-   "start": 20.435,
-   "end": 20.802
+   "start": 20.388,
+   "end": 20.752
   },
   {
    "w": "is",
-   "start": 20.802,
-   "end": 20.959
+   "start": 20.752,
+   "end": 20.908
   },
   {
    "w": "training",
-   "start": 20.959,
-   "end": 21.43
+   "start": 20.908,
+   "end": 21.377
   },
   {
    "w": "you",
-   "start": 21.43,
-   "end": 21.639
+   "start": 21.377,
+   "end": 21.585
   },
   {
    "w": "for",
-   "start": 21.639,
-   "end": 21.849
+   "start": 21.585,
+   "end": 21.793
   },
   {
    "w": "it,",
-   "start": 21.849,
-   "end": 22.058
+   "start": 21.793,
+   "end": 22.001
   },
   {
    "w": "watch",
-   "start": 22.058,
-   "end": 22.372
+   "start": 22.001,
+   "end": 22.313
   },
   {
-   "w": "this",
-   "start": 22.372,
-   "end": 22.634
+   "w": "the",
+   "start": 22.313,
+   "end": 22.521
+  },
+  {
+   "w": "upcoming",
+   "start": 22.521,
+   "end": 22.99
   },
   {
    "w": "video",
-   "start": 22.634,
-   "end": 22.948
+   "start": 22.99,
+   "end": 23.302
   },
   {
-   "w": "right",
-   "start": 22.948,
-   "end": 23.262
+   "w": "for",
+   "start": 23.302,
+   "end": 23.51
   },
   {
-   "w": "here",
-   "start": 23.262,
-   "end": 23.524
-  },
-  {
-   "w": "next.",
-   "start": 23.524,
-   "end": 23.838
+   "w": "it.",
+   "start": 23.51,
+   "end": 23.718
   }
  ],
  "sentences": [
@@ -419,8 +419,8 @@
   },
   {
    "start": 12.739,
-   "end": 23.838,
-   "text": "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next."
+   "end": 23.718,
+   "text": "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch the upcoming video for it."
   }
  ]
 }

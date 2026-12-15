@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises';
 import { existsSync, readFileSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { cellPlan } from './public/assets/xsheet-plan.mjs';
@@ -49,7 +49,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -1011,6 +1011,41 @@ async function xsheetData(render) {
 // Simple review print (MASTER_SPEC §6 "Frames print"): A4 portrait, white, large type, four frames a page,
 // grouped by scene. Each row: the light frame copy, timecode, the spoken line, the creator's note (if any),
 // and a blank line to write on. No X-sheet jargon; the detailed deck stays at ?layout=xsheet.
+// MASTER_SPEC §5.3 Prompter PDF: the latest script as a big-type A4 reading copy (one sentence per
+// paragraph, scene headings, optional framing notes), for printing or reading on a tablet.
+function buildPrompterPdf(version, { dirs = true, only = '' } = {}) {
+  const W = 595, H = 842, M = 50, maxW = W - M * 2, SIZE = 17;
+  const INK = '0.07 0.09 0.15', MUT = '0.38 0.42 0.5', AMBER = '0.75 0.45 0.0';
+  const pages = []; let ops = []; let y = 0; let pageNo = 0;
+  const label = version?.label || 'latest';
+  const flush = () => { if (!ops.length) return; ops.push(`${MUT} rg BT /F1 8 Tf ${M} 24 Td (${pdfEscape(deckAscii(`Prompter - script ${label}`))}) Tj ET`); ops.push(`${MUT} rg BT /F1 8 Tf ${W - M - 16} 24 Td (${pageNo}) Tj ET`); pages.push(ops); ops = []; };
+  const newPage = () => { flush(); pageNo++; ops = []; y = H - M; };
+  const text = (str, { size = SIZE, bold = false, color = INK, gap = 6, lead = 1.38 } = {}) => {
+    for (const line of pdfWrap(deckAscii(str), size, maxW, bold)) {
+      if (y < M + size + 10) newPage();
+      ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${M} ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+      y -= size * lead;
+    }
+    y -= gap;
+  };
+  const sentences = (t) => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(0-9])/).filter(Boolean);
+  newPage();
+  text('{{VIDEO_TITLE}}', { size: 20, bold: true, gap: 4 });
+  const scenes = (version?.scenes || []).filter((s) => !only || s.id === only);
+  const words = scenes.reduce((n, s) => n + String(s.vo || '').split(/\s+/).filter(Boolean).length, 0);
+  text(`Prompter copy - script ${label} - ${scenes.length} scenes, ${words} words - ~${Math.round(words / 150)} min at 150 wpm`, { size: 9, color: MUT, gap: 18 });
+  for (const s of scenes) {
+    if (y < M + 120) newPage();
+    text(`${s.id} - ${s.name || ''}`, { size: 13, bold: true, color: AMBER, gap: 4 });
+    if (dirs && s.framing) text(`Framing: ${s.framing}`, { size: 10, color: MUT, gap: 8 });
+    for (const p of sentences(s.vo)) text(p, { gap: 9 });
+    y -= 14;
+  }
+  flush();
+  if (!pages.length) pages.push([]);
+  return serializePdfPages(pages, W, H);
+}
+
 async function buildReviewPdf(data, feedback = {}) {
   const { render, frameData, rows, imagePath } = data;
   const W = 595, H = 842, M = 40;
@@ -1244,7 +1279,7 @@ function sanitizeScenes(scenes) {
       name: String(s.name ?? '').slice(0, 80),
       path: String(s.path ?? 'Core').slice(0, 80),
       framing: String(s.framing ?? '').slice(0, 60),
-      vo: String(s.vo ?? '').slice(0, 1200),
+      vo: String(s.vo ?? '').slice(0, 8000),
       onscreen: String(s.onscreen ?? '').slice(0, 400),
       visual: String(s.visual ?? '').slice(0, 600),
       inspired: String(s.inspired ?? '').slice(0, 40),
@@ -2209,6 +2244,66 @@ const server = createServer(async (req, res) => {
       return send(res, 200, { ok: true, removed: id });
     }
 
+
+    // MASTER_SPEC §5.4 Script dependency map: every place the script text feeds, with a live
+    // in-sync / stale check against the source (spec/render/screenplay.mjs) and the command that updates it.
+    if (path === '/api/dependencies' && req.method === 'GET') {
+      const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      const readJson = (f) => readFile(f, 'utf8').then(JSON.parse).catch(() => null);
+      let src = [];
+      try { src = (await import(pathToFileURL(join(ROOT, 'spec/render/screenplay.mjs')).href)).scenes || []; } catch { src = []; }
+      const srcText = new Map(src.map((s) => [s.id, norm((s.vo || []).join(' '))]));
+      const all = src.map((s) => srcText.get(s.id)).join('');
+      const perScene = (get) => src.map((s) => ({ id: s.id, ok: norm(get(s.id)) === srcText.get(s.id) }));
+      const status = (scenes) => (!scenes ? 'missing' : scenes.every((x) => x.ok) ? 'ok' : 'stale');
+      const stale = (scenes) => (scenes || []).filter((x) => !x.ok).map((x) => x.id);
+      const seed = await readJson(join(ROOT, 'spec/skills/{{SKILL_DIR}}/example/script-ours.json'));
+      const seedScenes = seed ? perScene((id) => seed.scenes.find((x) => x.id === id)?.vo) : null;
+      const store = await readStore();
+      const live = (store.ours?.versions || []).at(-1);
+      const liveScenes = live ? perScene((id) => live.scenes.find((x) => x.id === id)?.vo) : null;
+      const audio = {};
+      for (const s of src) audio[s.id] = (await readJson(join(PUBLIC, 'video/assets/audio', `${s.id}.words.json`)))?.text;
+      const audioScenes = perScene((id) => audio[id]);
+      const renders = [];
+      for (const f of (await readdir(join(PUBLIC, 'video/renders')).catch(() => [])).filter((f) => /^initial-format-v\d+\.json$/.test(f))) {
+        const id = f.replace(/\.json$/, '');
+        const rep = await readJson(join(PUBLIC, 'video/renders', f));
+        const cap = await readJson(join(PUBLIC, 'video/renders', `${id}.captions.json`));
+        const fr = await readJson(join(PUBLIC, 'video/frames', id, 'frames.json'));
+        renders.push({ id, builtAt: rep?.builtAt || '', captionsOk: !!cap && norm((cap.cues || []).map((c) => c.text).join(' ')) === all,
+          frames: fr ? perScene((sid) => fr.scenes?.find((x) => String(x.id).toUpperCase() === sid)?.vo) : null, signoff: (store.reviewSignoff || {})[id] || null });
+      }
+      renders.sort((a, b) => Number(a.id.match(/\d+$/)[0]) - Number(b.id.match(/\d+$/)[0]));
+      const latest = renders.at(-1);
+      const nodes = [
+        { key: 'screenplay', label: 'Screenplay (source of truth)', file: 'spec/render/screenplay.mjs', status: src.length ? 'ok' : 'missing', note: `${src.length} scenes`, update: 'Edit the vo sentences here first (keep beat `at` phrases matching).', pages: ['/script?view=play'] },
+        { key: 'seed', label: 'Script seed JSON', file: 'spec/skills/{{SKILL_DIR}}/example/script-ours.json', status: status(seedScenes), stale: stale(seedScenes), update: 'Written by the render script; edit by hand for text-only rounds.', pages: [] },
+        { key: 'live', label: 'Live script versions (store)', file: 'GET /api/scripts?doc=ours', status: status(liveScenes), stale: stale(liveScenes), note: live ? `latest ${live.label}` : 'none', update: 'node tools/script/push-script-version.mjs [baseUrl] --notes "why"', pages: ['/script', '/prompter', '/api/prompter.pdf'] },
+        { key: 'audio', label: 'Voice-over (Kokoro bm_daniel)', file: 'public/video/assets/audio/<ID>.mp3 + .words.json', status: status(audioScenes), stale: stale(audioScenes), update: 'python3 tools/kokoro/kokoro-onnx-vo.py job.json out --model … --voices … (only the stale scenes)', pages: ['/kokoro'] },
+        { key: 'render', label: 'Latest draft render', file: latest ? `public/video/renders/${latest.id}.mp4` : '—', status: !latest ? 'missing' : latest.captionsOk ? 'ok' : 'stale', note: latest?.id || '', update: 'node tools/render/initial-format-render.mjs initial-format-vN (new N; never overwrite a reviewed render)', pages: ['/review', '/render', '/player'] },
+        { key: 'frames', label: 'Frames + Review PDF', file: latest ? `public/video/frames/${latest.id}/frames.json` : '—', status: !latest ? 'missing' : status(latest.frames), stale: stale(latest?.frames), update: 'node tools/hyperframes/extract-frames.mjs <render> --script spec/skills/{{SKILL_DIR}}/example/script-ours.json', pages: latest ? [`/frames?v=${latest.id}`, `/api/frames.pdf?render=${latest.id}`] : [] },
+        { key: 'signoff', label: 'Review PDF sign-off (online gate)', file: 'POST /api/review-signoff (Erdem only)', status: latest?.signoff?.confirmed ? 'ok' : 'waiting', note: latest?.signoff?.confirmed ? `confirmed ${latest.signoff.at}` : 'not confirmed for the latest render', update: 'Erdem presses “Confirm Review PDF” on /frames. A new render needs a new sign-off.', pages: ['/frames'] },
+        { key: 'publish', label: 'Publish (YouTube, Short, Skool, ads)', file: 'public/videos.html, short.html, ads.html', status: latest?.signoff?.confirmed ? 'ok' : 'blocked', note: 'blocked until the sign-off', update: 'Copy titles/descriptions from the signed-off render only.', pages: ['/videos', '/short', '/ads'] },
+      ];
+      return send(res, 200, { checkedAt: new Date().toISOString(), nodes, renders: renders.map(({ frames, ...r }) => ({ ...r, framesOk: frames ? frames.every((x) => x.ok) : null })) });
+    }
+
+    if (path === '/api/prompter.pdf' && req.method === 'GET') {
+      const store = await readStore();
+      const versions = store.ours?.versions || [];
+      const version = versions[versions.length - 1];
+      if (!version) return send(res, 404, { error: 'no script yet' });
+      const only = String(url.searchParams.get('scene') || '').replace(/[^\w-]/g, '').slice(0, 20);
+      const pdf = buildPrompterPdf(version, { dirs: url.searchParams.get('dirs') !== '0', only });
+      res.writeHead(200, {
+        'content-type': 'application/pdf',
+        'content-length': pdf.length,
+        'content-disposition': `${url.searchParams.get('download') === '0' ? 'inline' : 'attachment'}; filename="prompter-${String(version.label || 'latest').replace(/[^\w.-]+/g, '-')}${only ? '-' + only : ''}.pdf"`,
+        'cache-control': 'no-store',
+      });
+      return res.end(pdf);
+    }
 
     if (path === '/api/frames.pdf' && req.method === 'GET') {
       const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);

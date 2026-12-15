@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.0` (§6 shot gate & generated-shot guardrails, shot-list screens in the frames, animations in the shot list; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.1` (§5.4 script dependency map, §5.3 Prompter PDF; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -70,6 +70,8 @@
 | Shot-list screens in the frames (`screen` slide) + 🎞️ animations per scene in the shot list | §6 | `tools/render/slides.mjs` `screen()`, `tools/render/sync-shotlist-animations.mjs`, `shotlist.json` `animations` | v0.6.0 |
 | `/frames` card layout: X-sheet under the player, START/MID/END strip under the feedback box | §6 | `public/frames.html` `.frame`, `posesHtml()` | v0.6.3 |
 | 🎙️ Prompter: teleprompter on the latest script (wpm, mirror, full screen) | §5.3 | `public/prompter.html` | v0.7.0 |
+| ⬇ Prompter PDF: big-type A4 reading copy of the latest script | §5.3 | `/api/prompter.pdf`, `buildPrompterPdf()` in `server.mjs` | v0.7.1 |
+| 🕸️ Script dependencies: live map of every place the script feeds, in sync / stale | §5.4 | `public/dependencies.html`, `/api/dependencies`, `tools/script/push-script-version.mjs` | v0.7.1 |
 | Media opens in a modal (images/videos never open a tab) | §5.2 | `public/assets/media-modal.js` | v0.6.3 |
 | Shot gate (proposed → frames approved → render) + generated-shot guardrails (Canva first, fal.ai second, key in Key Vault) | §6 | `shotlist.json` `broll[].status/generator`, `public/frames.html` shot strip, `public/video/assets/generated/` | v0.6.0 |
 | `🗒️ Notes` page: the creator's working docs (files in `public/notes/`, list in `public/data/notes.json`, preview + download), linked from `/research` | §16.3 | `public/notes.html`, `public/data/notes.json`, `public/notes/` | v0.3.0 |
@@ -217,7 +219,7 @@ The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mi
 3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`) · `🎙️ Prompter` (`/prompter`: teleprompter on the latest script, §5.3)
 4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
 5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
-6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `🕸️ Script dependencies` (`/dependencies`, §5.4) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 **Left side menu (v0.4.0, `mountSideNav()` in `nav.js`, CSS in `site.css`):** a fixed vertical menu on every page with the same groups and items. ☰ (or the `\` key) collapses it to a 46 px rail; each group header folds open/closed. State lives in `localStorage` (`duet-side` = open|closed, default open at ≥1200 px; `duet-side-groups` per group, default: only the active group open). The body gets `side-open`/`side-closed` padding; the focus view and print hide it; the 💬 dock and bell toast move beside it. Saved `/menu` order applies to both menus (`applyMenuOrder`). A group added to `groups` appears in both.
 
@@ -225,7 +227,24 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 
 ### 5.3 🎙️ Prompter (reusable pattern, v0.7.0)
 
-`/prompter` (🎬 Previs & B-roll menu) is the teleprompter for the A-roll shoot. It loads the **latest version** of `GET /api/scripts?doc=ours`, so it always reads the same words as the voice-over, captions and frames; each scene is an amber heading (id · name) with its framing note (toggle), and its `vo` is split into one paragraph per sentence. A black stage with a reading guide at 30 % of its height (the first sentence starts on it) highlights the sentence on the guide. Controls: ▶ Start / ⏸ (Space), speed in **words per minute** (↑ ↓, 40–260; px/s is derived from the rendered text so 150 wpm reads at the VO pace), text size, scene filter, ← → previous / next scene, mouse wheel to nudge, **Mirror** (M) for a beam-splitter glass, **Full screen** (F, Esc leaves). Speed, size, mirror and framing notes persist in `localStorage`. To reuse: keep the page reading the latest script version, never a copy.
+`/prompter` (🎬 Previs & B-roll menu) is the teleprompter for the A-roll shoot. It loads the **latest version** of `GET /api/scripts?doc=ours`, so it always reads the same words as the voice-over, captions and frames; each scene is an amber heading (id · name) with its framing note (toggle), and its `vo` is split into one paragraph per sentence. A black stage with a reading guide at 30 % of its height (the first sentence starts on it) highlights the sentence on the guide. Controls: ▶ Start / ⏸ (Space), speed in **words per minute** (↑ ↓, 40–260; px/s is derived from the rendered text so 150 wpm reads at the VO pace), text size, scene filter, ← → previous / next scene, mouse wheel to nudge, **Mirror** (M) for a beam-splitter glass, **Full screen** (F, Esc leaves). Speed, size, mirror and framing notes persist in `localStorage`. **⬇ PDF** (v0.7.1) downloads `GET /api/prompter.pdf` (`?scene=S3` for one scene, `&dirs=0` without framing notes; the link follows the page's scene filter and framing toggle): A4, 17 pt Helvetica, one sentence a paragraph, amber scene headings, word count and minutes at 150 wpm, built by the dependency-free PDF writer. To reuse: keep the page reading the latest script version, never a copy.
+
+### 5.4 🕸️ Script dependency map (reusable pattern, v0.7.1)
+
+**Rule: when the script or the prompter text changes, update every place it feeds, in this order, until `/dependencies` is all green.** `/dependencies` (📐 Spec & Ops menu) shows the chain as boxes with a live check from `GET /api/dependencies` (sentence text normalised to letters and digits, compared per scene with the screenplay) and the command that updates each box:
+
+| # | Place | File / API | Pages it feeds | How to update |
+|---|---|---|---|---|
+| 1 | Screenplay (source of truth) | `spec/render/screenplay.mjs` | Screenplay view | Edit the `vo` sentences; keep beat `at` phrases matching |
+| 2 | Script seed JSON | `spec/skills/claude-duet-video/example/script-ours.json` | seed for new stores | Written by the render; edit by hand for text-only rounds |
+| 3 | Live script versions | `/api/scripts?doc=ours` (Fly volume) | `/script`, `/prompter`, `/api/prompter.pdf` | `node tools/script/push-script-version.mjs [baseUrl] --notes "why"` (no-op when unchanged) |
+| 4 | Voice-over | `public/video/assets/audio/<ID>.mp3` + `.words.json` | `/kokoro`, render | `tools/kokoro/kokoro-onnx-vo.py`, only the stale scenes, voice bm_daniel |
+| 5 | Draft render | `public/video/renders/initial-format-vN.*` | `/review`, `/render`, `/player` | `node tools/render/initial-format-render.mjs initial-format-vN+1`; never overwrite a reviewed render |
+| 6 | Frames + Review PDF | `public/video/frames/<render>/frames.json` | `/frames`, `/api/frames.pdf` | `node tools/hyperframes/extract-frames.mjs <render> --script …script-ours.json` |
+| 7 | Review PDF sign-off | `/api/review-signoff` | online gate (§6) | Erdem only; a new render needs a new sign-off |
+| 8 | Publish | `/videos`, `/short`, `/ads` | YouTube, Skool, Short, ads | only from the signed-off render |
+
+Older renders are snapshots and keep their text; only the latest render must match. The new render is the frames candidate and the reviewed one stays “(current)” until the frames are approved (§6 shot gate). Finally mark the page feedback that asked for the change as done on `/feedback`. The legacy hyperframes `public/video/scenes.json` is not part of the chain.
 
 ### 5.2 Media opens in a modal (reusable pattern, v0.6.3)
 

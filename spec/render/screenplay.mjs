@@ -15,7 +15,7 @@ export const scenes = [
       "I just passed Anthropic’s Claude Architect exam, and if you go into this test thinking it’s about writing clever system prompts or memorizing few-shot templates, you are going to fail.",
       "Look, I’m coming from the dinosaur era of education.",
       "Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated.",
-      "I actually tried twice to work with universities to modernize how they teach AI and software engineering, and failed both times.",
+      "I actually tried twice to work with universities, which failed both times.",
       "Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle.",
       "And you know what?",
       "Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world.",
@@ -48,7 +48,7 @@ export const scenes = [
       "A user clicked a button, an API fired, a deterministic function ran, and the system went back to sleep.",
       "You paid for compute once per transaction, and your software stayed frozen until a human developer pushed a new commit.",
       "That era is over.",
-      "When you build real agents with Claude, you are operating in a proactive computing era.",
+      "When you build real agents with AI, you are operating in a proactive computing era.",
       "And here is the financial and architectural reality that dinosaur-era lectures aren’t preparing students for: in the proactive era, you spend money on a continuous basis.",
       "You aren’t just paying a one-time development cost anymore.",
       "You are continuously funding three engines running in the background.",
@@ -216,7 +216,7 @@ export const scenes = [
     onscreen: 'JOIN THE SKOOL COMMUNITY', framing: 'A-roll + end-screen frame (next video card right)',
     vo: [
       "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I’ve put the link to join our Skool community right at the top of the description.",
-      "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next.",
+      "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch the upcoming video for it.",
     ],
     endHold: 4,
     beats: [

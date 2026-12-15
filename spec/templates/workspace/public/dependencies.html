@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script dependencies · {{VIDEO_TITLE}}</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 22px; counter-reset: dep; }
+    .dep { position: relative; background: #111827; border: 1px solid var(--line); border-left: 5px solid #64748b; border-radius: 12px; padding: 12px 14px 12px 16px; counter-increment: dep; }
+    .dep::before { content: counter(dep); position: absolute; top: 10px; right: 12px; font: 800 12px ui-monospace, monospace; color: #64748b; }
+    .dep.ok { border-left-color: #22c55e; } .dep.stale, .dep.missing { border-left-color: #ef4444; } .dep.waiting, .dep.blocked { border-left-color: #f59e0b; }
+    .dep h3 { margin: 0 0 4px; font-size: 15px; }
+    .dep code { font-size: 11.5px; word-break: break-all; color: #cbd5e1; }
+    .dep .st { display: inline-block; font: 700 11px ui-monospace, monospace; padding: 2px 7px; border-radius: 999px; margin: 6px 0; background: #1f2937; }
+    .dep.ok .st { color: #22c55e; } .dep.stale .st, .dep.missing .st { color: #f87171; } .dep.waiting .st, .dep.blocked .st { color: #fbbf24; }
+    .dep .upd { font-size: 12.5px; color: var(--muted); margin: 4px 0; }
+    .dep .pg a { font-size: 12.5px; margin-right: 8px; }
+    .arrow { text-align: center; color: #64748b; font-size: 13px; margin: -4px 0 8px; }
+    table.rd { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    table.rd td, table.rd th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+    ol.rule li { margin: 4px 0; }
+  </style>
+</head>
+<body data-page="dependencies">
+  <div id="nav"></div>
+  <main>
+    <h1>🕸️ Script dependencies</h1>
+    <p class="lead">Every place the script text feeds, in order. When the script or the prompter text changes, walk this list top to bottom until every box is green (MASTER_SPEC §5.4). <span id="when" class="src"></span> <button class="btn" id="re">↻ Re-check</button></p>
+    <div class="arrow">screenplay → seed JSON → live script (Script, Prompter, Prompter PDF) → voice-over → render → frames + Review PDF → sign-off → publish</div>
+    <div class="flow" id="flow"><p>Checking…</p></div>
+    <h2>Renders</h2>
+    <p class="src">Older renders are snapshots: they keep the text they were rendered with. Only the latest one must match the script.</p>
+    <table class="rd" id="rd"></table>
+    <h2>Rule when the script changes</h2>
+    <ol class="rule">
+      <li>Edit <code>spec/render/screenplay.mjs</code> first, then the same sentences in <code>script-ours.json</code>.</li>
+      <li>Save it as a new script version on the site (<code>tools/script/push-script-version.mjs</code>), so Script, Prompter and the Prompter PDF show it.</li>
+      <li>Re-voice only the stale scenes with Kokoro (bm_daniel).</li>
+      <li>Render a <b>new</b> version (initial-format-vN+1) and extract its frames. It becomes the frames candidate; the reviewed render stays “(current)” until Erdem approves the frames (shot gate).</li>
+      <li>The new render needs its own Review PDF sign-off before anything goes online (online gate).</li>
+      <li>Mark the page feedback that asked for the change as done on <a href="/feedback">/feedback</a>.</li>
+    </ol>
+  </main>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const LABEL = { ok: '✓ in sync', stale: '✗ stale', missing: '✗ missing', waiting: '⏳ waiting for Erdem', blocked: '🔒 blocked' };
+    async function load() {
+      const d = await fetch('/api/dependencies', { cache: 'no-store' }).then((r) => r.json());
+      $('when').textContent = `Checked ${new Date(d.checkedAt).toLocaleTimeString()}.`;
+      $('flow').innerHTML = d.nodes.map((n) => `<div class="dep ${esc(n.status)}"><h3>${esc(n.label)}</h3><code>${esc(n.file)}</code><br>
+        <span class="st">${LABEL[n.status] || esc(n.status)}${n.stale && n.stale.length ? ' · ' + esc(n.stale.join(', ')) : ''}</span>${n.note ? ` <span class="src">${esc(n.note)}</span>` : ''}
+        <div class="upd">${esc(n.update)}</div><div class="pg">${(n.pages || []).map((p) => `<a href="${esc(p)}">${esc(p)}</a>`).join('')}</div></div>`).join('');
+      $('rd').innerHTML = '<tr><th>Render</th><th>Built</th><th>Captions = script</th><th>Frames = script</th><th>Review PDF</th></tr>' + d.renders.slice().reverse().map((r) => `<tr><td><a href="/frames?v=${esc(r.id)}">${esc(r.id)}</a></td><td>${esc((r.builtAt || '').slice(0, 16).replace('T', ' '))}</td><td>${r.captionsOk ? '✓' : '—'}</td><td>${r.framesOk == null ? 'no frames' : r.framesOk ? '✓' : '—'}</td><td>${r.signoff?.confirmed ? '✓ confirmed' : 'not confirmed'}</td></tr>`).join('');
+    }
+    $('re').onclick = load;
+    load().catch((e) => { $('flow').textContent = 'Could not check: ' + e.message; });
+  })();
+  </script>
+</body>
+</html>
