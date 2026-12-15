@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T16:34:30.103Z",
+  "updatedAt": "2026-12-15T16:37:04.572Z",
   "entries": [
+    {
+      "version": "0.7.2",
+      "date": "2026-12-15",
+      "at": "2026-12-15T16:37:04.564Z",
+      "title": "Prompter emotions, full-text PDF",
+      "items": [
+        "🎭 Every sentence of the script has a delivery cue (emoji + emotion, spec/render/emotions.json)."
+      ]
+    },
     {
       "version": "0.7.1",
       "date": "2026-12-15",
