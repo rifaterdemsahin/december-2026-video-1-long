@@ -1,0 +1,30 @@
+[
+  {
+    "file": "s1-trex-lecture-fal.jpg",
+    "scene": "S1",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Bold comic-book style illustrated panel, halftone shading, action lines. A massive T-Rex wearing tweed glasses stands behind a stone podium in a dusty prehistoric university lecture hall, pointing a tiny arm at a dusty chalkboard covered in 1990s flowcharts, while students sit frozen in stone desks. Jungle ferns around the edges. Warm amber and navy palette.",
+    "created": "2026-12-15T10:57:27Z"
+  },
+  {
+    "file": "s1-attempt1-rejected-fal.jpg",
+    "scene": "S1",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man in a blazer walks up to an ivory-tower university gate carrying a glowing blue blueprint labeled 'AI Agents & MCP'; a grumpy dinosaur dean in academic robes slams a giant wooden rubber stamp onto the man's forehead. Big red stamp text 'REJECTED', a comic sound-effect bubble 'THUD!', banner at the top 'UNIVERSITY ATTEMPT #1'. Warm amber and navy palette.",
+    "created": "2026-12-15T10:57:32Z"
+  },
+  {
+    "file": "s1-attempt2-denied-fal.jpg",
+    "scene": "S1",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man wearing a yellow hard hat presents a sleek curriculum pitch on a flip chart to a university committee of old dinosaurs in academic robes who have all fallen fast asleep snoring 'Zzz...' over a thick dusty binder titled 'Syllabus 2014'. Big red stamp text 'DENIED', comic sound effect 'BOING! CRASH!', banner at the top 'UNIVERSITY ATTEMPT #2'. Warm amber and navy palette.",
+    "created": "2026-12-15T10:57:36Z"
+  },
+  {
+    "file": "s3-overhead-sketch-fal.jpg",
+    "scene": "S3",
+    "generator": "fal-ai/flux/dev",
+    "prompt": "Photorealistic overhead top-down shot of a clean wooden desk under crisp studio light. A hand holding a black pen sketches boxes, arrows and small sub-agent nodes on a blank white sheet of paper: an orchestrator box connected to three worker boxes, state-flow arrows, one bottleneck circled in red. Shallow depth of field, cinematic.",
+    "created": "2026-12-15T10:57:40Z"
+  }
+]

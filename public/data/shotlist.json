@@ -48,6 +48,39 @@
    "captured": "2026-12-15"
   },
   {
+   "scene": "s1",
+   "id": "gen-trex",
+   "title": "🦖 Generated: T-Rex professor lecture hall",
+   "desc": "Comic panel for \"Sitting in passive lecture halls…\". fal.ai draft, 1024×576: good match, but sunglasses instead of tweed glasses and gibberish on the chalkboard. Canva made one too (credit cooldown blocked the rest; only its preview could be fetched).",
+   "img": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+   "source": "fal.ai · fal-ai/flux/dev (prompt in /video/assets/generated/manifest.json)",
+   "captured": "2026-12-15",
+   "status": "proposed",
+   "generator": "fal.ai"
+  },
+  {
+   "scene": "s1",
+   "id": "gen-attempt1",
+   "title": "🚫 Generated: University attempt #1, REJECTED",
+   "desc": "Comic panel for \"I actually tried twice…\". Strongest draft: REJECTED and the AI Agents & MCP blueprint read well; the banner and THUD! are missing and the dean holds the stamp rather than slamming it.",
+   "img": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+   "source": "fal.ai · fal-ai/flux/dev (prompt in /video/assets/generated/manifest.json)",
+   "captured": "2026-12-15",
+   "status": "proposed",
+   "generator": "fal.ai"
+  },
+  {
+   "scene": "s1",
+   "id": "gen-attempt2",
+   "title": "😴 Generated: University attempt #2, DENIED",
+   "desc": "Comic panel for \"Honestly, trying to move an academic curriculum…\". DENIED works; the flip chart text is garbled, the committee is drowsy not asleep, and \"Syllabus 2014\" is missing.",
+   "img": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+   "source": "fal.ai · fal-ai/flux/dev (prompt in /video/assets/generated/manifest.json)",
+   "captured": "2026-12-15",
+   "status": "proposed",
+   "generator": "fal.ai"
+  },
+  {
    "scene": "s3",
    "id": "sketch-overhead",
    "title": "✍️ Overhead: hand sketching boxes and arrows",
@@ -62,6 +95,17 @@
    "img2": "/video/assets/broll/screens/skool-animated-questions.jpg",
    "source": "https://www.skool.com/delivery-pilot-8938/classroom/b0a02d54?md=59868304f9a143ceb2f5b738cfd6fab5",
    "captured": "2026-12-15"
+  },
+  {
+   "scene": "s3",
+   "id": "gen-overhead",
+   "title": "✍️ Generated: overhead hand sketching (stand-in)",
+   "desc": "Stand-in for the overhead B-roll. Realistic, but the labels are garbled and the diagram doesn't make sense: not recommended for an architecture video. Film your own hand sketching instead.",
+   "img": "/video/assets/generated/s3-overhead-sketch-fal.jpg",
+   "source": "fal.ai · fal-ai/flux/dev (prompt in /video/assets/generated/manifest.json)",
+   "captured": "2026-12-15",
+   "status": "proposed",
+   "generator": "fal.ai"
   },
   {
    "scene": "s5",
