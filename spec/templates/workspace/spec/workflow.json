@@ -183,6 +183,11 @@
           "t": "Everyone who appears approves the final cut"
         },
         {
+          "id": "review-pdf-ok",
+          "t": "Erdem confirms the 🖨️ Review PDF of the final render on /frames: nothing goes online before this",
+          "page": "/frames"
+        },
+        {
           "id": "upload",
           "t": "Upload to Skool"
         },

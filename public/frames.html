@@ -170,7 +170,7 @@
       <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
       <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
       <button class="btn-sm" type="button" id="xsheetJson">⬇ OT handoff JSON</button>
-      <a class="btn-sm" id="framesPdf" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Simple A4 review print: 4 frames a page, big type, your notes">🖨️ Review PDF</a><a class="btn-sm" id="framesPdfX" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Detailed storyboard: one frame a page with the X-sheet keyframe">⬇ X-sheet PDF</a>
+      <a class="btn-sm" id="framesPdf" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Simple A4 review print: 4 frames a page, big type, your notes">🖨️ Review PDF</a><button class="btn-sm" type="button" id="signoffBtn" title="Confirm you have checked the Review PDF of this render. Nothing goes online before this.">⏳ Confirm Review PDF</button><span class="stat" id="signoffMsg"></span><a class="btn-sm" id="framesPdfX" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Detailed storyboard: one frame a page with the X-sheet keyframe">⬇ X-sheet PDF</a>
       <button class="btn-sm" type="button" id="xsheetCopy">📋 Copy OT brief</button>
       <span class="status" id="xsheetMsg"></span>
     </div>
@@ -264,6 +264,7 @@
       $('fScene').innerHTML = '<option value="">All scenes</option>' + data.scenes.map((s) => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
       $('watchLink').href = data.render;
       $('framesPdf').href = `/api/frames.pdf?render=${encodeURIComponent(v)}`;
+      loadSignoff(v);
       $('framesPdfX').href = `/api/frames.pdf?render=${encodeURIComponent(v)}&layout=xsheet&download=1`;
       $('vid').src = data.render;
       render();
@@ -548,6 +549,22 @@
         </div>
       </section>`;
     }
+    // ---- online gate: Review PDF sign-off (MASTER_SPEC §6) ----
+    async function loadSignoff(v) {
+      const d = await fetch('/api/review-signoff').then((r) => r.json()).catch(() => ({ items: {} }));
+      const s = (d.items || {})[v];
+      const ok = !!(s && s.confirmed);
+      $('signoffBtn').textContent = ok ? '✅ Review PDF confirmed' : '⏳ Confirm Review PDF';
+      $('signoffBtn').dataset.ok = ok ? '1' : '';
+      $('signoffMsg').textContent = ok ? `by ${s.by} · ${new Date(s.at).toLocaleString()} · ok to go online` : '🔒 not confirmed · this render can\u2019t go online yet';
+    }
+    $('signoffBtn').onclick = async () => {
+      const v = data.version, ok = $('signoffBtn').dataset.ok === '1';
+      const msg = ok ? `Withdraw the Review PDF sign-off for ${v}? It will be blocked from going online again.` : `Confirm you have read the Review PDF for ${v} and it can go online?`;
+      if (!window.confirm(msg)) return;
+      await fetch('/api/review-signoff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ render: v, confirmed: !ok }) });
+      loadSignoff(v);
+    };
     function render() {
       const fs = $('fScene').value, show = $('fShow').value, startsOnly = $('fScenesOnly').checked;
       visible = data.frames.filter((f) => {

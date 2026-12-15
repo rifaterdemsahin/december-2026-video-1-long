@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.9 · Online gate: Review PDF sign-off
+
+- Guardrail: a render goes online only after Erdem confirms its 🖨️ Review PDF. `/frames` has ⏳ Confirm Review PDF (`/api/review-signoff`), the workflow gets `publish.review-pdf-ok` before the upload, and `/videos` and `/short` show a 🔒 banner until it's confirmed. Spec §6, AGENTS.md.
+
 ## 0.6.8 · Simple frames print, arrow keys
 
 - 🖨️ Review PDF: a simple A4 print, four frames a page with big timecodes, the spoken line, your notes and a tick box (23 pages, 2.9 MB, was 87 pages / 11 MB). The detailed deck is still there as ⬇ X-sheet PDF. Browser print of `/frames` is now white and two-column.
