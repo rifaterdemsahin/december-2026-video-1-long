@@ -1,18 +1,18 @@
 {
   "versions": [
     {
-      "version": "initial-format-v1",
-      "render": "/video/renders/initial-format-v1.mp4",
-      "frames": 86,
-      "totalDuration": 609.21,
-      "createdAt": "2026-12-15T09:49:48.131Z"
-    },
-    {
       "version": "initial-format-v2",
       "render": "/video/renders/initial-format-v2.mp4",
       "frames": 86,
       "totalDuration": 609.21,
-      "createdAt": "2026-12-15T11:12:04.707Z"
+      "createdAt": "2026-12-15T11:23:50.789Z"
+    },
+    {
+      "version": "initial-format-v1",
+      "render": "/video/renders/initial-format-v1.mp4",
+      "frames": 86,
+      "totalDuration": 609.21,
+      "createdAt": "2026-12-15T11:24:25.221Z"
     }
   ]
 }

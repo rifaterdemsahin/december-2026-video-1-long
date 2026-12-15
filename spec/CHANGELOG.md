@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.6 · Cell player, faster frames
+
+- `/frames`: each card gets a cell player under START / MID / END: live view, ▶ Play with audio, scrub with START / MID / END markers, 0.5×/1×, Loop, ±1.5 s around the cut.
+- Faster: 960 px `-sm.jpg` copies for the board (12 MB → 2.7 MB for v2), light thumbnail copies, ETag/304 on every file, a day's browser cache for media, render video not preloaded. Spec §6.
+
 ## 0.6.5 · Title and thumbnail on the frames
 
 - `/frames` opens with a title & thumbnail card: the video title (with character count), the YouTube thumbnail at full and search-result size, and frame 1, plus a feedback box for them. Spec §6.
