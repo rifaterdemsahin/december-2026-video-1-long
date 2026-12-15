@@ -80,7 +80,8 @@ if (isDraft) {
     const id = String(r.scene).toLowerCase();
     const mf = mfById[id] || {};
     const dir = (shotlist.direction || {})[id] || [];
-    const broll = (shotlist.broll || []).filter((b) => b.scene === id).map((b) => ({ id: b.id, title: b.title, desc: b.desc }));
+    const broll = (shotlist.broll || []).filter((b) => b.scene === id).map((b) => ({ id: b.id, title: b.title, desc: b.desc, img: b.img, img2: b.img2, status: b.status || (b.img ? 'approved' : 'todo'), generator: b.generator }));
+    // MASTER_SPEC §6 shot gate: generated shots are `status: 'proposed'` until the creator approves them on /frames.
     const scene = {
       id,
       label: `${r.scene} · ${src.name || ''}`.trim(),

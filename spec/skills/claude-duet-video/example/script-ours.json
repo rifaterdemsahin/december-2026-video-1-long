@@ -12,7 +12,7 @@
       "framing": "A-roll: studio desk, crisp light, leaning to camera",
       "vo": "I just passed Anthropic’s Claude Architect exam, and if you go into this test thinking it’s about writing clever system prompts or memorizing few-shot templates, you are going to fail. Look, I’m coming from the dinosaur era of education. Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated. I actually tried twice to work with universities to modernize how they teach AI and software engineering, and failed both times. Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle. And you know what? Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world. Today, the tutor is shifting from a lecturer at a podium to an AI tutor sitting right beside you: a partner where you can constantly ask, learn, build, and iterate together at your own pace. And unlike cramming for an exam just to forget the material a week later, learning how to architect with AI isn’t a disposable skill you discard after graduation. It’s a compounding capability you are going to use every single day in the future. That’s why getting this certification at my age made complete sense to me. And if you are looking for a job right now, pay close attention, because this architectural mindset is the exact foundation for the jobs that are actually going to exist over the next few years.",
       "onscreen": "I PASSED. HERE’S WHAT IT TESTS",
-      "visual": "aroll, badge, comicTrex, comicFails, split"
+      "visual": "aroll, screen, comicTrex, comicFails, split"
     },
     {
       "id": "S2",
@@ -32,7 +32,7 @@
       "framing": "A-roll + overhead B-roll of a hand sketching",
       "vo": "Now, before we get into the technical domains, here is a massive tactical tip about how you take this exam: do not take it online if you can avoid it. Book it in person at a Pearson VUE test center. When you take a proctored exam online from home, you’re locked into staring at your screen: no scratchpad, no looking away, no sketching things out. At a Pearson VUE center, they hand you actual pen and paper before you sit down. For an architect exam, being able to physically abstract and draw out the questions saved me. You are going to be hit with dense, multi-layered system scenarios: multiple sub-agents, MCP servers, context boundaries, and fallback paths all interacting at once. Trying to hold that entire topology in your head while reading four subtly different architectural answers is exhausting. Being able to quickly sketch the boxes, draw the arrows for state flow, and map out where the bottleneck or security vulnerability sits made the right answer jump off the page.",
       "onscreen": "✍️ BOOK IT IN PERSON",
-      "visual": "aroll, onlineVsCenter, sketch"
+      "visual": "aroll, onlineVsCenter, sketch, screen"
     },
     {
       "id": "S4",
@@ -52,7 +52,7 @@
       "framing": "A-roll + code/JSON overlay",
       "vo": "The second domain, and honestly the most practical part of the exam, is Tool Use and Model Context Protocol, or MCP, integration. This is another area where traditional university courses fall flat, because academic exercises rarely deal with messy third-party APIs. When your bot interacts with the real world through MCP servers, the tool schema is your user interface for the model. Here is what the exam expects you to know cold. Schema precision: refactoring overlapping tool descriptions so Claude never picks the wrong tool. Actionable error payloads: never dumping a raw 500 Internal Server Error stack trace into the context. Instead, returning structured errors that tell Claude why it failed and what to do next. Context budgeting: dynamically loading MCP tools per task instead of stuffing fifty schemas into every single API call.",
       "onscreen": "DOMAIN 02 // TOOL & MCP INTEGRATION",
-      "visual": "aroll, json, bullets"
+      "visual": "aroll, json, bullets, screen"
     },
     {
       "id": "S6",
@@ -72,7 +72,7 @@
       "framing": "A-roll + full-screen Skool screen recording",
       "vo": "Now, after failing twice to get universities to adopt this, I didn’t just pass this exam and keep the notes locked away in a private folder. I built out the exact study pages, architecture breakdowns, and interactive AI-assisted labs inside our Skool community so you can learn, build, and iterate alongside your own AI tutor. Let me show you what this looks like right now. Here on the main curriculum page, we mapped out every single exam domain alongside the actual bot architectures we’re building: no fluff, just the exact patterns for agent state, MCP error handling, and production evals. Down here, we have the interactive checklists and scenario breakdowns so you can practice sketching out these architectures on paper before you ever walk into a Pearson VUE center. And the best part isn’t just the pages; it’s seeing members actually put this into practice and pass. Look at these posts from the community feed just over the last few weeks. You’ve got members coming from traditional software backgrounds, and folks at every stage of their career who were tired of passive tutorials, using these pages to build, iterate with AI, and walk out with their certification. This isn’t knowledge you throw away after test day; it’s the exact skill set you’ll rely on for the rest of your career.",
       "onscreen": "INSIDE THE SKOOL CLASSROOM",
-      "visual": "aroll, skool, wins"
+      "visual": "aroll, screen, wins"
     },
     {
       "id": "S8",

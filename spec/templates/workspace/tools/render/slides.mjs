@@ -2,6 +2,11 @@
 // spec/render/screenplay.mjs `beats`. Every slide is 1920×1080 and keeps the caption band
 // (y > 0.81 → below 875 px) empty (MASTER_SPEC §6, publish-ready polish).
 const C = { bg: '#0b1020', panel: '#101a33', amber: '#f59e0b', cyan: '#38bdf8', ok: '#34d399', red: '#f87171', ink: '#e5e7eb', dim: '#94a3b8' };
+import { readFileSync } from 'node:fs';
+// Shot-list screenshots (public/video/assets/broll/screens/*.jpg) are inlined as data URLs,
+// because the slide HTML is loaded with setContent and cannot read file:// paths.
+const SCREENS = new URL('../../public/video/assets/broll/screens/', import.meta.url);
+const shot = (f) => `data:image/jpeg;base64,${readFileSync(new URL(f, SCREENS)).toString('base64')}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const page = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -313,4 +318,21 @@ function outro() {
     <div style="font-size:160px">🧑‍💻</div><div class="h1">{{AUTHOR}}</div><div class="sub">🔗 Skool community · link in the description</div></div>`);
 }
 
-export const SLIDES = { aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro };
+// A shot-list screenshot (MASTER_SPEC §6 "Shot-list screens in the frames"): browser chrome with the
+// real capture, headline + source on the left. `img2` adds a narrow second capture (e.g. a lesson list).
+function screen(b) {
+  const frame = (f, w) => `<div class="panel" style="${w ? `width:${w}px;flex:none;` : 'flex:1;'}overflow:hidden;box-shadow:0 30px 90px #0008">
+      <div style="height:54px;background:#1e293b;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:20px;color:${C.dim};white-space:nowrap;overflow:hidden">🔴🟡🟢 ${w ? '' : `<span class="mono">${esc(b.url || 'skool.com · Delivery Pilot')}</span>`}</div>
+      <img src="${shot(f)}" style="display:block;width:100%;max-height:736px;object-fit:contain;background:#fff"></div>`;
+  return page(`<div class="safe" style="display:flex;gap:46px;align-items:center">
+    <div style="width:520px;flex:none">
+      ${b.tag ? `<div class="tag">${esc(b.tag)}</div>` : ''}
+      <div class="h2" style="margin-top:26px">${esc(b.headline)}</div>
+      ${b.sub ? `<div class="sub">${esc(b.sub)}</div>` : ''}
+      <div class="mono" style="font-size:20px;color:#475569;margin-top:40px">📸 captured ${esc(b.captured || '2026-12-15')} · shot list: ${esc(b.shot || b.img)}</div>
+    </div>
+    ${b.img2 ? frame(b.img2, 360) : ''}${frame(b.img)}
+  </div>`);
+}
+
+export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro };

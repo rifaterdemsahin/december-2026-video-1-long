@@ -113,7 +113,7 @@
         },
         {
           "id": "frames-review",
-          "t": "Review the frames first on /frames?v=<render> (one still per sentence), then the render",
+          "t": "Review the frames first on /frames?v=<render> (one still per sentence) and approve or reject proposed shots; the render becomes current only after this",
           "page": "/frames"
         },
         {
