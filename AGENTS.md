@@ -56,6 +56,8 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - **Cost ledger (spec §18.1):** `/cost` splits cost into 📣 ads (live from `/api/ads`), ⏳ time, 🎨 AI generation, 🤖 AI subscriptions and 🏗️ infrastructure through `/api/cost`. When you run a paid API, add or update its 🎨 line; never invent a price (leave 0 + `[CONFIRM]`).
 - **Frames first (spec §6):** after every render, review `/frames?v=<render>` before the MP4 on `/review`, and link both in that order.
 - **Prompter (spec §5.3):** `/prompter` (Previs & B-roll menu) always reads the latest `/api/scripts?doc=ours` version; never paste a copy of the script into it.
+- **Studio & Production (spec §5.5, §5.6):** `/studio` wraps the creator's planner (`public/assets/studio-planner.html`, keep it as given, in an iframe); `/production` state goes through `/api/production` only.
+- **Page visibility (spec §5):** hide pages through `/menu` (`/api/menu {hidden}`), never by deleting them from `nav.js`; `/menu` can't be hidden.
 - **Script changes (spec §5.4):** when the script or prompter text changes, update every place it feeds in the §5.4 order (screenplay → delivery cues in `spec/render/emotions.json` → seed JSON → live script → voice-over → new render → frames → sign-off) until `/dependencies` is all green, then mark the feedback done.
 - **Media modal (spec §5.2):** load `/assets/media-modal.js` after `nav.js` on any page with images or videos; links to media open in a popup, never a new tab.
 - **Frames card (spec §6):** left = still + X-sheet panel; right = line, feedback, then the START/MID/END strip. Keep both columns free of dead space.

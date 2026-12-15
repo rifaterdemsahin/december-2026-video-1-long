@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio · {{VIDEO_TITLE}}</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    #planner { width: 100%; height: max(760px, calc(100vh - 230px)); border: 1px solid var(--line); border-radius: 14px; background: #0b0f19; display: block; }
+    .sbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
+    .src { font-size: 13px; color: var(--muted); }
+    @media print { #planner { height: 1100px; } }
+  </style>
+</head>
+<body data-page="studio">
+  <div id="nav"></div>
+  <main>
+    <h1>🟩 Studio</h1>
+    <p class="lead">Plan the 2 m × 4 m green screen room for the A-roll shoot: drag the gear, rotate with the green handle, check the camera's field of view (35 / 50 mm) and the diagnostics, then <b>Export Feedback</b>. <b>Your Layout</b> is the room as it is now; <b>Suggested Fix</b> loads the recommended geometry. Your last layout is kept in this browser.</p>
+    <div class="sbar">
+      <a class="btn" href="/assets/studio-planner.html?v={{APP_VERSION}}" target="_blank" rel="noopener">⛶ Open full window</a>
+      <a class="btn" href="/prompter">🎙️ Prompter</a>
+      <span class="src">Shoot order: set the room here → read from the Prompter → frames on /frames.</span>
+    </div>
+    <iframe id="planner" title="2m × 4m A-Roll Green Screen Studio Planner" src="/assets/studio-planner.html?v={{APP_VERSION}}"></iframe>
+  </main>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+</body>
+</html>

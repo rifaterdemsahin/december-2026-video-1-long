@@ -43,6 +43,8 @@
         { href: '/previs', label: '🎬 Previs', key: 'previs' },
         { href: '/avatar', label: '🧑‍🎤 Avatar', key: 'avatar' },
         { href: '/prompter', label: '🎙️ Prompter', key: 'prompter' },
+        { href: '/studio', label: '🟩 Studio', key: 'studio' },
+        { href: '/production', label: '🎬 Production', key: 'production' },
       ],
     },
     {
@@ -323,7 +325,18 @@
     });
   }
   window.applyDuetMenuOrder = applyMenuOrder;
-  fetch('/api/menu').then((r) => r.json()).then((m) => { applyMenuOrder(m && m.order); applyFavorites(m && m.favorites); }).catch(() => applyFavorites(['frames']));
+  // 👁 Page visibility (set on /menu): hidden pages leave both menus and the favorites; their URLs still work.
+  // A group whose items are all hidden disappears too. The menu manager itself is never hidden.
+  function applyHidden(keys) {
+    const hide = new Set((Array.isArray(keys) ? keys : []).filter((k) => k !== 'menu'));
+    document.querySelectorAll('#nav a[data-key], #sideNav a[data-key]').forEach((a) => { a.style.display = hide.has(a.dataset.key) ? 'none' : ''; });
+    groups.forEach((g) => {
+      const allHidden = g.items.length > 0 && g.items.every((i) => hide.has(i.key));
+      document.querySelectorAll(`.nav-group[data-group="${g.id}"], #sideNav [data-sgroup="${g.id}"]`).forEach((el) => { el.style.display = allHidden ? 'none' : ''; });
+    });
+  }
+  window.applyDuetHidden = applyHidden;
+  fetch('/api/menu').then((r) => r.json()).then((m) => { applyMenuOrder(m && m.order); applyFavorites(m && m.favorites); applyHidden(m && m.hidden); }).catch(() => applyFavorites(['frames']));
 
   // Completion percentages (page readiness) from critic.js on the group buttons and items.
   function applyMenuScores(pages) {

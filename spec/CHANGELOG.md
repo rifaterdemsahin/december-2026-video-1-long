@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.3 · Studio, Production, page visibility
+
+- 🟩 Studio page in Previs & B-roll: the 2 m × 4 m green screen A-roll room planner (drag and rotate gear, lens field of view, diagnostics, export feedback); your last layout is kept. Spec §5.5.
+- 🎬 Production page in Previs & B-roll: the shoot-day board with day details, gear check and every scene's status, takes and best take, saved to the site. Spec §5.6.
+- 🧭 Menu manager: 👁 Visible / 🙈 Hidden per page hides it from both menus (the URL still works). Spec §5.
+
 ## 0.7.2 · Prompter emotions, full-text PDF
 
 - 🎭 Every sentence of the script has a delivery cue (emoji + emotion, `spec/render/emotions.json`). The Prompter shows it above each sentence (🎭 Emotions toggle) and the ⬇ PDF prints the emoji beside a grey cue line. Emoji images come from `tools/script/render-emoji.mjs`. The PDF carries the full text of every scene. The dependency map checks that every sentence has a cue. Spec §5.3, §5.4.
