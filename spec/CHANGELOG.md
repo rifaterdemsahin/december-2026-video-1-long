@@ -7,6 +7,11 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 - `/review` and `/videos` show the new YouTube thumbnail: PROMPTS ❌ → AGENTS + MCP ✅ · PASSED 92%, with Erdem's cut-out face in place of the silhouette (no #OPENTOWORK ring, no YouTube icon).
 - New `tools/render/compose-thumbnail.py` (rembg cut-out + clean-up + composite); sources in `public/video/assets/thumbnail/`.
 
+## 0.3.1 · 🗒️ Erdem's four working docs on /notes
+
+- Added to `public/notes/` and `public/data/notes.json`: the 9-scene screenplay (PDF) and three thumbnail concepts (What It Tests, Not About Prompts, Prompts vs Agents + MCP).
+- The "Passed 92%" on the third thumbnail is marked `[CONFIRM]` until the score is verified.
+
 ## 0.3.0 · 🗒️ Notes page for working docs (MASTER_SPEC §16.3)
 
 - New `/notes` page in the 🔎 Research menu, linked from `/research`: Erdem's working docs from `public/notes/`, listed in `public/data/notes.json`, with filter, download and in-page preview.
