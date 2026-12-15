@@ -70,7 +70,9 @@ base.alpha_composite(Image.fromarray(la.astype('uint8')))
 # the panels stay in front of the person (soft edge); the headline letters sit on top with a shadow
 front = Image.new('L', base0.size, 0); ImageDraw.Draw(front).rectangle((1040, 230, BW, 1030), fill=255)
 base.paste(base0, (0, 0), front.filter(ImageFilter.GaussianBlur(18)))
-txt = np.array(base0.convert('L').crop((1265, 1110, BW, 1350))) > 165
+crop = np.array(base0.convert('RGB').crop((1265, 1110, BW, 1350))).astype(int)
+txt = (crop.mean(-1) > 165) | ((crop[..., 1] > 120) & (crop[..., 1] > crop[..., 0] + 40))   # white PASSED + green 92% and tick
+txt = ndimage.binary_closing(txt, iterations=2)
 tm = Image.new('L', base0.size, 0); tm.paste(Image.fromarray((txt * 255).astype('uint8')), (1265, 1110))
 shadow = Image.new('RGBA', base.size, (8, 12, 18, 0)); shadow.putalpha(tm.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * .85)))
 base.alpha_composite(shadow)
