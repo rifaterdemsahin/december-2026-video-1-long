@@ -75,6 +75,15 @@
     body.no-mov .still .mov { display: none; }
     .poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; background: #111827; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
     .poses figure { margin: 0; cursor: zoom-in; }
+    .pack { display: block; background: #111827; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .pack-grid { display: grid; grid-template-columns: minmax(280px, 1.1fr) minmax(260px, 1fr) minmax(240px, .9fr); gap: 16px; align-items: start; }
+    .pack figure { margin: 0; }
+    .pack figure img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+    .pack .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .pack-title { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .pack-small { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .pack-small img { width: 168px !important; }
+    @media (max-width: 1100px) { .pack-grid { grid-template-columns: 1fr; } }
     .poses .pv { border-radius: 6px; border: 1px solid var(--line); }
     .poses figcaption { font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 2px; letter-spacing: .04em; text-transform: uppercase; }
     .xdesc { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); margin-top: 8px; }
@@ -202,7 +211,7 @@
     let anim = {};
     let addState = { id: null, image: '', t: 0 };
 
-    let XS = null;
+    let XS = null, meta = {};
     async function loadVersion(v) {
       XS = XS || await import('/assets/xsheet-plan.mjs?v={{APP_VERSION}}');
       const [framesRes, fbRes, manualRes, animRes, planRes] = await Promise.all([
@@ -213,6 +222,7 @@
         fetch(`/data/animation-plan.json?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({ frames: {} })),
       ]);
       data = framesRes;
+      meta = await fetch(String(data.render).replace(/\.mp4$/, '.json') + `?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({}));
       fb = fbRes.items || {};
       manualItems = manualRes.items || [];
       anim = animRes.items || {};
@@ -378,6 +388,26 @@
       </div>`;
     }
 
+    // Title + thumbnail card at the top of the board (MASTER_SPEC §6 frame review covers the packaging too):
+    // the video title, the YouTube thumbnail and frame 1 side by side, with its own feedback box.
+    function packCard() {
+      const title = meta.title || document.title.split('·')[0].trim();
+      const first = data.frames[0];
+      const thumb = `/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}`;
+      return `<section class="pack" id="f-pack" data-fb-section="Title & thumbnail">
+        <div class="pack-grid" data-modal-group>
+          <div>
+            <div class="lbl">🏷️ Title</div>
+            <div class="pack-title">${esc(title)}</div>
+            <div class="stat">${title.length} characters${title.length > 70 ? ' · ⚠️ over 70, YouTube may cut it' : ''} · render ${esc(data.version)}</div>
+            ${fbBlock('pack-title-thumb', { t: 0, scene: 'Title & thumbnail', placeholder: 'Feedback on the title or the thumbnail: wording, promise, face, contrast, readability at small size…' })}
+          </div>
+          <figure><div class="lbl">🖼️ YouTube thumbnail</div><a href="${thumb}" data-modal-caption="YouTube thumbnail · ${esc(title)}"><img src="${thumb}" alt="YouTube thumbnail"></a>
+            <div class="pack-small"><img src="${thumb}" alt="Thumbnail at search-result size"><span class="stat">at search-result size (168 px)</span></div></figure>
+          ${first ? `<figure><div class="lbl">▶ Connects to frame 1 · ${tc(first.t)}</div><a href="${first.img}" data-modal-caption="Frame 1 · ${esc(first.line || '')}"><img src="${first.img}" alt="Frame 1"></a><div class="stat">“${esc(first.line || '')}”</div></figure>` : ''}
+        </div>
+      </section>`;
+    }
     function render() {
       const fs = $('fScene').value, show = $('fShow').value, startsOnly = $('fScenesOnly').checked;
       visible = data.frames.filter((f) => {
@@ -389,7 +419,7 @@
         if (show === 'none' && hasFb(e)) return false;
         return true;
       });
-      let html = '', lastScene = null;
+      let html = (fs || show || startsOnly) ? '' : packCard(), lastScene = null;
       visible.forEach((f, i) => {
         if (f.sceneId !== lastScene) {
           lastScene = f.sceneId;

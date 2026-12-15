@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T11:18:09.127Z",
+  "updatedAt": "2026-12-15T11:19:23.567Z",
   "entries": [
+    {
+      "version": "0.6.5",
+      "date": "2026-12-15",
+      "at": "2026-12-15T11:19:23.561Z",
+      "title": "Title and thumbnail on the frames",
+      "items": [
+        "/frames opens with a title & thumbnail card: the video title (with character count), the YouTube thumbnail at full and search-result size, and frame 1, plus a feedback box for them."
+      ]
+    },
     {
       "version": "0.6.4",
       "date": "2026-12-15",
