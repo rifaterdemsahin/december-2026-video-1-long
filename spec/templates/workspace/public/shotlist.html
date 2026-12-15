@@ -200,7 +200,7 @@
         { key: `${id}-aroll`, kind: 'aroll', label: 'A-roll', sub: `${framing} · left third`, desc: direction, feel: mf.feel, lines: s.subs, words, wpm, dur: audioDur },
         { key: `${id}-vo`, kind: 'vo', label: 'Voice-over', sub: 'Clean read, same mic · fallback if the A-roll audio is unusable', desc: 'Read the same lines off camera, steady distance from the mic. Leave 1 s of silence before and after.', lines: s.subs, words, wpm, dur: audioDur },
       ];
-      BROLL.filter((b) => b.scene === id).forEach((b) => out.push({ key: `${id}-${b.id}`, kind: 'broll', label: 'B-roll', sub: b.title, desc: b.desc }));
+      BROLL.filter((b) => b.scene === id).forEach((b) => out.push({ key: `${id}-${b.id}`, kind: 'broll', label: 'B-roll', sub: b.title, desc: b.desc, img: b.img, source: b.source, captured: b.captured }));
       return out;
     }
 
@@ -231,7 +231,7 @@
       const pace = x.wpm ? `<div class="hint">${x.words} words · target ≈ ${x.dur.toFixed(0)} s (${x.wpm} wpm)${x.feel ? ` · feel: ${esc(x.feel)}` : ''}</div>` : '';
       return `<div class="shot st-${st.status} ${x.kind === 'aroll' ? 'is-aroll' : ''}" data-key="${x.key}" data-scene="${esc(x.sceneLabel || '')}" style="cursor:zoom-in">
         <div class="kind k-${x.kind}">${x.label}<small>${esc(x.sub)}</small><small style="font-family:ui-monospace,monospace">${x.key}</small></div>
-        <div class="desc">${x.desc ? `<div>${esc(x.desc)}</div>` : ''}${lines}${pace}</div>
+        <div class="desc">${x.desc ? `<div>${esc(x.desc)}</div>` : ''}${x.img ? `<a href="${esc(x.img)}" target="_blank" onclick="event.stopPropagation()"><img src="${esc(x.img)}" alt="${esc(x.sub)}" style="max-width:420px;width:100%;border-radius:8px;border:1px solid var(--line);margin-top:6px"></a><div class="hint">📸 captured ${esc(x.captured || '')}${x.source ? ` · <a href="${esc(x.source)}" target="_blank">source</a>` : ''}</div>` : ''}${lines}${pace}</div>
         <div class="ctl">
           <div class="row"><select data-f="status">${[['todo', 'To shoot'], ['shot', 'Shot'], ['good', 'Good take ✓'], ['redo', 'Redo']].map(([v, l]) => `<option value="${v}"${st.status === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
           <input type="number" min="0" max="99" data-f="takes" value="${st.takes || 0}" title="Takes"></div>
@@ -438,7 +438,7 @@
             : stateFor(s) === 'undecided');
           box.innerHTML = shown.map(s => `
             <figure class="card" style="margin:0;cursor:zoom-in" data-ref="${s.id}" title="Open and take a note">
-              <img src="${s.file}" alt="${s.caption}" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+              <img src="${s.file}" alt="${s.caption}" style="width:100%;border-radius:8px;border:1px solid var(--line)">
               <figcaption style="margin-top:8px">
                 <div style="display:flex;gap:6px;align-items:flex-start">
                   <div style="flex:1"><span class="pill">${s.time}</span> ${sourceBadge(s)} <b>${esc(refCaption(s))}</b></div>

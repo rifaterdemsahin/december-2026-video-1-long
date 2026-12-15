@@ -112,6 +112,11 @@
           "cmd": "npm run build:video"
         },
         {
+          "id": "frames-review",
+          "t": "Review the frames first on /frames?v=<render> (one still per sentence), then the render",
+          "page": "/frames"
+        },
+        {
           "id": "review",
           "t": "Watch it and leave notes on /review",
           "page": "/review"

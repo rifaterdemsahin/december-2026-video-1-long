@@ -1,0 +1,99 @@
+{
+ "direction": {
+  "s1": [
+   "studio desk, crisp light, leaning to camera",
+   "A-roll: studio desk, crisp light, leaning to camera"
+  ],
+  "s2": [
+   "A-roll",
+   "A-roll + animated diagram + callout cards"
+  ],
+  "s3": [
+   "A-roll",
+   "A-roll + overhead B-roll of a hand sketching"
+  ],
+  "s4": [
+   "A-roll",
+   "A-roll + Excalidraw diagram"
+  ],
+  "s5": [
+   "A-roll",
+   "A-roll + code/JSON overlay"
+  ],
+  "s6": [
+   "A-roll",
+   "A-roll + evaluation matrix table"
+  ],
+  "s7": [
+   "A-roll",
+   "A-roll + full-screen Skool screen recording"
+  ],
+  "s8": [
+   "A-roll",
+   "A-roll + animated career ladder"
+  ],
+  "s9": [
+   "A-roll",
+   "A-roll + end-screen frame (next video card right)"
+  ]
+ },
+ "broll": [
+  {
+   "scene": "s1",
+   "id": "cert-linkedin",
+   "title": "🏅 Certificate proof: LinkedIn certifications",
+   "desc": "Insert after the hook line (replaces the [PROOF] badge card). Claude Certified Architect Professional (CCAR-P, Anthropic, issued Jul 2026) on Erdem’s LinkedIn, plus Developer – Foundations. Crop to the panel; slow push on the CCAR-P entry.",
+   "img": "/video/assets/broll/screens/linkedin-certifications.jpg",
+   "source": "https://www.linkedin.com/in/rifaterdemsahin/details/certifications/",
+   "captured": "2026-12-15"
+  },
+  {
+   "scene": "s3",
+   "id": "sketch-overhead",
+   "title": "✍️ Overhead: hand sketching boxes and arrows",
+   "desc": "Pen and paper, sub-agent nodes, state-flow arrows, a circled bottleneck. Shoot overhead, 30–40 s."
+  },
+  {
+   "scene": "s5",
+   "id": "skool-error-handoff",
+   "title": "🧯 Skool lesson: Error handoff formatting",
+   "desc": "Delivery Pilot → Students-> Certified Architect Professional → Module 2 → Error handoff formatting (isError, isRetryable, errorCategory). Matches the actionable error payload line.",
+   "img": "/video/assets/broll/screens/skool-cca-error-handoff.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/classroom",
+   "captured": "2026-12-15"
+  },
+  {
+   "scene": "s7",
+   "id": "skool-cert-courses",
+   "title": "🗺️ Skool classroom: certification courses",
+   "desc": "Delivery Pilot classroom, the exam-prep row: Associate, Developer, Architect – Foundations, Claude Certified Architect Professional, Exam Prep bundle, Become a Delivery Pilot. Use on \"Here on the main curriculum page…\"; then screen-record a scroll through it.",
+   "img": "/video/assets/broll/screens/skool-certification-courses.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/classroom",
+   "captured": "2026-12-15"
+  },
+  {
+   "scene": "s7",
+   "id": "skool-cca-module",
+   "title": "📘 Skool lesson: CCA Module 3 (Claude Code configuration, 20% exam weight)",
+   "desc": "Inside Students-> Certified Architect Professional: module list on the left (tool loops, multi-agent architectures, MCP core primitives, schema optimization, error handoff…) and the module infographic. Use on \"Down here, we have the interactive checklists…\".",
+   "img": "/video/assets/broll/screens/skool-cca-module-3.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/classroom",
+   "captured": "2026-12-15"
+  },
+  {
+   "scene": "s7",
+   "id": "member-wins",
+   "title": "🎉 Community feed: member exam wins",
+   "desc": "2–3 posts of members who passed. [PROOF] get consent or blur names."
+  },
+  {
+   "scene": "s8",
+   "id": "linkedin-headline",
+   "title": "✈️ LinkedIn headline: Principal AI Architect & Delivery Pilot",
+   "desc": "Top strip of the same LinkedIn capture, to land the Delivery Pilot role.",
+   "img": "/video/assets/broll/screens/linkedin-certifications.jpg",
+   "source": "https://www.linkedin.com/in/rifaterdemsahin/",
+   "captured": "2026-12-15"
+  }
+ ]
+}
