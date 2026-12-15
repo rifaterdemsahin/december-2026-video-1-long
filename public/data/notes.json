@@ -1,1 +1,53 @@
-{ "docs": [] }
+{
+  "docs": [
+    {
+      "file": "claude-architect-exam-screenplay.pdf",
+      "title": "I Passed the Claude Architect Exam: screenplay",
+      "added": "2026-12-15",
+      "bytes": 167394,
+      "tags": [
+        "screenplay",
+        "script",
+        "exam"
+      ],
+      "note": "The full shooting script in 3 acts and 9 scenes, with dialogue, B-roll, comic panels and on-screen graphics. The first render is built from this screenplay.",
+      "usedIn": "S1–S9"
+    },
+    {
+      "file": "thumbnail-what-it-tests.jpeg",
+      "title": "Thumbnail concept: What It Tests",
+      "added": "2026-12-15",
+      "bytes": 1637884,
+      "tags": [
+        "thumbnail",
+        "design"
+      ],
+      "note": "Dark blueprint grid with a medal, a “Claude Architect” label and a silhouette where the face photo goes.",
+      "usedIn": ""
+    },
+    {
+      "file": "thumbnail-not-about-prompts.jpeg",
+      "title": "Thumbnail concept: Not About Prompts",
+      "added": "2026-12-15",
+      "bytes": 1756590,
+      "tags": [
+        "thumbnail",
+        "design"
+      ],
+      "note": "Light version with an exam checklist: agent design, tool and MCP integration and reliability ticked, “clever prompts” crossed out, stamped Passed. Silhouette where the face photo goes.",
+      "usedIn": ""
+    },
+    {
+      "file": "thumbnail-prompts-vs-agents-mcp.jpeg",
+      "title": "Thumbnail concept: Prompts vs Agents + MCP",
+      "added": "2026-12-15",
+      "bytes": 1872991,
+      "tags": [
+        "thumbnail",
+        "design"
+      ],
+      "note": "Dark split panel: prompts crossed out in red, agents + MCP in green, with “Passed 92%”. [CONFIRM: the 92% score before using it.] Silhouette where the face photo goes.",
+      "usedIn": ""
+    }
+  ]
+}
