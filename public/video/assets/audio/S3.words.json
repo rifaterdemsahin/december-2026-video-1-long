@@ -1,0 +1,901 @@
+{
+ "scene": "S3",
+ "text": "Now, before we get into the technical domains, here is a massive tactical tip about how you take this exam: do not take it online if you can avoid it. Book it in person at a Pearson VUE test center. When you take a proctored exam online from home, you\u2019re locked into staring at your screen: no scratchpad, no looking away, no sketching things out. At a Pearson VUE center, they hand you actual pen and paper before you sit down. For an architect exam, being able to physically abstract and draw out the questions saved me. You are going to be hit with dense, multi-layered system scenarios: multiple sub-agents, MCP servers, context boundaries, and fallback paths all interacting at once. Trying to hold that entire topology in your head while reading four subtly different architectural answers is exhausting. Being able to quickly sketch the boxes, draw the arrows for state flow, and map out where the bottleneck or security vulnerability sits made the right answer jump off the page.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 57.336,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "Now,",
+   "start": 0.35,
+   "end": 0.624
+  },
+  {
+   "w": "before",
+   "start": 0.624,
+   "end": 1.008
+  },
+  {
+   "w": "we",
+   "start": 1.008,
+   "end": 1.172
+  },
+  {
+   "w": "get",
+   "start": 1.172,
+   "end": 1.392
+  },
+  {
+   "w": "into",
+   "start": 1.392,
+   "end": 1.666
+  },
+  {
+   "w": "the",
+   "start": 1.666,
+   "end": 1.885
+  },
+  {
+   "w": "technical",
+   "start": 1.885,
+   "end": 2.433
+  },
+  {
+   "w": "domains,",
+   "start": 2.433,
+   "end": 2.927
+  },
+  {
+   "w": "here",
+   "start": 2.927,
+   "end": 3.201
+  },
+  {
+   "w": "is",
+   "start": 3.201,
+   "end": 3.365
+  },
+  {
+   "w": "a",
+   "start": 3.365,
+   "end": 3.475
+  },
+  {
+   "w": "massive",
+   "start": 3.475,
+   "end": 3.913
+  },
+  {
+   "w": "tactical",
+   "start": 3.913,
+   "end": 4.407
+  },
+  {
+   "w": "tip",
+   "start": 4.407,
+   "end": 4.626
+  },
+  {
+   "w": "about",
+   "start": 4.626,
+   "end": 4.955
+  },
+  {
+   "w": "how",
+   "start": 4.955,
+   "end": 5.174
+  },
+  {
+   "w": "you",
+   "start": 5.174,
+   "end": 5.394
+  },
+  {
+   "w": "take",
+   "start": 5.394,
+   "end": 5.668
+  },
+  {
+   "w": "this",
+   "start": 5.668,
+   "end": 5.942
+  },
+  {
+   "w": "exam:",
+   "start": 5.942,
+   "end": 6.271
+  },
+  {
+   "w": "do",
+   "start": 6.271,
+   "end": 6.435
+  },
+  {
+   "w": "not",
+   "start": 6.435,
+   "end": 6.654
+  },
+  {
+   "w": "take",
+   "start": 6.654,
+   "end": 6.929
+  },
+  {
+   "w": "it",
+   "start": 6.929,
+   "end": 7.093
+  },
+  {
+   "w": "online",
+   "start": 7.093,
+   "end": 7.477
+  },
+  {
+   "w": "if",
+   "start": 7.477,
+   "end": 7.641
+  },
+  {
+   "w": "you",
+   "start": 7.641,
+   "end": 7.861
+  },
+  {
+   "w": "can",
+   "start": 7.861,
+   "end": 8.08
+  },
+  {
+   "w": "avoid",
+   "start": 8.08,
+   "end": 8.409
+  },
+  {
+   "w": "it.",
+   "start": 8.409,
+   "end": 8.628
+  },
+  {
+   "w": "Book",
+   "start": 8.908,
+   "end": 9.216
+  },
+  {
+   "w": "it",
+   "start": 9.216,
+   "end": 9.4
+  },
+  {
+   "w": "in",
+   "start": 9.4,
+   "end": 9.585
+  },
+  {
+   "w": "person",
+   "start": 9.585,
+   "end": 10.016
+  },
+  {
+   "w": "at",
+   "start": 10.016,
+   "end": 10.201
+  },
+  {
+   "w": "a",
+   "start": 10.201,
+   "end": 10.324
+  },
+  {
+   "w": "Pearson",
+   "start": 10.324,
+   "end": 10.816
+  },
+  {
+   "w": "VUE",
+   "start": 10.816,
+   "end": 11.062
+  },
+  {
+   "w": "test",
+   "start": 11.062,
+   "end": 11.37
+  },
+  {
+   "w": "center.",
+   "start": 11.37,
+   "end": 11.862
+  },
+  {
+   "w": "When",
+   "start": 12.142,
+   "end": 12.404
+  },
+  {
+   "w": "you",
+   "start": 12.404,
+   "end": 12.613
+  },
+  {
+   "w": "take",
+   "start": 12.613,
+   "end": 12.875
+  },
+  {
+   "w": "a",
+   "start": 12.875,
+   "end": 12.979
+  },
+  {
+   "w": "proctored",
+   "start": 12.979,
+   "end": 13.502
+  },
+  {
+   "w": "exam",
+   "start": 13.502,
+   "end": 13.764
+  },
+  {
+   "w": "online",
+   "start": 13.764,
+   "end": 14.13
+  },
+  {
+   "w": "from",
+   "start": 14.13,
+   "end": 14.391
+  },
+  {
+   "w": "home,",
+   "start": 14.391,
+   "end": 14.705
+  },
+  {
+   "w": "you\u2019re",
+   "start": 14.705,
+   "end": 15.071
+  },
+  {
+   "w": "locked",
+   "start": 15.071,
+   "end": 15.437
+  },
+  {
+   "w": "into",
+   "start": 15.437,
+   "end": 15.699
+  },
+  {
+   "w": "staring",
+   "start": 15.699,
+   "end": 16.117
+  },
+  {
+   "w": "at",
+   "start": 16.117,
+   "end": 16.274
+  },
+  {
+   "w": "your",
+   "start": 16.274,
+   "end": 16.535
+  },
+  {
+   "w": "screen:",
+   "start": 16.535,
+   "end": 16.954
+  },
+  {
+   "w": "no",
+   "start": 16.954,
+   "end": 17.111
+  },
+  {
+   "w": "scratchpad,",
+   "start": 17.111,
+   "end": 17.738
+  },
+  {
+   "w": "no",
+   "start": 17.738,
+   "end": 17.895
+  },
+  {
+   "w": "looking",
+   "start": 17.895,
+   "end": 18.313
+  },
+  {
+   "w": "away,",
+   "start": 18.313,
+   "end": 18.627
+  },
+  {
+   "w": "no",
+   "start": 18.627,
+   "end": 18.784
+  },
+  {
+   "w": "sketching",
+   "start": 18.784,
+   "end": 19.307
+  },
+  {
+   "w": "things",
+   "start": 19.307,
+   "end": 19.673
+  },
+  {
+   "w": "out.",
+   "start": 19.673,
+   "end": 19.934
+  },
+  {
+   "w": "At",
+   "start": 20.214,
+   "end": 20.388
+  },
+  {
+   "w": "a",
+   "start": 20.388,
+   "end": 20.503
+  },
+  {
+   "w": "Pearson",
+   "start": 20.503,
+   "end": 20.965
+  },
+  {
+   "w": "VUE",
+   "start": 20.965,
+   "end": 21.196
+  },
+  {
+   "w": "center,",
+   "start": 21.196,
+   "end": 21.657
+  },
+  {
+   "w": "they",
+   "start": 21.657,
+   "end": 21.946
+  },
+  {
+   "w": "hand",
+   "start": 21.946,
+   "end": 22.235
+  },
+  {
+   "w": "you",
+   "start": 22.235,
+   "end": 22.465
+  },
+  {
+   "w": "actual",
+   "start": 22.465,
+   "end": 22.87
+  },
+  {
+   "w": "pen",
+   "start": 22.87,
+   "end": 23.1
+  },
+  {
+   "w": "and",
+   "start": 23.1,
+   "end": 23.331
+  },
+  {
+   "w": "paper",
+   "start": 23.331,
+   "end": 23.678
+  },
+  {
+   "w": "before",
+   "start": 23.678,
+   "end": 24.082
+  },
+  {
+   "w": "you",
+   "start": 24.082,
+   "end": 24.312
+  },
+  {
+   "w": "sit",
+   "start": 24.312,
+   "end": 24.543
+  },
+  {
+   "w": "down.",
+   "start": 24.543,
+   "end": 24.89
+  },
+  {
+   "w": "For",
+   "start": 25.17,
+   "end": 25.38
+  },
+  {
+   "w": "an",
+   "start": 25.38,
+   "end": 25.537
+  },
+  {
+   "w": "architect",
+   "start": 25.537,
+   "end": 26.062
+  },
+  {
+   "w": "exam,",
+   "start": 26.062,
+   "end": 26.377
+  },
+  {
+   "w": "being",
+   "start": 26.377,
+   "end": 26.692
+  },
+  {
+   "w": "able",
+   "start": 26.692,
+   "end": 26.955
+  },
+  {
+   "w": "to",
+   "start": 26.955,
+   "end": 27.112
+  },
+  {
+   "w": "physically",
+   "start": 27.112,
+   "end": 27.69
+  },
+  {
+   "w": "abstract",
+   "start": 27.69,
+   "end": 28.162
+  },
+  {
+   "w": "and",
+   "start": 28.162,
+   "end": 28.372
+  },
+  {
+   "w": "draw",
+   "start": 28.372,
+   "end": 28.635
+  },
+  {
+   "w": "out",
+   "start": 28.635,
+   "end": 28.845
+  },
+  {
+   "w": "the",
+   "start": 28.845,
+   "end": 29.055
+  },
+  {
+   "w": "questions",
+   "start": 29.055,
+   "end": 29.58
+  },
+  {
+   "w": "saved",
+   "start": 29.58,
+   "end": 29.895
+  },
+  {
+   "w": "me.",
+   "start": 29.895,
+   "end": 30.105
+  },
+  {
+   "w": "You",
+   "start": 30.385,
+   "end": 30.617
+  },
+  {
+   "w": "are",
+   "start": 30.617,
+   "end": 30.85
+  },
+  {
+   "w": "going",
+   "start": 30.85,
+   "end": 31.198
+  },
+  {
+   "w": "to",
+   "start": 31.198,
+   "end": 31.373
+  },
+  {
+   "w": "be",
+   "start": 31.373,
+   "end": 31.547
+  },
+  {
+   "w": "hit",
+   "start": 31.547,
+   "end": 31.779
+  },
+  {
+   "w": "with",
+   "start": 31.779,
+   "end": 32.07
+  },
+  {
+   "w": "dense,",
+   "start": 32.07,
+   "end": 32.477
+  },
+  {
+   "w": "multi-layered",
+   "start": 32.477,
+   "end": 33.291
+  },
+  {
+   "w": "system",
+   "start": 33.291,
+   "end": 33.697
+  },
+  {
+   "w": "scenarios:",
+   "start": 33.697,
+   "end": 34.337
+  },
+  {
+   "w": "multiple",
+   "start": 34.337,
+   "end": 34.86
+  },
+  {
+   "w": "sub-agents,",
+   "start": 34.86,
+   "end": 35.557
+  },
+  {
+   "w": "MCP",
+   "start": 35.557,
+   "end": 35.79
+  },
+  {
+   "w": "servers,",
+   "start": 35.79,
+   "end": 36.313
+  },
+  {
+   "w": "context",
+   "start": 36.313,
+   "end": 36.778
+  },
+  {
+   "w": "boundaries,",
+   "start": 36.778,
+   "end": 37.475
+  },
+  {
+   "w": "and",
+   "start": 37.475,
+   "end": 37.708
+  },
+  {
+   "w": "fallback",
+   "start": 37.708,
+   "end": 38.231
+  },
+  {
+   "w": "paths",
+   "start": 38.231,
+   "end": 38.58
+  },
+  {
+   "w": "all",
+   "start": 38.58,
+   "end": 38.812
+  },
+  {
+   "w": "interacting",
+   "start": 38.812,
+   "end": 39.509
+  },
+  {
+   "w": "at",
+   "start": 39.509,
+   "end": 39.684
+  },
+  {
+   "w": "once.",
+   "start": 39.684,
+   "end": 40.033
+  },
+  {
+   "w": "Trying",
+   "start": 40.313,
+   "end": 40.701
+  },
+  {
+   "w": "to",
+   "start": 40.701,
+   "end": 40.868
+  },
+  {
+   "w": "hold",
+   "start": 40.868,
+   "end": 41.145
+  },
+  {
+   "w": "that",
+   "start": 41.145,
+   "end": 41.423
+  },
+  {
+   "w": "entire",
+   "start": 41.423,
+   "end": 41.812
+  },
+  {
+   "w": "topology",
+   "start": 41.812,
+   "end": 42.311
+  },
+  {
+   "w": "in",
+   "start": 42.311,
+   "end": 42.478
+  },
+  {
+   "w": "your",
+   "start": 42.478,
+   "end": 42.755
+  },
+  {
+   "w": "head",
+   "start": 42.755,
+   "end": 43.033
+  },
+  {
+   "w": "while",
+   "start": 43.033,
+   "end": 43.366
+  },
+  {
+   "w": "reading",
+   "start": 43.366,
+   "end": 43.81
+  },
+  {
+   "w": "four",
+   "start": 43.81,
+   "end": 44.088
+  },
+  {
+   "w": "subtly",
+   "start": 44.088,
+   "end": 44.477
+  },
+  {
+   "w": "different",
+   "start": 44.477,
+   "end": 45.032
+  },
+  {
+   "w": "architectural",
+   "start": 45.032,
+   "end": 45.809
+  },
+  {
+   "w": "answers",
+   "start": 45.809,
+   "end": 46.253
+  },
+  {
+   "w": "is",
+   "start": 46.253,
+   "end": 46.42
+  },
+  {
+   "w": "exhausting.",
+   "start": 46.42,
+   "end": 47.086
+  },
+  {
+   "w": "Being",
+   "start": 47.366,
+   "end": 47.684
+  },
+  {
+   "w": "able",
+   "start": 47.684,
+   "end": 47.948
+  },
+  {
+   "w": "to",
+   "start": 47.948,
+   "end": 48.107
+  },
+  {
+   "w": "quickly",
+   "start": 48.107,
+   "end": 48.531
+  },
+  {
+   "w": "sketch",
+   "start": 48.531,
+   "end": 48.901
+  },
+  {
+   "w": "the",
+   "start": 48.901,
+   "end": 49.113
+  },
+  {
+   "w": "boxes,",
+   "start": 49.113,
+   "end": 49.484
+  },
+  {
+   "w": "draw",
+   "start": 49.484,
+   "end": 49.748
+  },
+  {
+   "w": "the",
+   "start": 49.748,
+   "end": 49.96
+  },
+  {
+   "w": "arrows",
+   "start": 49.96,
+   "end": 50.331
+  },
+  {
+   "w": "for",
+   "start": 50.331,
+   "end": 50.542
+  },
+  {
+   "w": "state",
+   "start": 50.542,
+   "end": 50.86
+  },
+  {
+   "w": "flow,",
+   "start": 50.86,
+   "end": 51.178
+  },
+  {
+   "w": "and",
+   "start": 51.178,
+   "end": 51.389
+  },
+  {
+   "w": "map",
+   "start": 51.389,
+   "end": 51.601
+  },
+  {
+   "w": "out",
+   "start": 51.601,
+   "end": 51.813
+  },
+  {
+   "w": "where",
+   "start": 51.813,
+   "end": 52.13
+  },
+  {
+   "w": "the",
+   "start": 52.13,
+   "end": 52.342
+  },
+  {
+   "w": "bottleneck",
+   "start": 52.342,
+   "end": 52.924
+  },
+  {
+   "w": "or",
+   "start": 52.924,
+   "end": 53.083
+  },
+  {
+   "w": "security",
+   "start": 53.083,
+   "end": 53.56
+  },
+  {
+   "w": "vulnerability",
+   "start": 53.56,
+   "end": 54.301
+  },
+  {
+   "w": "sits",
+   "start": 54.301,
+   "end": 54.565
+  },
+  {
+   "w": "made",
+   "start": 54.565,
+   "end": 54.83
+  },
+  {
+   "w": "the",
+   "start": 54.83,
+   "end": 55.042
+  },
+  {
+   "w": "right",
+   "start": 55.042,
+   "end": 55.359
+  },
+  {
+   "w": "answer",
+   "start": 55.359,
+   "end": 55.73
+  },
+  {
+   "w": "jump",
+   "start": 55.73,
+   "end": 55.995
+  },
+  {
+   "w": "off",
+   "start": 55.995,
+   "end": 56.206
+  },
+  {
+   "w": "the",
+   "start": 56.206,
+   "end": 56.418
+  },
+  {
+   "w": "page.",
+   "start": 56.418,
+   "end": 56.736
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 8.628,
+   "text": "Now, before we get into the technical domains, here is a massive tactical tip about how you take this exam: do not take it online if you can avoid it."
+  },
+  {
+   "start": 8.908,
+   "end": 11.862,
+   "text": "Book it in person at a Pearson VUE test center."
+  },
+  {
+   "start": 12.142,
+   "end": 19.934,
+   "text": "When you take a proctored exam online from home, you\u2019re locked into staring at your screen: no scratchpad, no looking away, no sketching things out."
+  },
+  {
+   "start": 20.214,
+   "end": 24.89,
+   "text": "At a Pearson VUE center, they hand you actual pen and paper before you sit down."
+  },
+  {
+   "start": 25.17,
+   "end": 30.105,
+   "text": "For an architect exam, being able to physically abstract and draw out the questions saved me."
+  },
+  {
+   "start": 30.385,
+   "end": 40.033,
+   "text": "You are going to be hit with dense, multi-layered system scenarios: multiple sub-agents, MCP servers, context boundaries, and fallback paths all interacting at once."
+  },
+  {
+   "start": 40.313,
+   "end": 47.086,
+   "text": "Trying to hold that entire topology in your head while reading four subtly different architectural answers is exhausting."
+  },
+  {
+   "start": 47.366,
+   "end": 56.736,
+   "text": "Being able to quickly sketch the boxes, draw the arrows for state flow, and map out where the bottleneck or security vulnerability sits made the right answer jump off the page."
+  }
+ ]
+}

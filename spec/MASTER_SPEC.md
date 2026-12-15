@@ -1,0 +1,605 @@
+# 📐 MASTER_SPEC: Reusable Video Production & HyperFrames Kit
+
+> **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
+> **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
+> Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
+> **Spec version:** matches app `v0.66.0` (Claude Duet final; frozen copy in `spec-releases/`) (see the feature index in §0 and `spec/CHANGELOG.md`).
+
+> **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
+
+---
+
+## 0. Feature Index (what exists, where it's specified)
+
+| Feature | Spec | Main files | Since |
+|---|---|---|---|
+| Live Docker / Kokoro checks on `/prerequisites` | §8 | `server.mjs` (`prereqStatus`), `public/prerequisites.html` | v1.0 |
+| Kokoro guide, stages, notifications, try-it TTS | §8 | `public/kokoro.html`, `/api/kokoro/speak` | v1.1 |
+| Animated, read-back-verified saves | §9 | `public/assets/save-status.js` | v1.1 |
+| Autosave with one rolling version | §9 | `save-status.js` (`quiet`), `POST /api/scripts` (`autosave`, `replaceId`) | v1.2 |
+| Workflow tracker, 🔔 bell, desktop reminders | §12 | `spec/workflow.json`, `/api/workflow`, `public/assets/bell.js`, `public/workflow.html` | v1.3 |
+| Local ↔ Fly.io sync of script versions | §13 | `server.mjs` (`syncDoc`, `mergeVersions`, `/api/sync`) | v1.4 |
+| README, AGENTS.md, definition of done, spec protocol | §10, §11 | `README.md`, `AGENTS.md` | v1.1 |
+| Templates: capture the workspace, `new-video` with validation | §15 | `spec/templates/` (`templates.mjs`, `tokens.json`, `starter/`, `workspace/`) | v1.5 |
+| `/about` alias + a feedback box on every page | §16 | `server.mjs`, `public/assets/feedback.js`, `nav.js` | v0.5 |
+| `/changes` log, `/menu` manager, `/strategy` go-ahead, `/okr` line deletes → feedback | §16 | `public/changes.html`, `menu.html`, `strategy.html`, `okr.html`, `/api/menu`, `/api/strategy`, `/api/okr` | v0.8–v0.10 |
+| Screenplay scene notes + Kokoro listen buttons + Mac tunnel | §17 | `/script?view=play`, `public/assets/kokoro.js`, `tools/kokoro/tunnel.sh` | v0.12–v0.14 |
+| Review notes with guide images (`/review`) | §6 | `public/review.html` (`compressImage`, lightbox) | v0.32 |
+| Frame-by-frame storyboard review (`/frames`) | §6 | `public/frames.html`, `tools/hyperframes/extract-frames.mjs`, `public/video/frames/`, `public/data/shotlist.json`, `/api/frames` | v0.33–v0.42 |
+| Animation keyframes + OpenToonz X-sheet handoff (`/frames`) | §6 | `/api/animation`, `/api/animation/xsheet`, `spec/OPENTOONZ_MCP.md` | v0.43 |
+| Storyboard + X-sheet PDF export (`/frames`) | §6 | `GET /api/frames.pdf?render=`, `buildStoryboardPdf`, `/frames` toolbar | v0.44 |
+| X-sheet panel open in the left column under each frame image; exposure 1–900 frames | §6 | `/frames` `.fleft`, `/api/animation` clamp | v0.45 |
+| Animatic player (X-sheet cells + tweens + sound + karaoke captions) and line-locked X-sheet cells | §6 | `public/assets/animatic.js`, `public/assets/xsheet-plan.mjs`, `/frames` | v0.46 |
+| Animation descriptions + motion specs per frame: annotated motion still, Start/Mid/End poses, same motion in the animatic | §6 | `spec/animation/plan.json` → `tools/hyperframes/build-animation-plan.mjs` → `public/data/animation-plan.json`; `animatic.js` (`createView`/`drawView`/`motionSvg`/`moveList`) | v0.47 |
+| Kokoro word timings → real sentence times, per-sentence frame grabs, 8–12-word caption cues | §2, §6 | `tools/kokoro/word-timings.mjs`, `tools/hyperframes/caption-cues.mjs`, `build-captions.mjs`, `extract-frames.mjs` | v0.46 |
+| Canva PDF direction board (`/canva`) | §16 | `public/canva.html`, `/api/canva` + `/api/canva/file` + `/api/canva/direction.pdf`, `DATA_DIR/canva/source.pdf` | v0.34 |
+| ⭐ Menu favorites (every page) | §16 | `public/assets/nav.js` (favorites group + star toggles), `/api/menu` `{favorites}` | v0.35 |
+| Text-selection feedback + bulk prompt (`/feedback`) | §16 | `public/assets/feedback.js` (`DuetFeedback`), `/api/page-feedback`, `public/feedback.html` | v0.40 |
+| Opt-in selection feedback for fields and overlays (`data-feedback`, `data-fb-section`) | §16 | `public/assets/feedback.js`, `/frames`, `animatic.js` | v0.48 |
+| Story moves for the animatic (bars, curve, chips, inset, counter, fill, flywheel, bubble) | §6 | `public/assets/animatic.js`, `spec/animation/plan.json` | v0.49 |
+| Text-free AI art under locally drawn slide text; slide regions feed the animation plan | §6 | `tools/fal/scene-art.mjs`, `tools/render/make-clean-assets.py` | v0.50 |
+| Machine doctor (check-only installer pattern) + fake-machine evals | §8.1 | `tools/setup/doctor.sh`, `spec/evals/prereqs/`, `/prerequisites` | v0.51 |
+| Build-ins on the spoken word (slide plates + `cover` moves) and the animatic rendered to MP4 | §6 | `make-clean-assets.py`, `plan.json` `builds`, `animatic-render.html`, `capture-animatic.mjs` | v0.52 |
+| Connectors that arrive with their node (`link` moves), layout F (focus), `/changes` time + age | §6, §16 | `make-clean-assets.py` `link()`, `plan.json` builds `link`, `animatic.js`, `sync-changes.mjs` | v0.53 |
+| `/render` status page with live capture progress and search | §6 | `public/render.html`, `GET /api/renders`, `<id>-animated.progress.json` | v0.53 |
+| Presenter cards, outro, emoji labels, `clip` footage, `inset` `bare`/`until` | §6 | `tools/render/make-cards.py`, `initial-format-render.py` (photo + outro), `animatic.js` `clip`, `plan.json` | v0.56 |
+| ⭐ Auto-favorite `/render` when a render starts | §6, §16 | `autoFavorite()` + `watchRenderStarts()` in `server.mjs`, `POST /api/menu/favorite`, both render tools | v0.54 |
+| Keynote critic of the latest render (verdict per scene + live loops + computed motion numbers) | §6 | `public/critic.html`, `public/data/critique.json` | v0.52 |
+| Version + last deployment in the footer (every page) | §16 | `nav.js` (`mountFootMeta`), `GET /api/version`, store `deploy` stamp | v0.36 |
+| Stage deck PDF for Canva (`/canva`) | §16 | `buildStageDeckPdf` (frames + subtitle script), `GET/POST /api/canva/stage-deck` | v0.37–v0.38 |
+| Render downloads on `/render` (draft, animated, mixed MP4 + JSON) | §6 | `public/render.html`, `GET /api/renders` | v0.55 |
+| Presenter on screen, supporting visuals, B-roll `clip`, critic recommendations prompt box | §6 | `make-cards.py`, `public/video/assets/visuals/`, `/critic` `#recBox` | v0.56–v0.57 |
+| Publish-ready polish: no chrome, locked `wide` camera, caption band clear, music + SFX mix at −14 LUFS | §6 | `tools/render/mix-audio.mjs`, `animatic-render.html` (`SHOW_META`) | v0.58 |
+| Destructive actions confirm first (`/review` 🗑️ Clear all) | §6 | `public/review.html` | v0.58.1 |
+| Review notes → next render loop (every note on `/review` becomes a numbered fix in the next version) | §6 | `/review`, `spec/animation/plan.json`, `critique.json` | v0.59 |
+| YouTube thumbnail card (1280×720) generated with the cards, shown on `/review` and `/videos` | §6 | `make-cards.py` (`youtube-thumbnail.png`), `public/review.html`, `public/videos.html` | v0.59.1 |
+| Native 1080p plates and frames; `dim` with `alpha` | §6 | `extract-frames.mjs`, `animatic.js`, `sanitizeMotion`, `build-animation-plan.mjs` | v0.60 |
+| YouTube publish package on `/videos` (title, chaptered description, thumbnail, embed) | §6 | `public/videos.html` | v0.60.1 |
+| External AI critique: prompt + versioned answers per render on `/critic` | §6 | `critique.json` `externalReviews`, `public/critic.html` | v0.61 |
+| Publish stage pins `/videos` to ⭐ Favorites; `critic-ingest` workflow task | §12, §16 | `server.mjs` (`addMenuFavorite`), `spec/workflow.json` | v0.61.1–v0.61.2 |
+| Paid-account checks on `/prerequisites` (cloud invoice link) | §8 | `public/prerequisites.html` | v0.61.3 |
+| Final voice swap: any TTS that writes the `<ID>.mp3` + `<ID>.words.json` contract (fal.ai ElevenLabs for the final cut) | §6 | `public/video/assets/audio/` | v0.62 |
+| Vertical Short from the final render (v2 `cards`: only voice-over items, hook first, CTA end card; vertical thumbnail) + `🚀 Publish` menu group (`/videos`, `/short`) | §5, §6.1 | `tools/render/make-short.mjs`, `spec/shorts/<id>.json`, `public/short.html`, `public/video/shorts/` | v0.64 |
+| YouTube ads at minimum spend (≈$5 / £3.90 GBP cap): plan, estimate, readiness card, launch log, hourly spend guard (`/ads`); ad runbook page with launch-day ticks (`/ads-runbook`) — ported from claude-duet v0.67–v0.69.2 | §6.2 | `public/ads.html`, `public/ads-runbook.html`, `public/assets/ads-status.js`, `/api/ads*`, `spec/ads/RUNBOOK.md`, `spec/ads/GOOGLE_PASSKEYS.md`, `public/data/ads-launch.json` | v0.3.0 |
+| `🔁 Retro` after the ad ends: performance (organic + paid) vs the Why goals, guided questions, tagged learnings, verdict, copyable AI-analysis prompt | §6.3 | `public/retro.html`, `/api/retro`, `defaultRetro()` | v0.3.0 |
+| 🔎 Research top menu group + collapsible left side menu on every page | §5 | `public/assets/nav.js` (`groups`, `mountSideNav`), `public/assets/site.css` | v0.4.0 |
+| `❔ Questions` page: three columns: questions (starters generated from the script, status, answers, AI prompt) · infographics · the current script | §16.1 | `public/questions.html`, `/api/questions`, `sanitizeQuestions()` | v0.4.0 |
+| `😀 Emojis` page: emoji dictionary (one concept = one emoji) + usage across plan, script and menu + consistency check | §16.2 | `public/emojis.html`, `/api/emojis`, `sanitizeEmojis()`, `defaultEmojis()` | v0.5.0 |
+| `💸 Cost` ledger: 📣 ads (live from `/api/ads`) · ⏳ time · 🎨 AI generation · 🤖 AI subscriptions · 🏗️ infrastructure | §18.1 | `public/cost.html`, `/api/cost`, `sanitizeCost()`, `defaultCost()` | v0.5.0 |
+| `📄 Export PDF` on every page (print dialog → Save as PDF, light print theme, overlays hidden, dated file name) | §5.1 | `public/assets/nav.js` `mountPdfExport()`, `public/assets/site.css` `@media print` | v0.6.0 |
+| Script **focus view**: black-and-white reading view of the latest script, select-to-annotate kept, 🔊 Read per scene, print | §20 | `public/script.html` (`?view=focus` block), `feedback.js` opt-in (`data-feedback`, `data-fb-section`), `kokoro.js` | v0.1–v0.2 |
+| `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
+
+**Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
+
+---
+
+## 1. Purpose & Core Philosophy
+
+Produce high-trust, **1920×1080 (30 fps)** landscape videos combining:
+- **Zero-cost Phase 1 iteration** using local **Kokoro TTS** (Docker `:8880`) and local **Apple Silicon Flux** (`mflux` / `flux2-klein-4b`) + **HyperFrames** (`HTML + CSS + GSAP` -> MP4).
+- **Clear, anti-hype messaging**: honest claims traced to source copy, no fabricated results or get-rich-quick promises.
+- **Two-path / audience clarity** (e.g., **Path A** for builders & business owners; **Path B** for Forward Deployed Engineers & enterprise contractors).
+- **Phase 2 final polish**: replacing previs mood boards with real face-cam **A-roll**, real screen recordings, and real community **B-roll**.
+
+---
+
+## 2. Design System & Video Format
+
+| Property | Standard |
+|---|---|
+| **Resolution & FPS** | `1920×1080` (16:9 landscape), `30 fps`, H.264 + AAC |
+| **Color Palette** | Background `#0b1020` (deep navy) · Panels `#101a33` · Brand `#f59e0b` (amber) · Accent `#38bdf8` (cyan) · OK `#34d399` (emerald) |
+| **Render Engine** | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 |
+| **Subtitles** | **Animated, timed subtitles** (8–12 words per beat) in the bottom safe zone — never a static bottom text box. A cue never crosses a sentence end; punctuation stays on its word; numbers use the script's spelling; a sentence under 8 words stays whole (two may share a cue up to 12); a 13–15-word sentence splits at its clause break. Built by `tools/hyperframes/build-captions.mjs` from Kokoro word timings. |
+| **Lower-Thirds** | Animated concept & identity bars (e.g., Presenter Name + LinkedIn, `DELIVERY PILOT`, `IKIGAI`, `FORWARD DEPLOYED ENGINEER`) |
+| **Motion Graphics** | Scene-matched SVG/HTML overlays (inversion panels, price bars, ranking podium, decision tree, capability cards) |
+
+---
+
+## 3. Repository & Workspace Architecture
+
+Every video workspace follows this layout so `spec/` and `tools/` are 100% portable:
+
+```text
+<video-repo>/
+├── server.mjs                        # Zero-dependency Node HTTP server: static pages + JSON APIs (§3.1), sync (§13)
+├── README.md                         # Human entry point: links (incl. Fly.io), quick start, API, deploy
+├── AGENTS.md                         # Rules for AI coding agents (architecture, honesty, workflow, done)
+├── package.json                      # App version (stamped into HTML & /healthz) + `npm run check`
+├── Dockerfile & fly.toml             # Fly.io container deployment + persistent /data volume
+├── spec/                             # ♻️ REUSABLE KIT (copy this folder to start a new video)
+│   ├── README.md                     # Quick-start guide for reusing spec/ on a new video
+│   ├── MASTER_SPEC.md                # This master specification
+│   ├── CHANGELOG.md                  # Versioned release log
+│   ├── workflow.json                 # Production stages, tasks, live checks, after-every-change list (§12)
+│   ├── templates/                    # §15: templates.mjs (update/check/new/test), tokens.json, starter/ (index, _blank page, workflow), workspace/ (generated), manifest.json
+│   ├── reference/MASTER_SPEC_v2.md   # Legacy chart-paper spec reference
+│   ├── reviews/                      # Editorial & script reviews
+│   └── skills/claude-duet-video/     # SKILL.md, SETUP.md, example/ (script-ours.json, script-competitor.json), prompts/, src/previs.py
+├── tools/
+│   ├── kokoro/                       # start.sh, stop.sh, test.sh, env.sh (Samsung drive), generate-previs.mjs, generate-captioned.mjs
+│   └── hyperframes/                  # build-composition.mjs (compiles manifest + Kokoro MP3s -> HyperFrames index.html)
+├── public/
+│   ├── assets/                       # site.css, nav.js (4-group menu), save-status.js (animated save + verify), bell.js (🔔 workflow reminders), critic.js, presenter-1.png
+│   ├── previs/                       # manifest.json, generated/ (Flux PNGs), footage/ (JPGs), audio/ (Kokoro MP3s)
+│   ├── video/                        # HyperFrames project: index.html, player.html (/player), scenes.json, assets/, renders/
+│   └── *.html                        # Workspace pages (see §5)
+└── data/                             # Runtime store scripts.json + canva/source.pdf: script versions, activity, currentPage, workflow progress, Canva direction (Fly volume dp_data in production; git-ignored)
+```
+
+### 3.1 API reference
+
+| Endpoint | Method | Purpose | Spec |
+|---|---|---|---|
+| `/healthz` | GET | `{ ok, version }` | – |
+| `/api/scripts?doc=ours\|competitor` | GET | Versions; on a local server, pulls from Fly first (`sync` in response) | §13 |
+| `/api/scripts?doc=` | POST | `{ scenes, notes?, label?, autosave?, replaceId? }` → version + `storage` + `total` + `sync` | §9, §13 |
+| `/api/sync?doc=` | POST | `{ versions[] }`: merge into the shared copy | §13 |
+| `/api/workflow` | GET, POST | Stage tracker state + live checks / `{ current? \| task? \| note? }` | §12 |
+| `/api/prereq-status` | GET | Docker, Kokoro container, API and voices, plus `tools` (the doctor report) | §8, §8.1 |
+| `/api/kokoro/speak` | POST | `{ text, voice, speed }` → `audio/mpeg` | §8 |
+| `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
+| `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
+| `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
+| `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note |
+| `/api/menu/favorite` | POST | `{ key, reason }` → `{ added, favorites }`: adds one page key (must be in `CLEAN_PAGES`) to the favorites, idempotent; render tools call it when a render starts | §16 |
+| `/api/version` | GET | `{ version, deployedAt, machine, host, startedAt, fly }`: the persisted deploy stamp for the footer | §16 |
+| `/api/page-feedback` | GET, POST, DELETE | Text-selection + page annotations `{id,page,pageLabel,section,quote,note,priority,status,createdAt}`; POST creates or updates by `id`, DELETE `?id=` removes | §16 |
+| `/api/frames` | GET, POST, DELETE | Manual storyboard frames for a render: `GET ?render=` lists, `POST {render,t,line,image}` creates/updates (JPEG ≤2.5 MB, image optional on update), `DELETE ?render=&id=` removes | §6 |
+| `/api/frame-image` | GET | Streams the stored JPEG for a manual frame (`?render=&id=`) | §6 |
+| `/api/animation` | GET, POST | Per-frame X-sheet state `store.animations[render][key]`: exposure (1–900 frames), layer, keyframe, action, tween, note | §6 |
+| `/api/animation/xsheet` | GET | Merged generated + manual X-sheet rows for OpenToonz (`?render=`): frame, exposure, layer, keyframe, action, tween, note, scene | §6 |
+| `/api/frames.pdf` | GET | Storyboard + X-sheet PDF (`?render=`): cover + one 16:9 page per frame with its image, sentence/beat and keyframe columns | §6 |
+| `/api/canva` | GET, POST | Canva direction metadata `{file, notes, directions}`; POST `{pdf:base64?, name?, notes?, directions?}` (PDF ≤12 MB) | §16 |
+| `/api/canva/file` | GET, DELETE | The imported source PDF (`?download=1` attachment), or remove it | §16 |
+| `/api/canva/direction.pdf` | GET | Generated direction brief PDF (notes + per-scene direction) | §16 |
+| `/api/canva/stage-deck` | GET, POST | 16:9 stage-deck PDF (cover, status, script, per-scene slides, review, fixes, direction); POST also places it as the source PDF (≤12 MB cap applies) | §16 |
+| `/api/why` | GET, POST | Why-page rationale `{question, video, rationale, criteria:[{id,emoji,name,weight,planned,actual,note}]}` + computed `totals {planned, actual}` (0–100); scores clamp to 0–5 in 0.5 steps | §18 |
+| `/api/ads` | GET, POST | YouTube ads plan `{route, video, campaignName, currency, totalCap, dailyBudget, format, goal, cpvLow, cpvHigh, maxCpv, countries, languages, ages, keywords, excludeOwnAudience, excludeKids, headline, line1, line2, alertEmail, results}` + computed `estimate`; all numbers clamped (cap ≤ 100 000 in the account currency), daily ≤ total | §6.2 |
+| `/api/ads/guard.js` | GET | Google Ads Script from the saved plan: pauses matching video campaigns at the lifetime or daily cap (pause only) | §6.2 |
+| `/api/ads/status` | GET | Ads readiness `{ok, done, total, campaignName, checks:[{id,label,kind:auto|manual,required,ok,detail,link?}]}` (plan + YouTube oEmbed, 4 s fail-soft; manual ticks from store `adsPrereqs`) | §6.2 |
+| `/api/ads/prereqs` | POST | Tick a manual ads step `{id, done}` (id in `ADS_MANUAL`); returns the new status | §6.2 |
+| `/api/retro` | GET, POST | Retro `{video, publishedAt, adStart, adEnd, reviewedAt, metrics:{views, watchHours, avgViewPct, avgViewSec, impressions, ctrPct, subscribers, likes, comments, shares, communityJoins, communityPosts, baselineViews}, answers:{<question id>:text}, learnings:[{id,text,tag,keep}], verdict: scale|iterate|stop}`; GET adds `questions`, live `ads` (+estimate) and `why` totals | §6.3 |
+| `/api/questions` | GET, POST | Script questions `{items:[{id, scene: S<n>|all, kind: claim|viewer|story|honesty|visual|own, text, answer, status: open|answered|parked, createdAt}]}` (≤300, text ≤800, answer ≤4000) | §16.1 |
+| `/api/emojis` | GET, POST | Emoji dictionary `{items:[{id, emoji, word, note}]}` (≤200, emoji ≤16, word ≤40, note ≤200; seeds in `defaultEmojis()`) | §16.2 |
+| `/api/cost` | GET, POST | Cost ledger `{hourlyRate, gbpToUsd, lines:[{id, cat: time|aigen|subs|infra, name, qty, amount, currency: USD|GBP, share 0–100, status: estimate|actual, note}]}` (≤200 lines); GET adds `ads {currency, totalCap, spend, campaignName}` from `/api/ads` | §18.1 |
+| `/api/strategy` | GET, POST | Pre-production items `{id,title,detail,note,status}` + `brief` | §16 |
+| `/api/okr` | GET, POST | `{ hidden: [lineIds] }` for deleted OKR lines (deletes also log feedback) | §16 |
+| `/api/kokoro/start`, `/api/kokoro/restart` | POST | Local-only: start/restart the container (501 on Fly) | §17 |
+| `/api/kokoro/ext-test` | POST | Sends the exact extension payload to `/v1/audio/speech`; returns status, bytes, ms | §17 |
+
+### 3.2 Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8080` | HTTP port (local runs often use `8091`) |
+| `DATA_DIR` | `./data` (`/data` on Fly) | Where `scripts.json` lives. Use a temp dir for tests |
+| `SYNC_URL` | `https://<app>.fly.dev` (off on Fly) | Shared copy for §13 sync. `off` disables it |
+| `KOKORO_BASE` | `http://localhost:8880` | Kokoro API for checks and speak proxy. On Fly, set it to the tunnel URL (secret) so the hosted app reaches the Mac |
+| `KOKORO_CONTAINER` | auto (name or image contains `kokoro`) | Force a container name for the check |
+| `DEEPINFRA_API_KEY` | – | Previs frames via `previs.py`. Environment only, never written to disk |
+| `FLY_APP_NAME`, `FLY_REGION` | set by Fly | Detect production: storage label, sync off |
+
+---
+
+## 4. Two-Phase Production Pipeline
+
+| # | Stage | Tools | Output | Cost |
+|---|---|---|---|---|
+| 1 | **Strategy & Script** | `/okr`, `/competitor`, `/script`, `/script?view=play` | Versioned `script-ours.json` | `$0` |
+| 2 | **Previs Manifest** | `python3 spec/skills/claude-duet-video/src/previs.py --manifest-only` | `public/previs/manifest.json` | `$0` |
+| 3 | **Visuals (Phase 1)** | Local `mflux-generate-flux2` (`flux2-klein-4b`) or DeepInfra `FLUX-1-schnell` + existing `footage/` | `public/previs/generated/*.png` | `$0` local (~`$0.01`/img API) |
+| 4 | **Voiceover (Phase 1)** | Kokoro TTS in Docker (`:8880`, voice `bm_daniel`) via `node tools/kokoro/generate-previs.mjs` | `public/previs/audio/S1..S11.mp3` | `$0` |
+| 5 | **Compose & Check** | `node tools/hyperframes/build-composition.mjs` + `hyperframes check --json` | `public/video/index.html` + `scenes.json` (0 errors) | `$0` |
+| 6 | **Render** | `hyperframes render --quality draft -o renders/skool-intro-v2.mp4` | `public/video/renders/skool-intro-v2.mp4` (`1920×1080`, 30fps) | `$0` |
+| 7 | **Review, Critic & Sanity** | `/previs` (Kokoro autoplay), `/player`, `/review` (timecoded + red gap flags), `/critic` (EDL + page readiness slideshow), `/sanity`, `/cost` | Actionable EDL, gap tracking & QA pass | `$0` |
+| 8 | **Draft render (format check)** | `python3 tools/render/initial-format-render.py` | `public/video/renders/initial-format-v1.mp4` + `initial-format-v1.json` | `$0` |
+| 9 | **Phase 2 Polish & Ship** | Own face-cam A-roll + screen captures (`S5`, `S6`, `S9`) → delivery render → `fly deploy` + YouTube upload | Final MP4 + live site | Fly ~$0/mo |
+
+---
+
+## 5. Workspace Pages & Grouped Navigation
+
+The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mirrored by a **collapsible left side menu**:
+
+1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🖖 Focus view` (`/script?view=focus`, black-and-white script only, select-to-annotate + 🔊, §20) · `🎨 Design` (`/design`) · `😀 Emojis` (`/emojis`: emoji dictionary + consistency check; §16.2) · `🎥 Shotlist` (`/shotlist`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
+2. **🔎 Research**: `🔎 Research` (`/research`) · `❔ Questions` (`/questions`: ask about the current script, infographics, the script; §16.1) · `🧭 Framework` (`/framework`) · `🆚 Competitor` (`/competitor`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync)
+3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`)
+4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
+5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
+6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+
+**Left side menu (v0.4.0, `mountSideNav()` in `nav.js`, CSS in `site.css`):** a fixed vertical menu on every page with the same groups and items. ☰ (or the `\` key) collapses it to a 46 px rail; each group header folds open/closed. State lives in `localStorage` (`duet-side` = open|closed, default open at ≥1200 px; `duet-side-groups` per group, default: only the active group open). The body gets `side-open`/`side-closed` padding; the focus view and print hide it; the 💬 dock and bell toast move beside it. Saved `/menu` order applies to both menus (`applyMenuOrder`). A group added to `groups` appears in both.
+
+The nav bar also carries, on every page: the **⭐ Favorites** group (starred pages, `frames` by default), the **Script vN / App vX** pills, **📍 Here** (the marked page, `/api/current-page`), **📌 Mark current**, the **🔔 workflow bell** (§12), the **Critic slide strip** (§6), and percentage pills from the critic scores (§16). Every menu item has a **☆/⭐ star toggle**; stars save through `POST /api/menu {favorites}` without following the link. On any page, select text for a 💬 annotation and use the **💬 Feedback** dock to collect all open items as one prompt (`/feedback` manages them). `nav.js` also injects `bell.js`, `critic.js`, `feedback.js` and `kokoro.js`, so every page gets reminders, scoring, feedback and TTS without per-page code. Every page **footer** ends with `App vX · deployed <time> · machine N` and a **🌐 Fly.io link to the same page** (`.foot-link` in `nav.js`; set the Fly base there for a new app) (local servers say “local server”), read from `/api/version`; the deploy stamp is persisted in the store so an auto stop/start does not look like a deploy. To add a page: create `public/<name>.html`, then register it in `CLEAN_PAGES`, `nav.js` and `critic.js` (§10).
+
+### 5.1 📄 Export PDF on every page (reusable pattern, v0.6.0)
+
+Every page's top bar has **📄 Export PDF** (`mountPdfExport()` in `nav.js`). It opens the browser print dialog → **Save as PDF**; no server, library or headless browser is involved, so it works on Fly.io and locally alike.
+- **Light print theme** (`@media print` in `site.css`): the palette variables switch to ink-friendly light values, colours print exactly (bars, heat strips), cards and tables avoid page breaks, scroll panes (e.g. the `/questions` columns) expand to full height.
+- **Hidden in the PDF:** top bar, left side menu, readiness strip, 💬 dock, 🔔 bell, toolbar buttons and every other fixed overlay (marked `.pdf-hide` on `beforeprint`, cleared on `afterprint`). Inputs print as boxes with their values.
+- **File name:** the title gets ` · YYYY-MM-DD` while printing, so the saved file is `<page> · <date>.pdf`.
+- `beforeprint`/`afterprint` also handle Cmd/Ctrl+P. Pages with their own print layout (`/previs` sheets, `/shotlist`, the script focus view, `/canva` and `/frames` server PDFs) keep it.
+- **To reuse:** nothing to adapt; a new page gets the button from `nav.js`. A page that needs a special layout adds its own `@media print` rules.
+
+---
+
+## 6. Script, Visual & QA Rules
+
+- **Honesty & Claims:** Every claim maps to the About copy or verifiable experience. Never invent member results, guarantees, or fake pricing.
+- **Expected A-Roll vs B-Roll & Red Gaps (`/review` & `/critic`):** Every scene tracks its expected **Voiceover**, **A-Roll (face-cam framing)**, and **B-Roll/screen capture**, flagging missing recordings or captures visually in **red**.
+- **Review guide images (`/review`):** a feedback note can carry up to four images, added by file picker, drag-and-drop onto the note form, or paste. They are compressed in the browser (`compressImage`: ≤1280 px wide, JPEG quality walked down until ≤320 KB, navy matte for transparency), stored inside the note in the same per-version `localStorage` record (so they never leave the browser), and copied into Implemented Review History when notes are archived. Thumbnails in notes and history open a lightbox (←/→, Esc, ⬇ Save image); markdown exports list each note's image names. Image-only notes are allowed; a full quota alerts instead of failing silently. **To reuse:** copy `compressImage`, `addFiles`, `openLb` and the `.thumb` / `.lightbox` styles for any local-only attachment UI.
+- **Animation descriptions and motion specs (`/frames`, v0.47):** every storyboard frame has an **animation description** (prose: what moves, in time with the line) and a **motion spec**: `camera` = viewport `[x, y, scale]` start → end, and `fx` = numbered moves `reveal` (wipe in, dir), `pop`, `highlight`, `dim` (spotlight), `arrow`, `label` (chip), `fadeout`, and (v0.49) story moves `bars` (values + labels, last bar amber), `curve` (exponential draw), `chips` (items arrive in turn; the last makes an entrance), `inset` (crop of another frame, `src: "frame:<key>"` + `crop`), `counter` (`n0`→`n1`), `fill` (database/meter fills), `flywheel` (labels light up, centre `text` lands), `bubble` (assistant `who` + `text`), labels with `size: "lg"`; each with `at` (0–1 of the cell) and `dur` (s); boxes are `[x, y, w, h]` in 0–1 of the frame. Authors write `spec/animation/plan.json` with named regions per scene and word anchors (`"at": "word:invitations"`); `node tools/hyperframes/build-animation-plan.mjs [render]` resolves regions, frames the camera on a region, turns each anchor into the point in the cell where that word is spoken (Kokoro timings), warns on misses, and writes `public/data/animation-plan.json`. The page shows each frame as an **annotated motion still** (CAM START dashed → CAM END, numbered move boxes, arrows, chips; toggle **Motion overlay**), a **Start · Mid · End** pose strip, the numbered move list, the description and an editable motion JSON; the animatic performs the same motion. All three come from one renderer (`DuetAnimatic.createView` + `drawView(view, cell, t)` — a pure function of time), so the still and the player can't disagree. `/api/animation` stores a per-frame `description` and sanitized `motion` only when they differ from the plan (null = follow the plan, so a rebuild still reaches untouched frames); the X-sheet JSON/CSV and the storyboard PDF carry both (PDF: an ANIMATION block; ACTION only when it differs from the spoken line; typographic quotes/dashes/arrows mapped to ASCII). **To reuse:** name the regions of each layout once, write one description + 1–5 moves per frame anchored on spoken words, rebuild after any re-render.
+- **Build-ins and the animated video (v0.52):** a component is on screen only once the voice-over reaches it. Each slide script registers its components with `comp(box)` and saves a **plate** (the slide with components painted out in the slide's own background); the render turns plates into plate frames in the same layout, and `extract-frames.mjs` copies them next to the frames. `plan.json` → `builds: { <scene>: [{ box, at: "<frame-key>:word:<w>" | "<frame-key>:<0–1>", dir, dur }] }`; the builder emits a `cover` move per component per shot (hidden for the whole shot before its frame, wiping in on its word in its frame, gone after), drawn after `pop` and before overlays. The final video is the animatic itself: `/animatic-render?v=<render>` exposes `window.__draw(t)` (pure function of time, captions included, every picture preloaded), and `node tools/render/capture-animatic.mjs <render>` captures it frame by frame into `<render>-animated.mp4` with the draft's audio (`--from/--to` for a test clip; about 12 frames/s). **To reuse:** register components + plate in the slide script, list one build per component on the word that names it, rebuild, capture.
+- **No lines to nowhere (v0.53):** never paint connector lines on a slide whose nodes build in. Register each with `link(scene, name, p1, p2, layout)` in the slide script (frame coordinates, layout A mapped through the proof panel); the merge puts it on the node's build as `link: [x1, y1, x2, y2]`, and the builder emits a `link` move that draws on the node's word and stays (instant, not counted as a move) for the rest of the scene. **Layout F (focus)** shows a slide alone, full frame, for openers that must hold the centre.
+- **Render status page (v0.53):** every workspace has a **`/render`** page: the status of each render (`GET /api/renders` groups `public/video/renders/*` by id: draft + animated MP4, script, length, scene report, caption cues, storyboard frames + plates, plan/critic pointers, the `/review` current render), a live progress bar for a running capture (`capture-animatic.mjs` writes `<id>-animated.progress.json` every 30 frames — state capturing → encoding → done | failed, frame/of, fps, ETA; older than 2 min while running = stalled), a player with scene jumps, **⬇ download links** for every file a render has (animated + draft MP4, `.ass` subtitles, captions JSON, scene report; `download="<id>-<kind>.<ext>"`, shown per row and under the player, v0.55), the storyboard stills (click to seek) and the pipeline steps with copy buttons. **Search** across renders, scenes, storyboard lines and commands (`/` focuses, `?q=` deep-links, matches highlighted). Any new render step gets a card in `STEPS` there.
+- **Show, not tell (v0.56):** every on-screen word in the plan (labels, chips, bubbles, bar and flywheel labels, clip captions) starts with an emoji that pictures it; complex ideas get an infographic card instead of a sentence. Cards and infographics are HTML pages screenshotted by headless Chrome in `tools/render/make-cards.py` (so emoji and type match the site) and shown with `inset` (`bare: true` = no frame, whole image; `until: "word:<w>"` = leaves on that cue).
+- **Comedy & reaction images (v0.59):** whenever a beat needs a funny/comedy reaction image, look at **9GAG** (`9gag.com`) as the go-to source and style reference for meme formats and visual gags.
+- **The presenter is on screen (v0.56):** until the face cam is recorded, the presenter's photo (`PRESENTER_PHOTO` → `public/video/assets/cards/rifat.jpg`) fills the layout-A face panel and the B/C corner circles, a name card with LinkedIn appears when the presenter introduces themself, and every render ends on an outro card with the presenter's face, name and LinkedIn (`OUTRO_S`, default 3.5 s, appended after the last line; the `end` cell shows it). Shot-list stills from other creators are used only with their names blurred and are marked for replacement before publishing.
+- **Publish-ready polish (v0.58):**
+  - Renders viewers see carry no production chrome (scene pill, timecode, brand strip, layout tag; `SHOW_META=1` for internal cuts).
+  - The camera is locked `wide`: no crop of text, ever; a push-in is reserved for pictures (the end card).
+  - Nothing animated sits in the caption band (y > 0.81), and in layout-A scenes the caption band starts right of the face panel.
+  - Supplied illustrations sit on brand mats (`mat`).
+  - A component that must leave is painted out with a plate crop (`{type:'inset', flat:true, src:'plate:S8', crop:'<region>', box:'<region>'}`).
+  - A section that changes meaning gets its own headline card over the slide's headline (`make-cards.py`).
+  - Scene cuts are about 0.6 s (`TAIL_S`), the last scene holds `END_HOLD_S` after the voice, and every final cut goes through `tools/render/mix-audio.mjs`: composed music ducked to a measured 20 dB under the voice, synthesised effects on cuts, cards and big labels (never two within 0.35 s), −14 LUFS / −1 dBTP. Music and effects are generated, never downloaded, so they are royalty-free and reproducible.
+- **Critic recommendations box (v0.57):** after every capture the critic watches the whole animated render (a frame every 2 s and the sound levels, not just the changed shots) and writes `recommendations: [{at: 'm:ss', scene, text}]` into `public/data/critique.json`. `/critic` renders them as one editable markdown prompt (`#recText`, autosaved in `localStorage` under `duet.critic.recs.<render>`, reset to the critic's text on demand) with a copy button. The user's edited text is the next review prompt.
+- **Supporting visuals (v0.57):** illustrations the presenter supplies go to `public/video/assets/visuals/` (upscaled ×2, lanczos) and land as `inset` cards on the word they illustrate; the box keeps the image's aspect ratio (`h = w · ih/iw · 16/9`), the cell's camera goes `wide` so the card is not cropped, and a card that spans a cut repeats in the next cell at `0` with `dur: 0.05` and `until` its last word. Claims printed inside a supplied visual (prices, regions, limits) are checked like script claims (`[CONFIRM]`).
+- **Footage (`clip`, v0.56):** `{type: 'clip', box, src: '/video/…mp4', rate?, from?, until?, text?}` plays muted footage seeked to the cell time; `drawView` collects the seeks in `view.pending` and `/animatic-render` awaits them, so the capture stays frame-exact. Generated B-roll lives in `public/video/assets/broll/` (re-encoded with short GOPs for seeking).
+- **Auto-favorite on render start (v0.54) & publish stage (v0.61.2):** starting a render pins `/render` to the ⭐ Favorites menu group, and entering the `publish` workflow stage (`POST /api/workflow {current: 'publish'}`) automatically pins `/videos` (where the YouTube title, description, thumbnail, and embed live) to ⭐ Favorites via `addMenuFavorite`. Rule: **every process that starts a render** (draft render, animated capture, any future renderer) must (1) write `public/video/renders/<id>[-animated].progress.json` (`{render, state: rendering|capturing|encoding|done|failed, frame, of, unit?, startedAt, updatedAt}`, git-ignored) and (2) call `POST /api/menu/favorite {key: 'render', reason}` on the synced site (`SYNC_URL`, default Fly, `off` for tests) and on any local server it uses, fail-soft with a 3 s timeout. Local servers also run `watchRenderStarts()` (every 5 s: a fresh progress file → `autoFavorite('render')`, once per run). `autoFavorite()` only appends a missing key, logs `⭐ <key> auto-favorited: <reason>` to the activity feed, and never removes a favorite; if the user unstars `/render` or `/videos`, the next trigger pins it again.
+- **Keynote critic (`/critic`, v0.52):** the critique of the latest render is data (`public/data/critique.json`: title, works, the three fixes, per-scene verdict/headline/critique/do, one more thing, thresholds); the page computes each scene's motion numbers from the plan and flags busy scenes (moves per 10 s over the threshold) and late first moves. Style rules: one idea per slide, short declarative headlines, say what to cut before what to add, every critique ends in an action. **To reuse:** after each capture, rewrite `critique.json` for the new render id.
+- **Real timings, animatic and line-locked X-sheet (`/frames`, v0.46):** `node tools/kokoro/word-timings.mjs` (local Kokoro, free) writes `public/video/assets/audio/<ID>.words.json` for every scene and checks the fresh audio's duration against the committed MP3 (it never replaces the MP3 unless `--write-audio`). With those files `extract-frames.mjs` takes **real sentence spans** and **one real grab per sentence** (`<scene>-<n>.jpg`), and adds `captions` (cues with word times) to `frames.json`; without them it falls back to estimated times and the shared scene slide. `node tools/hyperframes/build-captions.mjs <render>` writes `renders/<render>.captions.json` and a two-line karaoke `.ass` under the §2 subtitle rules (shared chunker `caption-cues.mjs`; `add-animated-subs.py` uses it too). X-sheet cells come from `public/assets/xsheet-plan.mjs` (`cellPlan`), shared by the page and `xsheetData()`: a cell starts where its line starts (a scene's first sentence at the scene start, the first cell at frame 1) and runs to the next cell, so the cells tile the timeline. **🎞️ Play animatic** (toolbar), **🎞️ Play scene animatic** (scene head), and **▶ Preview animation / ▶ From here to scene end** (X-sheet panel) open `public/assets/animatic.js`: the cells' images posed by their tween (Hold, Push in, Pull out, Pan left/right, Pop, Fade) from cell progress, a short dissolve on cuts, the render's sound as the clock, karaoke captions over the bottom band, an X-sheet HUD (scene, layer, tween, frame n/exposure) and a layer-coloured cell bar to scrub. Unsaved panel edits play immediately. **To reuse:** call `DuetAnimatic.open({cells, captions, audio, total, from, to})` from any page that has timed stills.
+- **Frame-by-frame storyboard review (`/frames`):** `tools/hyperframes/extract-frames.mjs <version>` writes one 960 px JPEG per scene (per caption line when a HyperFrames render supplies `scenes.json` `subs`) into `public/video/frames/<version>/`, plus `frames.json` and the version index `public/video/frames/index.json`. Draft ids such as `initial-format-v1` resolve `renders/<id>.mp4`, take scene durations from `renders/<id>.json`, and take labels/voice-over from the latest script (`--script path|url`, default `GET /api/scripts?doc=ours`); they split each scene's VO into **sentences** with times distributed across the scene's audio span, one frame card per sentence (kind `sentence`, `first` on the scene opener), reusing the static scene image. Each scene also carries a `shot` object pulled from `public/data/shotlist.json` (`direction` framing/direction) plus `public/previs/manifest.json` (visual, feel, motion) and B-roll entries — the same JSON the `/shotlist` page reads. **Manual frames:** `/frames` puts an **＋ Add frame here** control between cards; the dialog captures the render at that time (client canvas), uploads a still, or picks a **shot-list reference** — S1–S8 from `public/storyboard/refs/manifest.json` plus any `image` in the previs manifest — converts it to a 960×540 JPEG, adds an optional beat note, and `POST /api/frames` stores the JPEG at `DATA_DIR/frames/<render>/<id>.jpg` with metadata in `store.manualFrames` (GET lists with image URLs, DELETE removes, `GET /api/frame-image` streams). The page merges manual frames into time order, counts them in the stats and scene totals, gives them feedback boxes, and allows edit/delete; `frames.json` itself stays generated. Legacy `vN` ids use `renders/skool-intro-<vN>.mp4` and `scenes.json` `subs`. `/frames` reads the index, shows scene heads with the shot block and full VO, per-sentence and per-scene feedback via `/api/frame-feedback`, a sticky mini-player for the spoken span, a lightbox, and a copyable prompt; **Scene starts only** keeps the first sentence. **To reuse:** run the extractor after every render, commit `public/video/frames/` so the deployed site serves the images, keep the index as the page's single source of versions, update `public/data/shotlist.json` for new scenes, and keep manual-frame binaries beside the store under `DATA_DIR`.
+- **Animation keyframes / OpenToonz X-sheet (`/frames`):** every frame row carries a collapsible **🎬 Animation keyframe · X-sheet** section with DeepSeek-style columns — X-sheet frame (`round(t×30)+1`), exposure (frames to the next row), layer (`Graphics|Captions|A-roll|B-roll|FX`), keyframe, action/dialogue, tween (`Hold|Push in|Pull out|Pan left|Pan right|Pop|Fade`) and note. Defaults derive from the frame/scene and autosave per frame through `GET/POST /api/animation` into `store.animations[render][key]`. The page exports **X-sheet CSV**, **OpenToonz handoff JSON** (rows + `vectorTween{type,easing,durationFrames}`) and a copyable OT brief; `GET /api/animation/xsheet?render=` returns the merged generated + manual rows for an MCP/script. [`spec/OPENTOONZ_MCP.md`](OPENTOONZ_MCP.md) maps the columns to OpenToonz columns/cells and vector tweens. **Honest boundary:** this server has no OpenToonz install or MCP, so it does not fabricate a `.tnz`; the X-sheet data is the handoff, and the OT side creates the scene. **To reuse:** keep the column names stable, point an OT MCP at the xsheet endpoint, and store per-frame edits in the same map.
+- **Storyboard + X-sheet PDF (`/frames`):** the toolbar's **⬇ Export PDF** links `GET /api/frames.pdf?render=<id>`, which runs `buildStoryboardPdf`: a cover and one 16:9 page per frame (generated and manual) carrying the embedded frame image, scene, timecode, spoken/beat line, and the X-sheet columns (frame, exposure, layer, keyframe, action, tween, note). Images are de-duplicated as JPEG XObjects (a 40-frame draft is 41 pages / ~350 KB), the PDF is built with the same dependency-free `serializePdfPages` writer, and it downloads as `storyboard-<render>.pdf`. **To reuse:** keep `xsheetData()` as the single merge of generated + manual rows, and feed page images through the same XObject list.
+- **Reverse-engineering a long reference (`/competitor` competitor 2, v2):** download the video, scan it into candidate frames, OCR them to find screens that explain the product, crop to the content pane, and keep a versioned manifest (`public/data/competitor2-shots.json`) with `version`, time, chapter, caption, `useCase`, `use`, `sourceType`, `original` and storage URL. **Rights rule:** frames derived from the video are *generation references only* — never in the final video; original graphics built for v2 are cleared for use. Per-shot edits (caption, use case, use checkbox) live in the browser; the manifest carries the defaults. Upload with `tools/azure/upload-competitor-shots.mjs` (`AZURE_SAS_URL` env). **Cost:** fal drafts (`flux/schnell`) are ~$0.003/MP, selects (`flux/dev`) ~$0.025/MP; v2 graphics were built deterministically with Pillow at $0 because the fal key returned 401. Spend on final selects, not iterations.
+- **Reference images & model escalation (`/storyboard` + `tools/fal/reference-images.mjs`):** storyboard cards show AI reference drafts generated from `public/previs/manifest.json`. Start with the cheapest model that expresses the idea (`fal-ai/flux/schnell`, 4 steps, fractions of a cent), and step up (`fal-ai/flux/dev`, then premium/retouch) only when the scene, wording and composition have stopped changing. Iteration is where the cost goes; the final selects deserve the better model. Better inputs make better references: improve the script and the visual brief before paying for a better model. `FAL_KEY` is read from the environment only. Images and a manifest (model, steps, seed, prompt) land in `public/storyboard/refs/`. Text-looking artifacts in the art are expected: all words belong in the layout layer, and the final plates are text-free.
+- **Critic & Page Readiness Slideshow (`/critic` + `public/assets/critic.js`):**
+  - `/critic` provides a 3-stage Edit Decision List (**Pre-Production**, **Production**, **Post-Production**), a scene-by-scene EDL table, and an interactive **Page Readiness Slideshow** + 20-page scoreboard.
+  - `public/assets/critic.js` injects a live **Critic Slide Strip** (score `/100`, readiness status, red gaps, and `◀ Prev / Next ▶` slideshow controls) onto every individual page.
+- **Pre-Render Gate (`hyperframes check --json`):** Must pass with **0 errors** across `lint`, `runtime`, `layout`, `motion`, `contrast`, `craft`, and `audio` before rendering.
+- **Final voice swap (v0.62):** draft with free local Kokoro; for the final cut any TTS may replace the voice (this video: fal.ai `fal-ai/elevenlabs/tts/turbo-v2.5`, voice *George*, British documentary read) **as long as it writes the same contract**: `public/video/assets/audio/<ID>.mp3` + `<ID>.words.json` (`{scene, text, voice, audioDuration, words:[{w,start,end}]}`). Long scenes are synthesised in chunks; offset each chunk's word times by the running audio duration before joining. Then re-run frames → captions → animation plan → capture → mix, because every build-in is anchored to words. Paid voices follow the `--dry-run` + $2 cap rule. *Gap:* this run was ad hoc; wrap it as `tools/fal/voice.mjs` before the next video.
+- **Review → render loop (v0.59–v0.62):** every note on `/review` for render *vN* becomes a numbered fix in *vN+1*; the CHANGELOG entry lists each fix by scene and timecode, and `/review` switches its current render to the new version. Stop when a full watch produces no new notes.
+- **Native 1080p (v0.60):** plates, slides and frames are extracted at 1920×1080 (`-q:v 2`), never upscaled from 960 px. `dim` takes `alpha` (0–1) so a diagram can be spotlit over a darker background; a new fx key goes in the four places listed in AGENTS.md.
+- **External AI critique (v0.61):** `/critic` keeps an **🤖 AI Critique Prompt & Versioned Answers** panel from `critique.json` `externalReviews: [{version, date, prompt, summary, missing, improvements}]` (one entry per render version): upload the render to an external model with the stored prompt, add its answer as a new entry, and turn it into fixes. The workflow task `critic-ingest` makes it a step of every render.
+- **Publish package (v0.59.1–v0.62.1):** `make-cards.py` also renders the 1280×720 **YouTube thumbnail** (high-curiosity headline + presenter + the frame-1 visual) shown at the top of `/review` with a download button. `/videos` (menu: `📺 YouTube Publish`) holds the copyable title, the chaptered description (chapters from scene start times), the thumbnail and the embed of the published video. Entering the `publish` stage pins it to ⭐ Favorites.
+- **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
+- **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
+
+### 6.1 Vertical Short from the final render (reusable pattern, v0.64–v0.65)
+
+Every finished video also ships a **Short** (1080×1920, 30 fps, ≤60 s) cut from the final render, so one build feeds the Shorts shelf and points back to the full video.
+
+**Short rules (from the v1 review):**
+- **Hook first, in the voice:** the first spoken line is the hook (a contrast works: *"Normal Claude waits for a question. Duet messages you first."*). Never open on a line that needs the long video's context ("in the next three minutes").
+- **Show only what the voice says:** every on-screen item is a phrase from the voice-over, appearing on its word. No leftover slide furniture, diagrams or labels from the long video.
+- **No permanent header** and **no presenter face**: the Short delivers the idea, not the presenter.
+- **The CTA is the end card only** (▶️ full breakdown + 🔔 subscribe), never on screen during the content.
+- One idea per card, big type (72 px items, 104 px emoji), ≤4-word captions; keep the right 130 px and bottom ~300 px clear for the Shorts UI. Aim for 30–45 s.
+
+**Plan (editorial, versioned):** `spec/shorts/<id>.json`.
+- `layout: "cards"` (default for new Shorts): `beats: [{why, from, to, title?, kind: 'stack'|'bars', items: [{at, emoji, text, value?, label?}]}]` + `endCard: {seconds, audioFrom, emoji, cta, button, sub}` + `title`, `description`, `fullVideo`, `hook`, `thumbnail`. `from`/`to`/`at` are source-render seconds (word starts from `<render>.captions.json`); beats may be reordered (hook first, payoff last).
+- `layout: "framed"` (v1, kept for reference): `segments: [{from, to, why}]`, `hook`, `cta`; the 16:9 render fit to width over a blurred fill with the hook above and the CTA below.
+
+**Build:** `node tools/render/make-short.mjs spec/shorts/<id>.json [--dry-run]`.
+- Snaps each beat to word boundaries (0.15 s before the first word, 0.25 s after the last, never into a neighbour word); fails over 60 s.
+- **cards:** one state per change (an item appears or a caption chunk changes); each state is an HTML card screenshotted by headless Chrome (emoji and type match the site), played with frame-exact durations; the newest item gets the orange highlight; `bars` grow per word. Audio: the final mix cut per beat with 60 ms fades, plus `audioFrom` music under the end card (fade out), `loudnorm` −14 LUFS / −1 dBTP.
+- **Outputs:** `public/video/shorts/<id>.mp4` + `<id>.jpg` poster + `<id>.json` (layout, beats as built with their spoken text, duration, size, title, description) and `index.json` (newest first).
+
+**Shorts thumbnail (v0.66):** every Short ships a vertical cover, `public/video/shorts/<id>-thumb.png` (1080×1920), from `thumbnail: {tag?, emoji?, lines: [{text, accent?}], foot?}` in the plan. Rules: the hook's own words (white setup lines, orange payoff lines, ~124 px), one big emoji, no face, high contrast on the navy brand gradient, everything inside the centre 1080×1350 so the 4:5 grid crop on the channel page and the Shorts UI never cut it. It is built with every render, or alone with `node tools/render/make-short.mjs spec/shorts/<id>.json --thumb-only` (updates `<id>.json` `thumbnail`).
+
+**`/short` (🚀 Publish menu):** plays the newest Short in a 9:16 frame (picker for older versions), shows its thumbnail with a PNG download, downloads the video, copies the Shorts title and description (with the full-video link) and lists the beats; a row click seeks. `/render` carries the step (5c).
+
+**Upload** as a YouTube Short whose description links the full video; re-verify any price in the beats on the day.
+
+**To reuse:** copy the newest plan, rewrite the beats from the new render's captions, run the tool.
+
+
+### 6.2 YouTube ads at minimum spend (reusable pattern, ported in v0.3.0 from claude-duet v0.67–v0.69.2)
+
+After publishing, a **cold-audience test**: show the video to people outside your own audience (not subscribers, not past viewers) for the least money, and learn whether strangers watch it. For this video it tests the `/why` bet (50× usual visitors).
+
+**Rules:**
+- **The workspace never spends.** It plans, estimates and generates code; the campaign is built in the Google Ads UI (by the owner, or by Claude in Chrome per the runbook). No Google API, no stored credentials, nothing in Key Vault.
+- **Cap ≈ $5:** £3.90 campaign total in the owner's **GBP** account (≤ $5 at GBP/USD 1.25–1.35), £0.65/day, 6 days. Convert any USD cap *down*. Spend more only after the retro.
+- **Two locks:** the campaign-total budget in Google Ads **plus** the spend guard (`GET /api/ads/guard.js`), an hourly Google Ads Script that **only pauses** video campaigns whose name contains `campaignName` once lifetime ≥ cap or today ≥ daily.
+- **Strangers only:** exclude subscribers + viewers (YouTube segments created first in Audience manager; new segments can fail to save as exclusions for a few hours).
+- **Cheapest useful signal:** in-feed, max CPV, 3–6 tight keywords, YouTube only, made-for-kids excluded, AI label on.
+- **Claude clicks Create campaign** only after the owner's yes for the exact cap and dates; sign-ins, passkeys, payment and script authorisation stay with the owner.
+- **No invented numbers:** CPV range is an assumption; UI names carry `[CONFIRM]`.
+
+**Pages:** `/ads` (plan, estimate, 📣 readiness card shared with `/prerequisites` via `public/assets/ads-status.js`, 🚀 launch log from `public/data/ads-launch.json` with screenshots in `public/ads/shots/<launch>/`, spend guard, results) and **`/ads-runbook`**, which renders [`spec/ads/RUNBOOK.md`](ads/RUNBOOK.md) and adds a tick box to every numbered step under a *Phase* heading (Phase 0 make the ad → 1 before you start → 2 build the campaign → 3 while it runs → 4 after the end date → retro), saved in `localStorage` (`ads-runbook-ticks-v1`). Passkey re-auth: [`spec/ads/GOOGLE_PASSKEYS.md`](ads/GOOGLE_PASSKEYS.md).
+
+**To reuse:** rewrite `defaultAds()` (video link, campaign name, keywords, ad copy), the runbook's Phase 0 copy, and add a launch entry to `ads-launch.json`; keep the cap, guard and exclusion.
+
+### 6.3 Retro after the ad (reusable pattern, v0.3.0)
+
+When the ad's end date passes, the owner goes over the video: **how it performed and what they learned.** `/retro` (🚀 Publish, `public/retro.html`, `/api/retro`, store key `retro`):
+- **KPI cards:** total views, **multiple vs usual** (`views ÷ baselineViews`, goal 50× from `/why`), ad spend and cost per view (live from `/api/ads` results, never typed twice), **paid vs organic retention** (avg % viewed; within 5 points = the video travels, otherwise fix the first 15 s), community joins/posts, and the Why score planned → actual.
+- **Inputs:** dates (published, ad start/end, retro), 13 metrics typed from YouTube Studio (nothing is fetched), 11 guided questions (`RETRO_QUESTIONS`: goal, worked, didn't, surprise, hook, ads, 3D, AI, career, community, next experiment; each a `data-fb-section` so 💬 annotations work), **tagged learnings** (3D, AI, story, ads, career, community, process; ⭐ keep = carry into the next video's spec) and a **verdict** (🚀 scale · 🔁 iterate · 🛑 stop) with a hint from the retention gap.
+- **Out:** 📋 markdown and 🤖 an analysis prompt that tells the model to use only the given numbers and label claims SOURCED / ESTIMATED / OPINION. Saves through `SaveStatus.run` with read-back verify; logs `retro: n/11 answers · n learnings · verdict`.
+- **After it:** score the actual column on `/why`, tick `retro` on `/workflow`, run `npm run spec:snapshot -- --label final`, and move ⭐ learnings into MASTER_SPEC.
+
+**To reuse:** keep as is; edit `RETRO_QUESTIONS` if the next video has different goals.
+
+---
+
+## 7. Reusing `spec/` for a New Video (Quick Checklist)
+
+0. Open `/why`: write the rationale and score the planned column. Build at 80+ (§18).
+1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `claude-duet-video`). To start from the exact kit a finished video used, use its frozen copy in `spec-releases/<app>-v<version>-final/spec/` (§18).
+2. Update `spec/skills/claude-duet-video/example/script-ours.json` with your new scenes.
+3. Update `PROMPTS` and `FEELING` in `spec/skills/claude-duet-video/src/previs.py` and run `--manifest-only`.
+4. Generate missing stills with `mflux-generate-flux2 --model flux2-klein-4b --quantize 4` (or DeepInfra).
+5. Start Kokoro (`bash tools/kokoro/start.sh`) and run `node tools/kokoro/generate-previs.mjs`.
+6. Run `node tools/hyperframes/build-composition.mjs`, check with `hyperframes check --json`, and render with `hyperframes render`.
+7. Edit `spec/workflow.json` for the new video's stages and tasks (§12), and set `SYNC_URL` / `fly.toml` `app` to the new Fly app (§13).
+
+> **Faster and safer:** steps 1–7 are automated by `npm run new-video -- <dir> --title "…"` (§15). It fills every token, writes starter data, sets the Fly app and sync target, validates by booting the server, and writes a TODO list of the lines to rewrite.
+8. Inspect on `/player`, `/review`, and `/sanity`.
+9. Finish every change with **commit → push → `fly deploy` → check `/healthz`**, and write the new feature back into this spec (§11).
+10. When the video is final: cut the Short (§6.1), then `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
+
+---
+
+## 8. Local Services & Readiness Checks (reusable pattern)
+
+Local-only services (Docker, the Kokoro container, Ollama, mflux) are checked **by the server**, never directly from the browser, which avoids CORS and keeps one source of truth.
+
+- **`GET /api/prereq-status`** returns `{ docker, container, kokoro, voices, checkedAt }`, each with `{ ok, detail }`.
+  - `docker`: `docker info` (Docker Desktop or Colima, whichever context is active).
+  - `container`: the first container whose **name or image** contains `kokoro`, preferring a running one. Override with `KOKORO_CONTAINER`.
+  - `kokoro`: `GET $KOKORO_BASE/health` (default `http://localhost:8880`). `voices`: `GET /v1/audio/voices`.
+  - Every check has a timeout of 3–4 s and **fails soft**. On Fly.io they show ❌ by design.
+- **`POST /api/kokoro/speak`** `{ text ≤1000 chars, voice, speed 0.5–2 }` proxies to Kokoro and returns `audio/mpeg`. It's for in-page test playback.
+- **`/prerequisites`** shows a ✅ / ❌ card per check on page load.
+- **`/kokoro`** (sub-page of Prerequisites) covers how to use Kokoro, including the Chrome right-click **“Send to Kokoro TTS”** extension:
+  - **Readiness stages** in dependency order (server → Docker → container → API → voices). The first failing stage becomes **“👉 What to do next”**, with its fix command and a copy button.
+  - **Auto-check** every 15 s / 30 s / 1 min / 5 min, or off.
+  - **Notifications:** browser `Notification` API (needs a click to grant) plus an in-page alert log that always works. Alerts fire when a stage **goes down or comes back**, plus a **reminder** of the next step every 5/10/30 min while not ready. Preferences and log are kept in `localStorage`.
+  - **Voiceover workflow** checklist (start → test → speak → use extension → fix lines → generate previs VO → captioned VO → `/sanity` → stop). Once Kokoro is ready, the next unticked step becomes the “what to do next” reminder.
+  - **Try it:** a text box, a voice picker filled from `/v1/audio/voices`, speed, and playback.
+- **To reuse for another service:** add a check to `/api/prereq-status`, add a stage `{ key, name, fix, cmd }` to `STAGES` in `kokoro.html` (or a copy of it), and add a card on `/prerequisites`.
+
+### 8.1 Machine doctor (`npm run doctor`, v0.51)
+
+`tools/setup/doctor.sh` is one POSIX `sh` script that checks every tool the pipeline uses and says how to fix what is missing. It follows the patterns of a good one-command installer (studied from `https://v2.video/install.sh`), but **checks only and never installs**:
+
+| Installer lesson | How the doctor applies it |
+|---|---|
+| Detect the platform first, refuse clearly on an unsupported one | `uname -s` picks Homebrew hints on macOS and package-manager hints on Linux |
+| Per-package-manager hints (`apt`/`dnf`/`pacman`/`apk`/`zypper`), `sudo` only when not root | `hint <pkg>` prints e.g. `sudo apt install ffmpeg`, or `apk add ffmpeg` as root, or "install ffmpeg with your package manager" |
+| macOS `/usr/bin/git` is a stub until the developer tools are installed | git counts as missing until `xcode-select -p` succeeds → `xcode-select --install` |
+| Prefer `curl`, fall back to `wget` | the Kokoro health probe uses whichever exists, 2 s timeout |
+| Every failure is a sentence that says what to do; nothing half-done | each row has `detail` + an exact `fix`; the run ends with "Ready" or "Not ready: install the FAIL items" |
+| Optional steps never break the install (`setup … \|\| true`) | only **required** tools (Node 20+, git, ffmpeg, ffprobe) set the exit code; render (python3, Pillow, Chrome), voice (Docker, Colima only when no engine runs, Kokoro), deploy (fly) and keys are warnings |
+| Verify before trusting (checksums) | versions are read, not assumed (Node below 20 is "too old"); secrets are presence-only: `FAL_KEY` / `DEEPINFRA_API_KEY` print "set", never a value |
+
+Contract: `sh tools/setup/doctor.sh [--json] [--no-network]`. JSON is `{ os, ok, checks: [{ id, group, required, ok, detail, fix }] }`; exit 0 ready, 1 not ready, 2 bad option. `GET /api/prereq-status` adds it as `tools` (run offline, 5 s timeout, fails soft), and `/prerequisites` shows it as the **🧰 Machine check** table with a "Copy fixes" button. The Fly image copies `tools/setup/` so the page reports the server honestly (only Node is needed there).
+
+**Evals (`npm run evals`, part of `npm run check`):** `spec/evals/prereqs/cases.json` holds 14 cases, each a fake machine — stub binaries on an isolated `PATH`, so results never depend on the real computer — with the expected exit code, per-check `ok`, the exact `fix`, text that must appear and text that must never appear (key values). `spec/evals/prereqs/run.mjs` runs them with zero dependencies; `DOCTOR_PATH=<copy>` runs them against a mutated doctor to prove they catch regressions (a leaked key, a dropped `sudo`). **To reuse:** add a check to the doctor with a group and a fix, add a case that removes it from the fake machine, run `npm run evals`.
+
+---
+
+## 9. Save Confidence UX & Autosave (reusable pattern)
+
+Any page that saves data uses **`public/assets/save-status.js`** so the user can **see** the save land:
+
+- `SaveStatus.run({ save, verify })` shows an animated panel: **📤 Sending → 🖥️ Server accepted → 💾 Written to storage → 🔍 Read back and verified → ☁️ Synced to the shared copy → ✅ Saved**. The ☁️ step reads the response's `sync` (§13) through `SaveStatus.syncText()`: *Synced to &lt;host&gt;*, *This is the shared copy (Fly.io)*, or a red *Not synced… retried on next load*. It has a progress bar, a check-mark pop, and a red ❌ with “your edits are still on this page” on failure.
+- The **verify** step re-reads the store (`GET`) and confirms that this version id and its text are present. The green state only means the data really persisted.
+- The POST response includes **`storage`** `{ where, host, bytes }` and **`total`** versions. The panel shows the real destination: `this Mac · data/scripts.json` locally, or `Fly.io volume /data · ams` in production. **Never label it with a provider that isn't used.**
+- `SaveStatus.pill(el)` gives a persistent state pill (**● Unsaved changes** / **✅ Saved v7 · 10:21 · ☁️ in sync** or **· ⚠️ local only** / **❌ Not saved**) and a `beforeunload` warning while there are unsaved changes.
+- **⌘S / Ctrl+S** saves. The save button is disabled while a save is in flight.
+- **Autosave** (toggle **⚡ Autosave**, on by default, remembered in `localStorage`):
+  - Saves **3 s after typing stops** through `SaveStatus.quiet({ save, verify })`. There's no panel; the pill animates **⟳ Autosaving…** → **✅ Autosaved v8 (autosave) · 10:21 · verified · ☁️ Synced to …**, with the same read-back check.
+  - **One rolling version, not clutter:** POST `{ autosave: true, replaceId }`. If `replaceId` is the latest version and it is an autosave, the server updates it in place. Otherwise it appends `vN (autosave)`. Repeated autosaves don't fill the activity log.
+  - **Manual save promotes it:** 💾 / ⌘S sends `replaceId` without `autosave`, so the rolling autosave becomes the named version `vN`. The next edit starts a new rolling autosave.
+  - On failure the pill shows **⚠️ Autosave failed · retrying in 10 s**. When the tab is hidden or closed, pending edits are flushed with `fetch(..., { keepalive: true })`.
+  - On load, if the latest version is an autosave, the page keeps rolling that same version.
+- In use on: `/inspiration`. To add it elsewhere, include the script, wrap the existing POST in `SaveStatus.run` (manual) and `SaveStatus.quiet` (autosave), and send `autosave` / `replaceId` to an endpoint that implements the rolling rule above.
+
+---
+
+## 10. Definition of Done for Every Change
+
+1. `npm run check` passes and the page has been loaded in Chrome (`open -a "Google Chrome" http://localhost:<port>/<page>`).
+2. New pages are registered in `CLEAN_PAGES` (`server.mjs`), `nav.js` and `critic.js`, and linked from their parent page.
+3. `package.json` version bumped (semver), with an entry at the top of `spec/CHANGELOG.md`.
+4. **This spec updated and reconciled** with the code: the pattern section, §0 feature index, §3.1 API, §3.2 env vars and §5 nav (§11). **AGENTS.md** is updated if rules, building blocks or the workflow changed.
+5. **Templates captured:** `npm run templates:update`. `npm run check` fails while they're stale. Run `npm run templates:test` when the kit itself changed (§15).
+6. **Workflow updated** on `/workflow` (current stage, ticked tasks, note) so the 🔔 bell reminds of the right next step.
+7. `git commit` → `git push origin main` → `fly deploy` → `curl https://<app>.fly.dev/healthz`.
+
+---
+
+## 11. Spec Iteration Protocol
+
+This file is iterated, not frozen. When the user asks for a new feature:
+
+- Describe it **generically** (what problem, which files, which API, how to reuse), not as a one-off for this video. Project-specific values (app name, ports, voices) go in a table or env var.
+- Put it in the matching section, or add a numbered section before **Links**. Keep sections short: rules, endpoints, files, and a “to reuse” line.
+- Update §3 (layout), §5 (navigation) and §10 (done) when files, pages or steps change.
+- Run `npm run templates:update` so the change reaches the next video (§15).
+- Log the change in `spec/CHANGELOG.md` under the new version, and mention the spec section touched. Add or update its row in the **§0 Feature index**, and bump the *Spec version* line at the top.
+- **Scan `/changes` for reusable parts:** when a release adds a page, API, asset or tool, add it to [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) (files, contract, reuse steps) alongside the matching MASTER_SPEC section. That file is the consolidated kit index; the executable copies still live in the workspace and reach `spec/templates/workspace/` through `templates:update`.
+- **Reconcile, don't just append:** before closing a change, re-read every section the change touches and check it against the code. That includes fixes made after the first write-up, such as edge cases found in testing. Update endpoints (§3.1), env vars (§3.2), layout (§3) and navigation (§5) so the spec never describes an older behaviour.
+
+---
+
+## 12. Workflow Tracker, Bell & Reminders (reusable pattern)
+
+- **Acknowledge / done + notes (bell):** every reminder can be acknowledged, and a manual task can be marked done through `POST /api/workflow` (`task.done`). Auto live checks are ack-only (they still fail until fixed). Per-stage notes and acknowledgements live in `dp-bell-notes` / `dp-bell-done`; **📋 Copy notification state** exports stage, progress, next action, failing checks, acknowledgements, your note and the workflow note. "Clear acknowledgements" resets the current stage.
+
+Keeps you oriented: **where the video is, what to do next, and which direction to take**, on every page.
+
+- **Stages live in `spec/workflow.json`** (reusable). Each stage has `id, name, emoji, page, goal, doneWhen, direction[]` and `tasks[]` (`id, t, page?, cmd?, check?`). The file also has `afterEveryChange[]`, the housekeeping list (spec, CHANGELOG, **AGENTS.md**, workflow, commit → push → deploy). Default stages for this video: Script → Storyboard & gags → Previs render → Shoot → Final cut & publish.
+- **Progress lives in the store** (`data/scripts.json` → `workflow { current, done{"stage.task":bool}, note, updatedAt }`), never in the spec file.
+- **`GET /api/workflow`** merges seed and progress, runs the live checks, and returns `{ stages[status: done|now|todo, progress, tasks[done, auto, detail]], current, next, note, afterEveryChange }`. **`POST /api/workflow`** `{ current? | task:{stage,id,done}? | note? }` updates it and logs to `/api/activity`. Auto-checked tasks can't be ticked by hand.
+- **Live checks** (`check` names): `script-gaps` (count of `[CONFIRM]`/`[PROOF]` in the latest script), `script-named` (the latest version isn't an autosave), `kokoro` (health on :8880), `vo-audio` (scene MP3s vs scene count), `render` (an MP4 in `public/video/renders`). To add one, add a branch in `workflowChecks()` in `server.mjs` and reference it from a task.
+- **`/workflow` → 📍 Where we are now:**
+  - An animated **stepper** (✓ done / pulsing 📍 now / todo; click a stage to make it current).
+  - The current stage card: goal, progress bar, tasks (🔄 live or a checkbox), *done when*, and ◀ / *Stage done →* buttons.
+  - **👉 Do next** (the first open task, with its command and page), **🧭 Direction** tips, and **📝 What's happening now** (an autosaved note).
+  - **🔔 Reminders**, the **✅ After every change** list, and **🕒 Recent activity**.
+- **🔔 Bell (`public/assets/bell.js`, loaded by `nav.js` on every page):**
+  - **Badge:** the number of open tasks in the current stage. It turns red when a live check fails.
+  - **Panel:** where we are, do next, failing checks, note, and after every change.
+  - **Toast** once per browser session.
+  - **Desktop reminders** every 15/30/60 min, opt-in, sent once across all tabs (`localStorage`). Clicking one opens the task's page.
+  - Refreshes every 60 s and fires a `workflow:update` event that pages can listen to.
+- **To reuse:** edit `spec/workflow.json` for the new video's stages, keep the check names that apply, and add new checks in `workflowChecks()`.
+
+---
+
+## 13. Local ↔ Fly.io Sync (reusable pattern)
+
+Localhost and the live site must show **the same latest version**. Fly.io holds the **shared copy**. Fly can't reach your Mac, so the **local server does all syncing**:
+
+- **Pull on read:** `GET /api/scripts` on a local server fetches `${SYNC_URL}/api/scripts`, merges, writes locally, and pushes back anything Fly is missing. Throttled to once every 5 s per doc, with a 4 s timeout. The response includes `sync { ok, mode: synced|cached|offline|off, remote }`.
+- **Push on save:** `POST /api/scripts` (manual or autosave) saves locally, then force-syncs, so Fly has the version right away. The response includes `sync`.
+- **`POST /api/sync?doc=`** `{ versions[] }` (on the shared copy) sanitizes each version (`cleanVersion`), merges, and logs `synced` to activity.
+- **Merge rule (`mergeVersions`):** union by `id`; the same id keeps the newest `updatedAt || createdAt`, which covers rolling autosaves and promotions; sorted by `createdAt`, then `id`. `(seed)` versions with identical content collapse to the earliest. Content is compared **after `sanitizeScenes`**, because a raw seed keeps the seed file's key order while synced copies are normalised. The rule is deterministic, so both sides converge.
+- **When to push:** the local server sends the merged list to Fly whenever it differs from Fly's **raw** list (missing, older *or duplicate* versions), not just Fly's de-duplicated view. Otherwise Fly could keep a duplicate seed forever.
+- **Offline:** saves stay local, the panel shows **⚠️ Not synced… retried on next load**, and the next read pushes them.
+- **UI:** the save panel has a **☁️ Synced to claude-duet.fly.dev** step (§9). The pill shows **☁️ in sync** or **⚠️ local only**. On load it shows the sync state. While the page is open it checks every 30 s and offers **🔄 Newer version vN available · click to load** (never overwriting unsaved edits).
+- **Config:** `SYNC_URL` (default `https://<app>.fly.dev`; `off` disables it). Sync is automatically off on Fly (`FLY_APP_NAME`). Scope: script docs (`ours`, `competitor`). Workflow state is not synced yet.
+- **Testing:** never test against the real shared copy. Run a fake remote and local pair with temp data: `PORT=8301 SYNC_URL=off DATA_DIR=/tmp/r node server.mjs` and `PORT=8302 SYNC_URL=http://localhost:8301 DATA_DIR=/tmp/l node server.mjs`.
+- **Security note:** the APIs are open (no auth), as before. Anyone with the URL can write. Add a token before sharing the URL widely.
+- **To reuse:** set `SYNC_URL` to the new app's Fly URL, and keep `/api/sync` and the merge rule.
+
+---
+
+## 15. Templates & New Video Scaffolding (reusable pattern)
+
+Start every new video from **the latest iteration of this workflow**, in one command, with validation. Details: `spec/templates/README.md`.
+
+- **Capture, don't fork:** `npm run templates:update` copies the workspace files listed in `tokens.json` (`include`) into `spec/templates/workspace/`. It replaces this video's identity with tokens: `{{VIDEO_TITLE}}`, `{{APP_NAME}}`, `{{BRAND}}`, `{{SKOOL_URL}}`, `{{GITHUB_OWNER}}`, `{{AUTHOR}}`, `{{REGION}}`. `{{APP_VERSION}}` is left alone because the server stamps it. `workspace/` is never hand-edited.
+- **Drift guard:** `npm run check` runs `templates.mjs check` and fails while `workspace/` differs from what `update` would produce.
+- **Story leftovers:** `tokens.json` `review` regexes (names, places and hardware from this video) flag lines that still tell this video's story. They're listed in `manifest.json`, and a new repo gets them as a file / line / word TODO list.
+- **Starter overrides** (`spec/templates/starter/`, hand-written): a generic `public/index.html` (title, `{{PREMISE}}`, live stage list), a generic `spec/workflow.json` (no names), and `public/_blank.html`, the **new page template**. Its header has the §10 registration checklist and it includes a working `SaveStatus` example. Files starting with `_` are never copied into `public/`.
+- **`npm run new-video -- <dir> --title "…" [--premise --app --skool --owner --author --region --no-boot]`:**
+  1. Fills the templates and copies `spec/` (the kit travels with the video).
+  2. Applies the starter overrides.
+  3. Writes starter data: 5 scenes with `[CONFIRM]`/`[PROOF]` gaps, a reference beat sheet, a previs manifest, `scenes.json`, a draft and transcripts.
+  4. Resets the version to `0.1.0` with a fresh CHANGELOG.
+  5. Writes the repo's **own `tokens.json`** and captures its own templates, so it can iterate too.
+  6. **Validates:** no unfilled tokens; JS passes `node --check`; JSON parses; `CLEAN_PAGES` ↔ files; nav links ↔ pages, including special routes such as `/player`; then it boots the server with temp data and `SYNC_URL=off` and requires 200 from every page and core API.
+  7. Writes `TODO-new-video.md` with ship commands (git, `gh repo create`, `fly apps create`, `fly volumes create`, `fly deploy`).
+- **Safety:** it refuses a non-empty target directory. A new repo's `SYNC_URL` points to **its own** `https://<app>.fly.dev`, never to this workspace.
+- **`npm run templates:test`** runs `new` in a temp directory, validates, and deletes it. Run it after changing `templates.mjs`, the starter files or `tokens.json`.
+- **To reuse:** nothing to adapt. A new repo already has the kit, its own token map and its own captured templates.
+
+---
+
+## 16. Planning, feedback and menu pages (reusable pattern)
+
+These pages make the workspace self-managing. They all follow the same shape: static HTML + a small JSON API, state on the Fly volume, and an activity entry so changes are visible on `/changes`.
+
+- **`/about`:** `server.mjs` serves `index.html` for `/about` as well as `/`; the menu's 🏠 item points at `/about`. No duplicate page.
+- **Feedback everywhere (`public/assets/feedback.js`):** loaded by `nav.js`, so every page gets a **text-selection annotation** flow: select ≥3 chars inside `main` → **💬 Feedback on this** → composer with quote, section, priority and note → `POST /api/page-feedback`. Saved open quotes re-highlight with the CSS Custom Highlight API (`::highlight(duet-feedback)`), and the bottom card saves a **whole-page** note into the same collection (drafts still persist per path in `localStorage`). A fixed 💬 dock lists the page's annotations, counts all open items and **📋 Collect prompt** copies/downloads one markdown brief of every open item grouped by page (`window.DuetFeedback.formatPrompt`, used by `/feedback` too). `/feedback` is the hub: filters by status/page, previews the bulk prompt, marks done/won't-do and deletes. State: `store.pageFeedback` via `GET/POST/DELETE /api/page-feedback` (max 500; quote ≤600, note ≤2000, priorities P0–P2); each create logs a 🗨️ activity entry. New pages inherit everything automatically; keep selection UI out of inputs, nav, footers and other interactive panels **unless they opt in**: a `textarea`/`input` with `data-feedback="Label"` takes selection feedback from its own text (selectionStart/End), and any element inside a `[data-feedback]` container does too even outside `main` (e.g. the animatic's description line). `[data-fb-section]` on an ancestor names the note's section, and the field label is appended (`s2-2 · 00:27:03 · S2 … › Animation description`). The pop, composer and toast sit above full-screen players (z-index 2147483100+); the animatic pauses when its description is pressed and ignores its shortcuts while you type. On `/frames` the animation description, motion spec, move list and the animatic description all opt in.
+- **`/changes`:** the curated log lives in `public/data/changes.json` (`entries: [{version,date,at,title,items}]`, newest first, emoji per item); `node tools/changes/sync-changes.mjs` adds every new CHANGELOG release with its release time (`at` = when the version first reached `package.json`, from git). Every entry, script version and activity row shows **date · time · how long ago** (`stamp()`, refreshed each minute). The page also renders live script versions (`/api/scripts?doc=ours`) and activity (`/api/activity`), with an emoji per action (💾 save, 🔄 workflow, 📝 feedback, 🗨️ page feedback, ✏️ edit, 🧭 menu, ✳️ strategy). The workflow's `afterEveryChange` requires an entry here.
+- **`/menu`:** reorders nav groups. State `{order:{groupId:[keys]}, favorites:[keys]}` is stored via `/api/menu`; every up/down/move auto-saves after ~450 ms with a human note, and `/api/menu` logs it. **📋 Copy order** copies the JSON plus a readable list (saving first if a change is pending). Order-only posts keep the existing favorites. `nav.js` exposes `window.DUET_NAV` (defaults), applies the saved order, paints a **⭐ Favorites** group from `favorites` (hidden when empty; default `frames`), and adds a ☆/⭐ toggle to every menu item that saves without navigating. Server sanitizes keys (word chars and `-`, unique, ≤60) and returns the stored list.
+- **`/strategy`:** pre-production changes. The server seeds `defaultStrategy()` (10 items: script lock, number verification, `[PROOF]` captures, face takes, phone walkthrough, boards, VO, comparison graphics, end card, QA gate). Each item has editable title/detail/note and `status` `proposed|approved|hold`; **✅ Go ahead**, **⏸ Hold**, **✅ Approve all**. `POST /api/strategy` stores items + `brief` and logs ✳️. The brief textarea is editable, copyable, and regenerable.
+- **`/okr`:** one outcome + delivery objectives. Any understood line, open question or key result has 🗑; deleting hides it, stores `{hidden:[ids]}` in `/api/okr`, logs `/okr: deleted line — …` as `feedback`, and shows it in a "Deleted lines, sent to feedback" section. ↩ Undo (15 s) and ♻️ Restore all; *Collect feedback* includes deleted lines.
+- **`/kanban`:** three columns with drag-and-drop and ← → moves, add/edit/delete, notes, copy board, counts. State `{cards:[{id,title,note,status,order}]}` via `GET/POST /api/kanban`, logged as 🗂️. Seed the per-video todo list here.
+- **`/canva`:** import the PDF exported from Canva (picker or drop, ≤12 MB) and preview it inline; write a global direction note plus one direction line per script scene. `GET/POST /api/canva` keeps `{file,notes,directions}` in the store, while the bytes live at `DATA_DIR/canva/source.pdf`. `GET /api/canva/file` returns the untouched source (`?download=1` = attachment) and `DELETE` removes it without touching the notes; `GET /api/canva/direction.pdf` runs the dependency-free `buildDirectionPdf` writer (Helvetica text, letter pages, xref) so the editor gets the direction as a PDF. **Stage deck:** `GET/POST /api/canva/stage-deck` runs `buildStageDeckPdf`, now a 24-page 16:9 deck (cover, where-we-are, script, one slide per rendered scene **with its extracted frame**, review with end frame, open kanban fixes, direction, animated-subtitle treatment, the full 5-word cue script, and the Canva loop) built from the live workflow view, latest script, render/frames metadata, open cards and direction. Frames are embedded as JPEG `DCTDecode` XObjects through `serializePdfPages(pages,W,H,images)` (960×540 each, ~320 KB deck); subtitle cues are split into 5-word groups with times estimated from each scene's VO span (`makeCues`), and `tools/render/add-animated-subs.py` produces frame-exact karaoke ASS when needed. GET previews/downloads it; POST writes it to `DATA_DIR/canva/source.pdf` and records the file. Saves use `SaveStatus.run` with read-back verification; activity action `canva`. **To reuse:** change the import source and keep the endpoints, the binary-beside-the-store layout, and `serializePdfPages` for any generated deck.
+- **Footer version + last deployment:** on boot `recordDeployment()` compares `APP_VERSION` and `FLY_MACHINE_VERSION` with `store.deploy`; it rewrites `{version, machine, host, at}` only when either changes, so Fly auto stop/start keeps the real deploy time. `GET /api/version` returns that stamp plus `startedAt` and `fly`; `nav.js` (`mountFootMeta`) appends it to every `footer` as `App vX · deployed <time> · machine N` (local: “local server”). **To reuse:** keep the API and the footer mount; the stamp is the honest alternative to using process start time.
+- **Completion percentages:** `critic.js` exposes `window.DUET_CRITIC_PAGES` and fires `duet-critic-ready`; `nav.js` appends a % pill per item and the group average, and `/menu` shows per-item/group %.
+- **To reuse:** replace the strategy seed items and the OKR arrays for the new video; keep the APIs, the auto-save notes and the activity logging. Add the new story words to `tokens.json` `review`.
+
+
+### 16.1 Questions page: questions · infographics · script (reusable pattern, v0.4.0)
+
+`/questions` (🔎 Research menu, `public/questions.html`) helps the owner interrogate the **current script** before recording. Three vertical columns, each scrolling on its own (stacked under 820 px):
+
+1. **❔ Questions (left):** pick a scene (or 📚 whole script) and a kind (✍️ own · 🔎 claim · 👀 viewer · 🧵 story · 🏷️ honesty · 🎨 visual), write, ➕ Ask (Ctrl/⌘+Enter). **💡 Question starters** are generated from the script: numbers in the VO → "where does it come from, is it on /research?", `[CONFIRM]`/`[PROOF]` tags, opinion lines, scenes over 110 words or 170 wpm, missing visuals, plus a viewer and a "one sentence to remember" question per scene and five script-wide questions; asked ones drop out. Questions filter by 🟠 open · ✅ answered · 💤 parked; typing an answer marks it answered. **🤖 Copy AI prompt** bundles the open questions + the script with the honesty rules (SOURCED/ESTIMATED/OPINION, no invented numbers, one concrete edit per answer); answers are pasted back by hand. No model is called.
+2. **📊 Infographics (center), computed live:** tiles (words, spoken length at 150 wpm vs planned, scenes, open/answered), **scene timeline** (width = planned seconds), **speaking pace** per scene (bars with a 150 wpm line; red above 170), **words per scene**, **questions-per-scene heat strip** (one hue, darker = more), **honesty tags** still open, and **research numbers behind the script**: the headline cards parsed from `/research` with the scenes their "Rifat's take" links cite. Every bar, cell and chip jumps to its scene.
+3. **✍️ Script (right):** the latest `/api/scripts?doc=ours` version, read-only: scene title, time, word count, open-question badge, ❔ Ask (focuses the left column on that scene), VO with `[CONFIRM]` highlighted, on-screen text, 🎨 visuals toggle, link to 🖤 Focus view. Scenes carry `data-fb-section` so 💬 annotations work.
+
+Saves are quiet autosaves (600 ms debounce, read-back verify) to `/api/questions`; each save logs `script questions: n total · n open`.
+
+**To reuse:** nothing story-specific except the prompt's video title; the starters read whatever script is live.
+
+---
+
+### 16.2 Emojis page: one concept = one emoji (reusable pattern, v0.5.0)
+
+`/emojis` (✍️ Plan & Script, after 🎨 Design) backs the show-not-tell rule (§6): every on-screen word starts with an emoji, so the same idea must get the same emoji everywhere.
+
+1. **📖 Dictionary:** emoji · concept · meaning rows, editable inline, quiet verified autosave to `/api/emojis` (store key `emojis`; seeds in `defaultEmojis()`), filter, 📋 markdown. Clicking an emoji copies it.
+2. **⚠️ Consistency check (computed, never stored):** one emoji standing for 3+ words; one word pictured with several emojis; dictionary vs plan/script mismatches; duplicate emojis in the dictionary; menu pages sharing an emoji; on-screen strings in `spec/animation/plan.json` (fx `labels`, `text`, `caption`, `items`) with no emoji.
+3. **🎬 Emojis on screen:** every emoji in the animation plan, the latest script version and the menu, with its count, the words after it and its sources (filter chips).
+
+The page edits only the dictionary; fixes go into the source files. Reuse: copy `public/emojis.html` + the two routes, change the seeds.
+
+## 17. Kokoro listening, diagnostics and the Mac tunnel (reusable pattern)
+
+- **`public/assets/kokoro.js`** (loaded by `nav.js`): wraps `/api/kokoro/speak` with a blob cache (40 entries), stop, queueing by await and a `kokoro-state` event (`synth|playing|idle|error`). Exposes `KokoroCtl.speak(text,{voice,speed,label})`, `.stop()`, `.status()`, `.isSpeaking(label)`.
+- **Network debugger:** a fixed bottom panel (🌐 Kokoro network) opens on the first listen click and records each step: `POST /api/kokoro/speak` with voice/speed/chars, the proxy hop to `KOKORO_BASE/v1/audio/speech`, status, bytes, milliseconds, cache hits (no request), playback start/end, autoplay blocks and errors. Entries expand to JSON; **📋 Copy log** exports the whole trace. State (`dp-kokoro-net-open`) persists; the header shows requests · bytes · cache · errors · base.
+- **Buttons:** `/storyboard` has 🔊 per card plus Listen all/Stop; `/script` has 🔊 per scene, voice (`bm_daniel`,`af_heart`,`am_michael`,`bf_emma`) and speed selectors, **Listen to all**, **Stop**, and a readiness pill. `/script?view=play` has 🔊 per scene plus scene feedback textareas keyed to the same `dp-script-notes-v2` store as the editor (✓ note, Copy feedback, Clear notes). `/script?view=focus` (black-and-white reading view, v0.2) has a **🔊 Read** button beside each scene heading plus **🔊 Read all** / **⏹ Stop** in its top bar: the scene being read gets a black outline and scrolls to centre, a status line names it, clicking 🔊 Read again stops it, and the buttons never print.
+- **Diagnostics (`/kokoro`):** **🩺 Scan** finds the first failing stage and its command; **🔧 Fix** posts `/api/kokoro/start` (runs `docker start` or `tools/kokoro/start.sh`); **♻️ Restart**; **🔊 Test voice**; **🧩 Test extension call** posts `/api/kokoro/ext-test` with the exact `{model,input,voice,response_format}` payload the Chrome extension sends.
+- **Local vs hosted:** Fly cannot reach `localhost:8880`. `kokoro.js` reports the hosted hint instead of "unreachable". Listening on the hosted site needs either the local workspace (`http://localhost:8080`) or a tunnel.
+- **Tunnel (`tools/kokoro/tunnel.sh`):** starts `cloudflared` to `127.0.0.1:8880`, extracts the `https://…trycloudflare.com` URL, and with `--fly` runs `fly secrets set KOKORO_BASE=<url> -a <app>` (app restarts). `--test` curls `/health` first. The URL is written to the git-ignored `.kokoro-tunnel`. Quick-tunnel URLs rotate every run, so re-run `--fly`; keep the terminal open; anyone with the URL can call Kokoro, so stop it when done. `npm run kokoro:tunnel|kokoro:start|kokoro:stop` wrap the scripts.
+- **Chrome extension (`Send to Kokoro TTS`):** a thin client that POSTs the selection to `http://localhost:8880/v1/audio/speech` and plays the MP3. Needs host access to `http://localhost:8880/*`, a reload after updates, and does not run on `chrome://` pages. The extension test on `/kokoro` proves the endpoint before blaming the extension.
+- **To reuse:** the helper and buttons are generic. Set `KOKORO_BASE` (env locally, secret on Fly) and, if you publish while recording, run the tunnel script; change the default voice in `kokoro.js` and the selectors if the presenter's voice differs.
+
+---
+
+## 18. Why page & final spec snapshot (reusable pattern)
+
+Every video starts by answering **why build it** and ends by **freezing the kit it was made with**.
+
+**`/why` (✍️ Plan & Script menu, `public/why.html`, `/api/why`):**
+- A free-text **rationale** plus a list of **criteria** `{emoji, name, weight, planned, actual, note}`. Weights sum to 100; scores are 0–5 in 0.5 steps.
+- **Score = Σ (score ÷ 5 × weight)**, normalised over the scored criteria, so a total is out of 100. It is computed twice: **planned** (before building, the go/no-go) and **actual** (a week after publishing, did it deliver?).
+- **Bands:** 80+ 🟢 build it · 60–79 🟡 build only if it reuses the kit · below 60 🔴 skip or reshape the angle.
+- Saves through `SaveStatus.run` with read-back verify; each save logs `why score: planned N/100 · actual N/100` to the activity feed. **📋 Copy as markdown** exports the rationale and table.
+- Seeds live in `defaultWhy()` in `server.mjs` (story-specific: rewrite the rationale, notes, `video` (the published video, empty until then) and `inspiration` (the reference that inspired it) for each video; keep the shape).
+- **This video's rationale (What will you do in the future with AI?):** inspired by [Trafiksiz Istanbul](https://www.youtube.com/watch?v=3fHMwRqD8Mo): a small channel solved a popular real problem with AI and drew ~50x more visitors than its usual response. We make a 3D video that solves a real problem with AI, aimed at careers: helping people adapt. Criteria and notes: 🔁 reverse response marketing 25 (~50x response on the inspiration) · 📈 performs for a small channel 20 (proven with the Istanbul traffic problem) · 🧠 self-learning journey 20 (learn 3D video production) · 🏫 content for the Skool community 20 (community focused on adapting careers) · ♻️ multi-purpose & reusable 15 (I learn 3D; the community gets a how-to-fix-your-career-with-AI video). The page shows the published video and the inspiration video separately (`video`, `inspiration`).
+
+**Final spec snapshot (`npm run spec:snapshot -- --label final [--video URL] [--force]`, `tools/spec/snapshot.mjs`):**
+- **Rule:** when a video is final, freeze the spec. The tool copies `spec/` to `spec-releases/<app>-v<version>-<label>/spec/` and writes a `RELEASE.md` (video link, version, date, source commit, file count, how to start the next video from it).
+- Snapshots sit **outside** `spec/`, so `templates:update` and `new-video` never copy old snapshots; the live `spec/` keeps iterating.
+- The index `public/data/spec-releases.json` (`{releases:[{id, version, label, date, commit, video, path, files, bytes, repo}]}`) is served statically, and `/why` lists it with a GitHub link.
+- It refuses to overwrite an existing snapshot unless `--force`; bump the version first.
+- Workflow: the `publish` stage carries `spec-snapshot` and `why-actual` tasks; the `script` stage starts with the `why` task.
+- **To reuse:** nothing to adapt; rewrite `defaultWhy()` for the new story.
+
+### 18.1 Cost ledger: five kinds of cost (reusable pattern, v0.5.0)
+
+`/cost` (📐 Spec & Ops) answers "what did this video really cost?" so the retro and the next Why score use real numbers.
+
+- **📣 Ad cost:** read live from `/api/ads` (the spend typed in after the run; before that the cap counts as the estimate). Never typed twice.
+- **⏳ Time cost:** hours per stage × one hourly rate.
+- **🎨 AI generation cost:** pay-per-run APIs (DeepInfra, fal.ai, …): runs × price per run. Local models are $0. The $2.00 cap and dry-run rule still apply.
+- **🤖 AI usage cost (subscriptions):** monthly plans: price × months × share of that time spent on this video.
+- **🏗️ Infrastructure cost:** hosting, volumes, storage, domains: monthly price × months.
+- Totals in USD; GBP lines convert at an editable `gbpToUsd` rate (ESTIMATED). Each line is 🟠 estimate until marked ✅ actual from a bill. Unknown amounts stay 0 with `[CONFIRM]`, never invented.
+- KPI cards per category + a stacked share bar; inline editing with quiet verified autosave to `/api/cost` (store key `cost`, seeds in `defaultCost()`); 📋 markdown export.
+- **To reuse:** keep the categories, rewrite the seed lines in `defaultCost()`.
+
+## 20. Script focus view (reusable pattern)
+
+**`/script?view=focus`** is a distraction-free, black-and-white reading view of the script: for reading aloud, rehearsing, printing and line-level review. Linked as **🖖 Focus view** from the `/script` toolbar and the screenplay view.
+
+- **Content:** the **latest saved version** from `GET /api/scripts?doc=ours` (sorted by `createdAt`). Per scene: `ID · name` heading with the time on the right, then the voiceover. A meta line gives scenes · words · minutes at 150 wpm. On-screen text is hidden by default; **On-screen text** toggles it (`?onscreen=1` starts with it shown).
+- **Look:** white page, black serif body (Georgia 20px/1.7, 760px column), small uppercase sans headings with a black rule. Every colour inside `#focus` is forced to black (`#focus,#focus *{color:#000!important}`) so site colours never leak in. `@media print` drops the buttons and the reading outline.
+- **Isolation without losing tools:** the view adds `body.focus` and hides every other body child with `body.focus>*:not(#focus):not([id^=duetFb])`, which **keeps feedback.js's popup, dock, panel, overlay and toast** (all `duetFb*` ids). Any new page-level helper that must survive the focus view needs an id that passes this filter.
+- **Highlight and review:** `#focus` carries `data-feedback="Focus view"` (opt-in for select-to-annotate outside `<main>`), and each scene `<section>` carries `data-fb-section="✍️ Script · <ID> <name>"`, so a note's section reads `✍️ Script · S3 The test case… › Focus view`. Notes go to `/api/page-feedback` and are reviewed on `/feedback` like any other.
+- **Listen:** 🔊 Read per scene and 🔊 Read all / ⏹ Stop in the top bar through `KokoroCtl` (see §17): the scene being read is outlined and scrolled to centre; clicking 🔊 Read again stops it.
+- **Totals at the bottom:** words, **expected length** at 150 wpm (plus 170/130 for range), the planned runtime from the last scene's timing, and the longest voiceover; then the **💻 Local** (`http://localhost:8080`) and **🌐 Fly.io** links for this page.
+- **Keys:** `Esc` returns to `/script`.
+- **Done check:** open `/script?view=focus`, confirm black-only text, select a phrase → **💬 Feedback on this** appears and the 💬 dock is visible, print preview shows no buttons.
+- **To reuse:** nothing to adapt; it reads whatever `doc=ours` holds. Keep the `duetFb` filter if feedback.js ids change.
+
+---
+
+## 19. Links
+
+- **This workspace (Claude Duet):** https://claude-duet.fly.dev · https://github.com/rifaterdemsahin/claude-duet
+- **Original kit workspace:** https://claude-duet-video.fly.dev
+- **GitHub Repository:** https://github.com/rifaterdemsahin/claude-duet-video
+- **Source video:** https://youtu.be/7chPHR49EA0
+- **Gateway:** https://gateway.deliverypilot.net

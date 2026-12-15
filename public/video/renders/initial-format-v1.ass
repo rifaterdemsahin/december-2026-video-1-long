@@ -1,0 +1,197 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter,50,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,1,2,160,160,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:03.59,Cap,,0,0,0,,{\fad(80,60)}I just passed Anthropic’s Claude Architect exam, and if you
+Dialogue: 0,0:00:03.54,0:00:06.78,Cap,,0,0,0,,{\fad(80,60)}go into this test thinking it’s about writing clever system
+Dialogue: 0,0:00:06.73,0:00:10.24,Cap,,0,0,0,,{\fad(80,60)}prompts or memorizing few-shot templates, you are going to fail.
+Dialogue: 0,0:00:12.39,0:00:15.63,Cap,,0,0,0,,{\fad(80,60)}Look, I’m coming from the dinosaur era of education.
+Dialogue: 0,0:00:15.86,0:00:19.32,Cap,,0,0,0,,{\fad(80,60)}Sitting in passive lecture halls where one professor talked at
+Dialogue: 0,0:00:19.27,0:00:22.30,Cap,,0,0,0,,{\fad(80,60)}a room full of people, and you memorized static theory
+Dialogue: 0,0:00:22.25,0:00:25.17,Cap,,0,0,0,,{\fad(80,60)}that was already outdated by the time you graduated.
+Dialogue: 0,0:00:25.40,0:00:29.24,Cap,,0,0,0,,{\fad(80,60)}I actually tried twice to work with universities to modernize how
+Dialogue: 0,0:00:29.19,0:00:32.87,Cap,,0,0,0,,{\fad(80,60)}they teach AI and software engineering, and failed both times.
+Dialogue: 0,0:00:33.10,0:00:36.52,Cap,,0,0,0,,{\fad(80,60)}Honestly, trying to move an academic curriculum feels like trying
+Dialogue: 0,0:00:36.47,0:00:38.72,Cap,,0,0,0,,{\fad(80,60)}to turn a cruise ship with a canoe paddle.
+Dialogue: 0,0:00:38.95,0:00:40.22,Cap,,0,0,0,,{\fad(80,60)}And you know what?
+Dialogue: 0,0:00:40.45,0:00:43.94,Cap,,0,0,0,,{\fad(80,60)}Failing twice with the universities was the best wake-up call I
+Dialogue: 0,0:00:43.89,0:00:47.22,Cap,,0,0,0,,{\fad(80,60)}could have gotten, because we are already moving out of that
+Dialogue: 0,0:00:47.17,0:00:50.28,Cap,,0,0,0,,{\fad(80,60)}one-way lecture model into a far more interactive world.
+Dialogue: 0,0:00:50.51,0:00:53.15,Cap,,0,0,0,,{\fad(80,60)}Today, the tutor is shifting from a lecturer at
+Dialogue: 0,0:00:53.10,0:00:55.58,Cap,,0,0,0,,{\fad(80,60)}a podium to an AI tutor sitting right beside
+Dialogue: 0,0:00:55.53,0:00:58.39,Cap,,0,0,0,,{\fad(80,60)}you: a partner where you can constantly ask, learn,
+Dialogue: 0,0:00:58.34,0:01:00.87,Cap,,0,0,0,,{\fad(80,60)}build, and iterate together at your own pace.
+Dialogue: 0,0:01:01.10,0:01:04.09,Cap,,0,0,0,,{\fad(80,60)}And unlike cramming for an exam just to forget the
+Dialogue: 0,0:01:04.04,0:01:07.38,Cap,,0,0,0,,{\fad(80,60)}material a week later, learning how to architect with AI
+Dialogue: 0,0:01:07.33,0:01:10.56,Cap,,0,0,0,,{\fad(80,60)}isn’t a disposable skill you discard after graduation.
+Dialogue: 0,0:01:10.79,0:01:13.31,Cap,,0,0,0,,{\fad(80,60)}It’s a compounding capability you are going to
+Dialogue: 0,0:01:13.26,0:01:15.20,Cap,,0,0,0,,{\fad(80,60)}use every single day in the future.
+Dialogue: 0,0:01:15.43,0:01:17.86,Cap,,0,0,0,,{\fad(80,60)}That’s why getting this certification at my
+Dialogue: 0,0:01:17.81,0:01:19.54,Cap,,0,0,0,,{\fad(80,60)}age made complete sense to me.
+Dialogue: 0,0:01:19.77,0:01:21.87,Cap,,0,0,0,,{\fad(80,60)}And if you are looking for a job right
+Dialogue: 0,0:01:21.82,0:01:25.24,Cap,,0,0,0,,{\fad(80,60)}now, pay close attention, because this architectural mindset is
+Dialogue: 0,0:01:25.19,0:01:27.99,Cap,,0,0,0,,{\fad(80,60)}the exact foundation for the jobs that are actually
+Dialogue: 0,0:01:27.94,0:01:30.09,Cap,,0,0,0,,{\fad(80,60)}going to exist over the next few years.
+Dialogue: 0,0:01:30.99,0:01:33.77,Cap,,0,0,0,,{\fad(80,60)}Before we dive into the exam domains, you need to
+Dialogue: 0,0:01:33.72,0:01:37.43,Cap,,0,0,0,,{\fad(80,60)}understand the mental model Anthropic is testing for, because it’s
+Dialogue: 0,0:01:37.38,0:01:39.89,Cap,,0,0,0,,{\fad(80,60)}the exact same shift I had to figure out the
+Dialogue: 0,0:01:39.84,0:01:42.46,Cap,,0,0,0,,{\fad(80,60)}hard way when building my own production bots.
+Dialogue: 0,0:01:42.69,0:01:46.40,Cap,,0,0,0,,{\fad(80,60)}For the last twenty years, we lived in the reactive computing era.
+Dialogue: 0,0:01:46.63,0:01:49.72,Cap,,0,0,0,,{\fad(80,60)}A user clicked a button, an API fired, a deterministic
+Dialogue: 0,0:01:49.67,0:01:52.43,Cap,,0,0,0,,{\fad(80,60)}function ran, and the system went back to sleep.
+Dialogue: 0,0:01:52.66,0:01:56.00,Cap,,0,0,0,,{\fad(80,60)}You paid for compute once per transaction, and your software
+Dialogue: 0,0:01:55.95,0:01:59.19,Cap,,0,0,0,,{\fad(80,60)}stayed frozen until a human developer pushed a new commit.
+Dialogue: 0,0:01:59.42,0:02:00.95,Cap,,0,0,0,,{\fad(80,60)}That era is over.
+Dialogue: 0,0:02:01.18,0:02:03.63,Cap,,0,0,0,,{\fad(80,60)}When you build real agents with Claude, you
+Dialogue: 0,0:02:03.58,0:02:06.03,Cap,,0,0,0,,{\fad(80,60)}are operating in a proactive computing era.
+Dialogue: 0,0:02:06.26,0:02:09.61,Cap,,0,0,0,,{\fad(80,60)}And here is the financial and architectural reality that
+Dialogue: 0,0:02:09.56,0:02:13.65,Cap,,0,0,0,,{\fad(80,60)}dinosaur-era lectures aren’t preparing students for: in the proactive
+Dialogue: 0,0:02:13.60,0:02:16.19,Cap,,0,0,0,,{\fad(80,60)}era, you spend money on a continuous basis.
+Dialogue: 0,0:02:16.42,0:02:19.59,Cap,,0,0,0,,{\fad(80,60)}You aren’t just paying a one-time development cost anymore.
+Dialogue: 0,0:02:19.82,0:02:23.47,Cap,,0,0,0,,{\fad(80,60)}You are continuously funding three engines running in the background.
+Dialogue: 0,0:02:23.70,0:02:25.66,Cap,,0,0,0,,{\fad(80,60)}First, iterative learning loops.
+Dialogue: 0,0:02:25.89,0:02:27.49,Cap,,0,0,0,,{\fad(80,60)}Your bots aren’t static.
+Dialogue: 0,0:02:27.72,0:02:31.63,Cap,,0,0,0,,{\fad(80,60)}Every failure mode, edge case, and user correction feeds back into
+Dialogue: 0,0:02:31.58,0:02:36.41,Cap,,0,0,0,,{\fad(80,60)}evaluation datasets, dynamic context retrieval, and prompt or routing refinements.
+Dialogue: 0,0:02:36.64,0:02:39.30,Cap,,0,0,0,,{\fad(80,60)}You are paying for tokens to evaluate tokens.
+Dialogue: 0,0:02:39.53,0:02:41.70,Cap,,0,0,0,,{\fad(80,60)}Second, security adaptation.
+Dialogue: 0,0:02:41.93,0:02:46.26,Cap,,0,0,0,,{\fad(80,60)}In a deterministic app, you patch a SQL injection vulnerability once.
+Dialogue: 0,0:02:46.49,0:02:49.94,Cap,,0,0,0,,{\fad(80,60)}In an agentic system connected to live tools and MCP
+Dialogue: 0,0:02:49.89,0:02:54.76,Cap,,0,0,0,,{\fad(80,60)}servers, prompt injection and data exfiltration vectors evolve constantly.
+Dialogue: 0,0:02:54.99,0:02:59.48,Cap,,0,0,0,,{\fad(80,60)}Security isn’t a one-time audit; it’s a continuous, runtime guardrail layer
+Dialogue: 0,0:02:59.43,0:03:03.51,Cap,,0,0,0,,{\fad(80,60)}that inspects inputs and tool permissions on every single execution.
+Dialogue: 0,0:03:03.74,0:03:06.11,Cap,,0,0,0,,{\fad(80,60)}Third, continuous training and upskilling.
+Dialogue: 0,0:03:06.34,0:03:09.82,Cap,,0,0,0,,{\fad(80,60)}Because the underlying models, tool schemas, and orchestration
+Dialogue: 0,0:03:09.77,0:03:12.60,Cap,,0,0,0,,{\fad(80,60)}patterns shift every few months, neither your team
+Dialogue: 0,0:03:12.55,0:03:15.11,Cap,,0,0,0,,{\fad(80,60)}nor your system architecture can stand still.
+Dialogue: 0,0:03:15.34,0:03:17.57,Cap,,0,0,0,,{\fad(80,60)}Once I saw how my own bots relied on
+Dialogue: 0,0:03:17.52,0:03:20.74,Cap,,0,0,0,,{\fad(80,60)}these three continuous loops just to stay reliable in
+Dialogue: 0,0:03:20.69,0:03:24.57,Cap,,0,0,0,,{\fad(80,60)}production, the Claude Architect exam suddenly made total sense.
+Dialogue: 0,0:03:24.80,0:03:27.02,Cap,,0,0,0,,{\fad(80,60)}It isn’t testing whether you can write a
+Dialogue: 0,0:03:26.97,0:03:29.88,Cap,,0,0,0,,{\fad(80,60)}poetic prompt; it’s testing whether you can architect
+Dialogue: 0,0:03:29.83,0:03:32.31,Cap,,0,0,0,,{\fad(80,60)}a system that survives in this proactive era.
+Dialogue: 0,0:03:33.21,0:03:36.28,Cap,,0,0,0,,{\fad(80,60)}Now, before we get into the technical domains, here is
+Dialogue: 0,0:03:36.23,0:03:39.18,Cap,,0,0,0,,{\fad(80,60)}a massive tactical tip about how you take this exam:
+Dialogue: 0,0:03:39.13,0:03:41.54,Cap,,0,0,0,,{\fad(80,60)}do not take it online if you can avoid it.
+Dialogue: 0,0:03:41.77,0:03:44.77,Cap,,0,0,0,,{\fad(80,60)}Book it in person at a Pearson VUE test center.
+Dialogue: 0,0:03:45.00,0:03:47.62,Cap,,0,0,0,,{\fad(80,60)}When you take a proctored exam online from home,
+Dialogue: 0,0:03:47.57,0:03:50.65,Cap,,0,0,0,,{\fad(80,60)}you’re locked into staring at your screen: no scratchpad,
+Dialogue: 0,0:03:50.60,0:03:52.85,Cap,,0,0,0,,{\fad(80,60)}no looking away, no sketching things out.
+Dialogue: 0,0:03:53.08,0:03:55.38,Cap,,0,0,0,,{\fad(80,60)}At a Pearson VUE center, they hand you
+Dialogue: 0,0:03:55.33,0:03:57.80,Cap,,0,0,0,,{\fad(80,60)}actual pen and paper before you sit down.
+Dialogue: 0,0:03:58.03,0:04:00.60,Cap,,0,0,0,,{\fad(80,60)}For an architect exam, being able to physically
+Dialogue: 0,0:04:00.55,0:04:03.02,Cap,,0,0,0,,{\fad(80,60)}abstract and draw out the questions saved me.
+Dialogue: 0,0:04:03.25,0:04:05.39,Cap,,0,0,0,,{\fad(80,60)}You are going to be hit with dense,
+Dialogue: 0,0:04:05.34,0:04:09.69,Cap,,0,0,0,,{\fad(80,60)}multi-layered system scenarios: multiple sub-agents, MCP servers, context
+Dialogue: 0,0:04:09.64,0:04:12.94,Cap,,0,0,0,,{\fad(80,60)}boundaries, and fallback paths all interacting at once.
+Dialogue: 0,0:04:13.17,0:04:15.94,Cap,,0,0,0,,{\fad(80,60)}Trying to hold that entire topology in your head
+Dialogue: 0,0:04:15.89,0:04:20.00,Cap,,0,0,0,,{\fad(80,60)}while reading four subtly different architectural answers is exhausting.
+Dialogue: 0,0:04:20.23,0:04:23.45,Cap,,0,0,0,,{\fad(80,60)}Being able to quickly sketch the boxes, draw the arrows for
+Dialogue: 0,0:04:23.40,0:04:27.21,Cap,,0,0,0,,{\fad(80,60)}state flow, and map out where the bottleneck or security vulnerability
+Dialogue: 0,0:04:27.16,0:04:29.65,Cap,,0,0,0,,{\fad(80,60)}sits made the right answer jump off the page.
+Dialogue: 0,0:04:30.55,0:04:33.49,Cap,,0,0,0,,{\fad(80,60)}With that strategy in mind, let’s look at the first
+Dialogue: 0,0:04:33.44,0:04:37.38,Cap,,0,0,0,,{\fad(80,60)}major pillar the exam hammers on: Agent Design, specifically, knowing
+Dialogue: 0,0:04:37.33,0:04:39.82,Cap,,0,0,0,,{\fad(80,60)}when not to build a fully autonomous agent.
+Dialogue: 0,0:04:40.05,0:04:42.76,Cap,,0,0,0,,{\fad(80,60)}When I first started building bots, I made the
+Dialogue: 0,0:04:42.71,0:04:45.75,Cap,,0,0,0,,{\fad(80,60)}classic mistake: I gave one massive prompt access to
+Dialogue: 0,0:04:45.70,0:04:48.69,Cap,,0,0,0,,{\fad(80,60)}fifteen tools and told it to figure everything out.
+Dialogue: 0,0:04:48.92,0:04:50.97,Cap,,0,0,0,,{\fad(80,60)}In demos, it looked like magic.
+Dialogue: 0,0:04:51.20,0:04:53.78,Cap,,0,0,0,,{\fad(80,60)}In production, it got stuck in infinite loops,
+Dialogue: 0,0:04:53.73,0:04:56.41,Cap,,0,0,0,,{\fad(80,60)}burned through API credits, and failed silently.
+Dialogue: 0,0:04:56.64,0:04:59.82,Cap,,0,0,0,,{\fad(80,60)}The exam tests your discipline around control flow.
+Dialogue: 0,0:05:00.05,0:05:04.68,Cap,,0,0,0,,{\fad(80,60)}Workflows versus autonomous agents: knowing when to use deterministic routing
+Dialogue: 0,0:05:04.63,0:05:08.44,Cap,,0,0,0,,{\fad(80,60)}in code versus letting Claude dynamically decide its next step.
+Dialogue: 0,0:05:08.67,0:05:13.53,Cap,,0,0,0,,{\fad(80,60)}State and memory management: passing context between sub-agents via summarization
+Dialogue: 0,0:05:13.48,0:05:17.92,Cap,,0,0,0,,{\fad(80,60)}checkpoints and external state stores without bloating the context window.
+Dialogue: 0,0:05:18.15,0:05:22.72,Cap,,0,0,0,,{\fad(80,60)}Termination conditions: guaranteeing an agent stops cleanly when a tool fails
+Dialogue: 0,0:05:22.67,0:05:26.31,Cap,,0,0,0,,{\fad(80,60)}three times in a row, rather than hallucinating a workaround.
+Dialogue: 0,0:05:27.21,0:05:31.23,Cap,,0,0,0,,{\fad(80,60)}The second domain, and honestly the most practical part of the
+Dialogue: 0,0:05:31.18,0:05:35.45,Cap,,0,0,0,,{\fad(80,60)}exam, is Tool Use and Model Context Protocol, or MCP, integration.
+Dialogue: 0,0:05:35.68,0:05:39.98,Cap,,0,0,0,,{\fad(80,60)}This is another area where traditional university courses fall flat,
+Dialogue: 0,0:05:39.93,0:05:44.16,Cap,,0,0,0,,{\fad(80,60)}because academic exercises rarely deal with messy third-party APIs.
+Dialogue: 0,0:05:44.39,0:05:48.01,Cap,,0,0,0,,{\fad(80,60)}When your bot interacts with the real world through MCP servers,
+Dialogue: 0,0:05:47.96,0:05:50.98,Cap,,0,0,0,,{\fad(80,60)}the tool schema is your user interface for the model.
+Dialogue: 0,0:05:51.21,0:05:54.00,Cap,,0,0,0,,{\fad(80,60)}Here is what the exam expects you to know cold.
+Dialogue: 0,0:05:54.23,0:05:57.79,Cap,,0,0,0,,{\fad(80,60)}Schema precision: refactoring overlapping tool descriptions so
+Dialogue: 0,0:05:57.74,0:05:59.74,Cap,,0,0,0,,{\fad(80,60)}Claude never picks the wrong tool.
+Dialogue: 0,0:05:59.97,0:06:03.17,Cap,,0,0,0,,{\fad(80,60)}Actionable error payloads: never dumping a raw 500
+Dialogue: 0,0:06:03.12,0:06:06.39,Cap,,0,0,0,,{\fad(80,60)}Internal Server Error stack trace into the context.
+Dialogue: 0,0:06:06.62,0:06:09.75,Cap,,0,0,0,,{\fad(80,60)}Instead, returning structured errors that tell Claude why
+Dialogue: 0,0:06:09.70,0:06:11.40,Cap,,0,0,0,,{\fad(80,60)}it failed and what to do next.
+Dialogue: 0,0:06:11.63,0:06:15.94,Cap,,0,0,0,,{\fad(80,60)}Context budgeting: dynamically loading MCP tools per task instead
+Dialogue: 0,0:06:15.89,0:06:19.43,Cap,,0,0,0,,{\fad(80,60)}of stuffing fifty schemas into every single API call.
+Dialogue: 0,0:06:20.33,0:06:22.83,Cap,,0,0,0,,{\fad(80,60)}The third pillar brings us right back to those
+Dialogue: 0,0:06:22.78,0:06:26.69,Cap,,0,0,0,,{\fad(80,60)}continuous spending loops I mentioned earlier: Reliability in Production.
+Dialogue: 0,0:06:26.92,0:06:30.37,Cap,,0,0,0,,{\fad(80,60)}An architecture isn’t finished when it works once on your laptop.
+Dialogue: 0,0:06:30.60,0:06:32.38,Cap,,0,0,0,,{\fad(80,60)}The exam tests how you prove it
+Dialogue: 0,0:06:32.33,0:06:34.28,Cap,,0,0,0,,{\fad(80,60)}works ten thousand times in a row.
+Dialogue: 0,0:06:34.51,0:06:41.29,Cap,,0,0,0,,{\fad(80,60)}Evals over vibes: deterministic grading scripts, LLM-as-a-judge pipelines, and automated regression suites.
+Dialogue: 0,0:06:41.52,0:06:45.66,Cap,,0,0,0,,{\fad(80,60)}Model tier routing: routing simple classification steps to fast, cheap
+Dialogue: 0,0:06:45.61,0:06:49.58,Cap,,0,0,0,,{\fad(80,60)}tiers while reserving heavy reasoning models for complex synthesis.
+Dialogue: 0,0:06:49.81,0:06:55.13,Cap,,0,0,0,,{\fad(80,60)}Runtime guardrails: preventing prompt injection coming back from external tools, enforcing
+Dialogue: 0,0:06:55.08,0:07:00.81,Cap,,0,0,0,,{\fad(80,60)}least-privilege MCP permissions, and placing human-in-the-loop gates before irreversible actions.
+Dialogue: 0,0:07:01.71,0:07:04.64,Cap,,0,0,0,,{\fad(80,60)}Now, after failing twice to get universities to adopt
+Dialogue: 0,0:07:04.59,0:07:06.99,Cap,,0,0,0,,{\fad(80,60)}this, I didn’t just pass this exam and keep
+Dialogue: 0,0:07:06.94,0:07:09.29,Cap,,0,0,0,,{\fad(80,60)}the notes locked away in a private folder.
+Dialogue: 0,0:07:09.52,0:07:13.33,Cap,,0,0,0,,{\fad(80,60)}I built out the exact study pages, architecture breakdowns, and
+Dialogue: 0,0:07:13.28,0:07:17.27,Cap,,0,0,0,,{\fad(80,60)}interactive AI-assisted labs inside our Skool community so you can
+Dialogue: 0,0:07:17.22,0:07:20.50,Cap,,0,0,0,,{\fad(80,60)}learn, build, and iterate alongside your own AI tutor.
+Dialogue: 0,0:07:20.73,0:07:23.08,Cap,,0,0,0,,{\fad(80,60)}Let me show you what this looks like right now.
+Dialogue: 0,0:07:23.31,0:07:26.13,Cap,,0,0,0,,{\fad(80,60)}Here on the main curriculum page, we mapped out
+Dialogue: 0,0:07:26.08,0:07:29.82,Cap,,0,0,0,,{\fad(80,60)}every single exam domain alongside the actual bot architectures
+Dialogue: 0,0:07:29.77,0:07:32.94,Cap,,0,0,0,,{\fad(80,60)}we’re building: no fluff, just the exact patterns for
+Dialogue: 0,0:07:32.89,0:07:36.11,Cap,,0,0,0,,{\fad(80,60)}agent state, MCP error handling, and production evals.
+Dialogue: 0,0:07:36.34,0:07:40.28,Cap,,0,0,0,,{\fad(80,60)}Down here, we have the interactive checklists and scenario breakdowns
+Dialogue: 0,0:07:40.23,0:07:43.78,Cap,,0,0,0,,{\fad(80,60)}so you can practice sketching out these architectures on paper
+Dialogue: 0,0:07:43.73,0:07:46.45,Cap,,0,0,0,,{\fad(80,60)}before you ever walk into a Pearson VUE center.
+Dialogue: 0,0:07:46.68,0:07:49.09,Cap,,0,0,0,,{\fad(80,60)}And the best part isn’t just the pages; it’s
+Dialogue: 0,0:07:49.04,0:07:52.08,Cap,,0,0,0,,{\fad(80,60)}seeing members actually put this into practice and pass.
+Dialogue: 0,0:07:52.31,0:07:54.47,Cap,,0,0,0,,{\fad(80,60)}Look at these posts from the community
+Dialogue: 0,0:07:54.42,0:07:56.35,Cap,,0,0,0,,{\fad(80,60)}feed just over the last few weeks.
+Dialogue: 0,0:07:56.58,0:08:00.35,Cap,,0,0,0,,{\fad(80,60)}You’ve got members coming from traditional software backgrounds, and
+Dialogue: 0,0:08:00.30,0:08:02.83,Cap,,0,0,0,,{\fad(80,60)}folks at every stage of their career who were
+Dialogue: 0,0:08:02.78,0:08:05.84,Cap,,0,0,0,,{\fad(80,60)}tired of passive tutorials, using these pages to build,
+Dialogue: 0,0:08:05.79,0:08:08.86,Cap,,0,0,0,,{\fad(80,60)}iterate with AI, and walk out with their certification.
+Dialogue: 0,0:08:09.09,0:08:11.55,Cap,,0,0,0,,{\fad(80,60)}This isn’t knowledge you throw away after test
+Dialogue: 0,0:08:11.50,0:08:13.69,Cap,,0,0,0,,{\fad(80,60)}day; it’s the exact skill set you’ll rely
+Dialogue: 0,0:08:13.64,0:08:15.33,Cap,,0,0,0,,{\fad(80,60)}on for the rest of your career.
+Dialogue: 0,0:08:16.23,0:08:19.18,Cap,,0,0,0,,{\fad(80,60)}And if you’re watching this because you’re looking for a
+Dialogue: 0,0:08:19.13,0:08:21.83,Cap,,0,0,0,,{\fad(80,60)}job, or trying to figure out where your career fits
+Dialogue: 0,0:08:21.78,0:08:24.78,Cap,,0,0,0,,{\fad(80,60)}as AI reshapes tech, this certification sits right at the
+Dialogue: 0,0:08:24.73,0:08:26.96,Cap,,0,0,0,,{\fad(80,60)}heart of the roles that are emerging next.
+Dialogue: 0,0:08:27.19,0:08:29.12,Cap,,0,0,0,,{\fad(80,60)}In our community, we’ve mapped out a
+Dialogue: 0,0:08:29.07,0:08:31.65,Cap,,0,0,0,,{\fad(80,60)}clear two-step progression for this exact future.
+Dialogue: 0,0:08:31.88,0:08:33.93,Cap,,0,0,0,,{\fad(80,60)}First is the Delivery Pilot.
+Dialogue: 0,0:08:34.16,0:08:36.89,Cap,,0,0,0,,{\fad(80,60)}Getting certified is a core milestone here.
+Dialogue: 0,0:08:37.12,0:08:39.71,Cap,,0,0,0,,{\fad(80,60)}As a Delivery Pilot, your job is to take an
+Dialogue: 0,0:08:39.66,0:08:43.18,Cap,,0,0,0,,{\fad(80,60)}AI system from concept to working delivery: sorting out the
+Dialogue: 0,0:08:43.13,0:08:47.63,Cap,,0,0,0,,{\fad(80,60)}architecture, getting the initial agent workflows and MCP tools functioning,
+Dialogue: 0,0:08:47.58,0:08:50.52,Cap,,0,0,0,,{\fad(80,60)}and proving the use case works in the real world.
+Dialogue: 0,0:08:50.75,0:08:53.38,Cap,,0,0,0,,{\fad(80,60)}Second is the Forward Deployed Engineer.
+Dialogue: 0,0:08:53.61,0:08:56.80,Cap,,0,0,0,,{\fad(80,60)}Once you master delivery, this is the next evolution.
+Dialogue: 0,0:08:57.03,0:08:59.65,Cap,,0,0,0,,{\fad(80,60)}In this new era, AI itself sorts out much of
+Dialogue: 0,0:08:59.60,0:09:04.04,Cap,,0,0,0,,{\fad(80,60)}the boilerplate integration, writing the glue code and connecting endpoints.
+Dialogue: 0,0:09:04.27,0:09:07.79,Cap,,0,0,0,,{\fad(80,60)}What companies desperately need are engineers embedded on the
+Dialogue: 0,0:09:07.74,0:09:11.03,Cap,,0,0,0,,{\fad(80,60)}front lines who focus on ongoing deployment: tuning those
+Dialogue: 0,0:09:10.98,0:09:15.28,Cap,,0,0,0,,{\fad(80,60)}iterative learning loops, adapting runtime security, and keeping production
+Dialogue: 0,0:09:15.23,0:09:18.53,Cap,,0,0,0,,{\fad(80,60)}systems reliable week after week as the business evolves.
+Dialogue: 0,0:09:18.76,0:09:22.46,Cap,,0,0,0,,{\fad(80,60)}Simply put: Pilots sort out the delivery, and Forward Deployed
+Dialogue: 0,0:09:22.41,0:09:26.12,Cap,,0,0,0,,{\fad(80,60)}Engineers deploy and evolve those systems on an ongoing basis.
+Dialogue: 0,0:09:26.35,0:09:30.29,Cap,,0,0,0,,{\fad(80,60)}Universities aren’t training people for either of those roles yet, which
+Dialogue: 0,0:09:30.24,0:09:33.48,Cap,,0,0,0,,{\fad(80,60)}means if you build these skills now, you’re stepping into a
+Dialogue: 0,0:09:33.43,0:09:36.72,Cap,,0,0,0,,{\fad(80,60)}market with massive demand and very little real competition.
+Dialogue: 0,0:09:37.62,0:09:40.82,Cap,,0,0,0,,{\fad(80,60)}If you want access to the exact study pages, checklists, and
+Dialogue: 0,0:09:40.77,0:09:44.11,Cap,,0,0,0,,{\fad(80,60)}the community of builders who are already passing this exam and
+Dialogue: 0,0:09:44.06,0:09:47.05,Cap,,0,0,0,,{\fad(80,60)}stepping into these roles, I’ve put the link to join our
+Dialogue: 0,0:09:47.00,0:09:49.78,Cap,,0,0,0,,{\fad(80,60)}Skool community right at the top of the description.
+Dialogue: 0,0:09:50.01,0:09:52.47,Cap,,0,0,0,,{\fad(80,60)}And if you want to go deeper into that second
+Dialogue: 0,0:09:52.42,0:09:56.14,Cap,,0,0,0,,{\fad(80,60)}step, what a Forward Deployed Engineer actually does day-to-day, what
+Dialogue: 0,0:09:56.09,0:09:58.75,Cap,,0,0,0,,{\fad(80,60)}the job ads look like, and why nobody is training
+Dialogue: 0,0:09:58.70,0:10:01.16,Cap,,0,0,0,,{\fad(80,60)}you for it, watch this video right here next.

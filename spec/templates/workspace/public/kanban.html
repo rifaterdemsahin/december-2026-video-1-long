@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban · {{VIDEO_TITLE}}</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .kb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 900px) { .kb { grid-template-columns: 1fr; } }
+    .kb-col { background: #0d1426; border: 1px solid var(--line); border-radius: 14px; padding: 10px; min-height: 240px; }
+    .kb-col.over { outline: 2px dashed var(--brand); outline-offset: -4px; }
+    .kb-h { display: flex; gap: 8px; align-items: baseline; padding: 4px 6px 10px; }
+    .kb-h b { font-size: 16px; } .kb-h .stat { margin-left: auto; }
+    .kb-card { background: var(--panel); border: 1px solid #24345e; border-left: 4px solid var(--brand); border-radius: 10px; padding: 10px; margin-bottom: 10px; cursor: grab; }
+    .kb-card.doing { border-left-color: var(--accent); } .kb-card.done { border-left-color: var(--ok); opacity: .78; }
+    .kb-title { font-weight: 800; font-size: 14px; line-height: 1.35; }
+    .kb-note { color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 4px; }
+    .kb-actions { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+    .kb-actions button { background: #0b1020; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 2px 7px; font-size: 12px; cursor: pointer; }
+    .kb-actions button:hover { border-color: var(--brand); }
+    .kb-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .kb-add input { min-width: 360px; }
+  </style>
+</head>
+<body data-page="kanban">
+  <div id="nav"></div>
+  <main>
+    <h1>🗂️ Kanban</h1>
+    <p class="stat" style="margin-top:-8px">Kanban page <b>v1.0</b> · app <b data-app-version>…</b> · <a href="/changes">changes</a></p>
+    <p class="lead">The todo list for this video: drag a card between columns, or use the arrows. Every change saves to the workspace; notes and titles are editable. Copy the board to paste it into a message or another tool.</p>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="kb-add">
+        <input id="newTitle" type="text" placeholder="New card — what needs doing?">
+        <select id="newStatus" style="width:auto"><option value="todo">Todo</option><option value="doing">Doing</option><option value="done">Done</option></select>
+        <button class="btn primary" id="addCard" type="button">＋ Add card</button>
+        <span style="flex:1"></span>
+        <button class="btn" id="copyBoard" type="button">📋 Copy board</button>
+        <button class="btn" id="reloadBoard" type="button">↻ Reload</button>
+        <span class="status" id="kbStatus"></span>
+        <span class="stat" id="kbCounts"></span>
+      </div>
+    </div>
+
+    <div class="kb" id="board">
+      <section class="kb-col" data-status="todo"><div class="kb-h"><b>🟡 Todo</b><span class="stat" data-count>0</span></div><div data-cards></div></section>
+      <section class="kb-col" data-status="doing"><div class="kb-h"><b>🔵 Doing</b><span class="stat" data-count>0</span></div><div data-cards></div></section>
+      <section class="kb-col" data-status="done"><div class="kb-h"><b>🟢 Done</b><span class="stat" data-count>0</span></div><div data-cards></div></section>
+    </div>
+
+    <div id="editModal" class="sl-modal" hidden style="position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.86);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div class="card" style="width:min(620px,100%);position:relative;padding:22px">
+        <button class="btn" id="editClose" type="button" style="position:absolute;top:10px;right:10px">✕</button>
+        <h2 style="margin-top:0">Edit card</h2>
+        <label class="stat" style="display:block"><b>Title</b></label>
+        <input id="editTitle" type="text" style="width:100%">
+        <label class="stat" style="display:block;margin-top:10px"><b>Note</b></label>
+        <textarea id="editNote" style="width:100%;min-height:110px"></textarea>
+        <label class="stat" style="display:block;margin-top:10px"><b>Column</b></label>
+        <select id="editStatus" style="width:auto"><option value="todo">Todo</option><option value="doing">Doing</option><option value="done">Done</option></select>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn primary" id="editSave" type="button">💾 Save</button>
+          <button class="btn danger" id="editDelete" type="button">🗑 Delete</button>
+          <span class="status" id="editStatusMsg"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>Saved in the workspace data store · drag cards or use ← → · <a href="/strategy">/strategy</a> holds the go-ahead list.</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ORDER = ['todo', 'doing', 'done'];
+    const status = (msg, cls = '') => { const el = document.getElementById('kbStatus'); el.textContent = msg; el.className = 'status ' + cls; };
+    let cards = [];
+    let editing = null;
+    let timer = null;
+
+    const grouped = () => ORDER.map((s) => cards.filter((c) => c.status === s).sort((a, b) => (a.order || 0) - (b.order || 0)));
+
+    function render() {
+      const groups = grouped();
+      document.querySelectorAll('#board [data-status]').forEach((col, i) => {
+        col.querySelector('[data-count]').textContent = groups[i].length;
+        col.querySelector('[data-cards]').innerHTML = groups[i].map((c) => `
+          <div class="kb-card ${c.status}" draggable="true" data-id="${esc(c.id)}">
+            <div class="kb-title">${esc(c.title)}</div>
+            ${c.note ? `<div class="kb-note">${esc(c.note)}</div>` : ''}
+            <div class="kb-actions">
+              <button type="button" data-move="left" title="Move left">←</button>
+              <button type="button" data-move="right" title="Move right">→</button>
+              <button type="button" data-edit="1" title="Edit">✏️</button>
+              <button type="button" data-del="1" title="Delete">🗑</button>
+            </div>
+          </div>`).join('') || '<p class="stat" style="padding:6px">Nothing here.</p>';
+      });
+      document.getElementById('kbCounts').textContent = `${groups[0].length} todo · ${groups[1].length} doing · ${groups[2].length} done`;
+    }
+
+    function scheduleSave(msg = 'Saved') {
+      clearTimeout(timer);
+      status('Saving…');
+      timer = setTimeout(() => save(msg), 450);
+    }
+    async function save(msg) {
+      try {
+        const r = await fetch('/api/kanban', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cards }) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        cards = d.cards || cards;
+        render();
+        status(`✅ ${msg} at ${new Date().toLocaleTimeString()}`);
+      } catch (e) { status('Not saved: ' + e.message, 'err'); }
+    }
+
+    function move(id, dir) {
+      const c = cards.find((x) => x.id === id); if (!c) return;
+      const i = ORDER.indexOf(c.status);
+      const j = Math.max(0, Math.min(ORDER.length - 1, i + dir));
+      if (i === j) return;
+      c.status = ORDER[j];
+      c.order = Math.max(-1, ...cards.filter((x) => x.status === c.status).map((x) => x.order || 0)) + 1;
+      render(); scheduleSave('Moved');
+    }
+
+    document.getElementById('board').addEventListener('click', (e) => {
+      const cardEl = e.target.closest('.kb-card'); if (!cardEl) return;
+      const c = cards.find((x) => x.id === cardEl.dataset.id); if (!c) return;
+      if (e.target.closest('[data-move]')) return move(c.id, e.target.closest('[data-move]').dataset.move === 'left' ? -1 : 1);
+      if (e.target.closest('[data-del]')) {
+        if (!confirm(`Delete “${c.title}”?`)) return;
+        cards = cards.filter((x) => x.id !== c.id); render(); scheduleSave('Deleted'); return;
+      }
+      if (e.target.closest('[data-edit]') || !e.target.closest('button')) openEdit(c);
+    });
+
+    function openEdit(c) {
+      editing = c;
+      document.getElementById('editTitle').value = c.title;
+      document.getElementById('editNote').value = c.note || '';
+      document.getElementById('editStatus').value = c.status;
+      document.getElementById('editStatusMsg').textContent = '';
+      document.getElementById('editModal').hidden = false;
+      document.getElementById('editTitle').focus();
+    }
+    const closeEdit = () => { document.getElementById('editModal').hidden = true; editing = null; };
+    document.getElementById('editClose').onclick = closeEdit;
+    document.getElementById('editModal').addEventListener('click', (e) => { if (e.target.id === 'editModal') closeEdit(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('editModal').hidden) closeEdit(); });
+    document.getElementById('editSave').onclick = () => {
+      if (!editing) return;
+      editing.title = document.getElementById('editTitle').value.trim() || editing.title;
+      editing.note = document.getElementById('editNote').value;
+      editing.status = document.getElementById('editStatus').value;
+      editing.order = Math.max(-1, ...cards.filter((x) => x.status === editing.status && x.id !== editing.id).map((x) => x.order || 0)) + 1;
+      render(); closeEdit(); scheduleSave('Card updated');
+    };
+    document.getElementById('editDelete').onclick = () => {
+      if (!editing) return;
+      cards = cards.filter((x) => x.id !== editing.id);
+      render(); closeEdit(); scheduleSave('Card deleted');
+    };
+
+    document.getElementById('addCard').onclick = () => {
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) { status('Write a title first.', 'err'); return; }
+      const st = document.getElementById('newStatus').value;
+      cards.push({ id: 'K' + Date.now(), title, note: '', status: st, order: Math.max(-1, ...cards.filter((x) => x.status === st).map((x) => x.order || 0)) + 1 });
+      document.getElementById('newTitle').value = '';
+      render(); scheduleSave('Card added');
+    };
+    document.getElementById('newTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('addCard').click(); });
+
+    document.getElementById('reloadBoard').onclick = load;
+    document.getElementById('copyBoard').onclick = async () => {
+      const groups = grouped();
+      const lines = ['# Kanban · {{VIDEO_TITLE}}', `At: ${new Date().toISOString()}`, ''];
+      ORDER.forEach((st, i) => {
+        lines.push(`## ${st.toUpperCase()} (${groups[i].length})`);
+        groups[i].forEach((c) => lines.push(`- ${c.title}${c.note ? ` — ${c.note}` : ''}`));
+        lines.push('');
+      });
+      try { await navigator.clipboard.writeText(lines.join('\n')); status('📋 Board copied'); }
+      catch { status('Clipboard blocked', 'err'); }
+    };
+
+    // drag & drop
+    document.querySelectorAll('#board [data-status]').forEach((col) => {
+      col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('over'));
+      col.addEventListener('drop', (e) => {
+        e.preventDefault(); col.classList.remove('over');
+        const id = e.dataTransfer.getData('text/plain');
+        const c = cards.find((x) => x.id === id); if (!c) return;
+        c.status = col.dataset.status;
+        c.order = Math.max(-1, ...cards.filter((x) => x.status === c.status && x.id !== c.id).map((x) => x.order || 0)) + 1;
+        render(); scheduleSave('Moved');
+      });
+    });
+    document.getElementById('board').addEventListener('dragstart', (e) => {
+      const card = e.target.closest('.kb-card');
+      if (card) e.dataTransfer.setData('text/plain', card.dataset.id);
+    });
+
+    async function load() {
+      status('Loading…');
+      try {
+        const r = await fetch('/api/kanban', { cache: 'no-store' });
+        const d = await r.json();
+        cards = d.cards || [];
+        render(); status('Ready.');
+      } catch (e) { status('Could not load: ' + e.message, 'err'); }
+    }
+    load();
+  </script>
+</body>
+</html>

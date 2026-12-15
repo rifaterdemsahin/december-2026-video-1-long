@@ -1,0 +1,1196 @@
+{
+ "scene": "S8",
+ "text": "And if you\u2019re watching this because you\u2019re looking for a job, or trying to figure out where your career fits as AI reshapes tech, this certification sits right at the heart of the roles that are emerging next. In our community, we\u2019ve mapped out a clear two-step progression for this exact future. First is the Delivery Pilot. Getting certified is a core milestone here. As a Delivery Pilot, your job is to take an AI system from concept to working delivery: sorting out the architecture, getting the initial agent workflows and MCP tools functioning, and proving the use case works in the real world. Second is the Forward Deployed Engineer. Once you master delivery, this is the next evolution. In this new era, AI itself sorts out much of the boilerplate integration, writing the glue code and connecting endpoints. What companies desperately need are engineers embedded on the front lines who focus on ongoing deployment: tuning those iterative learning loops, adapting runtime security, and keeping production systems reliable week after week as the business evolves. Simply put: Pilots sort out the delivery, and Forward Deployed Engineers deploy and evolve those systems on an ongoing basis. Universities aren\u2019t training people for either of those roles yet, which means if you build these skills now, you\u2019re stepping into a market with massive demand and very little real competition.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 81.393,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.35,
+   "end": 0.553
+  },
+  {
+   "w": "if",
+   "start": 0.553,
+   "end": 0.706
+  },
+  {
+   "w": "you\u2019re",
+   "start": 0.706,
+   "end": 1.062
+  },
+  {
+   "w": "watching",
+   "start": 1.062,
+   "end": 1.52
+  },
+  {
+   "w": "this",
+   "start": 1.52,
+   "end": 1.774
+  },
+  {
+   "w": "because",
+   "start": 1.774,
+   "end": 2.181
+  },
+  {
+   "w": "you\u2019re",
+   "start": 2.181,
+   "end": 2.537
+  },
+  {
+   "w": "looking",
+   "start": 2.537,
+   "end": 2.944
+  },
+  {
+   "w": "for",
+   "start": 2.944,
+   "end": 3.148
+  },
+  {
+   "w": "a",
+   "start": 3.148,
+   "end": 3.25
+  },
+  {
+   "w": "job,",
+   "start": 3.25,
+   "end": 3.504
+  },
+  {
+   "w": "or",
+   "start": 3.504,
+   "end": 3.657
+  },
+  {
+   "w": "trying",
+   "start": 3.657,
+   "end": 4.013
+  },
+  {
+   "w": "to",
+   "start": 4.013,
+   "end": 4.165
+  },
+  {
+   "w": "figure",
+   "start": 4.165,
+   "end": 4.521
+  },
+  {
+   "w": "out",
+   "start": 4.521,
+   "end": 4.725
+  },
+  {
+   "w": "where",
+   "start": 4.725,
+   "end": 5.03
+  },
+  {
+   "w": "your",
+   "start": 5.03,
+   "end": 5.284
+  },
+  {
+   "w": "career",
+   "start": 5.284,
+   "end": 5.641
+  },
+  {
+   "w": "fits",
+   "start": 5.641,
+   "end": 5.895
+  },
+  {
+   "w": "as",
+   "start": 5.895,
+   "end": 6.047
+  },
+  {
+   "w": "AI",
+   "start": 6.047,
+   "end": 6.2
+  },
+  {
+   "w": "reshapes",
+   "start": 6.2,
+   "end": 6.658
+  },
+  {
+   "w": "tech,",
+   "start": 6.658,
+   "end": 6.963
+  },
+  {
+   "w": "this",
+   "start": 6.963,
+   "end": 7.217
+  },
+  {
+   "w": "certification",
+   "start": 7.217,
+   "end": 7.93
+  },
+  {
+   "w": "sits",
+   "start": 7.93,
+   "end": 8.184
+  },
+  {
+   "w": "right",
+   "start": 8.184,
+   "end": 8.489
+  },
+  {
+   "w": "at",
+   "start": 8.489,
+   "end": 8.642
+  },
+  {
+   "w": "the",
+   "start": 8.642,
+   "end": 8.845
+  },
+  {
+   "w": "heart",
+   "start": 8.845,
+   "end": 9.151
+  },
+  {
+   "w": "of",
+   "start": 9.151,
+   "end": 9.303
+  },
+  {
+   "w": "the",
+   "start": 9.303,
+   "end": 9.507
+  },
+  {
+   "w": "roles",
+   "start": 9.507,
+   "end": 9.812
+  },
+  {
+   "w": "that",
+   "start": 9.812,
+   "end": 10.066
+  },
+  {
+   "w": "are",
+   "start": 10.066,
+   "end": 10.27
+  },
+  {
+   "w": "emerging",
+   "start": 10.27,
+   "end": 10.728
+  },
+  {
+   "w": "next.",
+   "start": 10.728,
+   "end": 11.033
+  },
+  {
+   "w": "In",
+   "start": 11.313,
+   "end": 11.465
+  },
+  {
+   "w": "our",
+   "start": 11.465,
+   "end": 11.667
+  },
+  {
+   "w": "community,",
+   "start": 11.667,
+   "end": 12.224
+  },
+  {
+   "w": "we\u2019ve",
+   "start": 12.224,
+   "end": 12.528
+  },
+  {
+   "w": "mapped",
+   "start": 12.528,
+   "end": 12.883
+  },
+  {
+   "w": "out",
+   "start": 12.883,
+   "end": 13.085
+  },
+  {
+   "w": "a",
+   "start": 13.085,
+   "end": 13.186
+  },
+  {
+   "w": "clear",
+   "start": 13.186,
+   "end": 13.49
+  },
+  {
+   "w": "two-step",
+   "start": 13.49,
+   "end": 13.946
+  },
+  {
+   "w": "progression",
+   "start": 13.946,
+   "end": 14.554
+  },
+  {
+   "w": "for",
+   "start": 14.554,
+   "end": 14.756
+  },
+  {
+   "w": "this",
+   "start": 14.756,
+   "end": 15.01
+  },
+  {
+   "w": "exact",
+   "start": 15.01,
+   "end": 15.313
+  },
+  {
+   "w": "future.",
+   "start": 15.313,
+   "end": 15.719
+  },
+  {
+   "w": "First",
+   "start": 15.999,
+   "end": 16.413
+  },
+  {
+   "w": "is",
+   "start": 16.413,
+   "end": 16.62
+  },
+  {
+   "w": "the",
+   "start": 16.62,
+   "end": 16.897
+  },
+  {
+   "w": "Delivery",
+   "start": 16.897,
+   "end": 17.519
+  },
+  {
+   "w": "Pilot.",
+   "start": 17.519,
+   "end": 18.002
+  },
+  {
+   "w": "Getting",
+   "start": 18.282,
+   "end": 18.768
+  },
+  {
+   "w": "certified",
+   "start": 18.768,
+   "end": 19.376
+  },
+  {
+   "w": "is",
+   "start": 19.376,
+   "end": 19.558
+  },
+  {
+   "w": "a",
+   "start": 19.558,
+   "end": 19.679
+  },
+  {
+   "w": "core",
+   "start": 19.679,
+   "end": 19.983
+  },
+  {
+   "w": "milestone",
+   "start": 19.983,
+   "end": 20.59
+  },
+  {
+   "w": "here.",
+   "start": 20.59,
+   "end": 20.955
+  },
+  {
+   "w": "As",
+   "start": 21.235,
+   "end": 21.408
+  },
+  {
+   "w": "a",
+   "start": 21.408,
+   "end": 21.524
+  },
+  {
+   "w": "Delivery",
+   "start": 21.524,
+   "end": 22.044
+  },
+  {
+   "w": "Pilot,",
+   "start": 22.044,
+   "end": 22.449
+  },
+  {
+   "w": "your",
+   "start": 22.449,
+   "end": 22.738
+  },
+  {
+   "w": "job",
+   "start": 22.738,
+   "end": 22.969
+  },
+  {
+   "w": "is",
+   "start": 22.969,
+   "end": 23.143
+  },
+  {
+   "w": "to",
+   "start": 23.143,
+   "end": 23.316
+  },
+  {
+   "w": "take",
+   "start": 23.316,
+   "end": 23.606
+  },
+  {
+   "w": "an",
+   "start": 23.606,
+   "end": 23.779
+  },
+  {
+   "w": "AI",
+   "start": 23.779,
+   "end": 23.953
+  },
+  {
+   "w": "system",
+   "start": 23.953,
+   "end": 24.357
+  },
+  {
+   "w": "from",
+   "start": 24.357,
+   "end": 24.646
+  },
+  {
+   "w": "concept",
+   "start": 24.646,
+   "end": 25.109
+  },
+  {
+   "w": "to",
+   "start": 25.109,
+   "end": 25.283
+  },
+  {
+   "w": "working",
+   "start": 25.283,
+   "end": 25.745
+  },
+  {
+   "w": "delivery:",
+   "start": 25.745,
+   "end": 26.323
+  },
+  {
+   "w": "sorting",
+   "start": 26.323,
+   "end": 26.786
+  },
+  {
+   "w": "out",
+   "start": 26.786,
+   "end": 27.017
+  },
+  {
+   "w": "the",
+   "start": 27.017,
+   "end": 27.249
+  },
+  {
+   "w": "architecture,",
+   "start": 27.249,
+   "end": 28.058
+  },
+  {
+   "w": "getting",
+   "start": 28.058,
+   "end": 28.521
+  },
+  {
+   "w": "the",
+   "start": 28.521,
+   "end": 28.752
+  },
+  {
+   "w": "initial",
+   "start": 28.752,
+   "end": 29.215
+  },
+  {
+   "w": "agent",
+   "start": 29.215,
+   "end": 29.562
+  },
+  {
+   "w": "workflows",
+   "start": 29.562,
+   "end": 30.14
+  },
+  {
+   "w": "and",
+   "start": 30.14,
+   "end": 30.372
+  },
+  {
+   "w": "MCP",
+   "start": 30.372,
+   "end": 30.603
+  },
+  {
+   "w": "tools",
+   "start": 30.603,
+   "end": 30.95
+  },
+  {
+   "w": "functioning,",
+   "start": 30.95,
+   "end": 31.702
+  },
+  {
+   "w": "and",
+   "start": 31.702,
+   "end": 31.933
+  },
+  {
+   "w": "proving",
+   "start": 31.933,
+   "end": 32.396
+  },
+  {
+   "w": "the",
+   "start": 32.396,
+   "end": 32.627
+  },
+  {
+   "w": "use",
+   "start": 32.627,
+   "end": 32.858
+  },
+  {
+   "w": "case",
+   "start": 32.858,
+   "end": 33.147
+  },
+  {
+   "w": "works",
+   "start": 33.147,
+   "end": 33.494
+  },
+  {
+   "w": "in",
+   "start": 33.494,
+   "end": 33.668
+  },
+  {
+   "w": "the",
+   "start": 33.668,
+   "end": 33.899
+  },
+  {
+   "w": "real",
+   "start": 33.899,
+   "end": 34.188
+  },
+  {
+   "w": "world.",
+   "start": 34.188,
+   "end": 34.593
+  },
+  {
+   "w": "Second",
+   "start": 34.873,
+   "end": 35.313
+  },
+  {
+   "w": "is",
+   "start": 35.313,
+   "end": 35.501
+  },
+  {
+   "w": "the",
+   "start": 35.501,
+   "end": 35.753
+  },
+  {
+   "w": "Forward",
+   "start": 35.753,
+   "end": 36.256
+  },
+  {
+   "w": "Deployed",
+   "start": 36.256,
+   "end": 36.821
+  },
+  {
+   "w": "Engineer.",
+   "start": 36.821,
+   "end": 37.45
+  },
+  {
+   "w": "Once",
+   "start": 37.73,
+   "end": 38.021
+  },
+  {
+   "w": "you",
+   "start": 38.021,
+   "end": 38.254
+  },
+  {
+   "w": "master",
+   "start": 38.254,
+   "end": 38.661
+  },
+  {
+   "w": "delivery,",
+   "start": 38.661,
+   "end": 39.243
+  },
+  {
+   "w": "this",
+   "start": 39.243,
+   "end": 39.534
+  },
+  {
+   "w": "is",
+   "start": 39.534,
+   "end": 39.709
+  },
+  {
+   "w": "the",
+   "start": 39.709,
+   "end": 39.942
+  },
+  {
+   "w": "next",
+   "start": 39.942,
+   "end": 40.233
+  },
+  {
+   "w": "evolution.",
+   "start": 40.233,
+   "end": 40.874
+  },
+  {
+   "w": "In",
+   "start": 41.154,
+   "end": 41.325
+  },
+  {
+   "w": "this",
+   "start": 41.325,
+   "end": 41.61
+  },
+  {
+   "w": "new",
+   "start": 41.61,
+   "end": 41.838
+  },
+  {
+   "w": "era,",
+   "start": 41.838,
+   "end": 42.123
+  },
+  {
+   "w": "AI",
+   "start": 42.123,
+   "end": 42.295
+  },
+  {
+   "w": "itself",
+   "start": 42.295,
+   "end": 42.694
+  },
+  {
+   "w": "sorts",
+   "start": 42.694,
+   "end": 43.036
+  },
+  {
+   "w": "out",
+   "start": 43.036,
+   "end": 43.264
+  },
+  {
+   "w": "much",
+   "start": 43.264,
+   "end": 43.55
+  },
+  {
+   "w": "of",
+   "start": 43.55,
+   "end": 43.721
+  },
+  {
+   "w": "the",
+   "start": 43.721,
+   "end": 43.949
+  },
+  {
+   "w": "boilerplate",
+   "start": 43.949,
+   "end": 44.634
+  },
+  {
+   "w": "integration,",
+   "start": 44.634,
+   "end": 45.375
+  },
+  {
+   "w": "writing",
+   "start": 45.375,
+   "end": 45.832
+  },
+  {
+   "w": "the",
+   "start": 45.832,
+   "end": 46.06
+  },
+  {
+   "w": "glue",
+   "start": 46.06,
+   "end": 46.345
+  },
+  {
+   "w": "code",
+   "start": 46.345,
+   "end": 46.63
+  },
+  {
+   "w": "and",
+   "start": 46.63,
+   "end": 46.858
+  },
+  {
+   "w": "connecting",
+   "start": 46.858,
+   "end": 47.486
+  },
+  {
+   "w": "endpoints.",
+   "start": 47.486,
+   "end": 48.114
+  },
+  {
+   "w": "What",
+   "start": 48.394,
+   "end": 48.673
+  },
+  {
+   "w": "companies",
+   "start": 48.673,
+   "end": 49.232
+  },
+  {
+   "w": "desperately",
+   "start": 49.232,
+   "end": 49.903
+  },
+  {
+   "w": "need",
+   "start": 49.903,
+   "end": 50.183
+  },
+  {
+   "w": "are",
+   "start": 50.183,
+   "end": 50.406
+  },
+  {
+   "w": "engineers",
+   "start": 50.406,
+   "end": 50.965
+  },
+  {
+   "w": "embedded",
+   "start": 50.965,
+   "end": 51.469
+  },
+  {
+   "w": "on",
+   "start": 51.469,
+   "end": 51.636
+  },
+  {
+   "w": "the",
+   "start": 51.636,
+   "end": 51.86
+  },
+  {
+   "w": "front",
+   "start": 51.86,
+   "end": 52.195
+  },
+  {
+   "w": "lines",
+   "start": 52.195,
+   "end": 52.531
+  },
+  {
+   "w": "who",
+   "start": 52.531,
+   "end": 52.755
+  },
+  {
+   "w": "focus",
+   "start": 52.755,
+   "end": 53.09
+  },
+  {
+   "w": "on",
+   "start": 53.09,
+   "end": 53.258
+  },
+  {
+   "w": "ongoing",
+   "start": 53.258,
+   "end": 53.705
+  },
+  {
+   "w": "deployment:",
+   "start": 53.705,
+   "end": 54.376
+  },
+  {
+   "w": "tuning",
+   "start": 54.376,
+   "end": 54.767
+  },
+  {
+   "w": "those",
+   "start": 54.767,
+   "end": 55.103
+  },
+  {
+   "w": "iterative",
+   "start": 55.103,
+   "end": 55.662
+  },
+  {
+   "w": "learning",
+   "start": 55.662,
+   "end": 56.165
+  },
+  {
+   "w": "loops,",
+   "start": 56.165,
+   "end": 56.556
+  },
+  {
+   "w": "adapting",
+   "start": 56.556,
+   "end": 57.06
+  },
+  {
+   "w": "runtime",
+   "start": 57.06,
+   "end": 57.507
+  },
+  {
+   "w": "security,",
+   "start": 57.507,
+   "end": 58.066
+  },
+  {
+   "w": "and",
+   "start": 58.066,
+   "end": 58.29
+  },
+  {
+   "w": "keeping",
+   "start": 58.29,
+   "end": 58.737
+  },
+  {
+   "w": "production",
+   "start": 58.737,
+   "end": 59.352
+  },
+  {
+   "w": "systems",
+   "start": 59.352,
+   "end": 59.799
+  },
+  {
+   "w": "reliable",
+   "start": 59.799,
+   "end": 60.302
+  },
+  {
+   "w": "week",
+   "start": 60.302,
+   "end": 60.582
+  },
+  {
+   "w": "after",
+   "start": 60.582,
+   "end": 60.917
+  },
+  {
+   "w": "week",
+   "start": 60.917,
+   "end": 61.197
+  },
+  {
+   "w": "as",
+   "start": 61.197,
+   "end": 61.365
+  },
+  {
+   "w": "the",
+   "start": 61.365,
+   "end": 61.588
+  },
+  {
+   "w": "business",
+   "start": 61.588,
+   "end": 62.092
+  },
+  {
+   "w": "evolves.",
+   "start": 62.092,
+   "end": 62.595
+  },
+  {
+   "w": "Simply",
+   "start": 62.875,
+   "end": 63.281
+  },
+  {
+   "w": "put:",
+   "start": 63.281,
+   "end": 63.572
+  },
+  {
+   "w": "Pilots",
+   "start": 63.572,
+   "end": 63.978
+  },
+  {
+   "w": "sort",
+   "start": 63.978,
+   "end": 64.269
+  },
+  {
+   "w": "out",
+   "start": 64.269,
+   "end": 64.501
+  },
+  {
+   "w": "the",
+   "start": 64.501,
+   "end": 64.733
+  },
+  {
+   "w": "delivery,",
+   "start": 64.733,
+   "end": 65.314
+  },
+  {
+   "w": "and",
+   "start": 65.314,
+   "end": 65.546
+  },
+  {
+   "w": "Forward",
+   "start": 65.546,
+   "end": 66.011
+  },
+  {
+   "w": "Deployed",
+   "start": 66.011,
+   "end": 66.534
+  },
+  {
+   "w": "Engineers",
+   "start": 66.534,
+   "end": 67.114
+  },
+  {
+   "w": "deploy",
+   "start": 67.114,
+   "end": 67.521
+  },
+  {
+   "w": "and",
+   "start": 67.521,
+   "end": 67.753
+  },
+  {
+   "w": "evolve",
+   "start": 67.753,
+   "end": 68.16
+  },
+  {
+   "w": "those",
+   "start": 68.16,
+   "end": 68.508
+  },
+  {
+   "w": "systems",
+   "start": 68.508,
+   "end": 68.973
+  },
+  {
+   "w": "on",
+   "start": 68.973,
+   "end": 69.147
+  },
+  {
+   "w": "an",
+   "start": 69.147,
+   "end": 69.321
+  },
+  {
+   "w": "ongoing",
+   "start": 69.321,
+   "end": 69.786
+  },
+  {
+   "w": "basis.",
+   "start": 69.786,
+   "end": 70.193
+  },
+  {
+   "w": "Universities",
+   "start": 70.473,
+   "end": 71.164
+  },
+  {
+   "w": "aren\u2019t",
+   "start": 71.164,
+   "end": 71.537
+  },
+  {
+   "w": "training",
+   "start": 71.537,
+   "end": 72.015
+  },
+  {
+   "w": "people",
+   "start": 72.015,
+   "end": 72.388
+  },
+  {
+   "w": "for",
+   "start": 72.388,
+   "end": 72.601
+  },
+  {
+   "w": "either",
+   "start": 72.601,
+   "end": 72.973
+  },
+  {
+   "w": "of",
+   "start": 72.973,
+   "end": 73.133
+  },
+  {
+   "w": "those",
+   "start": 73.133,
+   "end": 73.452
+  },
+  {
+   "w": "roles",
+   "start": 73.452,
+   "end": 73.771
+  },
+  {
+   "w": "yet,",
+   "start": 73.771,
+   "end": 74.037
+  },
+  {
+   "w": "which",
+   "start": 74.037,
+   "end": 74.356
+  },
+  {
+   "w": "means",
+   "start": 74.356,
+   "end": 74.675
+  },
+  {
+   "w": "if",
+   "start": 74.675,
+   "end": 74.835
+  },
+  {
+   "w": "you",
+   "start": 74.835,
+   "end": 75.048
+  },
+  {
+   "w": "build",
+   "start": 75.048,
+   "end": 75.367
+  },
+  {
+   "w": "these",
+   "start": 75.367,
+   "end": 75.686
+  },
+  {
+   "w": "skills",
+   "start": 75.686,
+   "end": 76.059
+  },
+  {
+   "w": "now,",
+   "start": 76.059,
+   "end": 76.325
+  },
+  {
+   "w": "you\u2019re",
+   "start": 76.325,
+   "end": 76.697
+  },
+  {
+   "w": "stepping",
+   "start": 76.697,
+   "end": 77.176
+  },
+  {
+   "w": "into",
+   "start": 77.176,
+   "end": 77.442
+  },
+  {
+   "w": "a",
+   "start": 77.442,
+   "end": 77.548
+  },
+  {
+   "w": "market",
+   "start": 77.548,
+   "end": 77.921
+  },
+  {
+   "w": "with",
+   "start": 77.921,
+   "end": 78.187
+  },
+  {
+   "w": "massive",
+   "start": 78.187,
+   "end": 78.612
+  },
+  {
+   "w": "demand",
+   "start": 78.612,
+   "end": 78.985
+  },
+  {
+   "w": "and",
+   "start": 78.985,
+   "end": 79.197
+  },
+  {
+   "w": "very",
+   "start": 79.197,
+   "end": 79.463
+  },
+  {
+   "w": "little",
+   "start": 79.463,
+   "end": 79.836
+  },
+  {
+   "w": "real",
+   "start": 79.836,
+   "end": 80.102
+  },
+  {
+   "w": "competition.",
+   "start": 80.102,
+   "end": 80.793
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 11.033,
+   "text": "And if you\u2019re watching this because you\u2019re looking for a job, or trying to figure out where your career fits as AI reshapes tech, this certification sits right at the heart of the roles that are emerging next."
+  },
+  {
+   "start": 11.313,
+   "end": 15.719,
+   "text": "In our community, we\u2019ve mapped out a clear two-step progression for this exact future."
+  },
+  {
+   "start": 15.999,
+   "end": 18.002,
+   "text": "First is the Delivery Pilot."
+  },
+  {
+   "start": 18.282,
+   "end": 20.955,
+   "text": "Getting certified is a core milestone here."
+  },
+  {
+   "start": 21.235,
+   "end": 34.593,
+   "text": "As a Delivery Pilot, your job is to take an AI system from concept to working delivery: sorting out the architecture, getting the initial agent workflows and MCP tools functioning, and proving the use case works in the real world."
+  },
+  {
+   "start": 34.873,
+   "end": 37.45,
+   "text": "Second is the Forward Deployed Engineer."
+  },
+  {
+   "start": 37.73,
+   "end": 40.874,
+   "text": "Once you master delivery, this is the next evolution."
+  },
+  {
+   "start": 41.154,
+   "end": 48.114,
+   "text": "In this new era, AI itself sorts out much of the boilerplate integration, writing the glue code and connecting endpoints."
+  },
+  {
+   "start": 48.394,
+   "end": 62.595,
+   "text": "What companies desperately need are engineers embedded on the front lines who focus on ongoing deployment: tuning those iterative learning loops, adapting runtime security, and keeping production systems reliable week after week as the business evolves."
+  },
+  {
+   "start": 62.875,
+   "end": 70.193,
+   "text": "Simply put: Pilots sort out the delivery, and Forward Deployed Engineers deploy and evolve those systems on an ongoing basis."
+  },
+  {
+   "start": 70.473,
+   "end": 80.793,
+   "text": "Universities aren\u2019t training people for either of those roles yet, which means if you build these skills now, you\u2019re stepping into a market with massive demand and very little real competition."
+  }
+ ]
+}
