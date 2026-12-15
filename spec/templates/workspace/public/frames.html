@@ -74,7 +74,7 @@
     .still .mov svg { width: 100%; height: 100%; display: block; }
     body.no-mov .still .mov { display: none; }
     .poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; background: #111827; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
-    .poses figure { margin: 0; }
+    .poses figure { margin: 0; cursor: zoom-in; }
     .poses .pv { border-radius: 6px; border: 1px solid var(--line); }
     .poses figcaption { font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 2px; letter-spacing: .04em; text-transform: uppercase; }
     .xdesc { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); margin-top: 8px; }
@@ -319,6 +319,24 @@
         window.DuetAnimatic.drawView(el._view, cell, cell.start + POSE_AT[n] * (cell.end - cell.start));
       });
     }
+    // START / MID / END open large in the media modal (MASTER_SPEC §5.2): a live pose view at that time.
+    const POSE_NAMES = ['START', 'MID', 'END'];
+    function openPose(f, n) {
+      if (!window.DuetAnimatic || !window.MediaModal) return;
+      const cell = cellOf(f, domAnim(f, animFor(f)));
+      const t = cell.start + POSE_AT[n] * (cell.end - cell.start);
+      const el = document.createElement('div');
+      el.style.cssText = 'width:min(92vw,142vh);aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid #1f2937;background:#0B1120';
+      window.MediaModal.openNode(el, `${POSE_NAMES[n]} · ${tc(t)} · frame ${Math.round(t * FPS)} · ${f.sceneLabel}${f.line ? ' · “' + f.line + '”' : ''}`, (d) => openPose(f, (n + d + 3) % 3));
+      const v = window.DuetAnimatic.createView(el);
+      requestAnimationFrame(() => window.DuetAnimatic.drawView(v, cell, t));
+    }
+    document.addEventListener('click', (e) => {
+      const fig = e.target.closest('.poses figure');
+      if (!fig) return;
+      const wrap = fig.closest('.poses'), f = visible.find((x) => x.key === wrap.dataset.key);
+      if (f) openPose(f, [...wrap.children].indexOf(fig));
+    });
     function refreshMotion(f) {
       const a = domAnim(f, animFor(f));
       const card = document.getElementById('f-' + f.key);

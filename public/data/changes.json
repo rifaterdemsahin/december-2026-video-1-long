@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-15T11:14:22.000Z",
+  "updatedAt": "2026-12-15T11:18:09.127Z",
   "entries": [
+    {
+      "version": "0.6.4",
+      "date": "2026-12-15",
+      "at": "2026-12-15T11:18:09.122Z",
+      "title": "START / MID / END open in the modal",
+      "items": [
+        "Clicking a START, MID or END pose on /frames opens it large in the media modal (live pose at that time, caption with timecode, frame and line; ◀ ▶ through the three)."
+      ]
+    },
     {
       "version": "0.6.3",
       "date": "2026-12-15",

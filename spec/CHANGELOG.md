@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.4 · START / MID / END open in the modal
+
+- Clicking a START, MID or END pose on `/frames` opens it large in the media modal (live pose at that time, caption with timecode, frame and line; ◀ ▶ through the three). `MediaModal.openNode()` added. Spec §5.2.
+
 ## 0.6.3 · Frames card layout, media in a modal
 
 - `/frames` card: the X-sheet panel moves directly under the frame still and gets a wider 4-column grid (every field visible without scrolling); the START / MID / END strip moves to the right column under the feedback box.

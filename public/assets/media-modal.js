@@ -24,17 +24,27 @@
     if (m.tagName === 'VIDEO') { m.controls = true; m.autoplay = true; m.playsInline = true; } else m.alt = capOf(el);
     m.src = src; stage.appendChild(m);
     box.querySelector('.mcap').textContent = capOf(el);
-    box.querySelector('[data-mm="open"]').href = src;
+    const op = box.querySelector('[data-mm="open"]'); op.href = src; op.style.display = '';
     box.querySelectorAll('[data-mm="prev"],[data-mm="next"]').forEach((b) => { b.style.display = list.length > 1 ? '' : 'none'; });
     box.classList.add('show');
   }
   function close() { box.classList.remove('show'); const v = box.querySelector('video'); if (v) v.pause(); box.querySelector('.mstage').innerHTML = ''; }
-  window.MediaModal = { open: (src, caption) => { const a = document.createElement('a'); a.href = src; a.dataset.modalCaption = caption || ''; list = [a]; show(0); }, close };
+  // openNode: show a live DOM node (e.g. an animatic pose view) instead of a file; ◀ ▶ call step(±1) when given.
+  let stepFn = null;
+  function openNode(node, caption, step) {
+    list = []; stepFn = step || null;
+    const stage = box.querySelector('.mstage'); stage.innerHTML = ''; stage.appendChild(node);
+    box.querySelector('.mcap').textContent = caption || '';
+    box.querySelector('[data-mm="open"]').style.display = 'none';
+    box.querySelectorAll('[data-mm="prev"],[data-mm="next"]').forEach((b) => { b.style.display = stepFn ? '' : 'none'; });
+    box.classList.add('show');
+  }
+  window.MediaModal = { open: (src, caption) => { const a = document.createElement('a'); a.href = src; a.dataset.modalCaption = caption || ''; list = [a]; stepFn = null; show(0); }, openNode, close };
   document.addEventListener('click', (e) => {
     if (e.target.closest('.mm')) {
       const b = e.target.closest('[data-mm]'); if (!b) { if (e.target === box) close(); return; }
       if (b.dataset.mm === 'open') return;
-      e.preventDefault(); ({ prev: () => show(idx - 1), next: () => show(idx + 1), close })[b.dataset.mm]();
+      e.preventDefault(); ({ prev: () => (stepFn ? stepFn(-1) : show(idx - 1)), next: () => (stepFn ? stepFn(1) : show(idx + 1)), close })[b.dataset.mm]();
       return;
     }
     const el = e.target.closest('a[href], img[data-modal], video[data-modal]');
@@ -46,6 +56,6 @@
   }, true);
   document.addEventListener('keydown', (e) => {
     if (!box.classList.contains('show')) return;
-    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') (stepFn ? stepFn(-1) : list.length && show(idx - 1)); if (e.key === 'ArrowRight') (stepFn ? stepFn(1) : list.length && show(idx + 1));
   });
 })();
