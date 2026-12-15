@@ -57,6 +57,7 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - **Frames first (spec §6):** after every render, review `/frames?v=<render>` before the MP4 on `/review`, and link both in that order.
 - **Media modal (spec §5.2):** load `/assets/media-modal.js` after `nav.js` on any page with images or videos; links to media open in a popup, never a new tab.
 - **Frames card (spec §6):** left = still + X-sheet panel; right = line, feedback, then the START/MID/END strip. Keep both columns free of dead space.
+- **Online gate (spec §6):** never upload, post or publish a render until `GET /api/review-signoff` shows the creator confirmed its Review PDF (button on `/frames`); never press that button yourself.
 - **Shot gate (spec §6):** new or generated shots land in `/frames` first (`status:'proposed'` in `shotlist.json`, or a frames-candidate render); they get a beat and the render becomes `(current)` on `/review` only after the creator approves the frames.
 - **Generated shots (spec §6):** Canva `generate-image` first, fal.ai (`fal-ai/flux/dev`) only if Canva can't; fal key only from Key Vault `FAL-API-KEY`, never in files, commits or replies; save to `public/video/assets/generated/` + `manifest.json`; no real likeness, no logos; label the generator.
 - **Platform screenshots (spec §6):** capture real screens in the creator's signed-in Chrome (Claude in Chrome, never type passwords), crop to the subject, save to `public/video/assets/broll/screens/`, add `{scene,id,title,desc,img,source,captured}` to `public/data/shotlist.json` `broll`.

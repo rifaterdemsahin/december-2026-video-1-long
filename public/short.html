@@ -104,5 +104,15 @@
       } catch { $('meta').textContent = 'No Short yet: run node tools/render/make-short.mjs spec/shorts/<id>.json'; }
     })();
   </script>
+
+  <script>
+  // Online gate (MASTER_SPEC §6): nothing goes online until the Review PDF of the render is confirmed on /frames.
+  fetch('/api/review-signoff').then((r) => r.json()).then((d) => {
+    const s = d.latest, el = document.createElement('div');
+    el.style.cssText = 'margin:0 0 16px;padding:12px 16px;border-radius:12px;font-weight:700;border:1px solid ' + (s ? '#34d399' : '#f87171') + ';background:' + (s ? 'rgba(52,211,153,.1)' : 'rgba(248,113,113,.1)');
+    el.innerHTML = s ? `✅ Review PDF confirmed for <code>${s.render}</code> (${new Date(s.at).toLocaleString()}). Only that render may go online.` : '🔒 Not cleared to go online: confirm the 🖨️ Review PDF of the final render on <a href="/frames">/frames</a> first.';
+    const h = document.querySelector('main h1'); h && h.after(el);
+  }).catch(() => {});
+  </script>
 </body>
 </html>

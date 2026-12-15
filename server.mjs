@@ -1499,6 +1499,30 @@ const server = createServer(async (req, res) => {
 
     if (path === '/api/workflow' && req.method === 'GET') return send(res, 200, await workflowView(await readStore()));
 
+    // Review PDF sign-off (MASTER_SPEC §6 "Online gate"): the creator confirms the 🖨️ Review PDF of a render
+    // on /frames. Publishing pages read this and stay blocked until the render they publish is confirmed.
+    if (path === '/api/review-signoff' && req.method === 'GET') {
+      const s = (await readStore()).reviewSignoff || {};
+      return send(res, 200, { items: s, latest: Object.values(s).filter((x) => x.confirmed).sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0] || null });
+    }
+    if (path === '/api/review-signoff' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 4 * 1024)); } catch { return send(res, 400, { error: 'bad json' }); }
+      const render = String(body.render || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!render) return send(res, 400, { error: 'render required' });
+      const store = await readStore();
+      store.reviewSignoff = store.reviewSignoff || {};
+      const at = new Date().toISOString();
+      store.reviewSignoff[render] = { render, confirmed: !!body.confirmed, by: String(body.by || 'Erdem').slice(0, 60), at };
+      store.workflow = store.workflow || {}; store.workflow.done = store.workflow.done || {};
+      store.workflow.done['publish.review-pdf-ok'] = !!body.confirmed;
+      store.activity = store.activity || [];
+      store.activity.push({ id: randomUUID(), at, action: 'review-signoff', detail: `${body.confirmed ? '✅ Review PDF confirmed' : '↩️ Review PDF sign-off withdrawn'} · ${render}` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, { ok: true, item: store.reviewSignoff[render] });
+    }
+
     // Update progress: { current?: stageId, task?: { stage, id, done }, note? }
     if (path === '/api/workflow' && req.method === 'POST') {
       let body;
