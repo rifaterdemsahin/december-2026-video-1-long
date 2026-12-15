@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-15T11:19:23.567Z",
+  "updatedAt": "2026-12-15T11:26:15.743Z",
   "entries": [
+    {
+      "version": "0.6.6",
+      "date": "2026-12-15",
+      "at": "2026-12-15T11:26:15.738Z",
+      "title": "Cell player, faster frames",
+      "items": [
+        "/frames: each card gets a cell player under START / MID / END: live view, ▶ Play with audio, scrub with START / MID / END markers, 0.5×/1×, Loop, ±1.5 s around the cut.",
+        "Faster: 960 px -sm.jpg copies for the board (12 MB → 2.7 MB for v2), light thumbnail copies, ETag/304 on every file, a day's browser cache for media, render video not preloaded."
+      ]
+    },
     {
       "version": "0.6.5",
       "date": "2026-12-15",

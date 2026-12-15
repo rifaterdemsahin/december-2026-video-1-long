@@ -210,6 +210,20 @@ for (let n = 1; n <= 20; n++) {
   plates += 1;
 }
 if (plates) console.log(`plates: ${plates} scene plate(s) for build-ins`);
+// Light copies for the board (MASTER_SPEC §6): `<frame>-sm.jpg`, 960 px at q:v 6 (~5x smaller). Cards and
+// START/MID/END load `thumb`; the lightbox and the pose popup load the full 1920 px `img`.
+let thumbs = 0;
+for (const f of data.frames || []) {
+  if (!f.img || !/\.jpg$/.test(f.img) || f.img.includes('/api/')) continue;
+  const name = f.img.split('?')[0].split('/').pop();
+  const src = join(outDir, name);
+  if (!existsSync(src)) continue;
+  const sm = name.replace(/\.jpg$/, '-sm.jpg');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', 'scale=960:-1', '-pix_fmt', 'yuvj420p', '-threads', '1', '-q:v', '6', join(outDir, sm)]);
+  f.thumb = f.img.replace(name, sm);
+  thumbs += 1;
+}
+if (thumbs) console.log(`thumbs: ${thumbs} light copies (-sm.jpg) for the board`);
 await writeFile(join(outDir, 'frames.json'), JSON.stringify(data, null, 2));
 
 const idxPath = join(VIDEO, 'frames', 'index.json');

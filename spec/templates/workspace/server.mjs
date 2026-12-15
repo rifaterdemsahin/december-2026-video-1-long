@@ -1225,6 +1225,16 @@ async function serveFile(res, baseDir, relPath) {
   if (!info.isFile()) return false;
   const ext = extname(target).toLowerCase();
   const type = MIME[ext] || 'application/octet-stream';
+  // Caching (MASTER_SPEC §13 "Static caching"): every file gets an ETag + Last-Modified so a repeat visit
+  // revalidates with a tiny 304 instead of re-downloading. Images, audio and video may also be reused for
+  // a day without asking (their names change when they change, or the page links them with ?v=).
+  // Pages, scripts and JSON keep `no-cache` (always revalidated) so a deploy shows up at once.
+  const etag = `"${info.size.toString(36)}-${Math.floor(info.mtimeMs).toString(36)}${ext === '.html' ? '-' + APP_VERSION : ''}"`;
+  const MEDIA = /^\.(jpe?g|png|gif|webp|avif|svg|ico|mp4|webm|mp3|wav|woff2?|ttf|otf)$/;
+  const cache = MEDIA.test(ext) ? 'public, max-age=86400, stale-while-revalidate=604800' : 'no-cache';
+  const validators = { etag, 'last-modified': info.mtime.toUTCString(), 'cache-control': cache };
+  const inm = res.req?.headers?.['if-none-match'];
+  if (inm && inm.split(/\s*,\s*/).includes(etag)) { res.writeHead(304, validators); res.end(); return true; }
   // Byte ranges for media so <video>/<audio> can seek (e.g. the /frames "play from here" button).
   const range = res.req?.headers?.range;
   if (range && /^(\.mp4|\.mp3|\.wav)$/.test(ext)) {
@@ -1236,14 +1246,14 @@ async function serveFile(res, baseDir, relPath) {
       res.end();
       return true;
     }
-    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${startB}-${endB}/${info.size}`, 'content-length': endB - startB + 1, 'cache-control': 'no-cache' });
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${startB}-${endB}/${info.size}`, 'content-length': endB - startB + 1, ...validators });
     createReadStream(target, { start: startB, end: endB }).pipe(res);
     return true;
   }
   let body = await readFile(target);
   // Stamp the app version into pages automatically (meta tag and ?v= asset links).
   if (ext === '.html') body = Buffer.from(body.toString('utf8').replaceAll('{{APP_VERSION}}', APP_VERSION));
-  res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache', ...(ext === '.mp4' ? { 'accept-ranges': 'bytes' } : {}) });
+  res.writeHead(200, { 'content-type': type, ...validators, ...(ext === '.mp4' ? { 'accept-ranges': 'bytes' } : {}) });
   res.end(body);
   return true;
 }

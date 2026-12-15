@@ -75,6 +75,19 @@
     body.no-mov .still .mov { display: none; }
     .poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; background: #111827; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
     .poses figure { margin: 0; cursor: zoom-in; }
+    .poses figure.on .pv { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .cplay { display: grid; grid-template-columns: minmax(200px, 46%) 1fr; gap: 12px; margin-top: 8px; background: #111827; border: 1px solid var(--line); border-radius: 10px; padding: 8px; align-items: center; }
+    .cp-view { position: relative; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #0B1120; border: 1px solid var(--line); }
+    .cp-view > img, .cp-view .cp-live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cp-cap { position: absolute; left: 6%; right: 6%; bottom: 6%; text-align: center; color: #fff; font-weight: 700; font-size: 12px; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none; z-index: 2; }
+    .cp-ctl { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .cp-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cp-rate { width: auto; background: #0d1426; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 4px; font: inherit; font-size: 12px; }
+    .cp-bar { position: relative; padding-bottom: 22px; }
+    .cp-scrub { width: 100%; accent-color: var(--brand); }
+    .cp-mark { position: absolute; top: 22px; transform: translateX(-50%); background: #0d1426; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; font: 700 10px ui-monospace, monospace; padding: 1px 5px; cursor: pointer; }
+    .cp-mark.on { color: #111; background: var(--brand); border-color: var(--brand); }
+    .cp-t { font: 12px ui-monospace, monospace; color: var(--accent); }
     .pack { display: block; background: #111827; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
     .pack-grid { display: grid; grid-template-columns: minmax(280px, 1.1fr) minmax(260px, 1fr) minmax(240px, .9fr); gap: 16px; align-items: start; }
     .pack figure { margin: 0; }
@@ -149,7 +162,7 @@
     </div>
 
     <div class="player" id="player">
-      <video id="vid" controls preload="metadata"></video>
+      <video id="vid" controls preload="none"></video>
       <div class="pinfo"><b id="pTitle">—</b><span id="pLine"></span><div style="margin-top:8px;display:flex;gap:6px"><button class="btn-sm" id="pReplay">↺ Replay line</button><button class="btn-sm" id="pClose">✕ Close</button></div></div>
     </div>
 
@@ -304,7 +317,7 @@
     }
 
     function cellOf(f, a) {
-      return { key: f.key, start: a.start, end: a.start + a.exposure / FPS, frame: a.frame, exposure: a.exposure, img: f.img, layer: a.layer, tween: a.tween, keyframe: a.keyframe, action: a.action, description: a.description, camera: a.motion && a.motion.camera, fx: (a.motion && a.motion.fx) || [], scene: f.sceneLabel };
+      return { key: f.key, start: a.start, end: a.start + a.exposure / FPS, frame: a.frame, exposure: a.exposure, img: f.thumb || f.img, layer: a.layer, tween: a.tween, keyframe: a.keyframe, action: a.action, description: a.description, camera: a.motion && a.motion.camera, fx: (a.motion && a.motion.fx) || [], scene: f.sceneLabel };
     }
     function movesHtml(f, a) {
       if (!window.DuetAnimatic) return '';
@@ -312,12 +325,106 @@
     }
     function stillHtml(f, a, i) {
       const cell = cellOf(f, a);
-      return `<div class="still"><img loading="lazy" src="${f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"><div class="mov">${window.DuetAnimatic ? window.DuetAnimatic.motionSvg(cell) : ''}</div></div>`;
+      return `<div class="still"><img loading="lazy" decoding="async" src="${f.thumb || f.img}" alt="Frame at ${tc(f.t)}" data-i="${i}"><div class="mov">${window.DuetAnimatic ? window.DuetAnimatic.motionSvg(cell) : ''}</div></div>`;
     }
     // START / MID / END keyframe strip: lives in the right column under the feedback box (MASTER_SPEC §6 frame card layout).
     function posesHtml(f) {
-      return `<div class="poses" data-key="${esc(f.key)}">${['Start', 'Mid', 'End'].map((l) => `<figure><div class="pv"></div><figcaption>${l}</figcaption></figure>`).join('')}</div>`;
+      return `<div class="poses" data-key="${esc(f.key)}">${['Start', 'Mid', 'End'].map((l) => `<figure><div class="pv"></div><figcaption>${l}</figcaption></figure>`).join('')}</div>
+        <div class="cplay" data-key="${esc(f.key)}">
+          <div class="cp-view"><img src="${f.thumb || f.img}" alt="" loading="lazy"></div>
+          <div class="cp-ctl">
+            <div class="cp-row"><button class="btn-sm cp-go" type="button" title="Play this cell with the render's audio (Space)">▶ Play with audio</button>
+              <select class="cp-rate" title="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+              <label class="stat"><input type="checkbox" class="cp-loop"> Loop</label>
+              <label class="stat" title="Start 1.5 s early and run 1.5 s past the cell, to feel the cut in and out"><input type="checkbox" class="cp-pad"> ±1.5 s</label></div>
+            <div class="cp-bar"><input type="range" class="cp-scrub" min="0" max="1000" value="0" step="1">${['START', 'MID', 'END'].map((l, n) => `<button type="button" class="cp-mark" data-n="${n}" style="left:${POSE_AT[n] * 100}%" title="Jump to ${l}">${l}</button>`).join('')}</div>
+            <div class="cp-row stat"><span class="cp-t">—</span><span style="flex:1"></span><span class="cp-pose"></span></div>
+          </div>
+        </div>`;
     }
+
+    // ---- cell player (MASTER_SPEC §6): play START → MID → END of one cell with the render's audio ----
+    // One shared <audio> on the render; the live view is a DuetAnimatic view built on first use, and every
+    // pose is drawn from the audio clock (silent clock fallback), so what plays matches the stills.
+    const cp = { audio: null, card: null, f: null, cell: null, view: null, raf: 0, t0: 0, clock0: 0, playing: false };
+    function cpAudio() {
+      if (!cp.audio) { cp.audio = new Audio(); cp.audio.preload = 'none'; }
+      if (cp.audio.dataset.src !== data.render) { cp.audio.src = data.render; cp.audio.dataset.src = data.render; }
+      return cp.audio;
+    }
+    function cpRange(card) {
+      const pad = card.querySelector('.cp-pad').checked ? 1.5 : 0;
+      return [Math.max(0, cp.cell.start - pad), Math.min(data.totalDuration, cp.cell.end + pad)];
+    }
+    function cpBind(card) {
+      if (cp.card === card) return;
+      cpStop();
+      cp.card = card; cp.f = visible.find((x) => x.key === card.dataset.key);
+      cp.cell = { ...cellOf(cp.f, domAnim(cp.f, animFor(cp.f))), img: cp.f.img };
+      const box = card.querySelector('.cp-view');
+      if (!box._view) { box.querySelector('img').remove(); box._view = window.DuetAnimatic.createView(box.appendChild(document.createElement('div'))); box._view.el.classList.add('cp-live'); }
+      cp.view = box._view; cp.view.cell = null;
+    }
+    function cpDraw(t) {
+      const card = cp.card, c = cp.cell;
+      const tc0 = Math.min(c.end - 0.001, Math.max(c.start, t));
+      window.DuetAnimatic.drawView(cp.view, c, tc0);
+      const [a, b] = cpRange(card);
+      card.querySelector('.cp-scrub').value = Math.round(((t - a) / Math.max(0.01, b - a)) * 1000);
+      const rel = (t - c.start) / Math.max(0.01, c.end - c.start);
+      const n = rel < 0.25 ? 0 : rel < 0.75 ? 1 : 2;
+      card.querySelector('.cp-t').textContent = `${tc(t)} · frame ${Math.round(t * FPS)} · cell ${Math.round(Math.min(1, Math.max(0, rel)) * 100)}%`;
+      card.querySelector('.cp-pose').textContent = t < c.start ? 'before the cell' : t > c.end ? 'after the cell' : ['START', 'MID', 'END'][n];
+      card.querySelectorAll('.cp-mark').forEach((m, i) => m.classList.toggle('on', t >= c.start && t <= c.end && i === n));
+      const wrap = card.parentElement.querySelector(`.poses[data-key="${card.dataset.key}"]`);
+      wrap && [...wrap.children].forEach((fig, i) => fig.classList.toggle('on', t >= c.start && t <= c.end && i === n));
+    }
+    function cpNow() { return cp.useAudio ? cp.audio.currentTime : cp.t0 + (performance.now() - cp.clock0) / 1000 * Number(cp.card.querySelector('.cp-rate').value); }
+    function cpTick() {
+      if (!cp.playing) return;
+      const t = cpNow(), [a, b] = cpRange(cp.card);
+      if (t >= b) {
+        if (cp.card.querySelector('.cp-loop').checked) { cpPlay(a); return; }
+        cpDraw(b); cpStop(); return;
+      }
+      cpDraw(t); cp.raf = requestAnimationFrame(cpTick);
+    }
+    function cpPlay(from) {
+      const card = cp.card, au = cpAudio();
+      cp.playing = true; card.querySelector('.cp-go').textContent = '⏸ Pause';
+      cp.t0 = from; cp.clock0 = performance.now(); cp.useAudio = false;
+      au.playbackRate = Number(card.querySelector('.cp-rate').value);
+      try { au.currentTime = from; } catch (e) { /* not loaded yet */ }
+      au.play().then(() => { if (cp.playing) { cp.useAudio = true; try { if (Math.abs(au.currentTime - from) > 0.3) au.currentTime = from; } catch (e) {} } }).catch(() => { cp.useAudio = false; });
+      cancelAnimationFrame(cp.raf); cp.raf = requestAnimationFrame(cpTick);
+    }
+    function cpStop() {
+      cp.playing = false; cancelAnimationFrame(cp.raf);
+      if (cp.audio) cp.audio.pause();
+      if (cp.card) cp.card.querySelector('.cp-go').textContent = '▶ Play with audio';
+    }
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.cplay');
+      if (!card || !window.DuetAnimatic) return;
+      if (e.target.closest('.cp-go')) {
+        const wasMine = cp.card === card && cp.playing;
+        cpBind(card);
+        if (wasMine) { cpStop(); return; }
+        const [a, b] = cpRange(card), cur = cp.view.cell ? a + (Number(card.querySelector('.cp-scrub').value) / 1000) * (b - a) : a;
+        cpPlay(cur >= b - 0.05 ? a : cur);
+      }
+      const mk = e.target.closest('.cp-mark');
+      if (mk) { cpBind(card); const t = cp.cell.start + POSE_AT[Number(mk.dataset.n)] * (cp.cell.end - cp.cell.start); if (cp.playing) cpPlay(t); else cpDraw(t); }
+    });
+    document.addEventListener('input', (e) => {
+      if (!e.target.classList.contains('cp-scrub')) return;
+      const card = e.target.closest('.cplay'); cpBind(card);
+      const [a, b] = cpRange(card), t = a + (Number(e.target.value) / 1000) * (b - a);
+      if (cp.playing) cpPlay(t); else cpDraw(t);
+    });
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('cp-rate') && cp.card && cp.playing) cpPlay(cpNow());
+    });
     const POSE_AT = [0.04, 0.5, 0.97];
     function drawPoses(f) {
       const wrap = document.querySelector(`.poses[data-key="${f.key}"]`);
@@ -333,7 +440,7 @@
     const POSE_NAMES = ['START', 'MID', 'END'];
     function openPose(f, n) {
       if (!window.DuetAnimatic || !window.MediaModal) return;
-      const cell = cellOf(f, domAnim(f, animFor(f)));
+      const cell = { ...cellOf(f, domAnim(f, animFor(f))), img: f.img };
       const t = cell.start + POSE_AT[n] * (cell.end - cell.start);
       const el = document.createElement('div');
       el.style.cssText = 'width:min(92vw,142vh);aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid #1f2937;background:#0B1120';
@@ -393,7 +500,7 @@
     function packCard() {
       const title = meta.title || document.title.split('·')[0].trim();
       const first = data.frames[0];
-      const thumb = `/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}`;
+      const thumb = `/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}`, prev = `/video/assets/cards/youtube-thumbnail-preview.jpg?v={{APP_VERSION}}`, small = `/video/assets/cards/youtube-thumbnail-336.jpg?v={{APP_VERSION}}`;
       return `<section class="pack" id="f-pack" data-fb-section="Title & thumbnail">
         <div class="pack-grid" data-modal-group>
           <div>
@@ -402,9 +509,9 @@
             <div class="stat">${title.length} characters${title.length > 70 ? ' · ⚠️ over 70, YouTube may cut it' : ''} · render ${esc(data.version)}</div>
             ${fbBlock('pack-title-thumb', { t: 0, scene: 'Title & thumbnail', placeholder: 'Feedback on the title or the thumbnail: wording, promise, face, contrast, readability at small size…' })}
           </div>
-          <figure><div class="lbl">🖼️ YouTube thumbnail</div><a href="${thumb}" data-modal-caption="YouTube thumbnail · ${esc(title)}"><img src="${thumb}" alt="YouTube thumbnail"></a>
-            <div class="pack-small"><img src="${thumb}" alt="Thumbnail at search-result size"><span class="stat">at search-result size (168 px)</span></div></figure>
-          ${first ? `<figure><div class="lbl">▶ Connects to frame 1 · ${tc(first.t)}</div><a href="${first.img}" data-modal-caption="Frame 1 · ${esc(first.line || '')}"><img src="${first.img}" alt="Frame 1"></a><div class="stat">“${esc(first.line || '')}”</div></figure>` : ''}
+          <figure><div class="lbl">🖼️ YouTube thumbnail</div><a href="${thumb}" data-modal-caption="YouTube thumbnail · ${esc(title)}"><img src="${prev}" alt="YouTube thumbnail"></a>
+            <div class="pack-small"><img src="${small}" alt="Thumbnail at search-result size"><span class="stat">at search-result size (168 px)</span></div></figure>
+          ${first ? `<figure><div class="lbl">▶ Connects to frame 1 · ${tc(first.t)}</div><a href="${first.img}" data-modal-caption="Frame 1 · ${esc(first.line || '')}"><img src="${first.thumb || first.img}" alt="Frame 1"></a><div class="stat">“${esc(first.line || '')}”</div></figure>` : ''}
         </div>
       </section>`;
     }
