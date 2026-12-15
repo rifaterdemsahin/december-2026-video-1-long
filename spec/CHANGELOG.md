@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.0 · Prompter
+
+- New 🎙️ Prompter page in the Previs & B-roll menu: a teleprompter on the latest script version, one sentence a line, scene headings with framing notes, speed in words per minute, size, mirror, full screen and keyboard control. Spec §5.3.
+
 ## 0.6.9 · Online gate: Review PDF sign-off
 
 - Guardrail: a render goes online only after Erdem confirms its 🖨️ Review PDF. `/frames` has ⏳ Confirm Review PDF (`/api/review-signoff`), the workflow gets `publish.review-pdf-ok` before the upload, and `/videos` and `/short` show a 🔒 banner until it's confirmed. Spec §6, AGENTS.md.
