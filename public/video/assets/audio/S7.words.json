@@ -1,0 +1,1156 @@
+{
+ "scene": "S7",
+ "text": "Now, after failing twice to get universities to adopt this, I didn\u2019t just pass this exam and keep the notes locked away in a private folder. I built out the exact study pages, architecture breakdowns, and interactive AI-assisted labs inside our Skool community so you can learn, build, and iterate alongside your own AI tutor. Let me show you what this looks like right now. Here on the main curriculum page, we mapped out every single exam domain alongside the actual bot architectures we\u2019re building: no fluff, just the exact patterns for agent state, MCP error handling, and production evals. Down here, we have the interactive checklists and scenario breakdowns so you can practice sketching out these architectures on paper before you ever walk into a Pearson VUE center. And the best part isn\u2019t just the pages; it\u2019s seeing members actually put this into practice and pass. Look at these posts from the community feed just over the last few weeks. You\u2019ve got members coming from traditional software backgrounds, and folks at every stage of their career who were tired of passive tutorials, using these pages to build, iterate with AI, and walk out with their certification. This isn\u2019t knowledge you throw away after test day; it\u2019s the exact skill set you\u2019ll rely on for the rest of your career.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 74.524,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "Now,",
+   "start": 0.35,
+   "end": 0.617
+  },
+  {
+   "w": "after",
+   "start": 0.617,
+   "end": 0.938
+  },
+  {
+   "w": "failing",
+   "start": 0.938,
+   "end": 1.365
+  },
+  {
+   "w": "twice",
+   "start": 1.365,
+   "end": 1.686
+  },
+  {
+   "w": "to",
+   "start": 1.686,
+   "end": 1.846
+  },
+  {
+   "w": "get",
+   "start": 1.846,
+   "end": 2.06
+  },
+  {
+   "w": "universities",
+   "start": 2.06,
+   "end": 2.755
+  },
+  {
+   "w": "to",
+   "start": 2.755,
+   "end": 2.915
+  },
+  {
+   "w": "adopt",
+   "start": 2.915,
+   "end": 3.236
+  },
+  {
+   "w": "this,",
+   "start": 3.236,
+   "end": 3.556
+  },
+  {
+   "w": "I",
+   "start": 3.556,
+   "end": 3.663
+  },
+  {
+   "w": "didn\u2019t",
+   "start": 3.663,
+   "end": 4.037
+  },
+  {
+   "w": "just",
+   "start": 4.037,
+   "end": 4.304
+  },
+  {
+   "w": "pass",
+   "start": 4.304,
+   "end": 4.571
+  },
+  {
+   "w": "this",
+   "start": 4.571,
+   "end": 4.839
+  },
+  {
+   "w": "exam",
+   "start": 4.839,
+   "end": 5.106
+  },
+  {
+   "w": "and",
+   "start": 5.106,
+   "end": 5.32
+  },
+  {
+   "w": "keep",
+   "start": 5.32,
+   "end": 5.587
+  },
+  {
+   "w": "the",
+   "start": 5.587,
+   "end": 5.8
+  },
+  {
+   "w": "notes",
+   "start": 5.8,
+   "end": 6.121
+  },
+  {
+   "w": "locked",
+   "start": 6.121,
+   "end": 6.495
+  },
+  {
+   "w": "away",
+   "start": 6.495,
+   "end": 6.762
+  },
+  {
+   "w": "in",
+   "start": 6.762,
+   "end": 6.923
+  },
+  {
+   "w": "a",
+   "start": 6.923,
+   "end": 7.029
+  },
+  {
+   "w": "private",
+   "start": 7.029,
+   "end": 7.457
+  },
+  {
+   "w": "folder.",
+   "start": 7.457,
+   "end": 7.884
+  },
+  {
+   "w": "I",
+   "start": 8.164,
+   "end": 8.282
+  },
+  {
+   "w": "built",
+   "start": 8.282,
+   "end": 8.634
+  },
+  {
+   "w": "out",
+   "start": 8.634,
+   "end": 8.869
+  },
+  {
+   "w": "the",
+   "start": 8.869,
+   "end": 9.104
+  },
+  {
+   "w": "exact",
+   "start": 9.104,
+   "end": 9.457
+  },
+  {
+   "w": "study",
+   "start": 9.457,
+   "end": 9.809
+  },
+  {
+   "w": "pages,",
+   "start": 9.809,
+   "end": 10.221
+  },
+  {
+   "w": "architecture",
+   "start": 10.221,
+   "end": 10.984
+  },
+  {
+   "w": "breakdowns,",
+   "start": 10.984,
+   "end": 11.689
+  },
+  {
+   "w": "and",
+   "start": 11.689,
+   "end": 11.924
+  },
+  {
+   "w": "interactive",
+   "start": 11.924,
+   "end": 12.629
+  },
+  {
+   "w": "AI-assisted",
+   "start": 12.629,
+   "end": 13.334
+  },
+  {
+   "w": "labs",
+   "start": 13.334,
+   "end": 13.628
+  },
+  {
+   "w": "inside",
+   "start": 13.628,
+   "end": 14.039
+  },
+  {
+   "w": "our",
+   "start": 14.039,
+   "end": 14.274
+  },
+  {
+   "w": "Skool",
+   "start": 14.274,
+   "end": 14.627
+  },
+  {
+   "w": "community",
+   "start": 14.627,
+   "end": 15.214
+  },
+  {
+   "w": "so",
+   "start": 15.214,
+   "end": 15.39
+  },
+  {
+   "w": "you",
+   "start": 15.39,
+   "end": 15.625
+  },
+  {
+   "w": "can",
+   "start": 15.625,
+   "end": 15.86
+  },
+  {
+   "w": "learn,",
+   "start": 15.86,
+   "end": 16.272
+  },
+  {
+   "w": "build,",
+   "start": 16.272,
+   "end": 16.683
+  },
+  {
+   "w": "and",
+   "start": 16.683,
+   "end": 16.918
+  },
+  {
+   "w": "iterate",
+   "start": 16.918,
+   "end": 17.388
+  },
+  {
+   "w": "alongside",
+   "start": 17.388,
+   "end": 17.975
+  },
+  {
+   "w": "your",
+   "start": 17.975,
+   "end": 18.269
+  },
+  {
+   "w": "own",
+   "start": 18.269,
+   "end": 18.504
+  },
+  {
+   "w": "AI",
+   "start": 18.504,
+   "end": 18.68
+  },
+  {
+   "w": "tutor.",
+   "start": 18.68,
+   "end": 19.092
+  },
+  {
+   "w": "Let",
+   "start": 19.372,
+   "end": 19.563
+  },
+  {
+   "w": "me",
+   "start": 19.563,
+   "end": 19.707
+  },
+  {
+   "w": "show",
+   "start": 19.707,
+   "end": 19.947
+  },
+  {
+   "w": "you",
+   "start": 19.947,
+   "end": 20.139
+  },
+  {
+   "w": "what",
+   "start": 20.139,
+   "end": 20.378
+  },
+  {
+   "w": "this",
+   "start": 20.378,
+   "end": 20.618
+  },
+  {
+   "w": "looks",
+   "start": 20.618,
+   "end": 20.906
+  },
+  {
+   "w": "like",
+   "start": 20.906,
+   "end": 21.146
+  },
+  {
+   "w": "right",
+   "start": 21.146,
+   "end": 21.433
+  },
+  {
+   "w": "now.",
+   "start": 21.433,
+   "end": 21.673
+  },
+  {
+   "w": "Here",
+   "start": 21.953,
+   "end": 22.241
+  },
+  {
+   "w": "on",
+   "start": 22.241,
+   "end": 22.415
+  },
+  {
+   "w": "the",
+   "start": 22.415,
+   "end": 22.645
+  },
+  {
+   "w": "main",
+   "start": 22.645,
+   "end": 22.934
+  },
+  {
+   "w": "curriculum",
+   "start": 22.934,
+   "end": 23.569
+  },
+  {
+   "w": "page,",
+   "start": 23.569,
+   "end": 23.915
+  },
+  {
+   "w": "we",
+   "start": 23.915,
+   "end": 24.088
+  },
+  {
+   "w": "mapped",
+   "start": 24.088,
+   "end": 24.492
+  },
+  {
+   "w": "out",
+   "start": 24.492,
+   "end": 24.722
+  },
+  {
+   "w": "every",
+   "start": 24.722,
+   "end": 25.069
+  },
+  {
+   "w": "single",
+   "start": 25.069,
+   "end": 25.473
+  },
+  {
+   "w": "exam",
+   "start": 25.473,
+   "end": 25.761
+  },
+  {
+   "w": "domain",
+   "start": 25.761,
+   "end": 26.165
+  },
+  {
+   "w": "alongside",
+   "start": 26.165,
+   "end": 26.742
+  },
+  {
+   "w": "the",
+   "start": 26.742,
+   "end": 26.973
+  },
+  {
+   "w": "actual",
+   "start": 26.973,
+   "end": 27.377
+  },
+  {
+   "w": "bot",
+   "start": 27.377,
+   "end": 27.607
+  },
+  {
+   "w": "architectures",
+   "start": 27.607,
+   "end": 28.415
+  },
+  {
+   "w": "we\u2019re",
+   "start": 28.415,
+   "end": 28.761
+  },
+  {
+   "w": "building:",
+   "start": 28.761,
+   "end": 29.338
+  },
+  {
+   "w": "no",
+   "start": 29.338,
+   "end": 29.511
+  },
+  {
+   "w": "fluff,",
+   "start": 29.511,
+   "end": 29.915
+  },
+  {
+   "w": "just",
+   "start": 29.915,
+   "end": 30.204
+  },
+  {
+   "w": "the",
+   "start": 30.204,
+   "end": 30.435
+  },
+  {
+   "w": "exact",
+   "start": 30.435,
+   "end": 30.781
+  },
+  {
+   "w": "patterns",
+   "start": 30.781,
+   "end": 31.3
+  },
+  {
+   "w": "for",
+   "start": 31.3,
+   "end": 31.531
+  },
+  {
+   "w": "agent",
+   "start": 31.531,
+   "end": 31.877
+  },
+  {
+   "w": "state,",
+   "start": 31.877,
+   "end": 32.281
+  },
+  {
+   "w": "MCP",
+   "start": 32.281,
+   "end": 32.512
+  },
+  {
+   "w": "error",
+   "start": 32.512,
+   "end": 32.858
+  },
+  {
+   "w": "handling,",
+   "start": 32.858,
+   "end": 33.435
+  },
+  {
+   "w": "and",
+   "start": 33.435,
+   "end": 33.666
+  },
+  {
+   "w": "production",
+   "start": 33.666,
+   "end": 34.3
+  },
+  {
+   "w": "evals.",
+   "start": 34.3,
+   "end": 34.704
+  },
+  {
+   "w": "Down",
+   "start": 34.984,
+   "end": 35.262
+  },
+  {
+   "w": "here,",
+   "start": 35.262,
+   "end": 35.595
+  },
+  {
+   "w": "we",
+   "start": 35.595,
+   "end": 35.762
+  },
+  {
+   "w": "have",
+   "start": 35.762,
+   "end": 36.04
+  },
+  {
+   "w": "the",
+   "start": 36.04,
+   "end": 36.262
+  },
+  {
+   "w": "interactive",
+   "start": 36.262,
+   "end": 36.929
+  },
+  {
+   "w": "checklists",
+   "start": 36.929,
+   "end": 37.54
+  },
+  {
+   "w": "and",
+   "start": 37.54,
+   "end": 37.762
+  },
+  {
+   "w": "scenario",
+   "start": 37.762,
+   "end": 38.262
+  },
+  {
+   "w": "breakdowns",
+   "start": 38.262,
+   "end": 38.874
+  },
+  {
+   "w": "so",
+   "start": 38.874,
+   "end": 39.04
+  },
+  {
+   "w": "you",
+   "start": 39.04,
+   "end": 39.263
+  },
+  {
+   "w": "can",
+   "start": 39.263,
+   "end": 39.485
+  },
+  {
+   "w": "practice",
+   "start": 39.485,
+   "end": 39.985
+  },
+  {
+   "w": "sketching",
+   "start": 39.985,
+   "end": 40.54
+  },
+  {
+   "w": "out",
+   "start": 40.54,
+   "end": 40.763
+  },
+  {
+   "w": "these",
+   "start": 40.763,
+   "end": 41.096
+  },
+  {
+   "w": "architectures",
+   "start": 41.096,
+   "end": 41.874
+  },
+  {
+   "w": "on",
+   "start": 41.874,
+   "end": 42.041
+  },
+  {
+   "w": "paper",
+   "start": 42.041,
+   "end": 42.374
+  },
+  {
+   "w": "before",
+   "start": 42.374,
+   "end": 42.763
+  },
+  {
+   "w": "you",
+   "start": 42.763,
+   "end": 42.985
+  },
+  {
+   "w": "ever",
+   "start": 42.985,
+   "end": 43.263
+  },
+  {
+   "w": "walk",
+   "start": 43.263,
+   "end": 43.541
+  },
+  {
+   "w": "into",
+   "start": 43.541,
+   "end": 43.819
+  },
+  {
+   "w": "a",
+   "start": 43.819,
+   "end": 43.93
+  },
+  {
+   "w": "Pearson",
+   "start": 43.93,
+   "end": 44.374
+  },
+  {
+   "w": "VUE",
+   "start": 44.374,
+   "end": 44.597
+  },
+  {
+   "w": "center.",
+   "start": 44.597,
+   "end": 45.041
+  },
+  {
+   "w": "And",
+   "start": 45.321,
+   "end": 45.531
+  },
+  {
+   "w": "the",
+   "start": 45.531,
+   "end": 45.741
+  },
+  {
+   "w": "best",
+   "start": 45.741,
+   "end": 46.004
+  },
+  {
+   "w": "part",
+   "start": 46.004,
+   "end": 46.266
+  },
+  {
+   "w": "isn\u2019t",
+   "start": 46.266,
+   "end": 46.581
+  },
+  {
+   "w": "just",
+   "start": 46.581,
+   "end": 46.844
+  },
+  {
+   "w": "the",
+   "start": 46.844,
+   "end": 47.054
+  },
+  {
+   "w": "pages;",
+   "start": 47.054,
+   "end": 47.421
+  },
+  {
+   "w": "it\u2019s",
+   "start": 47.421,
+   "end": 47.684
+  },
+  {
+   "w": "seeing",
+   "start": 47.684,
+   "end": 48.051
+  },
+  {
+   "w": "members",
+   "start": 48.051,
+   "end": 48.472
+  },
+  {
+   "w": "actually",
+   "start": 48.472,
+   "end": 48.944
+  },
+  {
+   "w": "put",
+   "start": 48.944,
+   "end": 49.154
+  },
+  {
+   "w": "this",
+   "start": 49.154,
+   "end": 49.417
+  },
+  {
+   "w": "into",
+   "start": 49.417,
+   "end": 49.679
+  },
+  {
+   "w": "practice",
+   "start": 49.679,
+   "end": 50.152
+  },
+  {
+   "w": "and",
+   "start": 50.152,
+   "end": 50.362
+  },
+  {
+   "w": "pass.",
+   "start": 50.362,
+   "end": 50.677
+  },
+  {
+   "w": "Look",
+   "start": 50.957,
+   "end": 51.226
+  },
+  {
+   "w": "at",
+   "start": 51.226,
+   "end": 51.388
+  },
+  {
+   "w": "these",
+   "start": 51.388,
+   "end": 51.711
+  },
+  {
+   "w": "posts",
+   "start": 51.711,
+   "end": 52.035
+  },
+  {
+   "w": "from",
+   "start": 52.035,
+   "end": 52.304
+  },
+  {
+   "w": "the",
+   "start": 52.304,
+   "end": 52.52
+  },
+  {
+   "w": "community",
+   "start": 52.52,
+   "end": 53.059
+  },
+  {
+   "w": "feed",
+   "start": 53.059,
+   "end": 53.328
+  },
+  {
+   "w": "just",
+   "start": 53.328,
+   "end": 53.598
+  },
+  {
+   "w": "over",
+   "start": 53.598,
+   "end": 53.867
+  },
+  {
+   "w": "the",
+   "start": 53.867,
+   "end": 54.083
+  },
+  {
+   "w": "last",
+   "start": 54.083,
+   "end": 54.352
+  },
+  {
+   "w": "few",
+   "start": 54.352,
+   "end": 54.568
+  },
+  {
+   "w": "weeks.",
+   "start": 54.568,
+   "end": 54.945
+  },
+  {
+   "w": "You\u2019ve",
+   "start": 55.225,
+   "end": 55.602
+  },
+  {
+   "w": "got",
+   "start": 55.602,
+   "end": 55.818
+  },
+  {
+   "w": "members",
+   "start": 55.818,
+   "end": 56.249
+  },
+  {
+   "w": "coming",
+   "start": 56.249,
+   "end": 56.626
+  },
+  {
+   "w": "from",
+   "start": 56.626,
+   "end": 56.895
+  },
+  {
+   "w": "traditional",
+   "start": 56.895,
+   "end": 57.542
+  },
+  {
+   "w": "software",
+   "start": 57.542,
+   "end": 58.027
+  },
+  {
+   "w": "backgrounds,",
+   "start": 58.027,
+   "end": 58.727
+  },
+  {
+   "w": "and",
+   "start": 58.727,
+   "end": 58.943
+  },
+  {
+   "w": "folks",
+   "start": 58.943,
+   "end": 59.266
+  },
+  {
+   "w": "at",
+   "start": 59.266,
+   "end": 59.427
+  },
+  {
+   "w": "every",
+   "start": 59.427,
+   "end": 59.751
+  },
+  {
+   "w": "stage",
+   "start": 59.751,
+   "end": 60.074
+  },
+  {
+   "w": "of",
+   "start": 60.074,
+   "end": 60.236
+  },
+  {
+   "w": "their",
+   "start": 60.236,
+   "end": 60.559
+  },
+  {
+   "w": "career",
+   "start": 60.559,
+   "end": 60.936
+  },
+  {
+   "w": "who",
+   "start": 60.936,
+   "end": 61.151
+  },
+  {
+   "w": "were",
+   "start": 61.151,
+   "end": 61.421
+  },
+  {
+   "w": "tired",
+   "start": 61.421,
+   "end": 61.744
+  },
+  {
+   "w": "of",
+   "start": 61.744,
+   "end": 61.906
+  },
+  {
+   "w": "passive",
+   "start": 61.906,
+   "end": 62.337
+  },
+  {
+   "w": "tutorials,",
+   "start": 62.337,
+   "end": 62.929
+  },
+  {
+   "w": "using",
+   "start": 62.929,
+   "end": 63.252
+  },
+  {
+   "w": "these",
+   "start": 63.252,
+   "end": 63.576
+  },
+  {
+   "w": "pages",
+   "start": 63.576,
+   "end": 63.899
+  },
+  {
+   "w": "to",
+   "start": 63.899,
+   "end": 64.06
+  },
+  {
+   "w": "build,",
+   "start": 64.06,
+   "end": 64.438
+  },
+  {
+   "w": "iterate",
+   "start": 64.438,
+   "end": 64.869
+  },
+  {
+   "w": "with",
+   "start": 64.869,
+   "end": 65.138
+  },
+  {
+   "w": "AI,",
+   "start": 65.138,
+   "end": 65.353
+  },
+  {
+   "w": "and",
+   "start": 65.353,
+   "end": 65.569
+  },
+  {
+   "w": "walk",
+   "start": 65.569,
+   "end": 65.838
+  },
+  {
+   "w": "out",
+   "start": 65.838,
+   "end": 66.054
+  },
+  {
+   "w": "with",
+   "start": 66.054,
+   "end": 66.323
+  },
+  {
+   "w": "their",
+   "start": 66.323,
+   "end": 66.646
+  },
+  {
+   "w": "certification.",
+   "start": 66.646,
+   "end": 67.454
+  },
+  {
+   "w": "This",
+   "start": 67.734,
+   "end": 67.99
+  },
+  {
+   "w": "isn\u2019t",
+   "start": 67.99,
+   "end": 68.297
+  },
+  {
+   "w": "knowledge",
+   "start": 68.297,
+   "end": 68.809
+  },
+  {
+   "w": "you",
+   "start": 68.809,
+   "end": 69.013
+  },
+  {
+   "w": "throw",
+   "start": 69.013,
+   "end": 69.32
+  },
+  {
+   "w": "away",
+   "start": 69.32,
+   "end": 69.576
+  },
+  {
+   "w": "after",
+   "start": 69.576,
+   "end": 69.883
+  },
+  {
+   "w": "test",
+   "start": 69.883,
+   "end": 70.139
+  },
+  {
+   "w": "day;",
+   "start": 70.139,
+   "end": 70.394
+  },
+  {
+   "w": "it\u2019s",
+   "start": 70.394,
+   "end": 70.65
+  },
+  {
+   "w": "the",
+   "start": 70.65,
+   "end": 70.855
+  },
+  {
+   "w": "exact",
+   "start": 70.855,
+   "end": 71.162
+  },
+  {
+   "w": "skill",
+   "start": 71.162,
+   "end": 71.469
+  },
+  {
+   "w": "set",
+   "start": 71.469,
+   "end": 71.673
+  },
+  {
+   "w": "you\u2019ll",
+   "start": 71.673,
+   "end": 72.031
+  },
+  {
+   "w": "rely",
+   "start": 72.031,
+   "end": 72.287
+  },
+  {
+   "w": "on",
+   "start": 72.287,
+   "end": 72.441
+  },
+  {
+   "w": "for",
+   "start": 72.441,
+   "end": 72.645
+  },
+  {
+   "w": "the",
+   "start": 72.645,
+   "end": 72.85
+  },
+  {
+   "w": "rest",
+   "start": 72.85,
+   "end": 73.106
+  },
+  {
+   "w": "of",
+   "start": 73.106,
+   "end": 73.259
+  },
+  {
+   "w": "your",
+   "start": 73.259,
+   "end": 73.515
+  },
+  {
+   "w": "career.",
+   "start": 73.515,
+   "end": 73.924
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 7.884,
+   "text": "Now, after failing twice to get universities to adopt this, I didn\u2019t just pass this exam and keep the notes locked away in a private folder."
+  },
+  {
+   "start": 8.164,
+   "end": 19.092,
+   "text": "I built out the exact study pages, architecture breakdowns, and interactive AI-assisted labs inside our Skool community so you can learn, build, and iterate alongside your own AI tutor."
+  },
+  {
+   "start": 19.372,
+   "end": 21.673,
+   "text": "Let me show you what this looks like right now."
+  },
+  {
+   "start": 21.953,
+   "end": 34.704,
+   "text": "Here on the main curriculum page, we mapped out every single exam domain alongside the actual bot architectures we\u2019re building: no fluff, just the exact patterns for agent state, MCP error handling, and production evals."
+  },
+  {
+   "start": 34.984,
+   "end": 45.041,
+   "text": "Down here, we have the interactive checklists and scenario breakdowns so you can practice sketching out these architectures on paper before you ever walk into a Pearson VUE center."
+  },
+  {
+   "start": 45.321,
+   "end": 50.677,
+   "text": "And the best part isn\u2019t just the pages; it\u2019s seeing members actually put this into practice and pass."
+  },
+  {
+   "start": 50.957,
+   "end": 54.945,
+   "text": "Look at these posts from the community feed just over the last few weeks."
+  },
+  {
+   "start": 55.225,
+   "end": 67.454,
+   "text": "You\u2019ve got members coming from traditional software backgrounds, and folks at every stage of their career who were tired of passive tutorials, using these pages to build, iterate with AI, and walk out with their certification."
+  },
+  {
+   "start": 67.734,
+   "end": 73.924,
+   "text": "This isn\u2019t knowledge you throw away after test day; it\u2019s the exact skill set you\u2019ll rely on for the rest of your career."
+  }
+ ]
+}

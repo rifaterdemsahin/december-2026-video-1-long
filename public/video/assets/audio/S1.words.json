@@ -1,0 +1,1416 @@
+{
+ "scene": "S1",
+ "text": "I just passed Anthropic\u2019s Claude Architect exam, and if you go into this test thinking it\u2019s about writing clever system prompts or memorizing few-shot templates, you are going to fail. Look, I\u2019m coming from the dinosaur era of education. Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated. I actually tried twice to work with universities to modernize how they teach AI and software engineering, and failed both times. Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle. And you know what? Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world. Today, the tutor is shifting from a lecturer at a podium to an AI tutor sitting right beside you: a partner where you can constantly ask, learn, build, and iterate together at your own pace. And unlike cramming for an exam just to forget the material a week later, learning how to architect with AI isn\u2019t a disposable skill you discard after graduation. It\u2019s a compounding capability you are going to use every single day in the future. That\u2019s why getting this certification at my age made complete sense to me. And if you are looking for a job right now, pay close attention, because this architectural mindset is the exact foundation for the jobs that are actually going to exist over the next few years.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 90.643,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "I",
+   "start": 0.35,
+   "end": 0.456
+  },
+  {
+   "w": "just",
+   "start": 0.456,
+   "end": 0.722
+  },
+  {
+   "w": "passed",
+   "start": 0.722,
+   "end": 1.094
+  },
+  {
+   "w": "Anthropic\u2019s",
+   "start": 1.094,
+   "end": 1.732
+  },
+  {
+   "w": "Claude",
+   "start": 1.732,
+   "end": 2.104
+  },
+  {
+   "w": "Architect",
+   "start": 2.104,
+   "end": 2.636
+  },
+  {
+   "w": "exam,",
+   "start": 2.636,
+   "end": 2.955
+  },
+  {
+   "w": "and",
+   "start": 2.955,
+   "end": 3.168
+  },
+  {
+   "w": "if",
+   "start": 3.168,
+   "end": 3.327
+  },
+  {
+   "w": "you",
+   "start": 3.327,
+   "end": 3.54
+  },
+  {
+   "w": "go",
+   "start": 3.54,
+   "end": 3.699
+  },
+  {
+   "w": "into",
+   "start": 3.699,
+   "end": 3.965
+  },
+  {
+   "w": "this",
+   "start": 3.965,
+   "end": 4.231
+  },
+  {
+   "w": "test",
+   "start": 4.231,
+   "end": 4.497
+  },
+  {
+   "w": "thinking",
+   "start": 4.497,
+   "end": 4.975
+  },
+  {
+   "w": "it\u2019s",
+   "start": 4.975,
+   "end": 5.241
+  },
+  {
+   "w": "about",
+   "start": 5.241,
+   "end": 5.56
+  },
+  {
+   "w": "writing",
+   "start": 5.56,
+   "end": 5.985
+  },
+  {
+   "w": "clever",
+   "start": 5.985,
+   "end": 6.357
+  },
+  {
+   "w": "system",
+   "start": 6.357,
+   "end": 6.729
+  },
+  {
+   "w": "prompts",
+   "start": 6.729,
+   "end": 7.155
+  },
+  {
+   "w": "or",
+   "start": 7.155,
+   "end": 7.314
+  },
+  {
+   "w": "memorizing",
+   "start": 7.314,
+   "end": 7.899
+  },
+  {
+   "w": "few-shot",
+   "start": 7.899,
+   "end": 8.377
+  },
+  {
+   "w": "templates,",
+   "start": 8.377,
+   "end": 8.962
+  },
+  {
+   "w": "you",
+   "start": 8.962,
+   "end": 9.175
+  },
+  {
+   "w": "are",
+   "start": 9.175,
+   "end": 9.387
+  },
+  {
+   "w": "going",
+   "start": 9.387,
+   "end": 9.706
+  },
+  {
+   "w": "to",
+   "start": 9.706,
+   "end": 9.866
+  },
+  {
+   "w": "fail.",
+   "start": 9.866,
+   "end": 10.185
+  },
+  {
+   "w": "Look,",
+   "start": 12.385,
+   "end": 12.746
+  },
+  {
+   "w": "I\u2019m",
+   "start": 12.746,
+   "end": 12.988
+  },
+  {
+   "w": "coming",
+   "start": 12.988,
+   "end": 13.41
+  },
+  {
+   "w": "from",
+   "start": 13.41,
+   "end": 13.711
+  },
+  {
+   "w": "the",
+   "start": 13.711,
+   "end": 13.952
+  },
+  {
+   "w": "dinosaur",
+   "start": 13.952,
+   "end": 14.495
+  },
+  {
+   "w": "era",
+   "start": 14.495,
+   "end": 14.736
+  },
+  {
+   "w": "of",
+   "start": 14.736,
+   "end": 14.917
+  },
+  {
+   "w": "education.",
+   "start": 14.917,
+   "end": 15.58
+  },
+  {
+   "w": "Sitting",
+   "start": 15.86,
+   "end": 16.294
+  },
+  {
+   "w": "in",
+   "start": 16.294,
+   "end": 16.456
+  },
+  {
+   "w": "passive",
+   "start": 16.456,
+   "end": 16.889
+  },
+  {
+   "w": "lecture",
+   "start": 16.889,
+   "end": 17.322
+  },
+  {
+   "w": "halls",
+   "start": 17.322,
+   "end": 17.647
+  },
+  {
+   "w": "where",
+   "start": 17.647,
+   "end": 17.971
+  },
+  {
+   "w": "one",
+   "start": 17.971,
+   "end": 18.188
+  },
+  {
+   "w": "professor",
+   "start": 18.188,
+   "end": 18.729
+  },
+  {
+   "w": "talked",
+   "start": 18.729,
+   "end": 19.108
+  },
+  {
+   "w": "at",
+   "start": 19.108,
+   "end": 19.27
+  },
+  {
+   "w": "a",
+   "start": 19.27,
+   "end": 19.379
+  },
+  {
+   "w": "room",
+   "start": 19.379,
+   "end": 19.649
+  },
+  {
+   "w": "full",
+   "start": 19.649,
+   "end": 19.92
+  },
+  {
+   "w": "of",
+   "start": 19.92,
+   "end": 20.082
+  },
+  {
+   "w": "people,",
+   "start": 20.082,
+   "end": 20.515
+  },
+  {
+   "w": "and",
+   "start": 20.515,
+   "end": 20.732
+  },
+  {
+   "w": "you",
+   "start": 20.732,
+   "end": 20.948
+  },
+  {
+   "w": "memorized",
+   "start": 20.948,
+   "end": 21.49
+  },
+  {
+   "w": "static",
+   "start": 21.49,
+   "end": 21.868
+  },
+  {
+   "w": "theory",
+   "start": 21.868,
+   "end": 22.247
+  },
+  {
+   "w": "that",
+   "start": 22.247,
+   "end": 22.518
+  },
+  {
+   "w": "was",
+   "start": 22.518,
+   "end": 22.734
+  },
+  {
+   "w": "already",
+   "start": 22.734,
+   "end": 23.167
+  },
+  {
+   "w": "outdated",
+   "start": 23.167,
+   "end": 23.655
+  },
+  {
+   "w": "by",
+   "start": 23.655,
+   "end": 23.817
+  },
+  {
+   "w": "the",
+   "start": 23.817,
+   "end": 24.033
+  },
+  {
+   "w": "time",
+   "start": 24.033,
+   "end": 24.304
+  },
+  {
+   "w": "you",
+   "start": 24.304,
+   "end": 24.521
+  },
+  {
+   "w": "graduated.",
+   "start": 24.521,
+   "end": 25.116
+  },
+  {
+   "w": "I",
+   "start": 25.396,
+   "end": 25.511
+  },
+  {
+   "w": "actually",
+   "start": 25.511,
+   "end": 26.029
+  },
+  {
+   "w": "tried",
+   "start": 26.029,
+   "end": 26.374
+  },
+  {
+   "w": "twice",
+   "start": 26.374,
+   "end": 26.719
+  },
+  {
+   "w": "to",
+   "start": 26.719,
+   "end": 26.891
+  },
+  {
+   "w": "work",
+   "start": 26.891,
+   "end": 27.179
+  },
+  {
+   "w": "with",
+   "start": 27.179,
+   "end": 27.467
+  },
+  {
+   "w": "universities",
+   "start": 27.467,
+   "end": 28.214
+  },
+  {
+   "w": "to",
+   "start": 28.214,
+   "end": 28.387
+  },
+  {
+   "w": "modernize",
+   "start": 28.387,
+   "end": 28.962
+  },
+  {
+   "w": "how",
+   "start": 28.962,
+   "end": 29.192
+  },
+  {
+   "w": "they",
+   "start": 29.192,
+   "end": 29.48
+  },
+  {
+   "w": "teach",
+   "start": 29.48,
+   "end": 29.825
+  },
+  {
+   "w": "AI",
+   "start": 29.825,
+   "end": 29.998
+  },
+  {
+   "w": "and",
+   "start": 29.998,
+   "end": 30.228
+  },
+  {
+   "w": "software",
+   "start": 30.228,
+   "end": 30.745
+  },
+  {
+   "w": "engineering,",
+   "start": 30.745,
+   "end": 31.493
+  },
+  {
+   "w": "and",
+   "start": 31.493,
+   "end": 31.723
+  },
+  {
+   "w": "failed",
+   "start": 31.723,
+   "end": 32.126
+  },
+  {
+   "w": "both",
+   "start": 32.126,
+   "end": 32.413
+  },
+  {
+   "w": "times.",
+   "start": 32.413,
+   "end": 32.816
+  },
+  {
+   "w": "Honestly,",
+   "start": 33.096,
+   "end": 33.607
+  },
+  {
+   "w": "trying",
+   "start": 33.607,
+   "end": 33.965
+  },
+  {
+   "w": "to",
+   "start": 33.965,
+   "end": 34.118
+  },
+  {
+   "w": "move",
+   "start": 34.118,
+   "end": 34.374
+  },
+  {
+   "w": "an",
+   "start": 34.374,
+   "end": 34.527
+  },
+  {
+   "w": "academic",
+   "start": 34.527,
+   "end": 34.987
+  },
+  {
+   "w": "curriculum",
+   "start": 34.987,
+   "end": 35.55
+  },
+  {
+   "w": "feels",
+   "start": 35.55,
+   "end": 35.856
+  },
+  {
+   "w": "like",
+   "start": 35.856,
+   "end": 36.112
+  },
+  {
+   "w": "trying",
+   "start": 36.112,
+   "end": 36.47
+  },
+  {
+   "w": "to",
+   "start": 36.47,
+   "end": 36.623
+  },
+  {
+   "w": "turn",
+   "start": 36.623,
+   "end": 36.879
+  },
+  {
+   "w": "a",
+   "start": 36.879,
+   "end": 36.981
+  },
+  {
+   "w": "cruise",
+   "start": 36.981,
+   "end": 37.339
+  },
+  {
+   "w": "ship",
+   "start": 37.339,
+   "end": 37.594
+  },
+  {
+   "w": "with",
+   "start": 37.594,
+   "end": 37.85
+  },
+  {
+   "w": "a",
+   "start": 37.85,
+   "end": 37.952
+  },
+  {
+   "w": "canoe",
+   "start": 37.952,
+   "end": 38.259
+  },
+  {
+   "w": "paddle.",
+   "start": 38.259,
+   "end": 38.668
+  },
+  {
+   "w": "And",
+   "start": 38.948,
+   "end": 39.206
+  },
+  {
+   "w": "you",
+   "start": 39.206,
+   "end": 39.464
+  },
+  {
+   "w": "know",
+   "start": 39.464,
+   "end": 39.787
+  },
+  {
+   "w": "what?",
+   "start": 39.787,
+   "end": 40.174
+  },
+  {
+   "w": "Failing",
+   "start": 40.454,
+   "end": 40.884
+  },
+  {
+   "w": "twice",
+   "start": 40.884,
+   "end": 41.206
+  },
+  {
+   "w": "with",
+   "start": 41.206,
+   "end": 41.474
+  },
+  {
+   "w": "the",
+   "start": 41.474,
+   "end": 41.689
+  },
+  {
+   "w": "universities",
+   "start": 41.689,
+   "end": 42.387
+  },
+  {
+   "w": "was",
+   "start": 42.387,
+   "end": 42.602
+  },
+  {
+   "w": "the",
+   "start": 42.602,
+   "end": 42.817
+  },
+  {
+   "w": "best",
+   "start": 42.817,
+   "end": 43.085
+  },
+  {
+   "w": "wake-up",
+   "start": 43.085,
+   "end": 43.515
+  },
+  {
+   "w": "call",
+   "start": 43.515,
+   "end": 43.783
+  },
+  {
+   "w": "I",
+   "start": 43.783,
+   "end": 43.891
+  },
+  {
+   "w": "could",
+   "start": 43.891,
+   "end": 44.213
+  },
+  {
+   "w": "have",
+   "start": 44.213,
+   "end": 44.481
+  },
+  {
+   "w": "gotten,",
+   "start": 44.481,
+   "end": 44.911
+  },
+  {
+   "w": "because",
+   "start": 44.911,
+   "end": 45.34
+  },
+  {
+   "w": "we",
+   "start": 45.34,
+   "end": 45.501
+  },
+  {
+   "w": "are",
+   "start": 45.501,
+   "end": 45.716
+  },
+  {
+   "w": "already",
+   "start": 45.716,
+   "end": 46.146
+  },
+  {
+   "w": "moving",
+   "start": 46.146,
+   "end": 46.522
+  },
+  {
+   "w": "out",
+   "start": 46.522,
+   "end": 46.736
+  },
+  {
+   "w": "of",
+   "start": 46.736,
+   "end": 46.897
+  },
+  {
+   "w": "that",
+   "start": 46.897,
+   "end": 47.166
+  },
+  {
+   "w": "one-way",
+   "start": 47.166,
+   "end": 47.595
+  },
+  {
+   "w": "lecture",
+   "start": 47.595,
+   "end": 48.025
+  },
+  {
+   "w": "model",
+   "start": 48.025,
+   "end": 48.347
+  },
+  {
+   "w": "into",
+   "start": 48.347,
+   "end": 48.616
+  },
+  {
+   "w": "a",
+   "start": 48.616,
+   "end": 48.723
+  },
+  {
+   "w": "far",
+   "start": 48.723,
+   "end": 48.938
+  },
+  {
+   "w": "more",
+   "start": 48.938,
+   "end": 49.206
+  },
+  {
+   "w": "interactive",
+   "start": 49.206,
+   "end": 49.851
+  },
+  {
+   "w": "world.",
+   "start": 49.851,
+   "end": 50.226
+  },
+  {
+   "w": "Today,",
+   "start": 50.506,
+   "end": 50.884
+  },
+  {
+   "w": "the",
+   "start": 50.884,
+   "end": 51.1
+  },
+  {
+   "w": "tutor",
+   "start": 51.1,
+   "end": 51.424
+  },
+  {
+   "w": "is",
+   "start": 51.424,
+   "end": 51.586
+  },
+  {
+   "w": "shifting",
+   "start": 51.586,
+   "end": 52.073
+  },
+  {
+   "w": "from",
+   "start": 52.073,
+   "end": 52.343
+  },
+  {
+   "w": "a",
+   "start": 52.343,
+   "end": 52.451
+  },
+  {
+   "w": "lecturer",
+   "start": 52.451,
+   "end": 52.937
+  },
+  {
+   "w": "at",
+   "start": 52.937,
+   "end": 53.099
+  },
+  {
+   "w": "a",
+   "start": 53.099,
+   "end": 53.207
+  },
+  {
+   "w": "podium",
+   "start": 53.207,
+   "end": 53.585
+  },
+  {
+   "w": "to",
+   "start": 53.585,
+   "end": 53.747
+  },
+  {
+   "w": "an",
+   "start": 53.747,
+   "end": 53.909
+  },
+  {
+   "w": "AI",
+   "start": 53.909,
+   "end": 54.071
+  },
+  {
+   "w": "tutor",
+   "start": 54.071,
+   "end": 54.395
+  },
+  {
+   "w": "sitting",
+   "start": 54.395,
+   "end": 54.827
+  },
+  {
+   "w": "right",
+   "start": 54.827,
+   "end": 55.151
+  },
+  {
+   "w": "beside",
+   "start": 55.151,
+   "end": 55.529
+  },
+  {
+   "w": "you:",
+   "start": 55.529,
+   "end": 55.799
+  },
+  {
+   "w": "a",
+   "start": 55.799,
+   "end": 55.907
+  },
+  {
+   "w": "partner",
+   "start": 55.907,
+   "end": 56.339
+  },
+  {
+   "w": "where",
+   "start": 56.339,
+   "end": 56.663
+  },
+  {
+   "w": "you",
+   "start": 56.663,
+   "end": 56.879
+  },
+  {
+   "w": "can",
+   "start": 56.879,
+   "end": 57.095
+  },
+  {
+   "w": "constantly",
+   "start": 57.095,
+   "end": 57.689
+  },
+  {
+   "w": "ask,",
+   "start": 57.689,
+   "end": 57.959
+  },
+  {
+   "w": "learn,",
+   "start": 57.959,
+   "end": 58.337
+  },
+  {
+   "w": "build,",
+   "start": 58.337,
+   "end": 58.715
+  },
+  {
+   "w": "and",
+   "start": 58.715,
+   "end": 58.931
+  },
+  {
+   "w": "iterate",
+   "start": 58.931,
+   "end": 59.363
+  },
+  {
+   "w": "together",
+   "start": 59.363,
+   "end": 59.849
+  },
+  {
+   "w": "at",
+   "start": 59.849,
+   "end": 60.011
+  },
+  {
+   "w": "your",
+   "start": 60.011,
+   "end": 60.281
+  },
+  {
+   "w": "own",
+   "start": 60.281,
+   "end": 60.498
+  },
+  {
+   "w": "pace.",
+   "start": 60.498,
+   "end": 60.822
+  },
+  {
+   "w": "And",
+   "start": 61.102,
+   "end": 61.332
+  },
+  {
+   "w": "unlike",
+   "start": 61.332,
+   "end": 61.736
+  },
+  {
+   "w": "cramming",
+   "start": 61.736,
+   "end": 62.255
+  },
+  {
+   "w": "for",
+   "start": 62.255,
+   "end": 62.486
+  },
+  {
+   "w": "an",
+   "start": 62.486,
+   "end": 62.659
+  },
+  {
+   "w": "exam",
+   "start": 62.659,
+   "end": 62.948
+  },
+  {
+   "w": "just",
+   "start": 62.948,
+   "end": 63.236
+  },
+  {
+   "w": "to",
+   "start": 63.236,
+   "end": 63.409
+  },
+  {
+   "w": "forget",
+   "start": 63.409,
+   "end": 63.813
+  },
+  {
+   "w": "the",
+   "start": 63.813,
+   "end": 64.044
+  },
+  {
+   "w": "material",
+   "start": 64.044,
+   "end": 64.563
+  },
+  {
+   "w": "a",
+   "start": 64.563,
+   "end": 64.679
+  },
+  {
+   "w": "week",
+   "start": 64.679,
+   "end": 64.967
+  },
+  {
+   "w": "later,",
+   "start": 64.967,
+   "end": 65.371
+  },
+  {
+   "w": "learning",
+   "start": 65.371,
+   "end": 65.89
+  },
+  {
+   "w": "how",
+   "start": 65.89,
+   "end": 66.121
+  },
+  {
+   "w": "to",
+   "start": 66.121,
+   "end": 66.294
+  },
+  {
+   "w": "architect",
+   "start": 66.294,
+   "end": 66.871
+  },
+  {
+   "w": "with",
+   "start": 66.871,
+   "end": 67.16
+  },
+  {
+   "w": "AI",
+   "start": 67.16,
+   "end": 67.333
+  },
+  {
+   "w": "isn\u2019t",
+   "start": 67.333,
+   "end": 67.679
+  },
+  {
+   "w": "a",
+   "start": 67.679,
+   "end": 67.794
+  },
+  {
+   "w": "disposable",
+   "start": 67.794,
+   "end": 68.429
+  },
+  {
+   "w": "skill",
+   "start": 68.429,
+   "end": 68.775
+  },
+  {
+   "w": "you",
+   "start": 68.775,
+   "end": 69.006
+  },
+  {
+   "w": "discard",
+   "start": 69.006,
+   "end": 69.468
+  },
+  {
+   "w": "after",
+   "start": 69.468,
+   "end": 69.814
+  },
+  {
+   "w": "graduation.",
+   "start": 69.814,
+   "end": 70.506
+  },
+  {
+   "w": "It\u2019s",
+   "start": 70.786,
+   "end": 71.049
+  },
+  {
+   "w": "a",
+   "start": 71.049,
+   "end": 71.154
+  },
+  {
+   "w": "compounding",
+   "start": 71.154,
+   "end": 71.785
+  },
+  {
+   "w": "capability",
+   "start": 71.785,
+   "end": 72.363
+  },
+  {
+   "w": "you",
+   "start": 72.363,
+   "end": 72.573
+  },
+  {
+   "w": "are",
+   "start": 72.573,
+   "end": 72.783
+  },
+  {
+   "w": "going",
+   "start": 72.783,
+   "end": 73.098
+  },
+  {
+   "w": "to",
+   "start": 73.098,
+   "end": 73.256
+  },
+  {
+   "w": "use",
+   "start": 73.256,
+   "end": 73.466
+  },
+  {
+   "w": "every",
+   "start": 73.466,
+   "end": 73.781
+  },
+  {
+   "w": "single",
+   "start": 73.781,
+   "end": 74.149
+  },
+  {
+   "w": "day",
+   "start": 74.149,
+   "end": 74.359
+  },
+  {
+   "w": "in",
+   "start": 74.359,
+   "end": 74.517
+  },
+  {
+   "w": "the",
+   "start": 74.517,
+   "end": 74.727
+  },
+  {
+   "w": "future.",
+   "start": 74.727,
+   "end": 75.148
+  },
+  {
+   "w": "That\u2019s",
+   "start": 75.428,
+   "end": 75.806
+  },
+  {
+   "w": "why",
+   "start": 75.806,
+   "end": 76.023
+  },
+  {
+   "w": "getting",
+   "start": 76.023,
+   "end": 76.455
+  },
+  {
+   "w": "this",
+   "start": 76.455,
+   "end": 76.726
+  },
+  {
+   "w": "certification",
+   "start": 76.726,
+   "end": 77.483
+  },
+  {
+   "w": "at",
+   "start": 77.483,
+   "end": 77.646
+  },
+  {
+   "w": "my",
+   "start": 77.646,
+   "end": 77.808
+  },
+  {
+   "w": "age",
+   "start": 77.808,
+   "end": 78.024
+  },
+  {
+   "w": "made",
+   "start": 78.024,
+   "end": 78.295
+  },
+  {
+   "w": "complete",
+   "start": 78.295,
+   "end": 78.782
+  },
+  {
+   "w": "sense",
+   "start": 78.782,
+   "end": 79.106
+  },
+  {
+   "w": "to",
+   "start": 79.106,
+   "end": 79.268
+  },
+  {
+   "w": "me.",
+   "start": 79.268,
+   "end": 79.485
+  },
+  {
+   "w": "And",
+   "start": 79.765,
+   "end": 79.976
+  },
+  {
+   "w": "if",
+   "start": 79.976,
+   "end": 80.134
+  },
+  {
+   "w": "you",
+   "start": 80.134,
+   "end": 80.345
+  },
+  {
+   "w": "are",
+   "start": 80.345,
+   "end": 80.555
+  },
+  {
+   "w": "looking",
+   "start": 80.555,
+   "end": 80.977
+  },
+  {
+   "w": "for",
+   "start": 80.977,
+   "end": 81.188
+  },
+  {
+   "w": "a",
+   "start": 81.188,
+   "end": 81.293
+  },
+  {
+   "w": "job",
+   "start": 81.293,
+   "end": 81.504
+  },
+  {
+   "w": "right",
+   "start": 81.504,
+   "end": 81.821
+  },
+  {
+   "w": "now,",
+   "start": 81.821,
+   "end": 82.084
+  },
+  {
+   "w": "pay",
+   "start": 82.084,
+   "end": 82.295
+  },
+  {
+   "w": "close",
+   "start": 82.295,
+   "end": 82.611
+  },
+  {
+   "w": "attention,",
+   "start": 82.611,
+   "end": 83.191
+  },
+  {
+   "w": "because",
+   "start": 83.191,
+   "end": 83.613
+  },
+  {
+   "w": "this",
+   "start": 83.613,
+   "end": 83.876
+  },
+  {
+   "w": "architectural",
+   "start": 83.876,
+   "end": 84.614
+  },
+  {
+   "w": "mindset",
+   "start": 84.614,
+   "end": 85.036
+  },
+  {
+   "w": "is",
+   "start": 85.036,
+   "end": 85.194
+  },
+  {
+   "w": "the",
+   "start": 85.194,
+   "end": 85.405
+  },
+  {
+   "w": "exact",
+   "start": 85.405,
+   "end": 85.721
+  },
+  {
+   "w": "foundation",
+   "start": 85.721,
+   "end": 86.301
+  },
+  {
+   "w": "for",
+   "start": 86.301,
+   "end": 86.512
+  },
+  {
+   "w": "the",
+   "start": 86.512,
+   "end": 86.723
+  },
+  {
+   "w": "jobs",
+   "start": 86.723,
+   "end": 86.986
+  },
+  {
+   "w": "that",
+   "start": 86.986,
+   "end": 87.25
+  },
+  {
+   "w": "are",
+   "start": 87.25,
+   "end": 87.461
+  },
+  {
+   "w": "actually",
+   "start": 87.461,
+   "end": 87.935
+  },
+  {
+   "w": "going",
+   "start": 87.935,
+   "end": 88.251
+  },
+  {
+   "w": "to",
+   "start": 88.251,
+   "end": 88.409
+  },
+  {
+   "w": "exist",
+   "start": 88.409,
+   "end": 88.726
+  },
+  {
+   "w": "over",
+   "start": 88.726,
+   "end": 88.989
+  },
+  {
+   "w": "the",
+   "start": 88.989,
+   "end": 89.2
+  },
+  {
+   "w": "next",
+   "start": 89.2,
+   "end": 89.464
+  },
+  {
+   "w": "few",
+   "start": 89.464,
+   "end": 89.674
+  },
+  {
+   "w": "years.",
+   "start": 89.674,
+   "end": 90.043
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 10.185,
+   "text": "I just passed Anthropic\u2019s Claude Architect exam, and if you go into this test thinking it\u2019s about writing clever system prompts or memorizing few-shot templates, you are going to fail."
+  },
+  {
+   "start": 12.385,
+   "end": 15.58,
+   "text": "Look, I\u2019m coming from the dinosaur era of education."
+  },
+  {
+   "start": 15.86,
+   "end": 25.116,
+   "text": "Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated."
+  },
+  {
+   "start": 25.396,
+   "end": 32.816,
+   "text": "I actually tried twice to work with universities to modernize how they teach AI and software engineering, and failed both times."
+  },
+  {
+   "start": 33.096,
+   "end": 38.668,
+   "text": "Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle."
+  },
+  {
+   "start": 38.948,
+   "end": 40.174,
+   "text": "And you know what?"
+  },
+  {
+   "start": 40.454,
+   "end": 50.226,
+   "text": "Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world."
+  },
+  {
+   "start": 50.506,
+   "end": 60.822,
+   "text": "Today, the tutor is shifting from a lecturer at a podium to an AI tutor sitting right beside you: a partner where you can constantly ask, learn, build, and iterate together at your own pace."
+  },
+  {
+   "start": 61.102,
+   "end": 70.506,
+   "text": "And unlike cramming for an exam just to forget the material a week later, learning how to architect with AI isn\u2019t a disposable skill you discard after graduation."
+  },
+  {
+   "start": 70.786,
+   "end": 75.148,
+   "text": "It\u2019s a compounding capability you are going to use every single day in the future."
+  },
+  {
+   "start": 75.428,
+   "end": 79.485,
+   "text": "That\u2019s why getting this certification at my age made complete sense to me."
+  },
+  {
+   "start": 79.765,
+   "end": 90.043,
+   "text": "And if you are looking for a job right now, pay close attention, because this architectural mindset is the exact foundation for the jobs that are actually going to exist over the next few years."
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "scene": "S9",
+ "text": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I\u2019ve put the link to join our Skool community right at the top of the description. And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 24.438,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "If",
+   "start": 0.35,
+   "end": 0.505
+  },
+  {
+   "w": "you",
+   "start": 0.505,
+   "end": 0.711
+  },
+  {
+   "w": "want",
+   "start": 0.711,
+   "end": 0.968
+  },
+  {
+   "w": "access",
+   "start": 0.968,
+   "end": 1.329
+  },
+  {
+   "w": "to",
+   "start": 1.329,
+   "end": 1.484
+  },
+  {
+   "w": "the",
+   "start": 1.484,
+   "end": 1.69
+  },
+  {
+   "w": "exact",
+   "start": 1.69,
+   "end": 1.999
+  },
+  {
+   "w": "study",
+   "start": 1.999,
+   "end": 2.308
+  },
+  {
+   "w": "pages,",
+   "start": 2.308,
+   "end": 2.669
+  },
+  {
+   "w": "checklists,",
+   "start": 2.669,
+   "end": 3.287
+  },
+  {
+   "w": "and",
+   "start": 3.287,
+   "end": 3.493
+  },
+  {
+   "w": "the",
+   "start": 3.493,
+   "end": 3.699
+  },
+  {
+   "w": "community",
+   "start": 3.699,
+   "end": 4.215
+  },
+  {
+   "w": "of",
+   "start": 4.215,
+   "end": 4.369
+  },
+  {
+   "w": "builders",
+   "start": 4.369,
+   "end": 4.833
+  },
+  {
+   "w": "who",
+   "start": 4.833,
+   "end": 5.039
+  },
+  {
+   "w": "are",
+   "start": 5.039,
+   "end": 5.245
+  },
+  {
+   "w": "already",
+   "start": 5.245,
+   "end": 5.658
+  },
+  {
+   "w": "passing",
+   "start": 5.658,
+   "end": 6.07
+  },
+  {
+   "w": "this",
+   "start": 6.07,
+   "end": 6.327
+  },
+  {
+   "w": "exam",
+   "start": 6.327,
+   "end": 6.585
+  },
+  {
+   "w": "and",
+   "start": 6.585,
+   "end": 6.791
+  },
+  {
+   "w": "stepping",
+   "start": 6.791,
+   "end": 7.255
+  },
+  {
+   "w": "into",
+   "start": 7.255,
+   "end": 7.513
+  },
+  {
+   "w": "these",
+   "start": 7.513,
+   "end": 7.822
+  },
+  {
+   "w": "roles,",
+   "start": 7.822,
+   "end": 8.182
+  },
+  {
+   "w": "I\u2019ve",
+   "start": 8.182,
+   "end": 8.44
+  },
+  {
+   "w": "put",
+   "start": 8.44,
+   "end": 8.646
+  },
+  {
+   "w": "the",
+   "start": 8.646,
+   "end": 8.852
+  },
+  {
+   "w": "link",
+   "start": 8.852,
+   "end": 9.11
+  },
+  {
+   "w": "to",
+   "start": 9.11,
+   "end": 9.265
+  },
+  {
+   "w": "join",
+   "start": 9.265,
+   "end": 9.522
+  },
+  {
+   "w": "our",
+   "start": 9.522,
+   "end": 9.728
+  },
+  {
+   "w": "Skool",
+   "start": 9.728,
+   "end": 10.038
+  },
+  {
+   "w": "community",
+   "start": 10.038,
+   "end": 10.553
+  },
+  {
+   "w": "right",
+   "start": 10.553,
+   "end": 10.862
+  },
+  {
+   "w": "at",
+   "start": 10.862,
+   "end": 11.017
+  },
+  {
+   "w": "the",
+   "start": 11.017,
+   "end": 11.223
+  },
+  {
+   "w": "top",
+   "start": 11.223,
+   "end": 11.429
+  },
+  {
+   "w": "of",
+   "start": 11.429,
+   "end": 11.583
+  },
+  {
+   "w": "the",
+   "start": 11.583,
+   "end": 11.79
+  },
+  {
+   "w": "description.",
+   "start": 11.79,
+   "end": 12.459
+  },
+  {
+   "w": "And",
+   "start": 12.739,
+   "end": 12.949
+  },
+  {
+   "w": "if",
+   "start": 12.949,
+   "end": 13.106
+  },
+  {
+   "w": "you",
+   "start": 13.106,
+   "end": 13.315
+  },
+  {
+   "w": "want",
+   "start": 13.315,
+   "end": 13.577
+  },
+  {
+   "w": "to",
+   "start": 13.577,
+   "end": 13.734
+  },
+  {
+   "w": "go",
+   "start": 13.734,
+   "end": 13.891
+  },
+  {
+   "w": "deeper",
+   "start": 13.891,
+   "end": 14.258
+  },
+  {
+   "w": "into",
+   "start": 14.258,
+   "end": 14.519
+  },
+  {
+   "w": "that",
+   "start": 14.519,
+   "end": 14.781
+  },
+  {
+   "w": "second",
+   "start": 14.781,
+   "end": 15.148
+  },
+  {
+   "w": "step,",
+   "start": 15.148,
+   "end": 15.462
+  },
+  {
+   "w": "what",
+   "start": 15.462,
+   "end": 15.724
+  },
+  {
+   "w": "a",
+   "start": 15.724,
+   "end": 15.828
+  },
+  {
+   "w": "Forward",
+   "start": 15.828,
+   "end": 16.247
+  },
+  {
+   "w": "Deployed",
+   "start": 16.247,
+   "end": 16.718
+  },
+  {
+   "w": "Engineer",
+   "start": 16.718,
+   "end": 17.189
+  },
+  {
+   "w": "actually",
+   "start": 17.189,
+   "end": 17.661
+  },
+  {
+   "w": "does",
+   "start": 17.661,
+   "end": 17.922
+  },
+  {
+   "w": "day-to-day,",
+   "start": 17.922,
+   "end": 18.551
+  },
+  {
+   "w": "what",
+   "start": 18.551,
+   "end": 18.812
+  },
+  {
+   "w": "the",
+   "start": 18.812,
+   "end": 19.022
+  },
+  {
+   "w": "job",
+   "start": 19.022,
+   "end": 19.231
+  },
+  {
+   "w": "ads",
+   "start": 19.231,
+   "end": 19.441
+  },
+  {
+   "w": "look",
+   "start": 19.441,
+   "end": 19.702
+  },
+  {
+   "w": "like,",
+   "start": 19.702,
+   "end": 20.016
+  },
+  {
+   "w": "and",
+   "start": 20.016,
+   "end": 20.226
+  },
+  {
+   "w": "why",
+   "start": 20.226,
+   "end": 20.435
+  },
+  {
+   "w": "nobody",
+   "start": 20.435,
+   "end": 20.802
+  },
+  {
+   "w": "is",
+   "start": 20.802,
+   "end": 20.959
+  },
+  {
+   "w": "training",
+   "start": 20.959,
+   "end": 21.43
+  },
+  {
+   "w": "you",
+   "start": 21.43,
+   "end": 21.639
+  },
+  {
+   "w": "for",
+   "start": 21.639,
+   "end": 21.849
+  },
+  {
+   "w": "it,",
+   "start": 21.849,
+   "end": 22.058
+  },
+  {
+   "w": "watch",
+   "start": 22.058,
+   "end": 22.372
+  },
+  {
+   "w": "this",
+   "start": 22.372,
+   "end": 22.634
+  },
+  {
+   "w": "video",
+   "start": 22.634,
+   "end": 22.948
+  },
+  {
+   "w": "right",
+   "start": 22.948,
+   "end": 23.262
+  },
+  {
+   "w": "here",
+   "start": 23.262,
+   "end": 23.524
+  },
+  {
+   "w": "next.",
+   "start": 23.524,
+   "end": 23.838
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 12.459,
+   "text": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I\u2019ve put the link to join our Skool community right at the top of the description."
+  },
+  {
+   "start": 12.739,
+   "end": 23.838,
+   "text": "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next."
+  }
+ ]
+}

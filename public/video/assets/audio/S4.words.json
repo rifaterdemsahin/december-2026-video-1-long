@@ -1,0 +1,776 @@
+{
+ "scene": "S4",
+ "text": "With that strategy in mind, let\u2019s look at the first major pillar the exam hammers on: Agent Design, specifically, knowing when not to build a fully autonomous agent. When I first started building bots, I made the classic mistake: I gave one massive prompt access to fifteen tools and told it to figure everything out. In demos, it looked like magic. In production, it got stuck in infinite loops, burned through API credits, and failed silently. The exam tests your discipline around control flow. Workflows versus autonomous agents: knowing when to use deterministic routing in code versus letting Claude dynamically decide its next step. State and memory management: passing context between sub-agents via summarization checkpoints and external state stores without bloating the context window. Termination conditions: guaranteeing an agent stops cleanly when a tool fails three times in a row, rather than hallucinating a workaround.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 56.667,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "With",
+   "start": 0.35,
+   "end": 0.628
+  },
+  {
+   "w": "that",
+   "start": 0.628,
+   "end": 0.906
+  },
+  {
+   "w": "strategy",
+   "start": 0.906,
+   "end": 1.406
+  },
+  {
+   "w": "in",
+   "start": 1.406,
+   "end": 1.573
+  },
+  {
+   "w": "mind,",
+   "start": 1.573,
+   "end": 1.906
+  },
+  {
+   "w": "let\u2019s",
+   "start": 1.906,
+   "end": 2.24
+  },
+  {
+   "w": "look",
+   "start": 2.24,
+   "end": 2.517
+  },
+  {
+   "w": "at",
+   "start": 2.517,
+   "end": 2.684
+  },
+  {
+   "w": "the",
+   "start": 2.684,
+   "end": 2.906
+  },
+  {
+   "w": "first",
+   "start": 2.906,
+   "end": 3.24
+  },
+  {
+   "w": "major",
+   "start": 3.24,
+   "end": 3.573
+  },
+  {
+   "w": "pillar",
+   "start": 3.573,
+   "end": 3.962
+  },
+  {
+   "w": "the",
+   "start": 3.962,
+   "end": 4.185
+  },
+  {
+   "w": "exam",
+   "start": 4.185,
+   "end": 4.463
+  },
+  {
+   "w": "hammers",
+   "start": 4.463,
+   "end": 4.907
+  },
+  {
+   "w": "on:",
+   "start": 4.907,
+   "end": 5.129
+  },
+  {
+   "w": "Agent",
+   "start": 5.129,
+   "end": 5.463
+  },
+  {
+   "w": "Design,",
+   "start": 5.463,
+   "end": 5.907
+  },
+  {
+   "w": "specifically,",
+   "start": 5.907,
+   "end": 6.686
+  },
+  {
+   "w": "knowing",
+   "start": 6.686,
+   "end": 7.13
+  },
+  {
+   "w": "when",
+   "start": 7.13,
+   "end": 7.408
+  },
+  {
+   "w": "not",
+   "start": 7.408,
+   "end": 7.63
+  },
+  {
+   "w": "to",
+   "start": 7.63,
+   "end": 7.797
+  },
+  {
+   "w": "build",
+   "start": 7.797,
+   "end": 8.13
+  },
+  {
+   "w": "a",
+   "start": 8.13,
+   "end": 8.242
+  },
+  {
+   "w": "fully",
+   "start": 8.242,
+   "end": 8.575
+  },
+  {
+   "w": "autonomous",
+   "start": 8.575,
+   "end": 9.186
+  },
+  {
+   "w": "agent.",
+   "start": 9.186,
+   "end": 9.575
+  },
+  {
+   "w": "When",
+   "start": 9.855,
+   "end": 10.138
+  },
+  {
+   "w": "I",
+   "start": 10.138,
+   "end": 10.251
+  },
+  {
+   "w": "first",
+   "start": 10.251,
+   "end": 10.59
+  },
+  {
+   "w": "started",
+   "start": 10.59,
+   "end": 11.042
+  },
+  {
+   "w": "building",
+   "start": 11.042,
+   "end": 11.551
+  },
+  {
+   "w": "bots,",
+   "start": 11.551,
+   "end": 11.89
+  },
+  {
+   "w": "I",
+   "start": 11.89,
+   "end": 12.003
+  },
+  {
+   "w": "made",
+   "start": 12.003,
+   "end": 12.286
+  },
+  {
+   "w": "the",
+   "start": 12.286,
+   "end": 12.512
+  },
+  {
+   "w": "classic",
+   "start": 12.512,
+   "end": 12.964
+  },
+  {
+   "w": "mistake:",
+   "start": 12.964,
+   "end": 13.472
+  },
+  {
+   "w": "I",
+   "start": 13.472,
+   "end": 13.586
+  },
+  {
+   "w": "gave",
+   "start": 13.586,
+   "end": 13.868
+  },
+  {
+   "w": "one",
+   "start": 13.868,
+   "end": 14.094
+  },
+  {
+   "w": "massive",
+   "start": 14.094,
+   "end": 14.546
+  },
+  {
+   "w": "prompt",
+   "start": 14.546,
+   "end": 14.942
+  },
+  {
+   "w": "access",
+   "start": 14.942,
+   "end": 15.338
+  },
+  {
+   "w": "to",
+   "start": 15.338,
+   "end": 15.507
+  },
+  {
+   "w": "fifteen",
+   "start": 15.507,
+   "end": 15.959
+  },
+  {
+   "w": "tools",
+   "start": 15.959,
+   "end": 16.298
+  },
+  {
+   "w": "and",
+   "start": 16.298,
+   "end": 16.524
+  },
+  {
+   "w": "told",
+   "start": 16.524,
+   "end": 16.807
+  },
+  {
+   "w": "it",
+   "start": 16.807,
+   "end": 16.977
+  },
+  {
+   "w": "to",
+   "start": 16.977,
+   "end": 17.146
+  },
+  {
+   "w": "figure",
+   "start": 17.146,
+   "end": 17.542
+  },
+  {
+   "w": "everything",
+   "start": 17.542,
+   "end": 18.163
+  },
+  {
+   "w": "out.",
+   "start": 18.163,
+   "end": 18.446
+  },
+  {
+   "w": "In",
+   "start": 18.726,
+   "end": 18.913
+  },
+  {
+   "w": "demos,",
+   "start": 18.913,
+   "end": 19.35
+  },
+  {
+   "w": "it",
+   "start": 19.35,
+   "end": 19.538
+  },
+  {
+   "w": "looked",
+   "start": 19.538,
+   "end": 19.975
+  },
+  {
+   "w": "like",
+   "start": 19.975,
+   "end": 20.287
+  },
+  {
+   "w": "magic.",
+   "start": 20.287,
+   "end": 20.724
+  },
+  {
+   "w": "In",
+   "start": 21.004,
+   "end": 21.166
+  },
+  {
+   "w": "production,",
+   "start": 21.166,
+   "end": 21.811
+  },
+  {
+   "w": "it",
+   "start": 21.811,
+   "end": 21.972
+  },
+  {
+   "w": "got",
+   "start": 21.972,
+   "end": 22.187
+  },
+  {
+   "w": "stuck",
+   "start": 22.187,
+   "end": 22.51
+  },
+  {
+   "w": "in",
+   "start": 22.51,
+   "end": 22.671
+  },
+  {
+   "w": "infinite",
+   "start": 22.671,
+   "end": 23.155
+  },
+  {
+   "w": "loops,",
+   "start": 23.155,
+   "end": 23.531
+  },
+  {
+   "w": "burned",
+   "start": 23.531,
+   "end": 23.907
+  },
+  {
+   "w": "through",
+   "start": 23.907,
+   "end": 24.337
+  },
+  {
+   "w": "API",
+   "start": 24.337,
+   "end": 24.553
+  },
+  {
+   "w": "credits,",
+   "start": 24.553,
+   "end": 25.036
+  },
+  {
+   "w": "and",
+   "start": 25.036,
+   "end": 25.251
+  },
+  {
+   "w": "failed",
+   "start": 25.251,
+   "end": 25.628
+  },
+  {
+   "w": "silently.",
+   "start": 25.628,
+   "end": 26.165
+  },
+  {
+   "w": "The",
+   "start": 26.445,
+   "end": 26.686
+  },
+  {
+   "w": "exam",
+   "start": 26.686,
+   "end": 26.986
+  },
+  {
+   "w": "tests",
+   "start": 26.986,
+   "end": 27.347
+  },
+  {
+   "w": "your",
+   "start": 27.347,
+   "end": 27.648
+  },
+  {
+   "w": "discipline",
+   "start": 27.648,
+   "end": 28.309
+  },
+  {
+   "w": "around",
+   "start": 28.309,
+   "end": 28.73
+  },
+  {
+   "w": "control",
+   "start": 28.73,
+   "end": 29.21
+  },
+  {
+   "w": "flow.",
+   "start": 29.21,
+   "end": 29.571
+  },
+  {
+   "w": "Workflows",
+   "start": 29.851,
+   "end": 30.439
+  },
+  {
+   "w": "versus",
+   "start": 30.439,
+   "end": 30.85
+  },
+  {
+   "w": "autonomous",
+   "start": 30.85,
+   "end": 31.496
+  },
+  {
+   "w": "agents:",
+   "start": 31.496,
+   "end": 31.966
+  },
+  {
+   "w": "knowing",
+   "start": 31.966,
+   "end": 32.436
+  },
+  {
+   "w": "when",
+   "start": 32.436,
+   "end": 32.73
+  },
+  {
+   "w": "to",
+   "start": 32.73,
+   "end": 32.906
+  },
+  {
+   "w": "use",
+   "start": 32.906,
+   "end": 33.141
+  },
+  {
+   "w": "deterministic",
+   "start": 33.141,
+   "end": 33.964
+  },
+  {
+   "w": "routing",
+   "start": 33.964,
+   "end": 34.434
+  },
+  {
+   "w": "in",
+   "start": 34.434,
+   "end": 34.61
+  },
+  {
+   "w": "code",
+   "start": 34.61,
+   "end": 34.904
+  },
+  {
+   "w": "versus",
+   "start": 34.904,
+   "end": 35.315
+  },
+  {
+   "w": "letting",
+   "start": 35.315,
+   "end": 35.785
+  },
+  {
+   "w": "Claude",
+   "start": 35.785,
+   "end": 36.196
+  },
+  {
+   "w": "dynamically",
+   "start": 36.196,
+   "end": 36.901
+  },
+  {
+   "w": "decide",
+   "start": 36.901,
+   "end": 37.313
+  },
+  {
+   "w": "its",
+   "start": 37.313,
+   "end": 37.548
+  },
+  {
+   "w": "next",
+   "start": 37.548,
+   "end": 37.842
+  },
+  {
+   "w": "step.",
+   "start": 37.842,
+   "end": 38.194
+  },
+  {
+   "w": "State",
+   "start": 38.474,
+   "end": 38.826
+  },
+  {
+   "w": "and",
+   "start": 38.826,
+   "end": 39.06
+  },
+  {
+   "w": "memory",
+   "start": 39.06,
+   "end": 39.47
+  },
+  {
+   "w": "management:",
+   "start": 39.47,
+   "end": 40.173
+  },
+  {
+   "w": "passing",
+   "start": 40.173,
+   "end": 40.642
+  },
+  {
+   "w": "context",
+   "start": 40.642,
+   "end": 41.111
+  },
+  {
+   "w": "between",
+   "start": 41.111,
+   "end": 41.58
+  },
+  {
+   "w": "sub-agents",
+   "start": 41.58,
+   "end": 42.224
+  },
+  {
+   "w": "via",
+   "start": 42.224,
+   "end": 42.458
+  },
+  {
+   "w": "summarization",
+   "start": 42.458,
+   "end": 43.279
+  },
+  {
+   "w": "checkpoints",
+   "start": 43.279,
+   "end": 43.982
+  },
+  {
+   "w": "and",
+   "start": 43.982,
+   "end": 44.216
+  },
+  {
+   "w": "external",
+   "start": 44.216,
+   "end": 44.744
+  },
+  {
+   "w": "state",
+   "start": 44.744,
+   "end": 45.095
+  },
+  {
+   "w": "stores",
+   "start": 45.095,
+   "end": 45.505
+  },
+  {
+   "w": "without",
+   "start": 45.505,
+   "end": 45.974
+  },
+  {
+   "w": "bloating",
+   "start": 45.974,
+   "end": 46.501
+  },
+  {
+   "w": "the",
+   "start": 46.501,
+   "end": 46.736
+  },
+  {
+   "w": "context",
+   "start": 46.736,
+   "end": 47.205
+  },
+  {
+   "w": "window.",
+   "start": 47.205,
+   "end": 47.673
+  },
+  {
+   "w": "Termination",
+   "start": 47.953,
+   "end": 48.649
+  },
+  {
+   "w": "conditions:",
+   "start": 48.649,
+   "end": 49.344
+  },
+  {
+   "w": "guaranteeing",
+   "start": 49.344,
+   "end": 50.098
+  },
+  {
+   "w": "an",
+   "start": 50.098,
+   "end": 50.271
+  },
+  {
+   "w": "agent",
+   "start": 50.271,
+   "end": 50.619
+  },
+  {
+   "w": "stops",
+   "start": 50.619,
+   "end": 50.967
+  },
+  {
+   "w": "cleanly",
+   "start": 50.967,
+   "end": 51.43
+  },
+  {
+   "w": "when",
+   "start": 51.43,
+   "end": 51.72
+  },
+  {
+   "w": "a",
+   "start": 51.72,
+   "end": 51.836
+  },
+  {
+   "w": "tool",
+   "start": 51.836,
+   "end": 52.126
+  },
+  {
+   "w": "fails",
+   "start": 52.126,
+   "end": 52.474
+  },
+  {
+   "w": "three",
+   "start": 52.474,
+   "end": 52.821
+  },
+  {
+   "w": "times",
+   "start": 52.821,
+   "end": 53.169
+  },
+  {
+   "w": "in",
+   "start": 53.169,
+   "end": 53.343
+  },
+  {
+   "w": "a",
+   "start": 53.343,
+   "end": 53.459
+  },
+  {
+   "w": "row,",
+   "start": 53.459,
+   "end": 53.748
+  },
+  {
+   "w": "rather",
+   "start": 53.748,
+   "end": 54.154
+  },
+  {
+   "w": "than",
+   "start": 54.154,
+   "end": 54.444
+  },
+  {
+   "w": "hallucinating",
+   "start": 54.444,
+   "end": 55.255
+  },
+  {
+   "w": "a",
+   "start": 55.255,
+   "end": 55.371
+  },
+  {
+   "w": "workaround.",
+   "start": 55.371,
+   "end": 56.067
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 9.575,
+   "text": "With that strategy in mind, let\u2019s look at the first major pillar the exam hammers on: Agent Design, specifically, knowing when not to build a fully autonomous agent."
+  },
+  {
+   "start": 9.855,
+   "end": 18.446,
+   "text": "When I first started building bots, I made the classic mistake: I gave one massive prompt access to fifteen tools and told it to figure everything out."
+  },
+  {
+   "start": 18.726,
+   "end": 20.724,
+   "text": "In demos, it looked like magic."
+  },
+  {
+   "start": 21.004,
+   "end": 26.165,
+   "text": "In production, it got stuck in infinite loops, burned through API credits, and failed silently."
+  },
+  {
+   "start": 26.445,
+   "end": 29.571,
+   "text": "The exam tests your discipline around control flow."
+  },
+  {
+   "start": 29.851,
+   "end": 38.194,
+   "text": "Workflows versus autonomous agents: knowing when to use deterministic routing in code versus letting Claude dynamically decide its next step."
+  },
+  {
+   "start": 38.474,
+   "end": 47.673,
+   "text": "State and memory management: passing context between sub-agents via summarization checkpoints and external state stores without bloating the context window."
+  },
+  {
+   "start": 47.953,
+   "end": 56.067,
+   "text": "Termination conditions: guaranteeing an agent stops cleanly when a tool fails three times in a row, rather than hallucinating a workaround."
+  }
+ ]
+}

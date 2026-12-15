@@ -1,0 +1,462 @@
+// Shared top menu with logical groups. Every page has <div id="nav"></div> and this fills it in.
+(function () {
+  const groups = [
+    {
+      id: 'plan',
+      label: '✍️ Plan & Script',
+      items: [
+        { href: '/about', label: '🏠 About', key: 'index' },
+        { href: '/why', label: '❓ Why', key: 'why' },
+        { href: '/script', label: '✍️ Script', key: 'script' },
+        { href: '/okr', label: '🎯 OKRs', key: 'okr' },
+        { href: '/strategy', label: '✳️ Strategy', key: 'strategy' },
+        { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },
+        { href: '/design', label: '🎨 Design', key: 'design' },
+        { href: '/emojis', label: '😀 Emojis', key: 'emojis' },
+        { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
+        { href: '/changes', label: '🔀 Changes', key: 'changes' },
+        { href: '/feedback', label: '🗨️ Feedback hub', key: 'feedback' },
+        { href: '/kanban', label: '🗂️ Kanban', key: 'kanban' },
+        { href: '/menu', label: '🧭 Menu manager', key: 'menu' },
+        { href: '/canva', label: '📄 Canva', key: 'canva' },
+      ],
+    },
+    {
+      id: 'research',
+      label: '🔎 Research',
+      items: [
+        { href: '/research', label: '🔎 Research', key: 'research' },
+        { href: '/questions', label: '❔ Questions', key: 'questions' },
+        { href: '/framework', label: '🧭 Framework', key: 'framework' },
+        { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
+        { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
+      ],
+    },
+    {
+      id: 'previs',
+      label: '🎬 Previs & B-roll',
+      items: [
+        { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
+        { href: '/format', label: '🖼️ Format', key: 'format' },
+        { href: '/broll', label: '🎞️ B-roll', key: 'broll' },
+        { href: '/previs', label: '🎬 Previs', key: 'previs' },
+        { href: '/avatar', label: '🧑‍🎤 Avatar', key: 'avatar' },
+      ],
+    },
+    {
+      id: 'video',
+      label: '▶️ Video & Review',
+      items: [
+        { href: '/frames', label: '🖼️ Frames', key: 'frames' },
+        { href: '/review', label: '📝 Review', key: 'review' },
+        { href: '/render', label: '🎬 Render', key: 'render' },
+        { href: '/player', label: '▶️ Player', key: 'player' },
+        { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
+        { href: '/recommendations', label: '💡 Recommendations', key: 'recommendations' },
+        { href: '/ai-studio-feedback', label: '🤖 AI Studio', key: 'ai-studio-feedback' },
+      ],
+    },
+    {
+      id: 'publish',
+      label: '🚀 Publish',
+      items: [
+        { href: '/videos', label: '📺 YouTube Publish', key: 'videos' },
+        { href: '/short', label: '📱 Short', key: 'short' },
+        { href: '/ads', label: '📣 YouTube Ads', key: 'ads' },
+        { href: '/ads-runbook', label: '📘 Ad runbook', key: 'ads-runbook' },
+        { href: '/retro', label: '🔁 Retro', key: 'retro' },
+      ],
+    },
+    {
+      id: 'spec',
+      label: '📐 Spec & Ops',
+      items: [
+        { href: '/sanity', label: '🩺 Sanity', key: 'sanity' },
+        { href: '/cost', label: '💸 Cost', key: 'cost' },
+        { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
+        { href: '/spec', label: '📐 Master spec', key: 'spec' },
+        { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
+        { href: '/kokoro', label: '🔊 Kokoro guide & alerts', key: 'kokoro' },
+        { href: '/tools', label: '🧰 Tools', key: 'tools' },
+        { href: '/skills', label: '🧩 Skills', key: 'skills' },
+        { href: 'https://github.com/{{GITHUB_OWNER}}/{{APP_NAME}}', label: '🐙 GitHub Repo ↗', key: 'github', external: true },
+      ],
+    },
+  ];
+
+  window.DUET_NAV = { groups };
+
+  let page = document.body.dataset.page || 'index';
+  if (page === 'script' && new URLSearchParams(location.search).get('view') === 'play') {
+    page = 'screenplay';
+  }
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+
+  const groupHtml = groups.map((g) => {
+    const isActiveGroup = g.items.some((i) => i.key === page);
+    const itemsHtml = g.items
+      .map((l) => `<a href="${l.href}" data-key="${l.key}" class="${l.key === page ? 'active' : ''}"${l.external ? ' target="_blank" rel="noopener"' : ''}><span class="nav-label">${l.label}</span></a>`)
+      .join('');
+    return `
+      <div class="nav-group" data-group="${g.id}">
+        <button type="button" class="nav-drop-btn ${isActiveGroup ? 'active' : ''}" aria-expanded="false">${g.label} ▾</button>
+        <div class="nav-menu">${itemsHtml}</div>
+      </div>`;
+  }).join('');
+
+  nav.innerHTML = `
+    <header class="nav"><div class="nav-inner">
+      <a class="brand" href="/">🎬 {{BRAND}}</a>
+      ${groupHtml}
+      <a class="link" id="whereNowPill" href="/review" title="Jump to the marked current workflow page" style="border-color:var(--ok);color:var(--ok);font-size:12px">📍 Here: …</a>
+      <button type="button" class="nav-drop-btn" id="markHereBtn" title="Mark this page as your current workflow step" style="border-color:var(--line);font-size:12px">📌 Mark current</button>
+      <button type="button" class="nav-drop-btn" id="pdfExportBtn" title="Export this page as a PDF (print dialog → Save as PDF)" style="border-color:var(--line);font-size:12px">📄 Export PDF</button>
+      <a class="link" href="{{SOURCE_URL}}" target="_blank" rel="noopener">Source video ↗</a>
+    </div></header>`;
+
+  // ---------- 📄 Export PDF (spec §5.1) ----------
+  // Every page: the browser's print dialog → "Save as PDF", with the light print theme in site.css.
+  // Menus, overlays and fixed popups are hidden; scroll panes expand; the file is named
+  // "<page title> · <YYYY-MM-DD>". beforeprint/afterprint also cover Cmd/Ctrl+P.
+  (function mountPdfExport() {
+    let savedTitle = null;
+    window.addEventListener('beforeprint', () => {
+      document.body.classList.add('pdf-export');
+      document.querySelectorAll('body *').forEach((el) => {
+        if (el.closest('main') || el.closest('footer')) return;
+        if (getComputedStyle(el).position === 'fixed') el.classList.add('pdf-hide');
+      });
+      savedTitle = document.title;
+      document.title = `${document.title.replace(/\s*·\s*\d{4}-\d{2}-\d{2}$/, '')} · ${new Date().toISOString().slice(0, 10)}`;
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('pdf-export');
+      document.querySelectorAll('.pdf-hide').forEach((el) => el.classList.remove('pdf-hide'));
+      if (savedTitle !== null) document.title = savedTitle;
+    });
+    const btn = document.getElementById('pdfExportBtn');
+    if (btn) btn.addEventListener('click', () => { document.querySelectorAll('.nav-group.open').forEach((g) => g.classList.remove('open')); window.print(); });
+  })();
+
+
+  // ---- Left vertical menu (spec §5): the same groups, collapsible per group and as a whole. ----
+  // State in localStorage: duet-side = open|closed (default open on wide screens), duet-side-groups = {id: true=open}.
+  (function mountSideNav() {
+    if (document.getElementById('sideNav')) return;
+    let groupOpen = {};
+    try { groupOpen = JSON.parse(localStorage.getItem('duet-side-groups') || '{}'); } catch { groupOpen = {}; }
+    const saved = localStorage.getItem('duet-side');
+    const open = saved ? saved === 'open' : window.innerWidth >= 1200;
+    const aside = document.createElement('aside');
+    aside.id = 'sideNav';
+    aside.setAttribute('aria-label', 'Workspace menu');
+    aside.innerHTML = `<button type="button" class="side-toggle" title="Collapse or expand the side menu (\\)">☰</button>
+      <nav class="side-body">${groups.map((g) => {
+        const active = g.items.some((i) => i.key === page);
+        const isOpen = g.id in groupOpen ? groupOpen[g.id] : active;
+        return `<div class="side-group${isOpen ? ' open' : ''}${active ? ' active' : ''}" data-sgroup="${g.id}">
+          <button type="button" class="side-head">${g.label}<span class="side-caret">▸</span></button>
+          <div class="side-items">${g.items.map((l) => `<a href="${l.href}" data-key="${l.key}" class="${l.key === page ? 'active' : ''}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`).join('')}</div>
+        </div>`;
+      }).join('')}</nav>`;
+    document.body.prepend(aside);
+    const setOpen = (v) => {
+      document.body.classList.toggle('side-open', v);
+      document.body.classList.toggle('side-closed', !v);
+      localStorage.setItem('duet-side', v ? 'open' : 'closed');
+    };
+    setOpen(open);
+    aside.querySelector('.side-toggle').onclick = () => setOpen(!document.body.classList.contains('side-open'));
+    aside.querySelectorAll('.side-head').forEach((b) => {
+      b.onclick = () => {
+        const g = b.parentElement;
+        g.classList.toggle('open');
+        groupOpen[g.dataset.sgroup] = g.classList.contains('open');
+        localStorage.setItem('duet-side-groups', JSON.stringify(groupOpen));
+      };
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '\\' || /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) return;
+      setOpen(!document.body.classList.contains('side-open'));
+    });
+  })();
+
+  const allItems = groups.flatMap((g) => g.items);
+  const currentMeta = allItems.find((i) => i.key === page) || { href: location.pathname, label: document.title.split('·')[0].trim() };
+
+  // ---- ⭐ favorites: a pinned group in the top menu, saved with the menu state ----
+  let favoriteKeys = ['frames'];
+  const favByKey = new Map(allItems.filter((i) => !i.external).map((i) => [i.key, i]));
+  function paintNavStars() {
+    nav.querySelectorAll('.nav-menu a[data-key]').forEach((a) => {
+      const key = a.dataset.key;
+      let s = a.querySelector('.nav-star');
+      if (!s) { s = document.createElement('span'); s.className = 'nav-star'; a.appendChild(s); }
+      const on = favoriteKeys.includes(key);
+      s.dataset.fav = key;
+      s.textContent = on ? '⭐' : '☆';
+      s.classList.toggle('on', on);
+      s.title = on ? 'Remove from favorites' : 'Add to favorites';
+      s.setAttribute('role', 'button');
+      s.setAttribute('aria-label', s.title);
+      s.tabIndex = 0;
+    });
+  }
+  function paintFavGroup() {
+    const inner = nav.querySelector('.nav-inner');
+    let group = document.getElementById('navFavGroup');
+    if (!group && inner) {
+      group = document.createElement('div');
+      group.className = 'nav-group';
+      group.id = 'navFavGroup';
+      group.dataset.group = 'favorites';
+      group.innerHTML = '<button type="button" class="nav-drop-btn" aria-expanded="false">⭐ Favorites ▾</button><div class="nav-menu"></div>';
+      inner.insertBefore(group, nav.querySelector('.nav-group'));
+    }
+    if (!group) return;
+    const items = favoriteKeys.map((k) => favByKey.get(k)).filter(Boolean);
+    group.style.display = items.length ? '' : 'none';
+    group.querySelector('.nav-menu').innerHTML = items.map((it) => `<a href="${it.href}" data-key="${it.key}" class="${it.key === page ? 'active' : ''}"><span class="nav-label">${it.label}</span></a>`).join('');
+    paintNavStars();
+  }
+  function applyFavorites(keys) {
+    if (Array.isArray(keys)) favoriteKeys = [...new Set(keys.map(String).filter(Boolean))];
+    paintFavGroup();
+  }
+  window.applyDuetFavorites = applyFavorites;
+  window.paintNavStars = paintNavStars;
+  paintFavGroup();
+
+  async function toggleFavorite(key) {
+    if (!key) return;
+    const before = favoriteKeys.slice();
+    favoriteKeys = favoriteKeys.includes(key) ? favoriteKeys.filter((k) => k !== key) : [...favoriteKeys, key];
+    paintFavGroup();
+    try {
+      const res = await fetch('/api/menu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ favorites: favoriteKeys }) });
+      if (!res.ok) throw new Error('save failed');
+      const m = await res.json();
+      if (Array.isArray(m.favorites)) favoriteKeys = m.favorites;
+      paintFavGroup();
+    } catch {
+      favoriteKeys = before;
+      paintFavGroup();
+    }
+  }
+  nav.addEventListener('click', (e) => {
+    const star = e.target.closest('.nav-star');
+    if (!star) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFavorite(star.dataset.fav);
+  });
+  nav.addEventListener('keydown', (e) => {
+    if (!e.target.classList || !e.target.classList.contains('nav-star')) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleFavorite(e.target.dataset.fav); }
+  });
+
+  function applyCurrentPageUI(cp) {
+    if (!cp || !cp.path) return;
+    const pillEl = document.getElementById('whereNowPill');
+    const markBtn = document.getElementById('markHereBtn');
+    const herePath = location.pathname + (location.search === '?view=play' ? '?view=play' : '');
+    const isHere = cp.path === herePath || (cp.path === location.pathname && !location.search);
+    if (pillEl) {
+      pillEl.href = cp.path;
+      pillEl.textContent = `📍 Here: ${cp.label}`;
+      pillEl.title = cp.note ? `${cp.label} — ${cp.note}` : `Current workflow page: ${cp.path}`;
+    }
+    if (markBtn) {
+      markBtn.textContent = isHere ? '📍 Current step ✓' : '📌 Mark current';
+      markBtn.style.borderColor = isHere ? 'var(--ok)' : 'var(--line)';
+      markBtn.style.color = isHere ? 'var(--ok)' : 'var(--muted)';
+    }
+    nav.querySelectorAll('.nav-menu a').forEach((a) => {
+      const href = a.getAttribute('href');
+      const mark = a.querySelector('.nav-here');
+      if (href === cp.path) {
+        if (!mark) {
+          const m = document.createElement('span');
+          m.className = 'nav-here';
+          m.textContent = '📍';
+          a.appendChild(m);
+        }
+      } else if (mark) {
+        mark.remove();
+      }
+    });
+  }
+
+  fetch('/api/current-page').then((r) => r.json()).then(applyCurrentPageUI).catch(() => {});
+
+  document.getElementById('markHereBtn')?.addEventListener('click', async () => {
+    const herePath = location.pathname + (location.search === '?view=play' ? '?view=play' : '');
+    const payload = { path: herePath, label: currentMeta.label };
+    try {
+      const res = await fetch('/api/current-page', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) applyCurrentPageUI(await res.json());
+    } catch {}
+  });
+
+  // Apply a saved menu order (set on /menu). Unknown items keep their place at the end.
+  function applyMenuOrder(order) {
+    if (!order || typeof order !== 'object') return;
+    groups.forEach((g) => {
+      const hrefToKey = Object.fromEntries(g.items.map((i) => [i.href, i.key]));
+      const saved = Array.isArray(order[g.id]) ? order[g.id] : [];
+      // Top menu and the left side menu share one order.
+      document.querySelectorAll(`.nav-group[data-group="${g.id}"] .nav-menu, #sideNav [data-sgroup="${g.id}"] .side-items`).forEach((container) => [...container.querySelectorAll('a')]
+        .map((a, idx) => {
+          const i = saved.indexOf(hrefToKey[a.getAttribute('href')] || '');
+          return { a, r: i === -1 ? saved.length + idx : i };
+        })
+        .sort((x, y) => x.r - y.r)
+        .forEach(({ a }) => container.appendChild(a)));
+    });
+  }
+  window.applyDuetMenuOrder = applyMenuOrder;
+  fetch('/api/menu').then((r) => r.json()).then((m) => { applyMenuOrder(m && m.order); applyFavorites(m && m.favorites); }).catch(() => applyFavorites(['frames']));
+
+  // Completion percentages (page readiness) from critic.js on the group buttons and items.
+  function applyMenuScores(pages) {
+    if (!Array.isArray(pages) || !pages.length) return;
+    const byKey = new Map(pages.map((p) => [p.key, p]));
+    const pct = (n) => `${Math.round(n)}%`;
+    groups.forEach((g) => {
+      let sum = 0;
+      let count = 0;
+      g.items.forEach((it) => {
+        const p = byKey.get(it.key);
+        const a = nav.querySelector(`.nav-group[data-group="${g.id}"] .nav-menu a[data-key="${it.key}"]`);
+        if (!p || !a) return;
+        sum += Number(p.score) || 0;
+        count += 1;
+        let s = a.querySelector('.nav-score');
+        if (!s) {
+          s = document.createElement('span');
+          s.className = 'nav-score';
+          a.appendChild(s);
+        }
+        s.textContent = pct(p.score);
+        s.title = `${p.readiness || ''} · ${p.score}/100 — ${p.next || ''}`.trim();
+      });
+      const btn = nav.querySelector(`.nav-group[data-group="${g.id}"] .nav-drop-btn`);
+      if (btn && count) {
+        let s = btn.querySelector('.nav-score');
+        if (!s) {
+          s = document.createElement('span');
+          s.className = 'nav-score';
+          btn.appendChild(s);
+        }
+        s.textContent = pct(sum / count);
+        s.title = `Average completion of ${count} pages in this group`;
+      }
+    });
+  }
+  window.applyDuetMenuScores = applyMenuScores;
+  if (window.DUET_CRITIC_PAGES) applyMenuScores(window.DUET_CRITIC_PAGES);
+  window.addEventListener('duet-critic-ready', (e) => applyMenuScores(e.detail && e.detail.pages));
+
+
+  nav.querySelectorAll('.nav-drop-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wrap = btn.closest('.nav-group');
+      const wasOpen = wrap.classList.contains('open');
+      nav.querySelectorAll('.nav-group.open').forEach((el) => el.classList.remove('open'));
+      if (!wasOpen) wrap.classList.add('open');
+    });
+  });
+  document.addEventListener('click', () => {
+    nav.querySelectorAll('.nav-group.open').forEach((el) => el.classList.remove('open'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') nav.querySelectorAll('.nav-group.open').forEach((el) => el.classList.remove('open'));
+  });
+
+  // Feedback badge on the OKRs menu item: count of items with collected feedback.
+  window.refreshNavBadge = function () {
+    const link = nav.querySelector('a[href="/okr"]');
+    if (!link) return;
+    let notes = {};
+    try { notes = JSON.parse(localStorage.getItem('dp-okr-notes-v2') || '{}'); } catch (e) {}
+    const items = Object.values(notes.items || {}).filter((v) => v && v.trim()).length;
+    const general = notes.general && notes.general.trim() ? 1 : 0;
+    const total = items + general;
+    link.innerHTML = '🎯 OKRs' + (total ? ` <span style="background:#22c55e;color:#06210f;border-radius:999px;padding:0 7px;font-size:12px;font-weight:800">✓ ${total}</span>` : '');
+    if (window.paintNavStars) window.paintNavStars();
+  };
+  window.refreshNavBadge();
+
+  const pill = (text, title) => `<span title="${title}" style="margin-left:6px;background:var(--brand);color:#111;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap">${text}</span>`;
+  fetch('/api/scripts?doc=ours').then((r) => r.json()).then((s) => {
+    const latest = (s.versions || []).slice(-1)[0];
+    const b = nav.querySelector('.brand');
+    if (b && latest) b.insertAdjacentHTML('beforeend', pill('Script ' + latest.label.split(' ')[0], latest.label));
+  }).catch(() => {});
+  fetch('/healthz').then((r) => r.json()).then((d) => {
+    const b = nav.querySelector('.brand');
+    if (b && d.version) b.insertAdjacentHTML('beforeend', pill('App v' + d.version, 'App version'));
+    window.APP_VERSION = d.version;
+    document.querySelectorAll('[data-app-version]').forEach((el) => { el.textContent = 'v' + d.version; });
+  }).catch(() => {});
+
+  // ---- footer: app version + last deployment (from the persisted deploy stamp) ----
+  (function mountFootMeta() {
+    let foot = document.querySelector('footer');
+    if (!foot) { foot = document.createElement('footer'); document.body.appendChild(foot); }
+    let meta = foot.querySelector('.foot-meta');
+    if (!meta) { meta = document.createElement('span'); meta.className = 'foot-meta'; foot.appendChild(meta); }
+    const v0 = document.querySelector('meta[name="app-version"]')?.content || '';
+    if (v0) meta.textContent = `App v${v0}`;
+    // 🌐 The hosted (Fly.io) link for this page, on every page (the focus view adds the local link too).
+    if (!foot.querySelector('.foot-link')) {
+      const FLY = 'https://{{APP_NAME}}.fly.dev';
+      const here = location.pathname + location.search;
+      const link = document.createElement('span');
+      link.className = 'foot-link';
+      link.innerHTML = ` · 🌐 <a href="${FLY}${here}" target="_blank" rel="noopener">${FLY.replace(/^https:\/\//, '')}${here}</a>`;
+      foot.appendChild(link);
+    }
+    fetch('/api/version', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const local = d.fly === false || d.host === 'localhost';
+      const when = d.deployedAt ? new Date(d.deployedAt) : null;
+      const stamp = when ? when.toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+      const parts = [`App v${d.version || v0}`];
+      if (local) parts.push('local server');
+      else if (stamp) parts.push(`deployed ${stamp}`);
+      if (!local && d.machine && d.machine !== 'local') parts.push(`machine ${String(d.machine).slice(-6)}`);
+      meta.textContent = parts.join(' · ');
+      meta.title = [`App v${d.version}`, `last deployment ${d.deployedAt || 'unknown'}`, d.machine ? `machine ${d.machine}` : '', d.host || ''].filter(Boolean).join(' · ');
+    }).catch(() => {});
+  })();
+
+  if (!document.querySelector('script[src*="/assets/bell.js"]')) {
+    const bs = document.createElement('script');
+    bs.src = '/assets/bell.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
+    document.body.appendChild(bs);
+  }
+
+  if (!document.querySelector('script[src*="/assets/critic.js"]')) {
+    const cs = document.createElement('script');
+    cs.src = '/assets/critic.js';
+    document.body.appendChild(cs);
+  }
+
+  if (!document.querySelector('script[src*="/assets/feedback.js"]')) {
+    const fs = document.createElement('script');
+    fs.src = '/assets/feedback.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
+    document.body.appendChild(fs);
+  }
+
+  if (!document.querySelector('script[src*="/assets/kokoro.js"]')) {
+    const ks = document.createElement('script');
+    ks.src = '/assets/kokoro.js?v=' + (document.querySelector('meta[name="app-version"]')?.content || '');
+    document.body.appendChild(ks);
+  }
+})();

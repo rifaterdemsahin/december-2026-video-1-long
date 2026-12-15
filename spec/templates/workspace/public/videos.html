@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos · {{VIDEO_TITLE}} video</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+</head>
+<body data-page="videos">
+  <div id="nav"></div>
+  <main>
+    <h1>🎬 Videos</h1>
+    <p class="lead">Our published YouTube video (<a href="https://youtu.be/ZFz_SbOAjIw" target="_blank" rel="noopener">youtu.be/ZFz_SbOAjIw ↗</a>), latest local render (<code>format-v13</code>), and the reference we reverse engineered.</p>
+
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="pill gold">📺 YouTube Publish Copy</span>
+          <a href="https://youtu.be/ZFz_SbOAjIw" target="_blank" rel="noopener" style="font-weight:700">https://youtu.be/ZFz_SbOAjIw ↗</a>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="copyYtTitle">📋 Copy Title</button>
+          <button class="btn primary" id="copyYtDesc">📋 Copy Description</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:14px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Title</div>
+            <input id="ytTitle" type="text" readonly value="{{VIDEO_TITLE}} Explained in 3 Minutes — The Bar Just Moved Again" style="width:100%;font-weight:800;font-size:16px">
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Description</div>
+            <textarea id="ytDesc" readonly rows="12" style="width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5">Anthropic released {{VIDEO_TITLE}} — an AI assistant that doesn't wait for your prompt. It messages you first, runs in its own cloud computer, connects to your email, calendar, Slack, second brain, and GitHub repos, and asks before doing anything sensitive.
+
+Here is the simplified 3-minute breakdown: what changed, how it works on your phone, three real tasks I gave it, how it compares to ChatGPT Dots and Grok bot, and the real cost (Jevons paradox + weekly usage limits).
+
+⏱️ Chapters
+00:00 AI just raised the bar again ({{VIDEO_TITLE}} in 3 minutes)
+00:23 Why you can't out-memorise the change (Build → Fix → Adapt)
+00:53 What {{VIDEO_TITLE}} actually is (messages you first + cloud computer)
+01:17 Availability (150+ countries, waitlist &amp; billing country)
+01:27 Phone demo (history, Channels, Send/Edit, Voice, Tasks, Make)
+01:51 Three real jobs (Skool repo context, invites, morning inbox triage)
+02:18 Duet vs Grok bot vs ChatGPT Dots (value, not just cost)
+02:44 Auto-charge, Jevons paradox &amp; Delivery Pilot (free for students)
+
+🎓 Join Delivery Pilot (free for students):
+Build, fix, and learn AI workflows together with mentors and live sessions.
+
+🔗 Connect with {{AUTHOR}}:
+https://www.linkedin.com/in/{{GITHUB_OWNER}}
+
+#ClaudeDuet #Anthropic #AIAgents #AIAutomation #DeliveryPilot</textarea>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Thumbnail (1280×720)</div>
+          <a href="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" target="_blank" style="display:block;border-radius:10px;overflow:hidden;border:2px solid var(--brand)">
+            <img src="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" alt="YouTube Thumbnail" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover">
+          </a>
+          <a class="btn" href="/video/assets/cards/youtube-thumbnail.png?v={{APP_VERSION}}" download="{{APP_NAME}}-youtube-thumbnail.png">⬇ Download PNG</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Ours · Published on YouTube (youtu.be/ZFz_SbOAjIw)</h3>
+        <div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/ZFz_SbOAjIw" title="{{VIDEO_TITLE}} Explained in 3 Minutes" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allowfullscreen></iframe></div>
+        <p class="stat">Latest render: <code>format-v13</code> (1920×1080, 30 fps, 4:08, −14.4 LUFS, fal.ai George British documentary voice). <a href="/review">Review</a> · <a href="/video/renders/initial-format-v13-animated.mp4" download>Download MP4</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Reference · Master 97% of {{VIDEO_TITLE}} (Nate Herk, 22:49)</h3>
+        <div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/tDE2FVehUw4" title="Reference video" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allowfullscreen></iframe></div>
+        <p class="stat">The long walkthrough we reverse engineered: 8 chapters, every surface, limits at the end. Screenshots and our notes: <a href="/shotlist#competitor2">shot list</a> · beats: <a href="/competitor">competitor</a>.</p>
+        <p class="stat">Video frames are reference-only; the v2 graphics are original.</p>
+      </div>
+    </div>
+
+    <h2>What we took from the reference</h2>
+    <div class="card">
+      <ul style="margin:0;padding-left:18px;line-height:1.8">
+        <li><b>Structure:</b> cold open on the purchase → the moment of doubt → the plan → numbered reasons → the machine → two paths → tests → the catch → scorecard verdict → humble ask + poll.</li>
+        <li><b>Grammar:</b> one amber monospace heading with an underline per idea, thin white line icons drawn on as the word is spoken, red for costs, numbered reasons ("1 PRIVACY").</li>
+        <li><b>Pacing:</b> about 190 wpm on camera, a cut or graphic change roughly every 10–20 s, real footage intercut with graphics.</li>
+        <li><b>Tone:</b> self-deprecating honesty ("smartest decision or most expensive mistake"), which is the hook we turn into comedy with Apo.</li>
+      </ul>
+    </div>
+  </main>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+    function bindCopy(btnId, elId, label) {
+      const btn = document.getElementById(btnId), el = document.getElementById(elId);
+      if (!btn || !el) return;
+      btn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(el.value);
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => { btn.textContent = label; }, 1500);
+        } catch {}
+      };
+    }
+    bindCopy('copyYtTitle', 'ytTitle', '📋 Copy Title');
+    bindCopy('copyYtDesc', 'ytDesc', '📋 Copy Description');
+  </script>
+</body>
+</html>

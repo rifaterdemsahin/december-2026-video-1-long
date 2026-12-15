@@ -1,0 +1,721 @@
+{
+ "scene": "S5",
+ "text": "The second domain, and honestly the most practical part of the exam, is Tool Use and Model Context Protocol, or MCP, integration. This is another area where traditional university courses fall flat, because academic exercises rarely deal with messy third-party APIs. When your bot interacts with the real world through MCP servers, the tool schema is your user interface for the model. Here is what the exam expects you to know cold. Schema precision: refactoring overlapping tool descriptions so Claude never picks the wrong tool. Actionable error payloads: never dumping a raw 500 Internal Server Error stack trace into the context. Instead, returning structured errors that tell Claude why it failed and what to do next. Context budgeting: dynamically loading MCP tools per task instead of stuffing fifty schemas into every single API call.",
+ "voice": "kokoro-onnx bm_daniel",
+ "audioDuration": 53.118,
+ "timing": "sentence spans exact; word times estimated by characters",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.35,
+   "end": 0.602
+  },
+  {
+   "w": "second",
+   "start": 0.602,
+   "end": 1.043
+  },
+  {
+   "w": "domain,",
+   "start": 1.043,
+   "end": 1.547
+  },
+  {
+   "w": "and",
+   "start": 1.547,
+   "end": 1.798
+  },
+  {
+   "w": "honestly",
+   "start": 1.798,
+   "end": 2.365
+  },
+  {
+   "w": "the",
+   "start": 2.365,
+   "end": 2.617
+  },
+  {
+   "w": "most",
+   "start": 2.617,
+   "end": 2.932
+  },
+  {
+   "w": "practical",
+   "start": 2.932,
+   "end": 3.562
+  },
+  {
+   "w": "part",
+   "start": 3.562,
+   "end": 3.877
+  },
+  {
+   "w": "of",
+   "start": 3.877,
+   "end": 4.065
+  },
+  {
+   "w": "the",
+   "start": 4.065,
+   "end": 4.317
+  },
+  {
+   "w": "exam,",
+   "start": 4.317,
+   "end": 4.695
+  },
+  {
+   "w": "is",
+   "start": 4.695,
+   "end": 4.884
+  },
+  {
+   "w": "Tool",
+   "start": 4.884,
+   "end": 5.199
+  },
+  {
+   "w": "Use",
+   "start": 5.199,
+   "end": 5.451
+  },
+  {
+   "w": "and",
+   "start": 5.451,
+   "end": 5.703
+  },
+  {
+   "w": "Model",
+   "start": 5.703,
+   "end": 6.081
+  },
+  {
+   "w": "Context",
+   "start": 6.081,
+   "end": 6.584
+  },
+  {
+   "w": "Protocol,",
+   "start": 6.584,
+   "end": 7.214
+  },
+  {
+   "w": "or",
+   "start": 7.214,
+   "end": 7.403
+  },
+  {
+   "w": "MCP,",
+   "start": 7.403,
+   "end": 7.718
+  },
+  {
+   "w": "integration.",
+   "start": 7.718,
+   "end": 8.537
+  },
+  {
+   "w": "This",
+   "start": 8.817,
+   "end": 9.124
+  },
+  {
+   "w": "is",
+   "start": 9.124,
+   "end": 9.309
+  },
+  {
+   "w": "another",
+   "start": 9.309,
+   "end": 9.802
+  },
+  {
+   "w": "area",
+   "start": 9.802,
+   "end": 10.109
+  },
+  {
+   "w": "where",
+   "start": 10.109,
+   "end": 10.479
+  },
+  {
+   "w": "traditional",
+   "start": 10.479,
+   "end": 11.217
+  },
+  {
+   "w": "university",
+   "start": 11.217,
+   "end": 11.895
+  },
+  {
+   "w": "courses",
+   "start": 11.895,
+   "end": 12.387
+  },
+  {
+   "w": "fall",
+   "start": 12.387,
+   "end": 12.695
+  },
+  {
+   "w": "flat,",
+   "start": 12.695,
+   "end": 13.064
+  },
+  {
+   "w": "because",
+   "start": 13.064,
+   "end": 13.557
+  },
+  {
+   "w": "academic",
+   "start": 13.557,
+   "end": 14.111
+  },
+  {
+   "w": "exercises",
+   "start": 14.111,
+   "end": 14.726
+  },
+  {
+   "w": "rarely",
+   "start": 14.726,
+   "end": 15.157
+  },
+  {
+   "w": "deal",
+   "start": 15.157,
+   "end": 15.465
+  },
+  {
+   "w": "with",
+   "start": 15.465,
+   "end": 15.773
+  },
+  {
+   "w": "messy",
+   "start": 15.773,
+   "end": 16.142
+  },
+  {
+   "w": "third-party",
+   "start": 16.142,
+   "end": 16.881
+  },
+  {
+   "w": "APIs.",
+   "start": 16.881,
+   "end": 17.25
+  },
+  {
+   "w": "When",
+   "start": 17.53,
+   "end": 17.805
+  },
+  {
+   "w": "your",
+   "start": 17.805,
+   "end": 18.079
+  },
+  {
+   "w": "bot",
+   "start": 18.079,
+   "end": 18.298
+  },
+  {
+   "w": "interacts",
+   "start": 18.298,
+   "end": 18.847
+  },
+  {
+   "w": "with",
+   "start": 18.847,
+   "end": 19.122
+  },
+  {
+   "w": "the",
+   "start": 19.122,
+   "end": 19.341
+  },
+  {
+   "w": "real",
+   "start": 19.341,
+   "end": 19.616
+  },
+  {
+   "w": "world",
+   "start": 19.616,
+   "end": 19.945
+  },
+  {
+   "w": "through",
+   "start": 19.945,
+   "end": 20.384
+  },
+  {
+   "w": "MCP",
+   "start": 20.384,
+   "end": 20.603
+  },
+  {
+   "w": "servers,",
+   "start": 20.603,
+   "end": 21.097
+  },
+  {
+   "w": "the",
+   "start": 21.097,
+   "end": 21.317
+  },
+  {
+   "w": "tool",
+   "start": 21.317,
+   "end": 21.591
+  },
+  {
+   "w": "schema",
+   "start": 21.591,
+   "end": 21.975
+  },
+  {
+   "w": "is",
+   "start": 21.975,
+   "end": 22.14
+  },
+  {
+   "w": "your",
+   "start": 22.14,
+   "end": 22.414
+  },
+  {
+   "w": "user",
+   "start": 22.414,
+   "end": 22.689
+  },
+  {
+   "w": "interface",
+   "start": 22.689,
+   "end": 23.238
+  },
+  {
+   "w": "for",
+   "start": 23.238,
+   "end": 23.457
+  },
+  {
+   "w": "the",
+   "start": 23.457,
+   "end": 23.677
+  },
+  {
+   "w": "model.",
+   "start": 23.677,
+   "end": 24.061
+  },
+  {
+   "w": "Here",
+   "start": 24.341,
+   "end": 24.627
+  },
+  {
+   "w": "is",
+   "start": 24.627,
+   "end": 24.798
+  },
+  {
+   "w": "what",
+   "start": 24.798,
+   "end": 25.084
+  },
+  {
+   "w": "the",
+   "start": 25.084,
+   "end": 25.313
+  },
+  {
+   "w": "exam",
+   "start": 25.313,
+   "end": 25.599
+  },
+  {
+   "w": "expects",
+   "start": 25.599,
+   "end": 26.056
+  },
+  {
+   "w": "you",
+   "start": 26.056,
+   "end": 26.285
+  },
+  {
+   "w": "to",
+   "start": 26.285,
+   "end": 26.456
+  },
+  {
+   "w": "know",
+   "start": 26.456,
+   "end": 26.742
+  },
+  {
+   "w": "cold.",
+   "start": 26.742,
+   "end": 27.085
+  },
+  {
+   "w": "Schema",
+   "start": 27.365,
+   "end": 27.755
+  },
+  {
+   "w": "precision:",
+   "start": 27.755,
+   "end": 28.368
+  },
+  {
+   "w": "refactoring",
+   "start": 28.368,
+   "end": 29.036
+  },
+  {
+   "w": "overlapping",
+   "start": 29.036,
+   "end": 29.704
+  },
+  {
+   "w": "tool",
+   "start": 29.704,
+   "end": 29.983
+  },
+  {
+   "w": "descriptions",
+   "start": 29.983,
+   "end": 30.707
+  },
+  {
+   "w": "so",
+   "start": 30.707,
+   "end": 30.874
+  },
+  {
+   "w": "Claude",
+   "start": 30.874,
+   "end": 31.263
+  },
+  {
+   "w": "never",
+   "start": 31.263,
+   "end": 31.598
+  },
+  {
+   "w": "picks",
+   "start": 31.598,
+   "end": 31.932
+  },
+  {
+   "w": "the",
+   "start": 31.932,
+   "end": 32.154
+  },
+  {
+   "w": "wrong",
+   "start": 32.154,
+   "end": 32.489
+  },
+  {
+   "w": "tool.",
+   "start": 32.489,
+   "end": 32.823
+  },
+  {
+   "w": "Actionable",
+   "start": 33.103,
+   "end": 33.783
+  },
+  {
+   "w": "error",
+   "start": 33.783,
+   "end": 34.154
+  },
+  {
+   "w": "payloads:",
+   "start": 34.154,
+   "end": 34.773
+  },
+  {
+   "w": "never",
+   "start": 34.773,
+   "end": 35.144
+  },
+  {
+   "w": "dumping",
+   "start": 35.144,
+   "end": 35.639
+  },
+  {
+   "w": "a",
+   "start": 35.639,
+   "end": 35.763
+  },
+  {
+   "w": "raw",
+   "start": 35.763,
+   "end": 36.01
+  },
+  {
+   "w": "500",
+   "start": 36.01,
+   "end": 36.258
+  },
+  {
+   "w": "Internal",
+   "start": 36.258,
+   "end": 36.815
+  },
+  {
+   "w": "Server",
+   "start": 36.815,
+   "end": 37.248
+  },
+  {
+   "w": "Error",
+   "start": 37.248,
+   "end": 37.619
+  },
+  {
+   "w": "stack",
+   "start": 37.619,
+   "end": 37.99
+  },
+  {
+   "w": "trace",
+   "start": 37.99,
+   "end": 38.361
+  },
+  {
+   "w": "into",
+   "start": 38.361,
+   "end": 38.67
+  },
+  {
+   "w": "the",
+   "start": 38.67,
+   "end": 38.918
+  },
+  {
+   "w": "context.",
+   "start": 38.918,
+   "end": 39.475
+  },
+  {
+   "w": "Instead,",
+   "start": 39.755,
+   "end": 40.233
+  },
+  {
+   "w": "returning",
+   "start": 40.233,
+   "end": 40.764
+  },
+  {
+   "w": "structured",
+   "start": 40.764,
+   "end": 41.348
+  },
+  {
+   "w": "errors",
+   "start": 41.348,
+   "end": 41.719
+  },
+  {
+   "w": "that",
+   "start": 41.719,
+   "end": 41.985
+  },
+  {
+   "w": "tell",
+   "start": 41.985,
+   "end": 42.25
+  },
+  {
+   "w": "Claude",
+   "start": 42.25,
+   "end": 42.622
+  },
+  {
+   "w": "why",
+   "start": 42.622,
+   "end": 42.835
+  },
+  {
+   "w": "it",
+   "start": 42.835,
+   "end": 42.994
+  },
+  {
+   "w": "failed",
+   "start": 42.994,
+   "end": 43.366
+  },
+  {
+   "w": "and",
+   "start": 43.366,
+   "end": 43.578
+  },
+  {
+   "w": "what",
+   "start": 43.578,
+   "end": 43.844
+  },
+  {
+   "w": "to",
+   "start": 43.844,
+   "end": 44.003
+  },
+  {
+   "w": "do",
+   "start": 44.003,
+   "end": 44.162
+  },
+  {
+   "w": "next.",
+   "start": 44.162,
+   "end": 44.481
+  },
+  {
+   "w": "Context",
+   "start": 44.761,
+   "end": 45.278
+  },
+  {
+   "w": "budgeting:",
+   "start": 45.278,
+   "end": 45.989
+  },
+  {
+   "w": "dynamically",
+   "start": 45.989,
+   "end": 46.765
+  },
+  {
+   "w": "loading",
+   "start": 46.765,
+   "end": 47.282
+  },
+  {
+   "w": "MCP",
+   "start": 47.282,
+   "end": 47.54
+  },
+  {
+   "w": "tools",
+   "start": 47.54,
+   "end": 47.928
+  },
+  {
+   "w": "per",
+   "start": 47.928,
+   "end": 48.187
+  },
+  {
+   "w": "task",
+   "start": 48.187,
+   "end": 48.51
+  },
+  {
+   "w": "instead",
+   "start": 48.51,
+   "end": 49.027
+  },
+  {
+   "w": "of",
+   "start": 49.027,
+   "end": 49.221
+  },
+  {
+   "w": "stuffing",
+   "start": 49.221,
+   "end": 49.803
+  },
+  {
+   "w": "fifty",
+   "start": 49.803,
+   "end": 50.191
+  },
+  {
+   "w": "schemas",
+   "start": 50.191,
+   "end": 50.708
+  },
+  {
+   "w": "into",
+   "start": 50.708,
+   "end": 51.031
+  },
+  {
+   "w": "every",
+   "start": 51.031,
+   "end": 51.419
+  },
+  {
+   "w": "single",
+   "start": 51.419,
+   "end": 51.871
+  },
+  {
+   "w": "API",
+   "start": 51.871,
+   "end": 52.13
+  },
+  {
+   "w": "call.",
+   "start": 52.13,
+   "end": 52.518
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.35,
+   "end": 8.537,
+   "text": "The second domain, and honestly the most practical part of the exam, is Tool Use and Model Context Protocol, or MCP, integration."
+  },
+  {
+   "start": 8.817,
+   "end": 17.25,
+   "text": "This is another area where traditional university courses fall flat, because academic exercises rarely deal with messy third-party APIs."
+  },
+  {
+   "start": 17.53,
+   "end": 24.061,
+   "text": "When your bot interacts with the real world through MCP servers, the tool schema is your user interface for the model."
+  },
+  {
+   "start": 24.341,
+   "end": 27.085,
+   "text": "Here is what the exam expects you to know cold."
+  },
+  {
+   "start": 27.365,
+   "end": 32.823,
+   "text": "Schema precision: refactoring overlapping tool descriptions so Claude never picks the wrong tool."
+  },
+  {
+   "start": 33.103,
+   "end": 39.475,
+   "text": "Actionable error payloads: never dumping a raw 500 Internal Server Error stack trace into the context."
+  },
+  {
+   "start": 39.755,
+   "end": 44.481,
+   "text": "Instead, returning structured errors that tell Claude why it failed and what to do next."
+  },
+  {
+   "start": 44.761,
+   "end": 52.518,
+   "text": "Context budgeting: dynamically loading MCP tools per task instead of stuffing fifty schemas into every single API call."
+  }
+ ]
+}
