@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-15T16:37:04.572Z",
+  "updatedAt": "2026-12-15T18:49:50.911Z",
   "entries": [
+    {
+      "version": "0.7.3",
+      "date": "2026-12-15",
+      "at": "2026-12-15T18:49:50.903Z",
+      "title": "Studio, Production, page visibility",
+      "items": [
+        "🟩 Studio page in Previs & B-roll: the 2 m × 4 m green screen A-roll room planner (drag and rotate gear, lens field of view, diagnostics, export feedback); your last layout is kept.",
+        "🎬 Production page in Previs & B-roll: the shoot-day board with day details, gear check and every scene's status, takes and best take, saved to the site.",
+        "🧭 Menu manager: 👁 Visible / 🙈 Hidden per page hides it from both menus (the URL still works)."
+      ]
+    },
     {
       "version": "0.7.2",
       "date": "2026-12-15",

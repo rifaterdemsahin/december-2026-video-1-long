@@ -49,7 +49,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -593,7 +593,7 @@ function defaultCanva() {
 }
 
 function defaultMenu() {
-  return { order: {}, favorites: ['research', 'script'], updatedAt: null }; // start of a project: research and script
+  return { order: {}, favorites: ['research', 'script'], hidden: [], updatedAt: null }; // start of a project: research and script
 }
 
 // Minimal, dependency-free PDF writer for the Canva direction brief (text-only, Helvetica).
@@ -1247,6 +1247,7 @@ async function readStore() {
     existing.strategy = existing.strategy || defaultStrategy();
     existing.kanban = existing.kanban || defaultKanban();
     existing.canva = existing.canva || defaultCanva();
+    existing.production = existing.production || { day: {}, gear: {}, scenes: {}, updatedAt: null };
     // Migrate: add newly introduced docs (e.g. competitor2) without wiping the store.
     for (const key of DOCS_KEYS) {
       if (existing[key] && Array.isArray(existing[key].versions)) continue;
@@ -2126,6 +2127,35 @@ const server = createServer(async (req, res) => {
       });
     }
 
+    // MASTER_SPEC §5.6 🎬 Production: the A-roll shoot-day board (day details, gear check, per-scene status/takes).
+    if (path === '/api/production' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.production || { day: {}, gear: {}, scenes: {}, updatedAt: null });
+    }
+    if (path === '/api/production' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 64 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      const prev = store.production || { day: {}, gear: {}, scenes: {} };
+      const STATUS = ['todo', 'shot', 'good', 'reshoot'];
+      const str = (v, n) => String(v ?? '').slice(0, n);
+      const day = body.day && typeof body.day === 'object' ? { date: str(body.day.date, 20), call: str(body.day.call, 10), location: str(body.day.location, 120), notes: str(body.day.notes, 2000) } : prev.day;
+      const gear = {};
+      if (body.gear && typeof body.gear === 'object') for (const [k, v] of Object.entries(body.gear).slice(0, 60)) gear[str(k, 40).replace(/[^\w-]/g, '')] = !!v;
+      const scenes = {};
+      if (body.scenes && typeof body.scenes === 'object') {
+        for (const [k, v] of Object.entries(body.scenes).slice(0, 60)) {
+          const id = str(k, 20).replace(/[^\w-]/g, '');
+          if (!id || !v || typeof v !== 'object') continue;
+          scenes[id] = { status: STATUS.includes(v.status) ? v.status : 'todo', takes: Math.max(0, Math.min(99, Number(v.takes) || 0)), best: str(v.best, 40), note: str(v.note, 600) };
+        }
+      }
+      store.production = { day, gear: body.gear ? gear : prev.gear, scenes: body.scenes ? scenes : prev.scenes, updatedAt: new Date().toISOString() };
+      if (body.note) { store.activity.push({ id: randomUUID(), at: store.production.updatedAt, action: 'production', detail: str(body.note, 160) }); store.activity = store.activity.slice(-300); }
+      await writeStore(store);
+      return send(res, 200, store.production);
+    }
+
     if (path === '/api/menu' && req.method === 'GET') {
       const store = await readStore();
       return send(res, 200, store.menu || defaultMenu());
@@ -2164,7 +2194,12 @@ const server = createServer(async (req, res) => {
       if (Array.isArray(body && body.favorites)) {
         favorites = [...new Set(body.favorites.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter(Boolean))].slice(0, 60);
       }
-      store.menu = { order: hasOrder ? order : (prev.order || {}), favorites, updatedAt: new Date().toISOString() };
+      // 👁 page visibility (MASTER_SPEC §5): keys hidden from both menus. /menu itself can never be hidden.
+      let hidden = Array.isArray(prev.hidden) ? prev.hidden : [];
+      if (Array.isArray(body && body.hidden)) {
+        hidden = [...new Set(body.hidden.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter((k) => k && k !== 'menu'))].slice(0, 120);
+      }
+      store.menu = { order: hasOrder ? order : (prev.order || {}), favorites, hidden, updatedAt: new Date().toISOString() };
       const groupsN = Object.keys(store.menu.order).length;
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       const favText = `${favorites.length} favorite${favorites.length === 1 ? '' : 's'}`;
