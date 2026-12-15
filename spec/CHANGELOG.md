@@ -2,6 +2,13 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.0 · Exam prep, screens in the frames, shot gate
+
+- Skool Exam Prep captured (q56 lesson + the Animated Questions list: 57 animated exam questions, q1–q58) and added to the shot list for S3.
+- New `screen` slide: the shot-list screenshots now appear in the frames (S1 LinkedIn certificate, S3 exam prep, S5 error handoff, S7 classroom + Module 3). Frames candidate `initial-format-v2`; `/review` keeps v1 current until the frames are approved.
+- `/shotlist` lists the 22 animations the render created, per scene, with timecodes (`tools/render/sync-shotlist-animations.mjs`).
+- Spec §6 guardrails: shot gate (proposed → frames approved → render) and generated shots (Canva first, fal.ai second, key only in Key Vault, no likeness or logos, generator labelled). `/frames` shows proposed shots with a 🟣 badge.
+
 ## 0.5.1 · Cleaner Skool screens
 
 - Skool screenshots cropped to the content: no unread badges, no other community icons; the "todo: video would be placed here" line removed from both lesson screens.

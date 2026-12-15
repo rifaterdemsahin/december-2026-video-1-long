@@ -54,6 +54,16 @@
    "desc": "Pen and paper, sub-agent nodes, state-flow arrows, a circled bottleneck. Shoot overhead, 30–40 s."
   },
   {
+   "scene": "s3",
+   "id": "skool-exam-prep",
+   "title": "🎬 Skool Exam Prep: 57 animated exam questions",
+   "desc": "Delivery Pilot → Students-> Exam Prep → Animated Questions (q1–q58, 57 lessons; q43 not in the list). Each lesson has the scenario, the key concept, a Canva animation and a how-to-study checklist. Shown here on q56 Include Existing Tests as Context. Use on \"Trying to hold that entire topology in your head…\"; then screen-record one animation playing to the reveal.",
+   "img": "/video/assets/broll/screens/skool-exam-prep-q56.jpg",
+   "img2": "/video/assets/broll/screens/skool-animated-questions.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/classroom/b0a02d54?md=59868304f9a143ceb2f5b738cfd6fab5",
+   "captured": "2026-12-15"
+  },
+  {
    "scene": "s5",
    "id": "skool-error-handoff",
    "title": "🧯 Skool lesson: Error handoff formatting",
@@ -95,5 +105,187 @@
    "source": "https://www.linkedin.com/in/rifaterdemsahin/",
    "captured": "2026-12-15"
   }
- ]
+ ],
+ "animations": {
+  "render": "initial-format-v2",
+  "scenes": {
+   "s1": [
+    {
+     "slide": "screen",
+     "label": "📸 🏅 Claude Certified Architect – Professional",
+     "start": 10.29,
+     "end": 12.27,
+     "steps": 1,
+     "shot": "cert-linkedin"
+    },
+    {
+     "slide": "comicTrex",
+     "label": "🦖 Comic: T-rex lecture hall",
+     "start": 15.74,
+     "end": 25.28,
+     "steps": 1
+    },
+    {
+     "slide": "comicFails",
+     "label": "😵 Comic: failed study attempts",
+     "start": 25.28,
+     "end": 38.83,
+     "steps": 2
+    },
+    {
+     "slide": "split",
+     "label": "⚖️ Split: passive class vs AI tutor",
+     "start": 50.39,
+     "end": 75.31,
+     "steps": 2
+    }
+   ],
+   "s2": [
+    {
+     "slide": "eras",
+     "label": "🕰️ Eras timeline",
+     "start": 102.57,
+     "end": 126.14,
+     "steps": 2
+    },
+    {
+     "slide": "engines",
+     "label": "⚙️ Three engines build-up",
+     "start": 139.7,
+     "end": 195.22,
+     "steps": 4
+    }
+   ],
+   "s3": [
+    {
+     "slide": "onlineVsCenter",
+     "label": "🏢 Online vs test-center comparison",
+     "start": 224.88,
+     "end": 237.91,
+     "steps": 1
+    },
+    {
+     "slide": "sketch",
+     "label": "✍️ Sketch-the-question diagram",
+     "start": 243.13,
+     "end": 253.05,
+     "steps": 1
+    },
+    {
+     "slide": "screen",
+     "label": "📸 🎬 57 animated exam questions",
+     "start": 253.05,
+     "end": 260.11,
+     "steps": 1,
+     "shot": "skool-exam-prep"
+    },
+    {
+     "slide": "sketch",
+     "label": "✍️ Sketch-the-question diagram",
+     "start": 260.11,
+     "end": 270.2,
+     "steps": 1
+    }
+   ],
+   "s4": [
+    {
+     "slide": "monolith",
+     "label": "🧱 Monolith agent → failure",
+     "start": 279.93,
+     "end": 296.52,
+     "steps": 2
+    },
+    {
+     "slide": "bullets",
+     "label": "📋 Domain bullet build",
+     "start": 296.52,
+     "end": 326.86,
+     "steps": 4
+    }
+   ],
+   "s5": [
+    {
+     "slide": "json",
+     "label": "🧾 JSON error payload overlay",
+     "start": 335.56,
+     "end": 351.09,
+     "steps": 2
+    },
+    {
+     "slide": "bullets",
+     "label": "📋 Domain bullet build",
+     "start": 351.09,
+     "end": 359.85,
+     "steps": 2
+    },
+    {
+     "slide": "screen",
+     "label": "📸 🧯 Actionable error payloads",
+     "start": 359.85,
+     "end": 371.51,
+     "steps": 1,
+     "shot": "skool-error-handoff"
+    },
+    {
+     "slide": "bullets",
+     "label": "📋 Domain bullet build",
+     "start": 371.51,
+     "end": 379.98,
+     "steps": 1
+    }
+   ],
+   "s6": [
+    {
+     "slide": "matrix",
+     "label": "🧪 Evaluation matrix build",
+     "start": 386.8,
+     "end": 421.36,
+     "steps": 4
+    }
+   ],
+   "s7": [
+    {
+     "slide": "screen",
+     "label": "📸 🗺️ Every exam, one classroom",
+     "start": 443.19,
+     "end": 456.22,
+     "steps": 1,
+     "shot": "skool-cert-courses"
+    },
+    {
+     "slide": "screen",
+     "label": "📸 ✅ Module pages & scenario breakdowns",
+     "start": 456.22,
+     "end": 466.56,
+     "steps": 1,
+     "shot": "skool-cca-module"
+    },
+    {
+     "slide": "wins",
+     "label": "🎉 Community wins cards",
+     "start": 466.56,
+     "end": 488.97,
+     "steps": 1
+    }
+   ],
+   "s8": [
+    {
+     "slide": "ladder",
+     "label": "🪜 Career ladder build",
+     "start": 507.07,
+     "end": 558.64,
+     "steps": 3
+    }
+   ],
+   "s9": [
+    {
+     "slide": "endscreen",
+     "label": "▶️ End screen",
+     "start": 577.27,
+     "end": 605.71,
+     "steps": 2
+    }
+   ]
+  }
+ }
 }

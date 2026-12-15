@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-15T10:46:43.271Z",
+  "updatedAt": "2026-12-15T10:57:34.412Z",
   "entries": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-15",
+      "at": "2026-12-15T10:57:34.407Z",
+      "title": "Exam prep, screens in the frames, shot gate",
+      "items": [
+        "Skool Exam Prep captured (q56 lesson + the Animated Questions list: 57 animated exam questions, q1–q58) and added to the shot list for S3.",
+        "New screen slide: the shot-list screenshots now appear in the frames (S1 LinkedIn certificate, S3 exam prep, S5 error handoff, S7 classroom + Module 3).",
+        "/shotlist lists the 22 animations the render created, per scene, with timecodes (tools/render/sync-shotlist-animations.mjs).",
+        "Spec §6 guardrails: shot gate (proposed → frames approved → render) and generated shots (Canva first, fal.ai second, key only in Key Vault, no likeness or logos, generator labelled)."
+      ]
+    },
     {
       "version": "0.5.1",
       "date": "2026-12-15",

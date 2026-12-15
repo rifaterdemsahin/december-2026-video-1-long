@@ -33,7 +33,7 @@
     .shot.st-redo { background: rgba(248,113,113,.07); }
     .kind { font-weight: 800; font-size: 14px; }
     .kind small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.4; }
-    .k-aroll { color: var(--brand); } .k-vo { color: var(--accent); } .k-broll { color: #34d399; }
+    .k-aroll { color: var(--brand); } .k-vo { color: var(--accent); } .k-broll { color: #34d399; } .k-anim { color: #c084fc; }
     .lines { margin: 0; padding-left: 0; list-style: none; counter-reset: ln; }
     .lines li { counter-increment: ln; position: relative; padding: 3px 0 3px 64px; font-size: 15px; line-height: 1.45; }
     .lines li::before { content: attr(data-tc); position: absolute; left: 0; top: 5px; font: 12px ui-monospace, monospace; color: var(--muted); }
@@ -97,7 +97,7 @@
     <div class="chips" id="stats"></div>
     <div class="bar">
       <label class="nonprompt">Show
-        <select id="fKind"><option value="">All shots</option><option value="aroll">A-roll</option><option value="vo">Voice-over</option><option value="broll">B-roll</option></select>
+        <select id="fKind"><option value="">All shots</option><option value="aroll">A-roll</option><option value="vo">Voice-over</option><option value="broll">B-roll</option><option value="anim">Animations</option></select>
       </label>
       <label class="nonprompt">Status
         <select id="fStatus"><option value="">Any</option><option value="todo">To shoot</option><option value="shot">Shot</option><option value="good">Good take</option><option value="redo">Redo</option></select>
@@ -141,6 +141,7 @@
 
     let DIRECTION = {};
     let BROLL = [];
+    let ANIM = { scenes: {} };
 
     let data = null, manifest = null, state = {}, prompter = false;
     const shotIndex = {};
@@ -184,7 +185,7 @@
         fetch('/data/shotlist.json?v={{APP_VERSION}}').then((r) => r.json()).catch(() => ({ direction: {}, broll: [] })),
       ]);
       data = sc; manifest = mf; state = st.items || {};
-      DIRECTION = sl.direction || {}; BROLL = sl.broll || [];
+      DIRECTION = sl.direction || {}; BROLL = sl.broll || []; ANIM = sl.animations || { scenes: {} };
       document.getElementById('src').textContent = `Timings from the latest render · ${tc(sc.totalDuration)} total`;
       render();
     }
@@ -200,7 +201,9 @@
         { key: `${id}-aroll`, kind: 'aroll', label: 'A-roll', sub: `${framing} · left third`, desc: direction, feel: mf.feel, lines: s.subs, words, wpm, dur: audioDur },
         { key: `${id}-vo`, kind: 'vo', label: 'Voice-over', sub: 'Clean read, same mic · fallback if the A-roll audio is unusable', desc: 'Read the same lines off camera, steady distance from the mic. Leave 1 s of silence before and after.', lines: s.subs, words, wpm, dur: audioDur },
       ];
-      BROLL.filter((b) => b.scene === id).forEach((b) => out.push({ key: `${id}-${b.id}`, kind: 'broll', label: 'B-roll', sub: b.title, desc: b.desc, img: b.img, source: b.source, captured: b.captured }));
+      BROLL.filter((b) => b.scene === id).forEach((b) => out.push({ key: `${id}-${b.id}`, kind: 'broll', label: 'B-roll', sub: b.title, desc: b.desc, img: b.img, img2: b.img2, source: b.source, captured: b.captured }));
+      const anims = (ANIM.scenes || {})[id] || [];
+      if (anims.length) out.push({ key: `${id}-anim`, kind: 'anim', label: 'Animations', sub: `🎞️ ${anims.length} animation${anims.length > 1 ? 's' : ''} created in ${ANIM.render}`, desc: 'Motion graphics already built in the draft render. Cut them over the A-roll at these timecodes; open the frames to check each one.', anims });
       return out;
     }
 
@@ -231,7 +234,7 @@
       const pace = x.wpm ? `<div class="hint">${x.words} words · target ≈ ${x.dur.toFixed(0)} s (${x.wpm} wpm)${x.feel ? ` · feel: ${esc(x.feel)}` : ''}</div>` : '';
       return `<div class="shot st-${st.status} ${x.kind === 'aroll' ? 'is-aroll' : ''}" data-key="${x.key}" data-scene="${esc(x.sceneLabel || '')}" style="cursor:zoom-in">
         <div class="kind k-${x.kind}">${x.label}<small>${esc(x.sub)}</small><small style="font-family:ui-monospace,monospace">${x.key}</small></div>
-        <div class="desc">${x.desc ? `<div>${esc(x.desc)}</div>` : ''}${x.img ? `<a href="${esc(x.img)}" target="_blank" onclick="event.stopPropagation()"><img src="${esc(x.img)}" alt="${esc(x.sub)}" style="max-width:420px;width:100%;border-radius:8px;border:1px solid var(--line);margin-top:6px"></a><div class="hint">📸 captured ${esc(x.captured || '')}${x.source ? ` · <a href="${esc(x.source)}" target="_blank">source</a>` : ''}</div>` : ''}${lines}${pace}</div>
+        <div class="desc">${x.desc ? `<div>${esc(x.desc)}</div>` : ''}${x.anims ? `<ul style="margin:6px 0 0 18px">${x.anims.map((a) => `<li><a href="/frames?v=${esc(ANIM.render)}" target="_blank" onclick="event.stopPropagation()">${tc(a.start)}–${tc(a.end)}</a> ${esc(a.label)}${a.steps > 1 ? ` <span class="hint">(${a.steps} build steps)</span>` : ''}${a.shot ? ` <span class="hint">· from B-roll ${esc(a.shot)}</span>` : ''}</li>`).join('')}</ul>` : ''}${x.img ? `<a href="${esc(x.img)}" target="_blank" onclick="event.stopPropagation()"><img src="${esc(x.img)}" alt="${esc(x.sub)}" style="max-width:420px;width:100%;border-radius:8px;border:1px solid var(--line);margin-top:6px"></a>${x.img2 ? `<a href="${esc(x.img2)}" target="_blank" onclick="event.stopPropagation()"><img src="${esc(x.img2)}" alt="${esc(x.sub)} (list)" style="max-height:300px;border-radius:8px;border:1px solid var(--line);margin:6px 0 0 8px"></a>` : ''}<div class="hint">📸 captured ${esc(x.captured || '')}${x.source ? ` · <a href="${esc(x.source)}" target="_blank">source</a>` : ''}</div>` : ''}${lines}${pace}</div>
         <div class="ctl">
           <div class="row"><select data-f="status">${[['todo', 'To shoot'], ['shot', 'Shot'], ['good', 'Good take ✓'], ['redo', 'Redo']].map(([v, l]) => `<option value="${v}"${st.status === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
           <input type="number" min="0" max="99" data-f="takes" value="${st.takes || 0}" title="Takes"></div>
