@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.4.2 · Thumbnail polish
+
+- Jacket fades out sideways before the headline (no hard vertical edge); PASSED letters sit on top with a soft shadow (no square notch).
+- Rebuilt left shoulder slopes out from the collar and is smoothed (no ragged edge); stray fragments removed.
+
 ## 0.4.1 · Thumbnail fixes
 
 - The shoulder no longer covers the "P" of PASSED: panels and headline sit in front of the face.
