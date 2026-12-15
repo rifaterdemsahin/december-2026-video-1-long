@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.2 · Lettered comic panels
+
+- The three S1 comic panels were regenerated text-free at 1920×1088 (fal.ai) and lettered in `tools/render/letter-comics.py` (banner, REJECTED / DENIED stamps, THUD!, BOING!, "AI Agents & MCP", "Syllabus 2014"). They replace the first drafts on `/frames?v=initial-format-v2` as 🟣 proposed.
+- Spec §6: generate comic and illustrated shots without text, then letter them in code.
+
 ## 0.6.1 · Generated shots proposed in the frames
 
 - Four fal.ai drafts from the screenplay (S1 T-Rex lecture, attempt #1 rejected, attempt #2 denied; S3 overhead sketch) added to the shot list as 🟣 proposed; they show in the `/frames?v=initial-format-v2` shot blocks and stay out of the render until approved. Canva was tried first (one image made, then credit cooldown). The fal key is in Key Vault only.
