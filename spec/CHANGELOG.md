@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.6.1 · Generated shots proposed in the frames
+
+- Four fal.ai drafts from the screenplay (S1 T-Rex lecture, attempt #1 rejected, attempt #2 denied; S3 overhead sketch) added to the shot list as 🟣 proposed; they show in the `/frames?v=initial-format-v2` shot blocks and stay out of the render until approved. Canva was tried first (one image made, then credit cooldown). The fal key is in Key Vault only.
+
 ## 0.6.0 · Exam prep, screens in the frames, shot gate
 
 - Skool Exam Prep captured (q56 lesson + the Animated Questions list: 57 animated exam questions, q1–q58) and added to the shot list for S3.
