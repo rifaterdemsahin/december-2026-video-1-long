@@ -1008,6 +1008,73 @@ async function xsheetData(render) {
 }
 
 
+// Simple review print (MASTER_SPEC §6 "Frames print"): A4 portrait, white, large type, four frames a page,
+// grouped by scene. Each row: the light frame copy, timecode, the spoken line, the creator's note (if any),
+// and a blank line to write on. No X-sheet jargon; the detailed deck stays at ?layout=xsheet.
+async function buildReviewPdf(data, feedback = {}) {
+  const { render, frameData, rows, imagePath } = data;
+  const W = 595, H = 842, M = 40;
+  const INK = '0.07 0.09 0.15', MUT = '0.38 0.42 0.5', AMBER = '0.85 0.52 0.0', LINE = '0.82 0.85 0.9';
+  const light = (p) => { const sm = p.replace(/\.jpg$/, '-sm.jpg'); return existsSync(sm) ? sm : p; };
+  const thumbPath = join(PUBLIC, 'video/assets/cards/youtube-thumbnail-preview.jpg');
+  const paths = [...new Set([...imagePath.values()].map(light))];
+  if (existsSync(thumbPath)) paths.push(thumbPath);
+  const byPath = new Map();
+  for (const p of paths) { if (!existsSync(p)) continue; const buf = await readFile(p); byPath.set(p, { data: buf, ...jpegSize(buf) }); }
+  const imageList = [...byPath.values()];
+  const idxByPath = new Map([...byPath.keys()].map((p, i) => [p, i]));
+  const pages = []; let ops = []; let pageNo = 0;
+  const title = (await readFile(join(PUBLIC, 'video/renders', `${render}.json`), 'utf8').then((s) => JSON.parse(s).title).catch(() => '')) || 'Video';
+  const flush = () => { if (!ops.length) return; ops.push(`${MUT} rg BT /F1 8 Tf ${M} 22 Td (${pdfEscape(deckAscii(`${title} - frames review - ${render}`))}) Tj ET`); ops.push(`${MUT} rg BT /F1 8 Tf ${W - M - 16} 22 Td (${pageNo}) Tj ET`); pages.push(ops); ops = []; };
+  const newPage = () => { flush(); pageNo++; ops = ['1 1 1 rg 0 0 595 842 re f']; };
+  const rect = (x, y, w, h, c) => ops.push(`${c} rg ${x} ${y} ${w} ${h} re f`);
+  const hline = (x, y, w, c = LINE) => ops.push(`${c} RG 0.8 w ${x} ${y} m ${x + w} ${y} l S`);
+  const text = (str, { x = M, y, size = 11, bold = false, color = INK, maxW = W - 2 * M, lh = 1.35, max = 99 } = {}) => {
+    let cur = y; let n = 0;
+    for (const line of pdfWrap(deckAscii(str), size, maxW, bold)) { if (n++ >= max) break; ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${x.toFixed(1)} ${cur.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`); cur -= size * lh; }
+    return cur;
+  };
+  const image = (p, x, y, w, h) => { const i = p && idxByPath.get(p); if (i === undefined) { rect(x, y, w, h, '0.93 0.94 0.96'); return; } ops.push(`0.8 0.83 0.88 rg ${x - 0.8} ${y - 0.8} ${w + 1.6} ${h + 1.6} re f`); ops.push(`q ${w} 0 0 ${h} ${x} ${y} cm /Im${i} Do Q`); };
+  const tc = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+  // Cover: title, thumbnail, how to use
+  newPage();
+  rect(0, H - 8, W, 8, AMBER);
+  let y = text('FRAMES REVIEW', { y: H - 70, size: 11, bold: true, color: AMBER });
+  y = text(title, { y: y - 6, size: 24, bold: true, lh: 1.2 });
+  y = text(`Render ${render}  -  ${rows.length} frames  -  ${tc(Number(frameData.totalDuration) || 0)} long  -  printed ${new Date().toISOString().slice(0, 10)}`, { y: y - 4, size: 11, color: MUT });
+  if (idxByPath.has(thumbPath)) { image(thumbPath, M, y - 300, 515, 290); y -= 320; }
+  y = text('How to use', { y: y - 10, size: 13, bold: true });
+  y = text('One row per spoken sentence, in order. Look at the picture, read the line, and write what should change on the line under it. Tick the box when a frame is fine.', { y: y - 2, size: 11, maxW: 515 });
+
+  // Frames: 4 per page, grouped by scene
+  const ROW = 172, IW = 220, IH = 124;
+  let scene = null, slots = 0;
+  for (const r of rows) {
+    if (slots === 0 || slots === 4) { newPage(); y = H - 50; slots = 0; scene = null; }
+    if (r.scene !== scene) {
+      if (slots === 3) { newPage(); y = H - 50; slots = 0; }
+      rect(M, y - 6, W - 2 * M, 24, '0.99 0.95 0.86');
+      text(r.scene || '', { x: M + 8, y: y + 1, size: 12, bold: true, maxW: W - 2 * M - 16, max: 1 });
+      y -= 34; scene = r.scene;
+    }
+    const top = y;
+    image(light(imagePath.get(r.key) || ''), M, top - IH, IW, IH);
+    const RX = M + IW + 16, RW = W - RX - M;
+    let ty = text(tc(r.time), { x: RX, y: top - 12, size: 14, bold: true, color: AMBER });
+    ty = text(r.line ? `"${r.line}"` : (r.action || '-'), { x: RX, y: ty - 2, size: 11.5, maxW: RW, max: 5 });
+    const fb = feedback[r.key];
+    if (fb && String(fb.text || '').trim()) ty = text(`Note: ${fb.text}`, { x: RX, y: ty - 4, size: 10, color: '0.62 0.25 0.05', maxW: RW, max: 3 });
+    ops.push(`${MUT} RG 0.8 w ${RX} ${top - IH + 2} 9 9 re S`);
+    text('OK', { x: RX + 13, y: top - IH + 3, size: 9, color: MUT });
+    hline(RX + 34, top - IH + 3, RW - 34);
+    y = top - ROW + 22; slots++;
+    hline(M, y + 8, W - 2 * M, '0.92 0.93 0.95');
+  }
+  flush();
+  return { pdf: serializePdfPages(pages, W, H, imageList), pages: pages.length };
+}
+
 async function buildStoryboardPdf(data) {
   const { render, frameData, rows, imagePath } = data;
   const W = 720, H = 405, M = 48;
@@ -2123,11 +2190,13 @@ const server = createServer(async (req, res) => {
       const render = String(url.searchParams.get('render') || '').replace(/[^\w.-]/g, '').slice(0, 40);
       const data = await xsheetData(render);
       if (!data) return send(res, 404, { error: 'no frames for render' });
-      const { pdf } = await buildStoryboardPdf(data);
+      const detailed = url.searchParams.get('layout') === 'xsheet';
+      const fb = ((await readStore()).frameFeedback || {})[render] || {};
+      const { pdf } = detailed ? await buildStoryboardPdf(data) : await buildReviewPdf(data, fb);
       res.writeHead(200, {
         'content-type': 'application/pdf',
         'content-length': pdf.length,
-        'content-disposition': `attachment; filename="storyboard-${render}.pdf"`,
+        'content-disposition': `${url.searchParams.get('download') === '1' ? 'attachment' : 'inline'}; filename="${detailed ? 'storyboard' : 'frames-review'}-${render}.pdf"`,
         'cache-control': 'no-store',
       });
       return res.end(pdf);
