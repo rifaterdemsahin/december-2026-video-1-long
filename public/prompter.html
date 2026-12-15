@@ -38,6 +38,7 @@
       <label class="stat"><input type="checkbox" id="mirror"> Mirror</label>
       <label class="stat"><input type="checkbox" id="dirs" checked> Framing notes</label>
       <button class="btn" id="full">⛶ Full screen</button>
+      <a class="btn" style="text-decoration:none" id="pdf" href="/api/prompter.pdf" download>⬇ PDF</a>
       <span class="src" id="src">Loading the latest script…</span>
     </div>
     <div id="stage"><div id="roll"></div><div id="guide"></div><div id="hud"></div></div>
@@ -60,6 +61,8 @@
     function build() {
       const only = $('scene').value;
       const list = scenes.filter((s) => !only || s.id === only);
+      $('pdf').href = `/api/prompter.pdf?${new URLSearchParams({ ...(only ? { scene: only } : {}), dirs: $('dirs').checked ? '1' : '0' })}`;
+      $('pdf').title = `Download ${only || 'the whole script'} as a big-type A4 PDF`;
       roll.innerHTML = list.map((s) => `<section class="scn" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.name || '')}</h3>${$('dirs').checked && s.framing ? `<div class="dir">🎥 ${esc(s.framing)}</div>` : ''}${sentences(s.vo).map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('') || '<p>No script yet.</p>';
       words = list.reduce((n, s) => n + String(s.vo || '').split(/\s+/).filter(Boolean).length, 0);
       y = 0; roll.style.setProperty('--fs', $('size').value + 'px'); place(); apply();

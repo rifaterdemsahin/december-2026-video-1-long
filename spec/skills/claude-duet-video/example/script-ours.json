@@ -10,23 +10,23 @@
       "name": "The hook & the two university fails",
       "path": "ACT I · THE DINOSAUR ERA & THE PROACTIVE SHIFT",
       "framing": "A-roll: studio desk, crisp light, leaning to camera",
-      "vo": "I just passed Anthropic’s Claude Architect exam, and if you go into this test thinking it’s about writing clever system prompts or memorizing few-shot templates, you are going to fail. Look, I’m coming from the dinosaur era of education. Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated. I actually tried twice to work with universities to modernize how they teach AI and software engineering, and failed both times. Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle. And you know what? Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world. Today, the tutor is shifting from a lecturer at a podium to an AI tutor sitting right beside you: a partner where you can constantly ask, learn, build, and iterate together at your own pace. And unlike cramming for an exam just to forget the material a week later, learning how to architect with AI isn’t a disposable skill you discard after graduation. It’s a compounding capability you are going to use every single day in the future. That’s why getting this certification at my age made complete sense to me. And if you are looking for a job right now, pay close attention, because this architectural mindset is the exact foundation for the jobs that are actually going to exist over the next few years.",
+      "vo": "I just passed Anthropic’s Claude Architect exam, and if you go into this test thinking it’s about writing clever system prompts or memorizing few-shot templates, you are going to fail. Look, I’m coming from the dinosaur era of education. Sitting in passive lecture halls where one professor talked at a room full of people, and you memorized static theory that was already outdated by the time you graduated. I actually tried twice to work with universities, which failed both times. Honestly, trying to move an academic curriculum feels like trying to turn a cruise ship with a canoe paddle. And you know what? Failing twice with the universities was the best wake-up call I could have gotten, because we are already moving out of that one-way lecture model into a far more interactive world. Today, the tutor is shifting from a lecturer at a podium to an AI tutor sitting right beside you: a partner where you can constantly ask, learn, build, and iterate together at your own pace. And unlike cramming for an exam just to forget the material a week later, learning how to architect with AI isn’t a disposable skill you discard after graduation. It’s a compounding capability you are going to use every single day in the future. That’s why getting this certification at my age made complete sense to me. And if you are looking for a job right now, pay close attention, because this architectural mindset is the exact foundation for the jobs that are actually going to exist over the next few years.",
       "onscreen": "I PASSED. HERE’S WHAT IT TESTS",
       "visual": "aroll, screen, comicTrex, comicFails, split"
     },
     {
       "id": "S2",
-      "time": "1:31",
+      "time": "1:28",
       "name": "Reactive vs. proactive computing",
       "path": "ACT I · THE DINOSAUR ERA & THE PROACTIVE SHIFT",
       "framing": "A-roll + animated diagram + callout cards",
-      "vo": "Before we dive into the exam domains, you need to understand the mental model Anthropic is testing for, because it’s the exact same shift I had to figure out the hard way when building my own production bots. For the last twenty years, we lived in the reactive computing era. A user clicked a button, an API fired, a deterministic function ran, and the system went back to sleep. You paid for compute once per transaction, and your software stayed frozen until a human developer pushed a new commit. That era is over. When you build real agents with Claude, you are operating in a proactive computing era. And here is the financial and architectural reality that dinosaur-era lectures aren’t preparing students for: in the proactive era, you spend money on a continuous basis. You aren’t just paying a one-time development cost anymore. You are continuously funding three engines running in the background. First, iterative learning loops. Your bots aren’t static. Every failure mode, edge case, and user correction feeds back into evaluation datasets, dynamic context retrieval, and prompt or routing refinements. You are paying for tokens to evaluate tokens. Second, security adaptation. In a deterministic app, you patch a SQL injection vulnerability once. In an agentic system connected to live tools and MCP servers, prompt injection and data exfiltration vectors evolve constantly. Security isn’t a one-time audit; it’s a continuous, runtime guardrail layer that inspects inputs and tool permissions on every single execution. Third, continuous training and upskilling. Because the underlying models, tool schemas, and orchestration patterns shift every few months, neither your team nor your system architecture can stand still. Once I saw how my own bots relied on these three continuous loops just to stay reliable in production, the Claude Architect exam suddenly made total sense. It isn’t testing whether you can write a poetic prompt; it’s testing whether you can architect a system that survives in this proactive era.",
+      "vo": "Before we dive into the exam domains, you need to understand the mental model Anthropic is testing for, because it’s the exact same shift I had to figure out the hard way when building my own production bots. For the last twenty years, we lived in the reactive computing era. A user clicked a button, an API fired, a deterministic function ran, and the system went back to sleep. You paid for compute once per transaction, and your software stayed frozen until a human developer pushed a new commit. That era is over. When you build real agents with AI, you are operating in a proactive computing era. And here is the financial and architectural reality that dinosaur-era lectures aren’t preparing students for: in the proactive era, you spend money on a continuous basis. You aren’t just paying a one-time development cost anymore. You are continuously funding three engines running in the background. First, iterative learning loops. Your bots aren’t static. Every failure mode, edge case, and user correction feeds back into evaluation datasets, dynamic context retrieval, and prompt or routing refinements. You are paying for tokens to evaluate tokens. Second, security adaptation. In a deterministic app, you patch a SQL injection vulnerability once. In an agentic system connected to live tools and MCP servers, prompt injection and data exfiltration vectors evolve constantly. Security isn’t a one-time audit; it’s a continuous, runtime guardrail layer that inspects inputs and tool permissions on every single execution. Third, continuous training and upskilling. Because the underlying models, tool schemas, and orchestration patterns shift every few months, neither your team nor your system architecture can stand still. Once I saw how my own bots relied on these three continuous loops just to stay reliable in production, the Claude Architect exam suddenly made total sense. It isn’t testing whether you can write a poetic prompt; it’s testing whether you can architect a system that survives in this proactive era.",
       "onscreen": "REACTIVE → PROACTIVE",
       "visual": "aroll, eras, engines"
     },
     {
       "id": "S3",
-      "time": "3:33",
+      "time": "3:30",
       "name": "Pearson VUE pen & paper strategy",
       "path": "ACT II · THE TEST CENTER HACK & THE THREE EXAM DOMAINS",
       "framing": "A-roll + overhead B-roll of a hand sketching",
@@ -36,7 +36,7 @@
     },
     {
       "id": "S4",
-      "time": "4:30",
+      "time": "4:27",
       "name": "Domain 1: Agent design & orchestration",
       "path": "ACT II · THE TEST CENTER HACK & THE THREE EXAM DOMAINS",
       "framing": "A-roll + Excalidraw diagram",
@@ -46,7 +46,7 @@
     },
     {
       "id": "S5",
-      "time": "5:27",
+      "time": "5:24",
       "name": "Domain 2: Tool & MCP integration",
       "path": "ACT II · THE TEST CENTER HACK & THE THREE EXAM DOMAINS",
       "framing": "A-roll + code/JSON overlay",
@@ -56,7 +56,7 @@
     },
     {
       "id": "S6",
-      "time": "6:20",
+      "time": "6:17",
       "name": "Domain 3: Reliability, evals & security in prod",
       "path": "ACT II · THE TEST CENTER HACK & THE THREE EXAM DOMAINS",
       "framing": "A-roll + evaluation matrix table",
@@ -66,7 +66,7 @@
     },
     {
       "id": "S7",
-      "time": "7:01",
+      "time": "6:58",
       "name": "Inside the Skool community",
       "path": "ACT III · THE SKOOL PROOF & THE FUTURE CAREER LADDER",
       "framing": "A-roll + full-screen Skool screen recording",
@@ -76,7 +76,7 @@
     },
     {
       "id": "S8",
-      "time": "8:16",
+      "time": "8:13",
       "name": "The career ladder: Delivery Pilot → Forward Deployed Engineer",
       "path": "ACT III · THE SKOOL PROOF & THE FUTURE CAREER LADDER",
       "framing": "A-roll + animated career ladder",
@@ -86,11 +86,11 @@
     },
     {
       "id": "S9",
-      "time": "9:37",
+      "time": "9:34",
       "name": "Outro & call to action",
       "path": "ACT III · THE SKOOL PROOF & THE FUTURE CAREER LADDER",
       "framing": "A-roll + end-screen frame (next video card right)",
-      "vo": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I’ve put the link to join our Skool community right at the top of the description. And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch this video right here next.",
+      "vo": "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I’ve put the link to join our Skool community right at the top of the description. And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch the upcoming video for it.",
       "onscreen": "JOIN THE SKOOL COMMUNITY",
       "visual": "endscreen"
     }
