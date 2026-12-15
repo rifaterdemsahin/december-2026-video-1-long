@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.2 · Prompter emotions, full-text PDF
+
+- 🎭 Every sentence of the script has a delivery cue (emoji + emotion, `spec/render/emotions.json`). The Prompter shows it above each sentence (🎭 Emotions toggle) and the ⬇ PDF prints the emoji beside a grey cue line. Emoji images come from `tools/script/render-emoji.mjs`. The PDF carries the full text of every scene. The dependency map checks that every sentence has a cue. Spec §5.3, §5.4.
+
 ## 0.7.1 · Prompter PDF, script dependency map
 
 - 🎙️ Prompter: **⬇ PDF** button, a big-type A4 reading copy of the latest script (`/api/prompter.pdf`, follows the scene filter and framing toggle). Spec §5.3.

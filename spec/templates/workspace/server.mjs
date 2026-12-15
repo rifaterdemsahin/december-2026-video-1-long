@@ -1011,39 +1011,71 @@ async function xsheetData(render) {
 // Simple review print (MASTER_SPEC §6 "Frames print"): A4 portrait, white, large type, four frames a page,
 // grouped by scene. Each row: the light frame copy, timecode, the spoken line, the creator's note (if any),
 // and a blank line to write on. No X-sheet jargon; the detailed deck stays at ?layout=xsheet.
-// MASTER_SPEC §5.3 Prompter PDF: the latest script as a big-type A4 reading copy (one sentence per
-// paragraph, scene headings, optional framing notes), for printing or reading on a tablet.
-function buildPrompterPdf(version, { dirs = true, only = '' } = {}) {
-  const W = 595, H = 842, M = 50, maxW = W - M * 2, SIZE = 17;
+// MASTER_SPEC §5.3 Prompter PDF: the FULL latest script as a big-type A4 reading copy: scene headings,
+// optional framing notes, and every sentence with its delivery cue (emoji image + words) from
+// spec/render/emotions.json. Emoji are JPEGs from tools/script/render-emoji.mjs (Helvetica has no emoji).
+const emojiFile = (e) => [...e].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-') + '.jpg';
+const normWords = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
+async function loadEmotions() {
+  try { return JSON.parse(await readFile(join(ROOT, 'spec/render/emotions.json'), 'utf8')).scenes || {}; } catch { return {}; }
+}
+// Pair each sentence with its cue: the entry whose `at` starts the sentence; otherwise the previous cue.
+function cuesFor(sentences, list = []) {
+  let prev = null;
+  return sentences.map((p) => { const hit = list.find((x) => normWords(p).startsWith(normWords(x.at))); if (hit) prev = hit; return hit || prev; });
+}
+const splitSentences = (t) => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(0-9])/).filter(Boolean);
+async function buildPrompterPdf(version, { dirs = true, only = '', emotions = true } = {}) {
+  const W = 595, H = 842, M = 50, IND = 30, maxW = W - M * 2 - IND, SIZE = 16;
   const INK = '0.07 0.09 0.15', MUT = '0.38 0.42 0.5', AMBER = '0.75 0.45 0.0';
+  const emo = emotions ? await loadEmotions() : {};
+  const scenes = (version?.scenes || []).filter((s) => !only || s.id === only);
+  const images = []; const imgIdx = new Map();
+  const imgFor = async (e) => {
+    if (imgIdx.has(e)) return imgIdx.get(e);
+    const f = join(PUBLIC, 'assets/emoji', emojiFile(e));
+    let i = -1;
+    if (existsSync(f)) { const data = await readFile(f); images.push({ data, ...jpegSize(data) }); i = images.length - 1; }
+    imgIdx.set(e, i); return i;
+  };
   const pages = []; let ops = []; let y = 0; let pageNo = 0;
   const label = version?.label || 'latest';
   const flush = () => { if (!ops.length) return; ops.push(`${MUT} rg BT /F1 8 Tf ${M} 24 Td (${pdfEscape(deckAscii(`Prompter - script ${label}`))}) Tj ET`); ops.push(`${MUT} rg BT /F1 8 Tf ${W - M - 16} 24 Td (${pageNo}) Tj ET`); pages.push(ops); ops = []; };
   const newPage = () => { flush(); pageNo++; ops = []; y = H - M; };
-  const text = (str, { size = SIZE, bold = false, color = INK, gap = 6, lead = 1.38 } = {}) => {
-    for (const line of pdfWrap(deckAscii(str), size, maxW, bold)) {
+  const text = (str, { size = SIZE, bold = false, color = INK, gap = 6, lead = 1.38, x = M, width = maxW + IND } = {}) => {
+    for (const line of pdfWrap(deckAscii(str), size, width, bold)) {
       if (y < M + size + 10) newPage();
-      ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${M} ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
+      ops.push(`${color} rg BT ${bold ? '/F2' : '/F1'} ${size} Tf ${x} ${y.toFixed(1)} Td (${pdfEscape(line)}) Tj ET`);
       y -= size * lead;
     }
     y -= gap;
   };
-  const sentences = (t) => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(0-9])/).filter(Boolean);
   newPage();
   text('{{VIDEO_TITLE}}', { size: 20, bold: true, gap: 4 });
-  const scenes = (version?.scenes || []).filter((s) => !only || s.id === only);
   const words = scenes.reduce((n, s) => n + String(s.vo || '').split(/\s+/).filter(Boolean).length, 0);
-  text(`Prompter copy - script ${label} - ${scenes.length} scenes, ${words} words - ~${Math.round(words / 150)} min at 150 wpm`, { size: 9, color: MUT, gap: 18 });
+  text(`Prompter copy - script ${label} - ${scenes.length} scenes, ${words} words, full text - ~${Math.round(words / 150)} min at 150 wpm${emotions ? ' - emoji = delivery cue' : ''}`, { size: 9, color: MUT, gap: 18 });
   for (const s of scenes) {
     if (y < M + 120) newPage();
     text(`${s.id} - ${s.name || ''}`, { size: 13, bold: true, color: AMBER, gap: 4 });
     if (dirs && s.framing) text(`Framing: ${s.framing}`, { size: 10, color: MUT, gap: 8 });
-    for (const p of sentences(s.vo)) text(p, { gap: 9 });
+    const sents = splitSentences(s.vo);
+    const cues = emotions ? cuesFor(sents, emo[s.id] || emo[String(s.id).toUpperCase()]) : [];
+    for (let k = 0; k < sents.length; k++) {
+      const c = cues[k];
+      if (c && (k === 0 || c !== cues[k - 1])) {
+        if (y < M + 60) newPage();
+        const i = await imgFor(c.e);
+        if (i >= 0) ops.push(`q 18 0 0 18 ${M} ${(y - 5).toFixed(1)} cm /Im${i} Do Q`);
+        ops.push(`${MUT} rg BT /F1 9 Tf ${M + IND} ${(y + 1).toFixed(1)} Td (${pdfEscape(deckAscii(c.cue))}) Tj ET`);
+        y -= 15;
+      }
+      text(sents[k], { gap: 9, x: M + IND, width: maxW });
+    }
     y -= 14;
   }
   flush();
   if (!pages.length) pages.push([]);
-  return serializePdfPages(pages, W, H);
+  return serializePdfPages(pages, W, H, images);
 }
 
 async function buildReviewPdf(data, feedback = {}) {
@@ -2257,6 +2289,8 @@ const server = createServer(async (req, res) => {
       const perScene = (get) => src.map((s) => ({ id: s.id, ok: norm(get(s.id)) === srcText.get(s.id) }));
       const status = (scenes) => (!scenes ? 'missing' : scenes.every((x) => x.ok) ? 'ok' : 'stale');
       const stale = (scenes) => (scenes || []).filter((x) => !x.ok).map((x) => x.id);
+      const emo = await loadEmotions();
+      const emoScenes = src.map((s) => ({ id: s.id, ok: (s.vo || []).every((v) => (emo[s.id] || []).some((x) => normWords(v).startsWith(normWords(x.at)))) }));
       const seed = await readJson(join(ROOT, 'spec/skills/{{SKILL_DIR}}/example/script-ours.json'));
       const seedScenes = seed ? perScene((id) => seed.scenes.find((x) => x.id === id)?.vo) : null;
       const store = await readStore();
@@ -2278,6 +2312,7 @@ const server = createServer(async (req, res) => {
       const latest = renders.at(-1);
       const nodes = [
         { key: 'screenplay', label: 'Screenplay (source of truth)', file: 'spec/render/screenplay.mjs', status: src.length ? 'ok' : 'missing', note: `${src.length} scenes`, update: 'Edit the vo sentences here first (keep beat `at` phrases matching).', pages: ['/script?view=play'] },
+        { key: 'emotions', label: 'Delivery cues (emoji per sentence)', file: 'spec/render/emotions.json', status: status(emoScenes), stale: stale(emoScenes), update: 'Give every new or changed sentence an {at, e, cue} entry; then node tools/script/render-emoji.mjs for new emoji.', pages: ['/prompter', '/api/prompter.pdf'] },
         { key: 'seed', label: 'Script seed JSON', file: 'spec/skills/{{SKILL_DIR}}/example/script-ours.json', status: status(seedScenes), stale: stale(seedScenes), update: 'Written by the render script; edit by hand for text-only rounds.', pages: [] },
         { key: 'live', label: 'Live script versions (store)', file: 'GET /api/scripts?doc=ours', status: status(liveScenes), stale: stale(liveScenes), note: live ? `latest ${live.label}` : 'none', update: 'node tools/script/push-script-version.mjs [baseUrl] --notes "why"', pages: ['/script', '/prompter', '/api/prompter.pdf'] },
         { key: 'audio', label: 'Voice-over (Kokoro bm_daniel)', file: 'public/video/assets/audio/<ID>.mp3 + .words.json', status: status(audioScenes), stale: stale(audioScenes), update: 'python3 tools/kokoro/kokoro-onnx-vo.py job.json out --model … --voices … (only the stale scenes)', pages: ['/kokoro'] },
@@ -2295,7 +2330,7 @@ const server = createServer(async (req, res) => {
       const version = versions[versions.length - 1];
       if (!version) return send(res, 404, { error: 'no script yet' });
       const only = String(url.searchParams.get('scene') || '').replace(/[^\w-]/g, '').slice(0, 20);
-      const pdf = buildPrompterPdf(version, { dirs: url.searchParams.get('dirs') !== '0', only });
+      const pdf = await buildPrompterPdf(version, { dirs: url.searchParams.get('dirs') !== '0', only, emotions: url.searchParams.get('emo') !== '0' });
       res.writeHead(200, {
         'content-type': 'application/pdf',
         'content-length': pdf.length,

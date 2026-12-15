@@ -19,6 +19,8 @@
     .scn h3 { font: 800 .42em/1.2 ui-monospace, monospace; color: #f59e0b; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .35em; }
     .scn .dir { font: 600 .36em/1.3 Inter, sans-serif; color: #94a3b8; margin: 0 0 .5em; }
     .scn p { margin: 0 0 .55em; }
+    .scn p .em { font-size: .8em; margin-right: .25em; }
+    .scn p .cue { display: block; font: 600 .3em/1.2 Inter, sans-serif; color: #94a3b8; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .15em; }
     .scn p.cur { color: #fff; } .scn p:not(.cur) { color: #cbd5e1; }
     #guide { position: absolute; left: 0; right: 0; top: 30%; height: 2px; background: rgba(245,158,11,.55); pointer-events: none; }
     #hud { position: absolute; right: 12px; bottom: 10px; font: 12px ui-monospace, monospace; color: #64748b; }
@@ -37,6 +39,7 @@
       <select id="scene"><option value="">All scenes</option></select>
       <label class="stat"><input type="checkbox" id="mirror"> Mirror</label>
       <label class="stat"><input type="checkbox" id="dirs" checked> Framing notes</label>
+      <label class="stat"><input type="checkbox" id="emo" checked> 🎭 Emotions</label>
       <button class="btn" id="full">⛶ Full screen</button>
       <a class="btn" style="text-decoration:none" id="pdf" href="/api/prompter.pdf" download>⬇ PDF</a>
       <span class="src" id="src">Loading the latest script…</span>
@@ -51,19 +54,23 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const sentences = (t) => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(0-9])/).filter(Boolean);
+    const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
+    // Delivery cue per sentence from spec/render/emotions.json: the entry whose `at` starts the sentence, else the previous one.
+    let emo = {};
+    const cuesFor = (sents, list = []) => { let prev = null; return sents.map((p) => { const hit = list.find((x) => norm(p).startsWith(norm(x.at))); if (hit) prev = hit; return hit || prev; }); };
     let scenes = [], y = 0, playing = false, last = 0, words = 0;
     const roll = $('roll'), stage = $('stage');
     const store = JSON.parse(localStorage.getItem('prompter') || '{}');
     if (store.speed) $('speed').value = store.speed; if (store.size) $('size').value = store.size;
-    $('mirror').checked = !!store.mirror; if (store.dirs === false) $('dirs').checked = false;
-    const save = () => localStorage.setItem('prompter', JSON.stringify({ speed: $('speed').value, size: $('size').value, mirror: $('mirror').checked, dirs: $('dirs').checked }));
+    $('mirror').checked = !!store.mirror; if (store.dirs === false) $('dirs').checked = false; if (store.emo === false) $('emo').checked = false;
+    const save = () => localStorage.setItem('prompter', JSON.stringify({ speed: $('speed').value, size: $('size').value, mirror: $('mirror').checked, dirs: $('dirs').checked, emo: $('emo').checked }));
 
     function build() {
       const only = $('scene').value;
       const list = scenes.filter((s) => !only || s.id === only);
-      $('pdf').href = `/api/prompter.pdf?${new URLSearchParams({ ...(only ? { scene: only } : {}), dirs: $('dirs').checked ? '1' : '0' })}`;
+      $('pdf').href = `/api/prompter.pdf?${new URLSearchParams({ ...(only ? { scene: only } : {}), dirs: $('dirs').checked ? '1' : '0', emo: $('emo').checked ? '1' : '0' })}`;
       $('pdf').title = `Download ${only || 'the whole script'} as a big-type A4 PDF`;
-      roll.innerHTML = list.map((s) => `<section class="scn" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.name || '')}</h3>${$('dirs').checked && s.framing ? `<div class="dir">🎥 ${esc(s.framing)}</div>` : ''}${sentences(s.vo).map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('') || '<p>No script yet.</p>';
+      roll.innerHTML = list.map((s) => `<section class="scn" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.name || '')}</h3>${$('dirs').checked && s.framing ? `<div class="dir">🎥 ${esc(s.framing)}</div>` : ''}${(() => { const ss = sentences(s.vo); const cs = $('emo').checked ? cuesFor(ss, emo[s.id]) : []; return ss.map((p, k) => `<p>${cs[k] ? `<span class="cue">${esc(cs[k].e)} ${esc(cs[k].cue)}</span><span class="em">${esc(cs[k].e)}</span>` : ''}${esc(p)}</p>`).join(''); })()}</section>`).join('') || '<p>No script yet.</p>';
       words = list.reduce((n, s) => n + String(s.vo || '').split(/\s+/).filter(Boolean).length, 0);
       y = 0; roll.style.setProperty('--fs', $('size').value + 'px'); place(); apply();
     }
@@ -118,6 +125,7 @@
     ['speed', 'mirror'].forEach((id) => $(id).addEventListener('input', () => { save(); apply(); }));
     $('size').addEventListener('input', () => { save(); roll.style.setProperty('--fs', $('size').value + 'px'); place(); apply(); });
     $('dirs').onchange = () => { save(); build(); };
+    $('emo').onchange = () => { save(); build(); };
     $('scene').onchange = build;
     $('full').onclick = () => { stage.classList.toggle('full'); place(); apply(); };
     stage.addEventListener('wheel', (e) => { e.preventDefault(); y = Math.max(0, y + e.deltaY); apply(); }, { passive: false });
@@ -132,7 +140,8 @@
       else if (e.key === 'm' || e.key === 'M') { $('mirror').checked = !$('mirror').checked; save(); apply(); }
       else if (e.key === 'Escape') { stage.classList.remove('full'); place(); apply(); }
     });
-    fetch('/api/scripts?doc=ours').then((r) => r.json()).then((d) => {
+    Promise.all([fetch('/api/scripts?doc=ours').then((r) => r.json()), fetch('/spec/render/emotions.json').then((r) => r.json()).catch(() => ({}))]).then(([d, e]) => {
+      emo = e.scenes || {};
       const v = (d.versions || [])[d.versions.length - 1];
       scenes = (v && v.scenes) || [];
       $('scene').innerHTML = '<option value="">All scenes</option>' + scenes.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} · ${esc(s.name || '')}</option>`).join('');

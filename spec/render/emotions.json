@@ -1,0 +1,448 @@
+{
+ "_note": "MASTER_SPEC §5.3: one delivery cue per sentence for the Prompter page and PDF. `at` = the sentence's first words; a sentence without a match keeps the previous cue. Edit with the script (dependency map §5.4).",
+ "scenes": {
+  "S1": [
+   {
+    "at": "I just passed Anthropic’s",
+    "e": "😎",
+    "cue": "confident, bold hook"
+   },
+   {
+    "at": "Look, I’m coming from",
+    "e": "🦖",
+    "cue": "wry, self-mocking"
+   },
+   {
+    "at": "Sitting in passive lecture",
+    "e": "😩",
+    "cue": "weary, slow"
+   },
+   {
+    "at": "I actually tried twice",
+    "e": "😤",
+    "cue": "frustrated, honest"
+   },
+   {
+    "at": "Honestly, trying to move",
+    "e": "😅",
+    "cue": "rueful smile"
+   },
+   {
+    "at": "And you know what?",
+    "e": "🤔",
+    "cue": "pause, lean in"
+   },
+   {
+    "at": "Failing twice with the",
+    "e": "💡",
+    "cue": "upbeat turn"
+   },
+   {
+    "at": "Today, the tutor is",
+    "e": "🤝",
+    "cue": "warm, close"
+   },
+   {
+    "at": "And unlike cramming for",
+    "e": "📈",
+    "cue": "earnest"
+   },
+   {
+    "at": "It’s a compounding capability",
+    "e": "🔥",
+    "cue": "strong, certain"
+   },
+   {
+    "at": "That’s why getting this",
+    "e": "🙂",
+    "cue": "personal, proud"
+   },
+   {
+    "at": "And if you are",
+    "e": "⚠️",
+    "cue": "urgent, direct"
+   }
+  ],
+  "S2": [
+   {
+    "at": "Before we dive into",
+    "e": "🧠",
+    "cue": "focused, teacherly"
+   },
+   {
+    "at": "For the last twenty",
+    "e": "🕰️",
+    "cue": "calm, looking back"
+   },
+   {
+    "at": "A user clicked a",
+    "e": "🖱️",
+    "cue": "crisp, rhythmic"
+   },
+   {
+    "at": "You paid for compute",
+    "e": "🧊",
+    "cue": "flat, matter-of-fact"
+   },
+   {
+    "at": "That era is over.",
+    "e": "✋",
+    "cue": "firm stop"
+   },
+   {
+    "at": "When you build real",
+    "e": "🚀",
+    "cue": "energy up"
+   },
+   {
+    "at": "And here is the",
+    "e": "💸",
+    "cue": "serious, weighty"
+   },
+   {
+    "at": "You aren’t just paying",
+    "e": "🙅",
+    "cue": "shake the head"
+   },
+   {
+    "at": "You are continuously funding",
+    "e": "⚙️",
+    "cue": "steady, counting"
+   },
+   {
+    "at": "First, iterative learning loops.",
+    "e": "1️⃣",
+    "cue": "punchy"
+   },
+   {
+    "at": "Your bots aren’t static.",
+    "e": "🔁",
+    "cue": "lively"
+   },
+   {
+    "at": "Every failure mode, edge",
+    "e": "📊",
+    "cue": "brisk"
+   },
+   {
+    "at": "You are paying for",
+    "e": "😏",
+    "cue": "dry joke"
+   },
+   {
+    "at": "Second, security adaptation.",
+    "e": "2️⃣",
+    "cue": "punchy"
+   },
+   {
+    "at": "In a deterministic app,",
+    "e": "🩹",
+    "cue": "simple"
+   },
+   {
+    "at": "In an agentic system",
+    "e": "🛡️",
+    "cue": "alert, serious"
+   },
+   {
+    "at": "Security isn’t a one-time",
+    "e": "🔒",
+    "cue": "firm"
+   },
+   {
+    "at": "Third, continuous training and",
+    "e": "3️⃣",
+    "cue": "punchy"
+   },
+   {
+    "at": "Because the underlying models,",
+    "e": "🌊",
+    "cue": "steady build"
+   },
+   {
+    "at": "Once I saw how",
+    "e": "💡",
+    "cue": "realisation"
+   },
+   {
+    "at": "It isn’t testing whether",
+    "e": "🎯",
+    "cue": "decisive close"
+   }
+  ],
+  "S3": [
+   {
+    "at": "Now, before we get",
+    "e": "🤫",
+    "cue": "conspiratorial tip"
+   },
+   {
+    "at": "Book it in person",
+    "e": "📍",
+    "cue": "clear instruction"
+   },
+   {
+    "at": "When you take a",
+    "e": "😖",
+    "cue": "cramped, annoyed"
+   },
+   {
+    "at": "At a Pearson VUE",
+    "e": "✍️",
+    "cue": "relieved, bright"
+   },
+   {
+    "at": "For an architect exam,",
+    "e": "🙏",
+    "cue": "grateful"
+   },
+   {
+    "at": "You are going to",
+    "e": "🌀",
+    "cue": "fast, dense"
+   },
+   {
+    "at": "Trying to hold that",
+    "e": "🤯",
+    "cue": "overwhelmed"
+   },
+   {
+    "at": "Being able to quickly",
+    "e": "✅",
+    "cue": "relieved, confident"
+   }
+  ],
+  "S4": [
+   {
+    "at": "With that strategy in",
+    "e": "🧭",
+    "cue": "focused"
+   },
+   {
+    "at": "When I first started",
+    "e": "😬",
+    "cue": "confessional"
+   },
+   {
+    "at": "In demos, it looked",
+    "e": "✨",
+    "cue": "playful"
+   },
+   {
+    "at": "In production, it got",
+    "e": "💥",
+    "cue": "deadpan disaster"
+   },
+   {
+    "at": "The exam tests your",
+    "e": "🎛️",
+    "cue": "firm"
+   },
+   {
+    "at": "Workflows versus autonomous agents:",
+    "e": "⚖️",
+    "cue": "measured"
+   },
+   {
+    "at": "State and memory management:",
+    "e": "🧠",
+    "cue": "calm, precise"
+   },
+   {
+    "at": "Termination conditions: guaranteeing an",
+    "e": "🛑",
+    "cue": "firm, final"
+   }
+  ],
+  "S5": [
+   {
+    "at": "The second domain, and",
+    "e": "🔧",
+    "cue": "hands-on, keen"
+   },
+   {
+    "at": "This is another area",
+    "e": "🎓",
+    "cue": "critical"
+   },
+   {
+    "at": "When your bot interacts",
+    "e": "🔌",
+    "cue": "serious"
+   },
+   {
+    "at": "Here is what the",
+    "e": "🧊",
+    "cue": "cool, direct"
+   },
+   {
+    "at": "Schema precision: refactoring overlapping",
+    "e": "🎯",
+    "cue": "precise"
+   },
+   {
+    "at": "Actionable error payloads: never",
+    "e": "🚫",
+    "cue": "firm 'never'"
+   },
+   {
+    "at": "Instead, returning structured errors",
+    "e": "🙂",
+    "cue": "helpful, warm"
+   },
+   {
+    "at": "Context budgeting: dynamically loading",
+    "e": "🎒",
+    "cue": "practical, light"
+   }
+  ],
+  "S6": [
+   {
+    "at": "The third pillar brings",
+    "e": "🔁",
+    "cue": "callback, knowing"
+   },
+   {
+    "at": "An architecture isn’t finished",
+    "e": "💻",
+    "cue": "grounded"
+   },
+   {
+    "at": "The exam tests how",
+    "e": "🔢",
+    "cue": "emphatic"
+   },
+   {
+    "at": "Evals over vibes: deterministic",
+    "e": "📏",
+    "cue": "rigorous"
+   },
+   {
+    "at": "Model tier routing: routing",
+    "e": "💰",
+    "cue": "savvy"
+   },
+   {
+    "at": "Runtime guardrails: preventing prompt",
+    "e": "🛡️",
+    "cue": "serious, protective"
+   }
+  ],
+  "S7": [
+   {
+    "at": "Now, after failing twice",
+    "e": "💪",
+    "cue": "determined"
+   },
+   {
+    "at": "I built out the",
+    "e": "🏗️",
+    "cue": "proud builder"
+   },
+   {
+    "at": "Let me show you",
+    "e": "👀",
+    "cue": "inviting"
+   },
+   {
+    "at": "Here on the main",
+    "e": "🗺️",
+    "cue": "guided tour"
+   },
+   {
+    "at": "Down here, we have",
+    "e": "✏️",
+    "cue": "practical"
+   },
+   {
+    "at": "And the best part",
+    "e": "🎉",
+    "cue": "joyful"
+   },
+   {
+    "at": "Look at these posts",
+    "e": "📣",
+    "cue": "excited"
+   },
+   {
+    "at": "You’ve got members coming",
+    "e": "🌍",
+    "cue": "inclusive, warm"
+   },
+   {
+    "at": "This isn’t knowledge you",
+    "e": "♾️",
+    "cue": "heartfelt"
+   }
+  ],
+  "S8": [
+   {
+    "at": "And if you’re watching",
+    "e": "💼",
+    "cue": "empathetic"
+   },
+   {
+    "at": "In our community, we’ve",
+    "e": "🪜",
+    "cue": "clear, structured"
+   },
+   {
+    "at": "First is the Delivery",
+    "e": "1️⃣",
+    "cue": "announce"
+   },
+   {
+    "at": "Getting certified is a",
+    "e": "🏅",
+    "cue": "proud"
+   },
+   {
+    "at": "As a Delivery Pilot,",
+    "e": "🧑‍✈️",
+    "cue": "confident"
+   },
+   {
+    "at": "Second is the Forward",
+    "e": "2️⃣",
+    "cue": "announce"
+   },
+   {
+    "at": "Once you master delivery,",
+    "e": "🚀",
+    "cue": "aspirational"
+   },
+   {
+    "at": "In this new era,",
+    "e": "🤖",
+    "cue": "matter-of-fact"
+   },
+   {
+    "at": "What companies desperately need",
+    "e": "🔥",
+    "cue": "urgent, strong"
+   },
+   {
+    "at": "Simply put: Pilots sort",
+    "e": "🎯",
+    "cue": "crisp summary"
+   },
+   {
+    "at": "Universities aren’t training people",
+    "e": "⏳",
+    "cue": "urgent opportunity"
+   }
+  ],
+  "S9": [
+   {
+    "at": "If you want access",
+    "e": "🤝",
+    "cue": "warm invite"
+   },
+   {
+    "at": "And if you want",
+    "e": "👉",
+    "cue": "point, smile"
+   }
+  ]
+ }
+}

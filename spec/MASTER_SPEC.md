@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.1` (§5.4 script dependency map, §5.3 Prompter PDF; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.2` (§5.3 Prompter emotions + full-text PDF, §5.4 script dependency map; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -71,6 +71,7 @@
 | `/frames` card layout: X-sheet under the player, START/MID/END strip under the feedback box | §6 | `public/frames.html` `.frame`, `posesHtml()` | v0.6.3 |
 | 🎙️ Prompter: teleprompter on the latest script (wpm, mirror, full screen) | §5.3 | `public/prompter.html` | v0.7.0 |
 | ⬇ Prompter PDF: big-type A4 reading copy of the latest script | §5.3 | `/api/prompter.pdf`, `buildPrompterPdf()` in `server.mjs` | v0.7.1 |
+| 🎭 Delivery cues: one emoji + emotion per sentence on the Prompter and its PDF | §5.3 | `spec/render/emotions.json`, `public/assets/emoji/`, `tools/script/render-emoji.mjs` | v0.7.2 |
 | 🕸️ Script dependencies: live map of every place the script feeds, in sync / stale | §5.4 | `public/dependencies.html`, `/api/dependencies`, `tools/script/push-script-version.mjs` | v0.7.1 |
 | Media opens in a modal (images/videos never open a tab) | §5.2 | `public/assets/media-modal.js` | v0.6.3 |
 | Shot gate (proposed → frames approved → render) + generated-shot guardrails (Canva first, fal.ai second, key in Key Vault) | §6 | `shotlist.json` `broll[].status/generator`, `public/frames.html` shot strip, `public/video/assets/generated/` | v0.6.0 |
@@ -227,7 +228,9 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 
 ### 5.3 🎙️ Prompter (reusable pattern, v0.7.0)
 
-`/prompter` (🎬 Previs & B-roll menu) is the teleprompter for the A-roll shoot. It loads the **latest version** of `GET /api/scripts?doc=ours`, so it always reads the same words as the voice-over, captions and frames; each scene is an amber heading (id · name) with its framing note (toggle), and its `vo` is split into one paragraph per sentence. A black stage with a reading guide at 30 % of its height (the first sentence starts on it) highlights the sentence on the guide. Controls: ▶ Start / ⏸ (Space), speed in **words per minute** (↑ ↓, 40–260; px/s is derived from the rendered text so 150 wpm reads at the VO pace), text size, scene filter, ← → previous / next scene, mouse wheel to nudge, **Mirror** (M) for a beam-splitter glass, **Full screen** (F, Esc leaves). Speed, size, mirror and framing notes persist in `localStorage`. **⬇ PDF** (v0.7.1) downloads `GET /api/prompter.pdf` (`?scene=S3` for one scene, `&dirs=0` without framing notes; the link follows the page's scene filter and framing toggle): A4, 17 pt Helvetica, one sentence a paragraph, amber scene headings, word count and minutes at 150 wpm, built by the dependency-free PDF writer. To reuse: keep the page reading the latest script version, never a copy.
+`/prompter` (🎬 Previs & B-roll menu) is the teleprompter for the A-roll shoot. It loads the **latest version** of `GET /api/scripts?doc=ours`, so it always reads the same words as the voice-over, captions and frames; each scene is an amber heading (id · name) with its framing note (toggle), and its `vo` is split into one paragraph per sentence. A black stage with a reading guide at 30 % of its height (the first sentence starts on it) highlights the sentence on the guide. Controls: ▶ Start / ⏸ (Space), speed in **words per minute** (↑ ↓, 40–260; px/s is derived from the rendered text so 150 wpm reads at the VO pace), text size, scene filter, ← → previous / next scene, mouse wheel to nudge, **Mirror** (M) for a beam-splitter glass, **Full screen** (F, Esc leaves). Speed, size, mirror and framing notes persist in `localStorage`. **⬇ PDF** (v0.7.1) downloads `GET /api/prompter.pdf` (`?scene=S3` for one scene, `&dirs=0` without framing notes; the link follows the page's scene filter and framing toggle): A4, 17 pt Helvetica, one sentence a paragraph, amber scene headings, word count and minutes at 150 wpm, built by the dependency-free PDF writer. It always carries the **full text** of every scene (the script store keeps up to 8,000 characters a scene; it was 1,200 before v0.7.1 and cut sentences off).
+
+**🎭 Delivery cues (v0.7.2).** Every sentence gets an emotion: `spec/render/emotions.json` = `{scenes: {S1: [{at, e, cue}]}}`, where `at` is the sentence's first words, `e` one emoji and `cue` a few words of delivery ("confident, bold hook"). A sentence without a match keeps the previous cue. The Prompter shows the cue above each sentence and the emoji before it (🎭 Emotions toggle, saved); the PDF draws the emoji as a JPEG beside a grey cue line (`&emo=0` turns them off). Helvetica has no emoji, so `node tools/script/render-emoji.mjs` renders every emoji used to `public/assets/emoji/<codepoints>.jpg` with Playwright + Noto Color Emoji; run it after adding a new emoji. The cues are box 2 of the §5.4 dependency map. To reuse: keep the page reading the latest script version, never a copy.
 
 ### 5.4 🕸️ Script dependency map (reusable pattern, v0.7.1)
 
@@ -236,6 +239,7 @@ The nav bar also carries, on every page: the **⭐ Favorites** group (starred pa
 | # | Place | File / API | Pages it feeds | How to update |
 |---|---|---|---|---|
 | 1 | Screenplay (source of truth) | `spec/render/screenplay.mjs` | Screenplay view | Edit the `vo` sentences; keep beat `at` phrases matching |
+| 1b | Delivery cues | `spec/render/emotions.json` | `/prompter`, `/api/prompter.pdf` | An `{at, e, cue}` entry for every new or changed sentence; `tools/script/render-emoji.mjs` for new emoji |
 | 2 | Script seed JSON | `spec/skills/claude-duet-video/example/script-ours.json` | seed for new stores | Written by the render; edit by hand for text-only rounds |
 | 3 | Live script versions | `/api/scripts?doc=ours` (Fly volume) | `/script`, `/prompter`, `/api/prompter.pdf` | `node tools/script/push-script-version.mjs [baseUrl] --notes "why"` (no-op when unchanged) |
 | 4 | Voice-over | `public/video/assets/audio/<ID>.mp3` + `.words.json` | `/kokoro`, render | `tools/kokoro/kokoro-onnx-vo.py`, only the stale scenes, voice bm_daniel |
