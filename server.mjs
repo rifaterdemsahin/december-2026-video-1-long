@@ -1571,6 +1571,70 @@ const server = createServer(async (req, res) => {
     if (path === '/api/prereq-status' && req.method === 'GET') return send(res, 200, await prereqStatus());
     if (path === '/api/renders' && req.method === 'GET') return send(res, 200, await rendersStatus());
 
+    if (path === '/api/generations.zip' && req.method === 'GET') {
+      const { crc32 } = await import('node:zlib');
+      const urlObj = new URL(req.url, 'http://localhost');
+      const kindFilter = urlObj.searchParams.get('kind') || 'all';
+      const usedFilter = urlObj.searchParams.get('used') || 'all';
+      const qFilter = (urlObj.searchParams.get('q') || '').trim().toLowerCase();
+      const genData = await readFile(join(PUBLIC, 'data/generations.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({ items: [] }));
+      const items = (genData.items || []).filter((x) => {
+        if (kindFilter !== 'all' && x.kind !== kindFilter) return false;
+        const isUsed = Array.isArray(x.usedIn) && x.usedIn.length > 0;
+        if (usedFilter === 'used' && !isUsed) return false;
+        if (usedFilter === 'unused' && isUsed) return false;
+        if (qFilter && ![x.id, x.scene, x.model, x.rationale, x.prompt, ...(x.usedIn || [])].join(' ').toLowerCase().includes(qFilter)) return false;
+        return true;
+      });
+      const entries = [];
+      for (const it of items) {
+        const rel = String(it.file || '').replace(/^\/+/, '');
+        const abs = resolve(PUBLIC, rel);
+        if (!abs.startsWith(PUBLIC + '/') && abs !== PUBLIC) continue;
+        try {
+          const data = await readFile(abs);
+          entries.push({ name: `${it.kind || 'asset'}/${rel.split('/').pop()}`, data });
+        } catch { /* skip missing */ }
+      }
+      entries.push({ name: 'generations-manifest.json', data: Buffer.from(JSON.stringify({ exportedAt: new Date().toISOString(), count: items.length, items }, null, 2) + '\n') });
+
+      // Pure-Node STORE ZIP builder (zero dependencies, universal compatibility)
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameBuf = Buffer.from(e.name, 'utf8');
+        const crc = crc32(e.data) >>> 0;
+        const size = e.data.length;
+        const lh = Buffer.alloc(30);
+        lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0x0800, 6);
+        lh.writeUInt32LE(crc, 14); lh.writeUInt32LE(size, 18); lh.writeUInt32LE(size, 22);
+        lh.writeUInt16LE(nameBuf.length, 26);
+        locals.push(lh, nameBuf, e.data);
+
+        const ch = Buffer.alloc(46);
+        ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(0x0800, 8);
+        ch.writeUInt32LE(crc, 16); ch.writeUInt32LE(size, 20); ch.writeUInt32LE(size, 24);
+        ch.writeUInt16LE(nameBuf.length, 28); ch.writeUInt32LE(offset, 42);
+        centrals.push(ch, nameBuf);
+        offset += lh.length + nameBuf.length + size;
+      }
+      const cdBuf = Buffer.concat(centrals);
+      const eocd = Buffer.alloc(22);
+      eocd.writeUInt32LE(0x06054b50, 0);
+      eocd.writeUInt16LE(entries.length, 8); eocd.writeUInt16LE(entries.length, 10);
+      eocd.writeUInt32LE(cdBuf.length, 12); eocd.writeUInt32LE(offset, 16);
+      const zipBuf = Buffer.concat([...locals, cdBuf, eocd]);
+      res.writeHead(200, {
+        'Content-Type': 'application/zip',
+        'Content-Disposition': 'attachment; filename="generations-assets.zip"',
+        'Content-Length': zipBuf.length,
+        'Cache-Control': 'no-store',
+      });
+      res.end(zipBuf);
+      return;
+    }
+
     if (path === '/api/workflow' && req.method === 'GET') return send(res, 200, await workflowView(await readStore()));
 
     // Review PDF sign-off (MASTER_SPEC §6 "Online gate"): the creator confirms the 🖨️ Review PDF of a render

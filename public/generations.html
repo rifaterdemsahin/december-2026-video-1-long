@@ -32,6 +32,7 @@
         <option value="used">✅ Used in render</option>
         <option value="unused">⏸️ Unused in v6</option>
       </select>
+      <a class="btn primary" id="bulkZip" href="/api/generations.zip" download="generations-assets.zip">⬇ Download ZIP</a>
       <span class="stat" id="summary"></span>
     </div>
     <div class="grid cols-3" id="list"></div>
@@ -58,6 +59,10 @@
       const shownCost = items.reduce((s, x) => s + (Number(x.costUsd) || 0), 0);
       const usedTotal = (data.items || []).filter((x) => x.usedIn && x.usedIn.length).length;
       document.getElementById('summary').textContent = `${items.length} asset(s) · ${usedTotal}/${(data.items || []).length} used · $${shownCost.toFixed(3)} shown · $${Number(data.totalCostUsd || 0).toFixed(3)} total`;
+      const qs = new URLSearchParams({ kind: k, used: u, q: document.getElementById('q').value.trim() });
+      const zipBtn = document.getElementById('bulkZip');
+      zipBtn.href = `/api/generations.zip?${qs.toString()}`;
+      zipBtn.textContent = `⬇ Download ZIP (${items.length})`;
       document.getElementById('list').innerHTML = items.map((x) => {
         const isUsed = Array.isArray(x.usedIn) && x.usedIn.length > 0;
         return `
@@ -67,6 +72,7 @@
             <div style="display:flex;gap:6px;align-items:center">
               <span class="pill ${isUsed ? 'green' : ''}">${isUsed ? `✅ Used: ${esc(x.usedIn.join(', '))}` : '⏸️ Unused in v6'}</span>
               <span class="pill gold">$${Number(x.costUsd || 0).toFixed(3)}</span>
+              <a class="btn" href="${esc(x.file)}" download style="padding:3px 9px;font-size:12px" title="Download ${esc(x.id)}">⬇</a>
             </div>
           </div>
           <div class="stat">${esc(x.scene)} · <code>${esc(x.model)}</code></div>
