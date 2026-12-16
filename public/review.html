@@ -44,7 +44,7 @@
   <div id="nav"></div>
   <main>
     <h1>📝 Video Review Tool</h1>
-    <p class="lead">Watch the current draft (<code>initial-format-v1.mp4</code>, 10:09, from the screenplay), jump by scene, and leave timecoded feedback notes. Notes are stored per render version. Attach screenshots or reference images to a note — pick, drop or paste them — to show the fix you want.</p>
+    <p class="lead">Watch the newest render, jump by scene, and leave timecoded feedback notes. Notes are stored per render version. Attach screenshots or reference images to a note — pick, drop or paste them — to show the fix you want.</p>
 
     <section class="card" style="margin:0 0 14px;padding:14px 16px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -70,18 +70,43 @@
     <div class="toolbar" style="margin:0 0 12px">
       <label class="stat">Render version
         <select id="vsel" style="width:auto;min-width:220px">
+          <option value="format-v10" data-src="/video/renders/initial-format-v10-web.mp4" data-json="/video/renders/initial-format-v10.json" selected>format-v10 · Your 13 v9 notes: clean-plate key (full head and hair), marked cuts and silences out, cruise ship clip, real Skool pages, dissolves · 12:50</option>
+          <option value="format-v9" data-src="/video/renders/initial-format-v9.mp4" data-json="/video/renders/initial-format-v9.json">format-v9 · Publish candidate: no watermark, 10 Mbps H.264 + 192 kbps AAC (−14 LUFS / −1 dBTP), 1-line keyword captions, punch-in screens, 12s end card · 14:46</option>
+          <option value="format-v8" data-src="/video/renders/initial-format-v8.mp4" data-json="/video/renders/initial-format-v8.json">format-v8 · A-roll v5: crispier unsharp A-roll, tightened silences, S1/S2/S6/S8 visual &amp; timing fixes · 14:38 · superseded by v9</option>
+          <option value="format-v7" data-src="/video/renders/initial-format-v7.mp4" data-json="/video/renders/initial-format-v7.json">format-v7 · A-roll v4: v6 + generated fal.ai comic/sketch B-roll (T-Rex, University attempts 1 &amp; 2, S3 overhead sketch) · 14:53 · superseded by v8</option>
+          <option value="format-v6" data-src="/video/renders/initial-format-v6.mp4" data-json="/video/renders/initial-format-v6.json">format-v6 · A-roll v3: 1.1x pace, silence-trimmed, last-take-only, zero-stretch + hands-out-of-box, clean SFX, script-fixed non-overlapping red-in-white captions · 14:53 · superseded by v7</option>
+          <option value="format-v5" data-src="/video/renders/initial-format-v5.mp4" data-json="/video/renders/initial-format-v5.json">format-v5 · A-roll v2: zoomed MCU crop + fixed head key, fal.ai music &amp; SFX (−14 LUFS), animated red-in-white captions · 17:45 · superseded by v6</option>
+          <option value="format-v4" data-src="/video/renders/initial-format-v4.mp4" data-json="/video/renders/initial-format-v4.json">format-v4 · A-roll v1: first green-screen + Zoom WAV composite · 17:45 · superseded by v5</option>
           <option value="format-v1" data-src="/video/renders/initial-format-v1.mp4" data-json="/video/renders/initial-format-v1.json">format-v1 · Initial draft from the screenplay: Kokoro bm_daniel VO, A-roll placeholders, comic panels, diagrams, 8–12-word captions · 10:09 (current)</option>
           <option value="format-v3" data-src="/video/renders/initial-format-v3.mp4" data-json="/video/renders/initial-format-v3.json">format-v3 · Frames candidate: v2 + prompter script edits (S1 “which”, S2 “AI”, S9 upcoming video), S1/S2/S9 re-voiced · 10:06 · 🔒 awaiting frames approval (review /frames?v=initial-format-v3 first)</option>
           <option value="format-v2" data-src="/video/renders/initial-format-v2.mp4" data-json="/video/renders/initial-format-v2.json">format-v2 · Frames candidate: shot-list screens in S1, S3, S5, S7 · 10:09 · superseded by v3</option>
         </select>
       </label>
       <button class="btn" id="implementedBtn" title="Archive current notes as implemented and clear active notes">✅ Mark Implemented &amp; Clear Notes</button>
+      <a class="btn" id="framesLink" href="/frames?v=initial-format-v10">🖼️ Frames →</a>
       <a class="btn" href="/videos">📺 YouTube Publish</a>
+      <a class="btn" href="/generations">✨ Generations</a>
     </div>
+    <div class="toolbar" style="margin:0 0 12px;gap:10px;flex-wrap:wrap">
+      <label class="stat">Subtitle cue
+        <select id="subSel" style="width:auto;max-width:440px"><option value="">Loading subtitles…</option></select>
+      </label>
+      <label class="stat">Sound effect
+        <select id="sfxSel" style="width:auto">
+          <option value="/video/assets/audio/sfx/whoosh.wav">whoosh.wav (scene cut)</option>
+          <option value="/video/assets/audio/sfx/pop.wav">pop.wav (card/screen pop)</option>
+          <option value="/video/assets/audio/sfx/hit.wav">hit.wav (endscreen chime)</option>
+          <option value="/video/assets/audio/music/bed.wav">music/bed.wav (ambient bed)</option>
+        </select>
+      </label>
+      <button class="btn" id="sfxPlayBtn" type="button">🔊 Play SFX</button>
+      <audio id="sfxAud" preload="none"></audio>
+    </div>
+    <div class="card" id="genUsedBox" style="margin:0 0 12px;padding:10px 14px;font-size:13px">Loading generated assets used…</div>
 
     <div class="rev-grid">
       <div class="rev-left">
-        <video id="vid" controls preload="metadata" playsinline src="/video/renders/initial-format-v13-animated.mp4?v={{APP_VERSION}}"></video>
+        <video id="vid" controls preload="metadata" playsinline src="/video/renders/initial-format-v10-web.mp4?v={{APP_VERSION}}"></video>
         <div class="toolbar" style="margin:0">
           <button class="btn" data-k="j">⏪ J −5s</button>
           <button class="btn primary" data-k="k">⏯ K / Space</button>
@@ -89,6 +114,13 @@
           <button class="btn" data-k=",">◀︎ 1 frame</button>
           <button class="btn" data-k=".">1 frame ▶︎</button>
           <span class="tc" id="nowTc" style="margin-left:auto">00:00.0</span>
+        </div>
+        <div class="toolbar" style="margin:0;gap:8px;flex-wrap:wrap;background:#0d1426;padding:8px 10px;border-radius:10px;border:1px solid var(--line)">
+          <button class="btn" id="cutInBtn" type="button" title="Mark start of section to cut ([)">✂️ Set In</button>
+          <button class="btn" id="cutOutBtn" type="button" title="Mark end of section to cut (])">✂️ Set Out</button>
+          <span class="tc" id="cutRange" style="font-size:13px;color:var(--bad)">In: — → Out: —</span>
+          <input id="cutReason" placeholder="Optional reason (e.g. silence / retake)" style="flex:1;min-width:160px;padding:6px 10px;font-size:13px">
+          <button class="btn" id="addCutBtn" type="button" style="background:rgba(248,113,113,0.18);border-color:var(--bad);color:#fecaca">➕ Add Cutout</button>
         </div>
         <div class="tl" id="tl" title="Click to seek · dots are your notes"></div>
         <div class="card">
@@ -131,6 +163,10 @@
         <div class="grid cols-2" style="gap:8px">
           <select id="cat">
             <option value="visual">🎨 Visual</option>
+            <option value="cutout">✂️ Cut out</option>
+            <option value="visual effects">✨ Visual effects</option>
+            <option value="sound effects">🔊 Sound effects</option>
+            <option value="subtitle">📝 Subtitle</option>
             <option value="voice">🎙️ Voice</option>
             <option value="script">✍️ Script</option>
             <option value="timing">⏱️ Timing</option>
@@ -179,6 +215,11 @@
     const KEY_PREFIX = 'dp-review-notes-';
     const HIST_KEY = 'dp-review-history-v1';
     const vsel = document.getElementById('vsel');
+    const urlV = new URLSearchParams(location.search).get('v');
+    if (urlV) {
+      const normV = urlV.replace(/^initial-/, '');
+      if ([...vsel.options].some(o => o.value === normV)) vsel.value = normV;
+    }
     let VERSION = vsel.value;
     const notesKey = () => KEY_PREFIX + VERSION;
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -189,6 +230,7 @@
     };
 
     const vid = document.getElementById('vid');
+    vid.src = `${vsel.selectedOptions[0].dataset.src}?v={{APP_VERSION}}`;
     const tl = document.getElementById('tl');
     let scenes = [];
     let framesById = {};
@@ -290,10 +332,17 @@
         tl.appendChild(d);
       });
       notes.filter(n => !n.noTc && n.t != null).forEach(n => {
+        if (n.cutEnd != null && n.cutEnd > n.t) {
+          const r = document.createElement('div');
+          r.style.cssText = `position:absolute;top:0;bottom:0;left:${n.t / total * 100}%;width:${(n.cutEnd - n.t) / total * 100}%;background:rgba(248,113,113,0.38);border-left:2px solid #f87171;border-right:2px solid #f87171;cursor:pointer;z-index:2`;
+          r.title = `✂️ Cut ${fmt(n.t)} → ${fmt(n.cutEnd)} · ${n.text}`;
+          r.onclick = (e) => { e.stopPropagation(); vid.currentTime = n.t; };
+          tl.appendChild(r);
+        }
         const m = document.createElement('div');
         m.className = 'mk';
         m.style.left = (n.t / total * 100) + '%';
-        m.style.background = '#38bdf8';
+        m.style.background = n.cat === 'cutout' ? '#f87171' : '#38bdf8';
         m.title = `${fmt(n.t)} · ${n.text}`;
         m.onclick = (e) => { e.stopPropagation(); vid.currentTime = n.t; };
         tl.appendChild(m);
@@ -349,9 +398,9 @@
         return;
       }
       list.innerHTML = notes.map(n => `
-        <div class="note-card" data-id="${n.id}">
+        <div class="note-card" data-id="${n.id}" ${n.cat === 'cutout' ? 'style="border-left:4px solid var(--bad)"' : ''}>
           <div class="note-meta">
-            <span class="t">${n.noTc ? '🌐 GENERAL' : fmt(n.t)}</span>
+            <span class="t" ${n.cat === 'cutout' ? 'style="color:var(--bad)"' : ''}>${n.noTc ? '🌐 GENERAL' : (n.cutEnd != null ? `✂️ ${fmt(n.t)} → ${fmt(n.cutEnd)}` : fmt(n.t))}</span>
             <span>${esc((n.scene || '').toUpperCase())}</span>
             <span>${esc(n.cat)} · ${esc(n.prio)}</span>
             <span class="x"><button data-act="edit">✎</button><button data-act="del">✕</button></span>
@@ -505,9 +554,35 @@
       return [
         `# Video Review Feedback (${VERSION})`,
         '',
-        ...notes.map((n, i) => `${i + 1}. **[${n.noTc ? 'GENERAL' : fmt(n.t)}] ${String(n.scene).toUpperCase()} · ${n.cat} · ${n.prio}**: ${n.text || '(image only)'}${(n.imgs && n.imgs.length) ? `\n   🖼️ images: ${n.imgs.map(im => im.name).join(', ')}` : ''}`)
+        ...notes.map((n, i) => {
+          const tc = n.noTc ? 'GENERAL' : (n.cutEnd != null ? `${fmt(n.t)} → ${fmt(n.cutEnd)}` : fmt(n.t));
+          return `${i + 1}. **[${tc}] ${String(n.scene).toUpperCase()} · ${n.cat} · ${n.prio}**: ${n.text || '(image only)'}${(n.imgs && n.imgs.length) ? `\n   🖼️ images: ${n.imgs.map(im => im.name).join(', ')}` : ''}`;
+        })
       ].join('\n');
     }
+
+    let cutIn = null, cutOut = null;
+    function syncCutRange() {
+      const el = document.getElementById('cutRange');
+      if (cutIn == null && cutOut == null) { el.textContent = 'In: — → Out: —'; return; }
+      const dur = (cutIn != null && cutOut != null && cutOut > cutIn) ? ` (${(cutOut - cutIn).toFixed(1)}s)` : '';
+      el.textContent = `In: ${cutIn != null ? fmt(cutIn) : '—'} → Out: ${cutOut != null ? fmt(cutOut) : '—'}${dur}`;
+    }
+    document.getElementById('cutInBtn').onclick = () => { cutIn = +vid.currentTime.toFixed(2); syncCutRange(); };
+    document.getElementById('cutOutBtn').onclick = () => { cutOut = +vid.currentTime.toFixed(2); syncCutRange(); };
+    document.getElementById('addCutBtn').onclick = () => {
+      if (cutIn == null || cutOut == null || cutOut <= cutIn) {
+        alert('Set Cut In before Cut Out (play or scrub to start → Set In, then end → Set Out).');
+        return;
+      }
+      const s = sceneAt(cutIn);
+      const reason = document.getElementById('cutReason').value.trim();
+      const dur = (cutOut - cutIn).toFixed(1);
+      const text = `CUT OUT [${fmt(cutIn)} → ${fmt(cutOut)}] (${dur}s)${reason ? ' — ' + reason : ''}`;
+      notes.push({ id: Date.now().toString(36), noTc: false, t: cutIn, cutEnd: cutOut, scene: s.id, cat: 'cutout', prio: 'must', text, imgs: [] });
+      cutIn = null; cutOut = null; document.getElementById('cutReason').value = '';
+      syncCutRange(); save(); renderList(); drawTimeline();
+    };
     document.getElementById('copyBtn').onclick = async () => {
       if (!notes.length) return;
       try {
@@ -552,10 +627,12 @@
       else if (e.key === 'l') vid.currentTime = Math.min(total, vid.currentTime + 5);
       else if (e.key === 'n') { e.preventDefault(); vid.pause(); document.getElementById('noTc').checked = false; stampT = vid.currentTime; syncStamp(); document.getElementById('txt').focus(); }
       else if (e.key === 'g') { e.preventDefault(); vid.pause(); document.getElementById('noTc').checked = true; syncStamp(); document.getElementById('txt').focus(); }
+      else if (e.key === '[') { e.preventDefault(); document.getElementById('cutInBtn').click(); }
+      else if (e.key === ']') { e.preventDefault(); document.getElementById('cutOutBtn').click(); }
     });
 
     Promise.all([
-      fetch(vsel.selectedOptions[0].dataset.json || vsel.selectedOptions[0].dataset.src.replace(/\.mp4$/, '.json')).then(r => r.json()),
+      fetch(vsel.selectedOptions[0].dataset.json || vsel.selectedOptions[0].dataset.src.replace(/(-web)?\.mp4$/, '.json')).then(r => r.json()),
       fetch('/api/scripts?doc=ours').then(r => r.json()),
       fetch('/previs/manifest.json').then(r => r.json())
     ]).then(([render, script, mf]) => {
@@ -591,6 +668,44 @@
       updateNow();
     }).catch((err) => {
       document.getElementById('nowLine').textContent = `Could not load the render metadata: ${err.message}`;
+    });
+
+    function loadSubtitles() {
+      const opt = vsel.selectedOptions[0];
+      const capUrl = (opt.dataset.src || '').replace(/(-web)?\.mp4$/, '.captions.json');
+      const renderId = (opt.dataset.src || '').split('/').pop().replace(/(-web)?\.mp4$/, '');
+      const fLink = document.getElementById('framesLink');
+      if (fLink) fLink.href = `/frames?v=${encodeURIComponent(renderId)}`;
+      const subSel = document.getElementById('subSel');
+      fetch(capUrl).then(r => r.json()).then(d => {
+        const cues = d.cues || [];
+        subSel.innerHTML = `<option value="">Jump to subtitle (${cues.length} cues)…</option>` +
+          cues.map(c => `<option value="${c.start}">[${fmt(c.start)}] ${esc(c.scene)} · ${esc(c.text)}</option>`).join('');
+      }).catch(() => { subSel.innerHTML = '<option value="">No captions JSON for this render</option>'; });
+      fetch('/data/generations.json?v={{APP_VERSION}}').then(r => r.json()).then(g => {
+        const used = (g.items || []).filter(x => Array.isArray(x.usedIn) && x.usedIn.includes(renderId));
+        const box = document.getElementById('genUsedBox');
+        if (!used.length) {
+          box.innerHTML = `<b>✨ Generations:</b> none used in <code>${esc(renderId)}</code> · <a href="/generations">View all ${g.count || 0} on /generations</a>`;
+        } else {
+          box.innerHTML = `<b>✨ Generations used in <code>${esc(renderId)}</code> (${used.length}/${g.count || used.length}):</b> ` +
+            used.map(x => `<span class="pill green" style="margin:2px 4px">${x.kind === 'music' ? '🎵' : x.kind === 'sfx' ? '🔊' : '🖼️'} ${esc(x.file.split('/').pop())}</span>`).join(' ') +
+            ` · <a href="/generations">Manage on /generations →</a>`;
+        }
+      }).catch(() => {});
+    }
+    loadSubtitles();
+    vsel.addEventListener('change', loadSubtitles);
+    document.getElementById('subSel').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      vid.currentTime = Number(e.target.value) || 0;
+      vid.play().catch(() => {});
+    });
+    document.getElementById('sfxPlayBtn').addEventListener('click', () => {
+      const a = document.getElementById('sfxAud');
+      a.src = document.getElementById('sfxSel').value + '?v={{APP_VERSION}}';
+      a.currentTime = 0;
+      a.play().catch(() => {});
     });
   </script>
 </body>

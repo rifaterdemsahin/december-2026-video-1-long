@@ -39,7 +39,9 @@ const renderPath = [join(VIDEO, 'renders', `${version}.mp4`), join(VIDEO, 'rende
 if (!renderPath) throw new Error(`missing renders/${version}.mp4 or renders/skool-intro-${version}.mp4`);
 const renderJsonPath = join(VIDEO, 'renders', `${version}.json`);
 const isDraft = existsSync(renderJsonPath);
-const renderUrl = `/video/${relative(VIDEO, renderPath).split('\\').join('/')}`;
+// The pages link the light web copy when there is one (the full render can be too big for git).
+const webPath = renderPath.replace(/\.mp4$/, '-web.mp4');
+const renderUrl = `/video/${relative(VIDEO, existsSync(webPath) ? webPath : renderPath).split('\\').join('/')}`;
 
 const clean = (s) => String(s ?? '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
 const r2 = (n) => Number(n.toFixed(2));
@@ -61,6 +63,7 @@ await mkdir(outDir, { recursive: true });
 const frames = [];
 let scenes;
 let totalDuration;
+let spokenCues; // A-roll renders: the burned captions carry the real spoken words and times
 
 const shotlistPath = join(ROOT, 'public', 'data', 'shotlist.json');
 const shotlist = existsSync(shotlistPath) ? JSON.parse(await readFile(shotlistPath, 'utf8')) : { direction: {}, broll: [] };
@@ -106,10 +109,29 @@ if (isDraft) {
   });
   totalDuration = Number(rj.total) || r2(start);
 
+  const capPath = join(VIDEO, 'renders', `${version}.captions.json`);
+  if (rj.shots && existsSync(capPath)) spokenCues = JSON.parse(await readFile(capPath, 'utf8')).cues;
+
   // One frame per sentence. Real word timings when present, else estimated across the VO span.
   let timed = 0;
   for (const [si, s] of scenes.entries()) {
     const sentences = splitSentences(s.vo);
+    if (spokenCues) {
+      const lines = [];
+      let cur = [];
+      for (const w of spokenCues.filter((c) => c.scene === s.id.toUpperCase()).flatMap((c) => c.words)) {
+        cur.push(w);
+        if (/[.?!]$/.test(w.w) && cur.length > 2) { lines.push(cur); cur = []; }
+      }
+      if (cur.length) lines.push(cur);
+      s.vo = lines.flat().map((w) => w.w).join(' ');
+      lines.forEach((ws, i) => {
+        const a = ws[0].start, b = ws[ws.length - 1].end;
+        frames.push({ kind: 'sentence', first: i === 0, keyBase: `${s.id}-${i + 1}`, t: r2((a + b) / 2), line: ws.map((w) => w.w).join(' '), lineStart: r2(a), lineEnd: r2(b), si, grab: true });
+      });
+      timed++;
+      continue;
+    }
     if (!sentences.length) continue;
     const words = await loadWords(join(VIDEO, 'assets', 'audio'), s.id.toUpperCase());
     const spoken = words ? sentencesOf(words) : [];
@@ -139,7 +161,7 @@ if (isDraft) {
       t = end;
     });
   }
-  console.log(`sentence timing: ${timed}/${scenes.length} scenes from Kokoro word timings`);
+  console.log(`sentence timing: ${timed}/${scenes.length} scenes from ${spokenCues ? 'the spoken A-roll' : 'Kokoro'} word timings`);
   // the end cell starts where the outro card starts (initial-format-render.py appends OUTRO_S seconds), else at the very end
   const outroAt = r2(Math.max(0, totalDuration - (Number(rj.outro_s) || 0)));
   frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: outroAt, lineEnd: totalDuration });
@@ -196,7 +218,9 @@ const data = {
   frames: out,
 };
 if (isDraft) {
-  const captions = await buildCaptions(JSON.parse(await readFile(renderJsonPath, 'utf8')));
+  const captions = spokenCues
+    ? spokenCues.map((c) => ({ start: c.start, end: c.end, text: c.text, words: c.words.map((w) => ({ w: w.w, s: w.start, e: w.end })), scene: c.scene }))
+    : await buildCaptions(JSON.parse(await readFile(renderJsonPath, 'utf8')));
   if (captions) data.captions = captions;
 }
 // Plates (the slide with its components painted out) let the animatic build components in on their words.

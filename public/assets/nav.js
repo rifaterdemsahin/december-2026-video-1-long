@@ -52,6 +52,7 @@
       items: [
         { href: '/frames', label: '🖼️ Frames', key: 'frames' },
         { href: '/review', label: '📝 Review', key: 'review' },
+        { href: '/generations', label: '✨ Generations', key: 'generations' },
         { href: '/render', label: '🎬 Render', key: 'render' },
         { href: '/player', label: '▶️ Player', key: 'player' },
         { href: '/critic', label: '🎭 Critic & EDL', key: 'critic' },
@@ -144,6 +145,7 @@
       ['frames', 'render'], ['frames', 'feedback'], ['review', 'render'], ['review', 'feedback'], ['review', 'critic'], ['review', 'recommendations'],
       ['videos', 'ads'], ['ads', 'ads-runbook'], ['ads', 'retro'], ['retro', 'cost'],
       ['lessons', 'spec-updates'], ['spec-updates', 'spec'], ['spec-updates', 'changes'], ['spec', 'workflow'],
+      ['review', 'generations'], ['frames', 'generations'],
       ['tools', 'prerequisites'], ['prerequisites', 'kokoro'], ['feedback', 'changes'],
     ];
     const byKey = new Map(groups.flatMap((g) => g.items).filter((i) => !i.external).map((i) => [i.key, i]));

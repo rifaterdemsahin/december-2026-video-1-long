@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:08:44.626Z",
+  "updatedAt": "2026-12-16T23:11:05.930Z",
   "entries": [
+    {
+      "version": "0.7.24",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:11:05.903Z",
+      "title": "A-roll render v10 and the §25 review playbook reach main",
+      "items": [
+        "🔀 The A-roll branch (renders v4–v10, clean-plate key, waveform cuts, generated clips, real Skool captures, spec §23 defaults and §25) is merged with main v0.7.23: main's production-order menus and flow bar are kept, …"
+      ]
+    },
     {
       "version": "0.7.23",
       "date": "2026-12-16",
@@ -19,14 +28,36 @@
       "title": "Spec updates page with the rationale",
       "items": [
         "📜 New /spec-updates page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, why, what prompted it, the sections and the PR.",
-        "✅ npm run check fails when a CHANGELOG version has no entry with its reason (tools/spec/coverage.mjs).",
-        "Version note: 0.7.20–0.7.21 are used by the A-roll branch (PRs 40, 41)."
+        "✅ npm run check fails when a CHANGELOG version has no entry with its reason (tools/spec/coverage.mjs)."
+      ]
+    },
+    {
+      "version": "0.7.21",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:27:00.000Z",
+      "title": "Spec: how one review round becomes the next render",
+      "items": [
+        "📐 New spec §25 one review round → the next render: which technique answers which kind of review note, the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example."
+      ]
+    },
+    {
+      "version": "0.7.20",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:10:21.180Z",
+      "title": "A-roll render v10: clean key, no gaps, the creator's 13 notes",
+      "items": [
+        "🎬 New render initial-format-v10 from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.",
+        "🟩 New green-screen key against a clean plate (tools/render/aroll-key.py): the head and hair stay whole with a light behind them.",
+        "✂️ tools/render/tighten-cutlist.mjs and time-cutlist.mjs: pauses measured on the waveform, frame-exact pieces, repeated lines reported (L28).",
+        "🧭 aroll-render.mjs refuses a slide whose line is not spoken, has --plan, dissolves between talent and slides, and plays generated clips inside a slide (L29).",
+        "🚢 Cruise ship and canoe paddle clip (Canva, no text in the picture), proposed on /frames; three real Skool captures with names and faces blurred (L30).",
+        "📐 The spec now names /api/generations.zip, public/data/generations.json and tools/fal/broll-gen.mjs."
       ]
     },
     {
       "version": "0.7.19",
       "date": "2026-12-16",
-      "at": "2026-12-16T21:56:58.000Z",
+      "at": "2026-12-16T22:10:21.220Z",
       "title": "Studio: better key with the setup you have",
       "items": [
         "🟩 /studio now opens with a Better green-screen key with the setup you have now card: zoom to 50 mm so the frame fits the 2 m screen, step forward from 0.55 m to about 1.15 m (positions for talent, boom, key light), s…"
@@ -53,6 +84,28 @@
         "✅ npm run check validates the register (tools/spec/lessons.mjs): enforcing files exist, every partly/open lesson has a gate check, spec/LESSONS.md is in sync.",
         "📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and caffeinate deploys; header and §19 links now name this workspace.",
         "Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch."
+      ]
+    },
+    {
+      "version": "0.7.16",
+      "date": "2026-12-16",
+      "at": "2026-12-16T17:50:41.839Z",
+      "title": "Review feedback learner, /generations ledger, 1.1x v6 A-roll render",
+      "items": [
+        "🧠 Skill: added spec/skills/review-feedback-learner/SKILL.md to extract reusable production rules from /review bulk feedback into spec/MASTER_SPEC.md.",
+        "✨ Generations: added /generations (public/generations.html, public/data/generations.json) listing every AI-generated music, SFX, and B-roll asset with model, cost, prompt, and rationale.",
+        "🎬 Review UI: added Subtitle cue jump dropdown (#subSel) and Sound Effect audition dropdown (#sfxSel) to /review, defaulting to initial-format-v6.mp4 (14:53).",
+        "🎞️ Render v6 (tools/render/aroll-render.mjs, tools/render/slides.mjs): 1.1x speed-up, silence-trimmed (> 0.42 s gaps removed), last-take-only cuts, zero-stretch aspect-matched A-roll with hands-out-of-box framing, sm…"
+      ]
+    },
+    {
+      "version": "0.7.15",
+      "date": "2026-12-16",
+      "at": "2026-12-16T15:38:20.870Z",
+      "title": "Early fal.ai music & SFX, zoomed A-roll key, word-animated red-in-white captions",
+      "items": [
+        "🎵 Sound & Music: tools/fal/music-and-sfx.mjs generates the ambient music bed (cassetteai/music-generator) and transition SFX (whoosh, pop, hit via cassetteai/sound-effects-generator) early on for initial renders, mix…",
+        "🎬 A-roll & Subtitles: tools/render/aroll-render.mjs zooms in on the talent (crop=480:528:755:410), fixes hair/head keying (chromakey=0x8be44d:0.12:0.03 + despill), keeps .lower bars clear of the A-roll panel, and ren…"
       ]
     },
     {

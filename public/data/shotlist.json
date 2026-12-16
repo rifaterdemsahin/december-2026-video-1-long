@@ -148,6 +148,44 @@
    "img": "/video/assets/broll/screens/linkedin-certifications.jpg",
    "source": "https://www.linkedin.com/in/rifaterdemsahin/",
    "captured": "2026-12-15"
+  },
+  {
+   "scene": "s1",
+   "id": "gen-cruise-canoe",
+   "title": "🚢 Cruise ship vs canoe paddle (clip)",
+   "desc": "Requirements keep growing (ship), the ability to adapt shrinks (paddle). Candidate used in v10.",
+   "img": "/video/assets/generated/s1-cruise-canoe-canva.jpg",
+   "source": "https://www.canva.com/V/VAHd7ZDsOmI",
+   "captured": "2026-12-16",
+   "status": "proposed",
+   "generator": "Canva video generation"
+  },
+  {
+   "scene": "s7",
+   "id": "skool-exam-scenario",
+   "title": "✅ Exam scenario and study checklist",
+   "desc": "Classroom page: scenario, how to study it. Shown on \"checklist and scenario breakdowns\".",
+   "img": "/video/assets/broll/screens/skool-exam-scenario-q7.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/classroom/b0a02d54?md=00e6b256a1ed48bb8e291e3ca7bfde5b",
+   "captured": "2026-12-16"
+  },
+  {
+   "scene": "s7",
+   "id": "skool-win-post",
+   "title": "🎉 Member post: Officially a Claude Certified Developer",
+   "desc": "Community post, name, face and score report blurred.",
+   "img": "/video/assets/broll/screens/skool-win-certified-developer.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938/officially-a-claude-certified-developer",
+   "captured": "2026-12-16"
+  },
+  {
+   "scene": "s7",
+   "id": "skool-community-feed",
+   "title": "💬 Community feed",
+   "desc": "Two real posts from the feed, names and faces blurred.",
+   "img": "/video/assets/broll/screens/skool-community-feed.jpg",
+   "source": "https://www.skool.com/delivery-pilot-8938",
+   "captured": "2026-12-16"
   }
  ],
  "animations": {

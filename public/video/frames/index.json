@@ -1,13 +1,6 @@
 {
   "versions": [
     {
-      "version": "initial-format-v3",
-      "render": "/video/renders/initial-format-v3.mp4",
-      "frames": 86,
-      "totalDuration": 606.01,
-      "createdAt": "2026-12-15T16:34:08.491Z"
-    },
-    {
       "version": "initial-format-v2",
       "render": "/video/renders/initial-format-v2.mp4",
       "frames": 86,
@@ -20,6 +13,27 @@
       "frames": 86,
       "totalDuration": 609.21,
       "createdAt": "2026-12-15T11:24:25.221Z"
+    },
+    {
+      "version": "initial-format-v3",
+      "render": "/video/renders/initial-format-v3.mp4",
+      "frames": 86,
+      "totalDuration": 606.01,
+      "createdAt": "2026-12-15T16:34:08.491Z"
+    },
+    {
+      "version": "initial-format-v9",
+      "render": "/video/renders/initial-format-v9.mp4",
+      "frames": 86,
+      "totalDuration": 886.32,
+      "createdAt": "2026-12-16T21:11:39.188Z"
+    },
+    {
+      "version": "initial-format-v10",
+      "render": "/video/renders/initial-format-v10-web.mp4",
+      "frames": 112,
+      "totalDuration": 770.37,
+      "createdAt": "2026-12-16T22:22:34.170Z"
     }
   ]
 }

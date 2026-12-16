@@ -174,6 +174,15 @@ Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, sta
 |---|---|---|
 | Coverage check | `tools/spec/coverage.mjs` (in `npm run check`) | Fails when a page, API route, tool, asset, data file or spec doc exists but is named nowhere in MASTER_SPEC, AGENTS.md or this file. |
 
+## A-roll render tools (v0.7.20, MASTER_SPEC §23)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Cut | `tools/render/tighten-cutlist.mjs`, `spec/render/aroll-vN-edits.json` | `<base> <edits> <out>`: creator cuts + waveform pause trim → frame-exact pieces. New review round = new edits file. |
+| Word times | `tools/render/time-cutlist.mjs` | `<cutlist> [--asr cached.json]`: caption text and word times from the cut voice; prints text differences and repeated phrases. |
+| Key | `tools/render/aroll-key.py`, `spec/render/aroll-clean-plate.png` | `plate`, `still`, `shot`. Region and thresholds are constants at the top; rebuild the plate for every shoot. |
+| Render | `tools/render/aroll-render.mjs`, `tools/render/slides.mjs`, `spec/render/screenplay.mjs` | `AROLL_CUTLIST=… node tools/render/aroll-render.mjs <id> [--plan]`. |
+| Generated-asset ledger | `tools/fal/broll-gen.mjs`, `public/data/generations.json`, `/generations`, `/api/generations.zip` | fal.ai stills with prompt, model, cost and the renders that use them. Assets made elsewhere (Canva) are added to the same JSON by hand. |
 ## Spec updates (v0.7.22, MASTER_SPEC §26)
 
 | Part | Files | Contract / how to reuse |

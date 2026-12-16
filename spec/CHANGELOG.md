@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.24 · A-roll render v10 and the §25 review playbook reach main
+
+- 🔀 The A-roll branch (renders v4–v10, clean-plate key, waveform cuts, generated clips, real Skool captures, spec §23 defaults and §25) is merged with main v0.7.23: main's production-order menus and flow bar are kept, ✨ Generations sits after 📝 Review and is linked both ways with /review and /frames; lessons L27–L31 all kept.
+
 ## 0.7.23 · Menus by usage, two-way page links, voice clone
 
 - 🧭 Menu layout 2: the groups follow the production order (🔎 Research & topic → ✍️ Plan & Script → 🎥 Shoot & Previs → ▶️ Video & Review → 🚀 Publish → 📐 Spec & Ops), and pages are ranked by how often they were used on this video. Feedback hub, Changes, Kanban and Menu manager moved to 📐 Spec & Ops. An order saved for the old layout is dropped once. Spec §5.7.
@@ -13,6 +17,18 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 - 📜 New `/spec-updates` page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, **why**, what prompted it, the sections and the PR. Updates still waiting on the A-roll branch (0.7.15, 0.7.16, 0.7.20, 0.7.21 with the review-round section) are marked ⏳. `public/data/spec-updates.json`. Spec §26, §11.
 - ✅ `npm run check` fails when a CHANGELOG version has no entry with its reason (`tools/spec/coverage.mjs`).
 - Version note: 0.7.20–0.7.21 are used by the A-roll branch (PRs 40, 41).
+## 0.7.21 · Spec: how one review round becomes the next render
+
+- 📐 New spec §25 **one review round → the next render**: which technique answers which kind of review note (cut out, repeated line, audio gap, key and hair, silent talent, slide text, generated clip, real community page, slide on the wrong line), the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example.
+
+## 0.7.20 · A-roll render v10: clean key, no gaps, the creator's 13 notes
+
+- 🎬 New render `initial-format-v10` from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.
+- 🟩 New green-screen key against a clean plate (`tools/render/aroll-key.py`): the head and hair stay whole with a light behind them. Spec §23, lesson L27.
+- ✂️ `tools/render/tighten-cutlist.mjs` and `time-cutlist.mjs`: pauses measured on the waveform, frame-exact pieces, repeated lines reported (L28).
+- 🧭 `aroll-render.mjs` refuses a slide whose line is not spoken, has `--plan`, dissolves between talent and slides, and plays generated clips inside a slide (L29).
+- 🚢 Cruise ship and canoe paddle clip (Canva, no text in the picture), proposed on /frames; three real Skool captures with names and faces blurred (L30).
+- 📐 The spec now names `/api/generations.zip`, `public/data/generations.json` and `tools/fal/broll-gen.mjs`.
 
 ## 0.7.19 · Studio: better key with the setup you have
 
@@ -33,6 +49,18 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 - ✅ `npm run check` validates the register (`tools/spec/lessons.mjs`): enforcing files exist, every partly/open lesson has a gate check, `spec/LESSONS.md` is in sync.
 - 📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and `caffeinate` deploys; header and §19 links now name this workspace. AGENTS.md gets a **Project facts** table (deploy target, Key Vault, repo path, Mac-only steps, standing rules). Workflow: gate tasks in the script, shoot and publish stages.
 - Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch.
+
+## 0.7.16 · Review feedback learner, /generations ledger, 1.1x v6 A-roll render
+
+- 🧠 Skill: added `spec/skills/review-feedback-learner/SKILL.md` to extract reusable production rules from `/review` bulk feedback into `spec/MASTER_SPEC.md`.
+- ✨ Generations: added `/generations` (`public/generations.html`, `public/data/generations.json`) listing every AI-generated music, SFX, and B-roll asset with model, cost, prompt, and rationale. Spec §6.
+- 🎬 Review UI: added Subtitle cue jump dropdown (`#subSel`) and Sound Effect audition dropdown (`#sfxSel`) to `/review`, defaulting to `initial-format-v6.mp4` (`14:53`).
+- 🎞️ Render v6 (`tools/render/aroll-render.mjs`, `tools/render/slides.mjs`): `1.1x` speed-up, silence-trimmed (`> 0.42 s` gaps removed), last-take-only cuts, zero-stretch aspect-matched A-roll with hands-out-of-box framing, smooth `ffmpeg`-synthesized SFX, script-corrected non-overlapping red-in-white captions, blurred `.ghost` previews, and 9 new review-requested visual slides.
+
+## 0.7.15 · Early fal.ai music & SFX, zoomed A-roll key, word-animated red-in-white captions
+
+- 🎵 Sound & Music: `tools/fal/music-and-sfx.mjs` generates the ambient music bed (`cassetteai/music-generator`) and transition SFX (`whoosh`, `pop`, `hit` via `cassetteai/sound-effects-generator`) early on for initial renders, mixed with ducking at `-14 LUFS` in `tools/render/aroll-render.mjs`. Spec §6.
+- 🎬 A-roll & Subtitles: `tools/render/aroll-render.mjs` zooms in on the talent (`crop=480:528:755:410`), fixes hair/head keying (`chromakey=0x8be44d:0.12:0.03` + `despill`), keeps `.lower` bars clear of the A-roll panel, and renders word-by-word animated **red-in-white** captions from Whisper word timestamps (`initial-format-v5`). Spec §2, §6.
 
 ## 0.7.14 · Reverse response: how we decide what to shoot
 

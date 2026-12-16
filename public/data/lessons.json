@@ -194,6 +194,16 @@
       "page": "/shotlist"
     },
     {
+      "id": "g1-clean-plate",
+      "gate": "G1",
+      "text": "Roll 10 seconds of the empty green screen, same light and locked camera, before sitting down",
+      "lessons": [
+        "L14",
+        "L27"
+      ],
+      "page": "/production#checklist"
+    },
+    {
       "id": "g2-retro",
       "gate": "G2",
       "text": "Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch",
@@ -223,10 +233,12 @@
     {
       "id": "g2-cut-rules",
       "gate": "G2",
-      "text": "First A-roll render uses last-take-only, silence trim, zero-stretch A-roll and script-corrected captions",
+      "text": "A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident",
       "lessons": [
         "L19",
-        "L20"
+        "L20",
+        "L28",
+        "L29"
       ],
       "page": "/render"
     },
@@ -247,6 +259,15 @@
         "L24"
       ],
       "page": "/feedback"
+    },
+    {
+      "id": "g2-no-placeholders",
+      "gate": "G2",
+      "text": "Contact sheet shows no placeholder or [PROOF] card; every community page is a real, blurred capture",
+      "lessons": [
+        "L30"
+      ],
+      "page": "/frames"
     },
     {
       "id": "g3-thumb",
@@ -472,9 +493,10 @@
       "title": "Green spill from sitting close to the screen",
       "symptom": "Talent 0.55 m from the green screen (about 1.5 m is needed): spill on hair and shoulders, keying retuned in v4 and v5.",
       "cause": "The small room forces the distance; spill was planned for after the shoot.",
-      "prevention": "G1: if under 1.5 m, plan rim/back light on the hair and start from the saved key preset (chromakey 0x8be44d:0.12:0.03 + despill); the key test runs before rolling (shoot-day checklist).",
+      "prevention": "Key against a clean plate of the empty screen (tools/render/aroll-key.py), which follows uneven light and a back light; keep >= 1.5 m from the screen when the room allows (Studio distance warning).",
       "enforcedIn": [
-        "public/production.html"
+        "public/production.html",
+        "tools/render/aroll-key.py"
       ],
       "since": "v0.7.13",
       "status": "partly"
@@ -541,7 +563,8 @@
       "cause": "Captions came from raw ASR with no term list.",
       "prevention": "G0 terms list; captions corrected against the screenplay and the list before burning.",
       "enforcedIn": [
-        "public/data/lessons.json"
+        "public/data/lessons.json",
+        "tools/render/time-cutlist.mjs"
       ],
       "since": "initial-format-v6",
       "status": "partly"
@@ -552,9 +575,11 @@
       "title": "Retakes, pauses and stretched A-roll in the first cuts",
       "symptom": "Early A-roll renders kept false starts and long silences and stretched the talent.",
       "cause": "Cut rules were learned from review notes, render by render.",
-      "prevention": "Default cut rules: last take only, gaps over 0.25 s trimmed, 30 ms fades, crop matched to the panel's aspect ratio.",
+      "prevention": "Every cutlist goes through tools/render/tighten-cutlist.mjs (pauses measured on the waveform) and time-cutlist.mjs (prints repeated lines) before the render.",
       "enforcedIn": [
-        "public/data/lessons.json"
+        "public/data/lessons.json",
+        "tools/render/tighten-cutlist.mjs",
+        "tools/render/time-cutlist.mjs"
       ],
       "since": "initial-format-v6",
       "status": "partly"
@@ -641,6 +666,59 @@
       ],
       "since": "v0.7.18",
       "status": "prevented"
+    },
+    {
+      "id": "L27",
+      "area": "🎞️ A-roll",
+      "title": "One key colour could not hold a back-lit green screen",
+      "symptom": "From v4 to v9 the top of the head and the hair on one side were eaten by the key.",
+      "cause": "A light right behind the talent bleached the green almost to white on one side; a single chromakey colour wide enough for it also removed hair.",
+      "prevention": "Locked-off camera: build a clean plate from the frames where the talent is out of shot and key each pixel against its own screen colour. Roll 10 s of empty screen at the start of every shoot.",
+      "enforcedIn": [
+        "tools/render/aroll-key.py",
+        "spec/MASTER_SPEC.md"
+      ],
+      "since": "v0.7.20",
+      "status": "partly"
+    },
+    {
+      "id": "L28",
+      "area": "🎞️ A-roll",
+      "title": "Long silences survived the silence trim",
+      "symptom": "Silent gaps of 4.6, 6.0 and 10.9 s reached the v9 review although gaps over 0.25 s were supposed to be cut.",
+      "cause": "Gaps were read from speech-recognition word times, and the recogniser stretches a word across the pause after it.",
+      "prevention": "Measure pauses on the waveform (silencedetect), never on word times.",
+      "enforcedIn": [
+        "tools/render/tighten-cutlist.mjs"
+      ],
+      "since": "v0.7.20",
+      "status": "prevented"
+    },
+    {
+      "id": "L29",
+      "area": "🎞️ A-roll",
+      "title": "Slides came up on the wrong line",
+      "symptom": "The cruise ship slide was on screen for 0.5 s, while the slide before it stayed for 30 s; the two-eras slide came up half-way into its line.",
+      "cause": "A beat was placed on the first piece with two loosely matching words.",
+      "prevention": "Beats match their phrase in order against the words actually spoken; a weak match stops the render, and --plan prints every slide's start and length before rendering.",
+      "enforcedIn": [
+        "tools/render/aroll-render.mjs"
+      ],
+      "since": "v0.7.20",
+      "status": "prevented"
+    },
+    {
+      "id": "L30",
+      "area": "🎞️ A-roll",
+      "title": "Placeholder cards reached a review render",
+      "symptom": "The wins slide showed '[PROOF] screenshot goes here' cards and an unrelated page.",
+      "cause": "Real captures were left for later and nothing blocked the render.",
+      "prevention": "Capture the community pages (names and faces blurred) before the render that uses them; check the contact sheet for placeholders at G2.",
+      "enforcedIn": [
+        "public/data/lessons.json"
+      ],
+      "since": "v0.7.20",
+      "status": "partly"
     },
     {
       "id": "L31",

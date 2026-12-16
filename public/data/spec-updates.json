@@ -9,6 +9,21 @@
   },
   "updates": [
     {
+      "version": "0.7.24",
+      "date": "2026-12-16",
+      "title": "A-roll render v10 and the §25 review playbook reach main",
+      "kind": "fix",
+      "sections": [
+        "§5.7",
+        "§23",
+        "§25"
+      ],
+      "change": "The A-roll branch (v4–v10 renders and tools, §23 defaults, §25 review-round playbook) is merged into main; /generations joins the flow bar next to /review and /frames.",
+      "why": "The A-roll work lived on a side branch, so the spec on main described tools that main did not have, and every main release made the branch harder to merge.",
+      "trigger": "Erdem: “great edit explain what u did in the spec so i can use that in the future” and “git commit merge deploy all”.",
+      "where": "main"
+    },
+    {
       "version": "0.7.23",
       "date": "2026-12-16",
       "title": "Menus by usage, two-way page links, voice clone",
@@ -52,7 +67,7 @@
       "why": "A review round was the most repeated loop of the whole video. Writing the v9 → v10 round down makes the next one a recipe.",
       "trigger": "Follow-up to the v10 render.",
       "pr": 41,
-      "where": "feat/a-roll-v4 (not merged yet)"
+      "where": "main"
     },
     {
       "version": "0.7.20",
@@ -66,7 +81,7 @@
       "why": "These answer the 13 notes on v9 with tools instead of hand edits, so the same note can’t come back (lessons L27–L30).",
       "trigger": "Erdem’s 13 review notes on render v9.",
       "pr": 40,
-      "where": "feat/a-roll-v4 (not merged yet)"
+      "where": "main"
     },
     {
       "version": "0.7.19",
@@ -129,7 +144,7 @@
       "why": "58 review notes arrived at once. The reusable ones had to reach the spec so the next video never needs them again (lessons L19, L20, L24).",
       "trigger": "Erdem’s 58-item review of the v5 render.",
       "pr": 40,
-      "where": "feat/a-roll-v4 (not merged yet)"
+      "where": "main"
     },
     {
       "version": "0.7.15",
@@ -144,7 +159,7 @@
       "why": "Sound and captions shape the feel of the first cut, so leaving them to the end hid problems.",
       "trigger": "First A-roll renders (v4, v5) from Erdem’s Antigravity handoff.",
       "pr": 40,
-      "where": "feat/a-roll-v4 (not merged yet)"
+      "where": "main"
     },
     {
       "version": "0.7.14",

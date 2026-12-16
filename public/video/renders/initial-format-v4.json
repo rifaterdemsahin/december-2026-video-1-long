@@ -1,0 +1,442 @@
+{
+ "render": "initial-format-v4",
+ "title": "I PASSED THE CLAUDE ARCHITECT EXAM. HERE’S WHAT IT ACTUALLY TESTS",
+ "script": "spec/render/screenplay.mjs",
+ "voice": "Erdem A-roll (Zoom H1n WAV + Sony ZV-1 / Ninja V5 MOV)",
+ "total": 1064.62,
+ "outro_s": 3.5,
+ "builtAt": "2026-12-16T14:47:31.693Z",
+ "scenes": [
+  {
+   "scene": "S1",
+   "name": "The hook & the two university fails",
+   "layout": "A-roll: studio desk, crisp light, leaning to camera",
+   "onscreen": "I PASSED. HERE’S WHAT IT TESTS",
+   "start": 0,
+   "video_s": 159.82,
+   "audio_s": 159.82
+  },
+  {
+   "scene": "S2",
+   "name": "Reactive vs. proactive computing",
+   "layout": "A-roll + animated diagram + callout cards",
+   "onscreen": "REACTIVE → PROACTIVE",
+   "start": 159.82,
+   "video_s": 220.46,
+   "audio_s": 220.46
+  },
+  {
+   "scene": "S3",
+   "name": "Pearson VUE pen & paper strategy",
+   "layout": "A-roll + overhead B-roll of a hand sketching",
+   "onscreen": "✍️ BOOK IT IN PERSON",
+   "start": 380.28,
+   "video_s": 93.18,
+   "audio_s": 93.18
+  },
+  {
+   "scene": "S4",
+   "name": "Domain 1: Agent design & orchestration",
+   "layout": "A-roll + Excalidraw diagram",
+   "onscreen": "DOMAIN 01 // AGENT DESIGN & ORCHESTRATION",
+   "start": 473.46,
+   "video_s": 99.5,
+   "audio_s": 99.5
+  },
+  {
+   "scene": "S5",
+   "name": "Domain 2: Tool & MCP integration",
+   "layout": "A-roll + code/JSON overlay",
+   "onscreen": "DOMAIN 02 // TOOL & MCP INTEGRATION",
+   "start": 572.96,
+   "video_s": 94.48,
+   "audio_s": 94.48
+  },
+  {
+   "scene": "S6",
+   "name": "Domain 3: Reliability, evals & security in prod",
+   "layout": "A-roll + evaluation matrix table",
+   "onscreen": "DOMAIN 03 // RELIABILITY IN PRODUCTION",
+   "start": 667.44,
+   "video_s": 85.04,
+   "audio_s": 85.04
+  },
+  {
+   "scene": "S7",
+   "name": "Inside the Skool community",
+   "layout": "A-roll + full-screen Skool screen recording",
+   "onscreen": "INSIDE THE SKOOL CLASSROOM",
+   "start": 752.48,
+   "video_s": 118.4,
+   "audio_s": 118.4
+  },
+  {
+   "scene": "S8",
+   "name": "The career ladder: Delivery Pilot → Forward Deployed Engineer",
+   "layout": "A-roll + animated career ladder",
+   "onscreen": "DELIVERY PILOT → FORWARD DEPLOYED ENGINEER",
+   "start": 870.88,
+   "video_s": 146.98,
+   "audio_s": 146.98
+  },
+  {
+   "scene": "S9",
+   "name": "Outro & call to action",
+   "layout": "A-roll + end-screen frame (next video card right)",
+   "onscreen": "JOIN THE SKOOL COMMUNITY",
+   "start": 1017.86,
+   "video_s": 43.26,
+   "audio_s": 43.26
+  }
+ ],
+ "shots": [
+  {
+   "key": "S1-1",
+   "slide": "aroll",
+   "start": 0,
+   "end": 15.07
+  },
+  {
+   "key": "S1-2",
+   "slide": "screen",
+   "start": 15.07,
+   "end": 17.22
+  },
+  {
+   "key": "S1-3",
+   "slide": "aroll",
+   "start": 17.22,
+   "end": 25.6
+  },
+  {
+   "key": "S1-4",
+   "slide": "comicTrex",
+   "start": 25.6,
+   "end": 38.64
+  },
+  {
+   "key": "S1-5",
+   "slide": "comicFails",
+   "start": 38.64,
+   "end": 48.08
+  },
+  {
+   "key": "S1-6",
+   "slide": "comicFails",
+   "start": 48.08,
+   "end": 57.44
+  },
+  {
+   "key": "S1-7",
+   "slide": "aroll",
+   "start": 57.44,
+   "end": 84.12
+  },
+  {
+   "key": "S1-8",
+   "slide": "split",
+   "start": 84.12,
+   "end": 110.78
+  },
+  {
+   "key": "S1-9",
+   "slide": "split",
+   "start": 110.78,
+   "end": 134.36
+  },
+  {
+   "key": "S1-10",
+   "slide": "aroll",
+   "start": 134.36,
+   "end": 159.82
+  },
+  {
+   "key": "S2-1",
+   "slide": "aroll",
+   "start": 159.82,
+   "end": 166.14
+  },
+  {
+   "key": "S2-2",
+   "slide": "eras",
+   "start": 166.14,
+   "end": 171.66
+  },
+  {
+   "key": "S2-3",
+   "slide": "eras",
+   "start": 171.66,
+   "end": 172.16
+  },
+  {
+   "key": "S2-4",
+   "slide": "aroll",
+   "start": 172.16,
+   "end": 205.24
+  },
+  {
+   "key": "S2-5",
+   "slide": "engines",
+   "start": 205.24,
+   "end": 252.52
+  },
+  {
+   "key": "S2-6",
+   "slide": "engines",
+   "start": 252.52,
+   "end": 291.58
+  },
+  {
+   "key": "S2-7",
+   "slide": "engines",
+   "start": 291.58,
+   "end": 328.22
+  },
+  {
+   "key": "S2-8",
+   "slide": "engines",
+   "start": 328.22,
+   "end": 350.02
+  },
+  {
+   "key": "S2-9",
+   "slide": "aroll",
+   "start": 350.02,
+   "end": 380.28
+  },
+  {
+   "key": "S3-1",
+   "slide": "aroll",
+   "start": 380.28,
+   "end": 380.78
+  },
+  {
+   "key": "S3-2",
+   "slide": "onlineVsCenter",
+   "start": 380.78,
+   "end": 417.24
+  },
+  {
+   "key": "S3-3",
+   "slide": "aroll",
+   "start": 417.24,
+   "end": 425.16
+  },
+  {
+   "key": "S3-4",
+   "slide": "sketch",
+   "start": 425.16,
+   "end": 440.78
+  },
+  {
+   "key": "S3-5",
+   "slide": "screen",
+   "start": 440.78,
+   "end": 459.22
+  },
+  {
+   "key": "S3-6",
+   "slide": "sketch",
+   "start": 459.22,
+   "end": 473.46
+  },
+  {
+   "key": "S4-1",
+   "slide": "aroll",
+   "start": 473.46,
+   "end": 485.88
+  },
+  {
+   "key": "S4-2",
+   "slide": "monolith",
+   "start": 485.88,
+   "end": 500.24
+  },
+  {
+   "key": "S4-3",
+   "slide": "monolith",
+   "start": 500.24,
+   "end": 526.38
+  },
+  {
+   "key": "S4-4",
+   "slide": "bullets",
+   "start": 526.38,
+   "end": 533.22
+  },
+  {
+   "key": "S4-5",
+   "slide": "bullets",
+   "start": 533.22,
+   "end": 546.58
+  },
+  {
+   "key": "S4-6",
+   "slide": "bullets",
+   "start": 546.58,
+   "end": 558.75
+  },
+  {
+   "key": "S4-7",
+   "slide": "bullets",
+   "start": 558.75,
+   "end": 572.96
+  },
+  {
+   "key": "S5-1",
+   "slide": "aroll",
+   "start": 572.96,
+   "end": 584.4
+  },
+  {
+   "key": "S5-2",
+   "slide": "json",
+   "start": 584.4,
+   "end": 612.46
+  },
+  {
+   "key": "S5-3",
+   "slide": "json",
+   "start": 612.46,
+   "end": 612.96
+  },
+  {
+   "key": "S5-4",
+   "slide": "bullets",
+   "start": 612.96,
+   "end": 626.95
+  },
+  {
+   "key": "S5-5",
+   "slide": "bullets",
+   "start": 626.95,
+   "end": 635.46
+  },
+  {
+   "key": "S5-6",
+   "slide": "screen",
+   "start": 635.46,
+   "end": 656.94
+  },
+  {
+   "key": "S5-7",
+   "slide": "bullets",
+   "start": 656.94,
+   "end": 667.44
+  },
+  {
+   "key": "S6-1",
+   "slide": "aroll",
+   "start": 667.44,
+   "end": 676.06
+  },
+  {
+   "key": "S6-2",
+   "slide": "matrix",
+   "start": 676.06,
+   "end": 691.64
+  },
+  {
+   "key": "S6-3",
+   "slide": "matrix",
+   "start": 691.64,
+   "end": 704.64
+  },
+  {
+   "key": "S6-4",
+   "slide": "matrix",
+   "start": 704.64,
+   "end": 725.52
+  },
+  {
+   "key": "S6-5",
+   "slide": "matrix",
+   "start": 725.52,
+   "end": 752.48
+  },
+  {
+   "key": "S7-1",
+   "slide": "aroll",
+   "start": 752.48,
+   "end": 794.22
+  },
+  {
+   "key": "S7-2",
+   "slide": "screen",
+   "start": 794.22,
+   "end": 794.72
+  },
+  {
+   "key": "S7-3",
+   "slide": "screen",
+   "start": 794.72,
+   "end": 809.98
+  },
+  {
+   "key": "S7-4",
+   "slide": "wins",
+   "start": 809.98,
+   "end": 859.02
+  },
+  {
+   "key": "S7-5",
+   "slide": "aroll",
+   "start": 859.02,
+   "end": 870.88
+  },
+  {
+   "key": "S8-1",
+   "slide": "aroll",
+   "start": 870.88,
+   "end": 887.54
+  },
+  {
+   "key": "S8-2",
+   "slide": "ladder",
+   "start": 887.54,
+   "end": 893.38
+  },
+  {
+   "key": "S8-3",
+   "slide": "ladder",
+   "start": 893.38,
+   "end": 900.1
+  },
+  {
+   "key": "S8-4",
+   "slide": "ladder",
+   "start": 900.1,
+   "end": 968.87
+  },
+  {
+   "key": "S8-5",
+   "slide": "aroll",
+   "start": 968.87,
+   "end": 1001.58
+  },
+  {
+   "key": "S8-6",
+   "slide": "aroll",
+   "start": 1001.58,
+   "end": 1017.86
+  },
+  {
+   "key": "S9-1",
+   "slide": "endscreen",
+   "start": 1017.86,
+   "end": 1022.38
+  },
+  {
+   "key": "S9-2",
+   "slide": "endscreen",
+   "start": 1022.38,
+   "end": 1061.12
+  },
+  {
+   "key": "end",
+   "slide": "outro",
+   "start": 1061.12,
+   "end": 1064.62
+  }
+ ]
+}
