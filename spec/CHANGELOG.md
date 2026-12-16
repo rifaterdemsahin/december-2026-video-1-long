@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.13 · Your studio layout saved
+
+- 🟩 Studio: **Your Layout** is now the real room as exported on 16 Dec (desk behind the camera side, TV on the left wall, pegboard on the right wall, boom bar over the talent); the export is kept in `spec/studio/layout-2026-12-16.txt`. Spec §5.5.
+
 ## 0.7.12 · Face and hands hints, outside-noise check, "deployed … ago"
 
 - 🎭 Prompter: every delivery cue now says how to show it on camera, `[🙂 face … · ✋ hands …]` (`face` / `hands` in `spec/render/emotions.json`, 85 sentences), on screen, in 📋 Copy for Elgato (where the cue changes) and in the PDF. Spec §5.3.
