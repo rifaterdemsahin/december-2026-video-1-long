@@ -29,7 +29,6 @@
         { href: 'https://reverse-response-marketing.fly.dev/', label: '🎯 Reverse response: what to shoot ↗', key: 'reverse-response', external: true },
         { href: '/questions', label: '❔ Questions', key: 'questions' },
         { href: '/notes', label: '🗒️ Notes', key: 'notes' },
-        { href: '/generations', label: '✨ Generations', key: 'generations' },
         { href: '/framework', label: '🧭 Framework', key: 'framework' },
         { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
         { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
@@ -54,6 +53,7 @@
       label: '▶️ Video & Review',
       items: [
         { href: '/frames', label: '🖼️ Frames', key: 'frames' },
+        { href: '/generations', label: '✨ Generations', key: 'generations' },
         { href: '/review', label: '📝 Review', key: 'review' },
         { href: '/render', label: '🎬 Render', key: 'render' },
         { href: '/player', label: '▶️ Player', key: 'player' },
