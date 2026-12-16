@@ -784,6 +784,43 @@ Repo: this folder (git pull main first). Read spec/MASTER_SPEC.md (§2, §6, §2
 
 **Rule:** if the workspace ships it, the spec names it, so the next video can reuse it. `npm run check` runs `node tools/spec/coverage.mjs`, which fails when any of these exists but is named nowhere in `MASTER_SPEC.md`, `AGENTS.md` or `REUSABLE_PATTERNS.md`: a page in `CLEAN_PAGES`, an `/api/…` route in `server.mjs`, a file under `tools/`, a workflow under `.github/workflows/`, a file in `public/assets/`, a JSON file in `public/data/`, a doc in `spec/`. It also fails when `CHANGELOG.md` cites a `§N` that this file does not have. Fix a gap by writing the pattern (a section or a §0 row) or a row in `REUSABLE_PATTERNS.md`, never by deleting the check. First run (v0.7.18) found six unnamed files (`script.js`, the v5 composition, the keynote runtime and CSS, `recommendations.json`, `reference-script.json`); they are now in `REUSABLE_PATTERNS.md`. Lesson L26. **To reuse:** nothing to adapt.
 
+## 25. One review round → the next render (reusable pattern, v0.7.21)
+
+A review round starts when the creator exports notes from `/review` (📝 feedback list with `[mm:ss]` times, a scene, a type `cutout` / `voice` / `visual` and must / should) and ends when the next render is on `/review` with every note checked. Worked example: 13 notes on `initial-format-v9` → `initial-format-v10` (14:46 → 12:50). Code and data: §23 tools, `spec/render/aroll-v10-edits.json`, `public/video/renders/initial-format-v10-edit-log.md`.
+
+**Rule 0: times are on the reviewed render.** Every note time is on the vN output timeline. Map it to the cutlist piece (and its source seconds) through `public/video/renders/<vN>.json` before touching anything; the next render's times will differ.
+
+**Which technique for which note:**
+
+| Note type | What to do | Where it lives | v10 example |
+|---|---|---|---|
+| `cutout` a → b | Put `[a, b, "review #n"]` in `dropOut` of `aroll-vN+1-edits.json`. Listen to both sides of the cut: if the cut leaves half a take or a false start behind, also drop that in `dropSrc` (source seconds). | `tools/render/tighten-cutlist.mjs` | #3 also removed the false start "I actually tried to work with" (src 86.0–89.15) |
+| `voice` repeated line | `time-cutlist.mjs` prints repeated phrases; keep the last clean take, drop the earlier take with `dropSrc`. | `tools/render/time-cutlist.mjs` | #8 "you aren't just paying one time" said once |
+| `voice` audio gap | Do not hand-trim one gap. Re-run `tighten-cutlist.mjs`: pauses are measured on the **waveform** (silencedetect −38 dB) and every gap over 0.36 s is trimmed, so gaps nobody flagged go too. | `tools/render/tighten-cutlist.mjs` | #10, #11 (4.6 s, 6 s) plus an unflagged 10.9 s gap at 7:52 (L28) |
+| `visual` key / hair / spill | Clean-plate key: build the empty-screen plate once per shoot (`aroll-key.py plate`), compare stills before/after at 3–4 times (`aroll-key.py still`) with the head and hair in frame, then render. | `tools/render/aroll-key.py`, `spec/render/aroll-clean-plate.png` | #1 back light behind the head no longer eats the hair (L27) |
+| `visual` talent silent / awkward | Remove the silence (waveform trim) and let the join dissolve into the slide (8 frames, `DISSOLVE_F`); jump cuts on the talent alternate a 1.08× punch-in. | `tools/render/aroll-render.mjs` | #7 |
+| `visual` text on a slide | Change the words in `tools/render/slides.mjs` (or the beat's `headline`/`sub` in `spec/render/screenplay.mjs`); words never go inside a generated picture. Script text changes follow the dependency rule (§5.4). | `slides.mjs`, `screenplay.mjs` | #4 Campus / Online uni cards |
+| `visual` needs a generated clip | Write a structured brief (concept, setting, style, continuity, **no text**), generate in Canva first, fal.ai second (on the Mac). Record model, prompt, cost and `usedIn` in `public/data/generations.json` (cost unknown → `[CONFIRM]`), add the shot to `public/data/shotlist.json` as `status: 'proposed'`, and use it on the beat with `video: '<file>'` so the slide keeps the words. | `public/data/generations.json`, `/generations`, `/frames` | #5 cruise ship grows (requirements) while the paddle shrinks (ability to adapt) |
+| `visual` real community page | Capture the page in the creator's signed-in browser (never invent one), blur every member name and face (and score reports) before saving to `public/video/assets/broll/screens/`, add it to the shot list with `source` and `captured`, and place it on the beat that says it. | `public/data/shotlist.json`, `slides.mjs` (`screen`, `members`) | #12, #13 exam scenario, member post, community feed, module page (L30) |
+| slide on the wrong line | Fix the beat's `at` phrase to the words actually spoken, then read `aroll-render.mjs <id> --plan`. | `screenplay.mjs` | v10 moved 8 beats (L29) |
+
+**Order of work:** 1) edits file → `tighten-cutlist.mjs v9-cutlist edits v10-cutlist` → `time-cutlist.mjs v10-cutlist` (read the repeated-phrase and text-diff report) · 2) key stills before/after · 3) slide text, generated clip, captures · 4) `aroll-render.mjs <id> --plan`, then the render · 5) check **every** note at its new time on the output (cut point clean, line said once, gap short, still of the key) and list them as "#n: what changed, new time" · 6) frames, web copy, `/feedback` items done, a lesson for anything that could have been prevented (§21), spec updated (this section) · 7) commit, PR, merge (deploy), open `/review`. Never press the Review PDF sign-off.
+
+**Delegation prompt for the next round (paste with the exported notes):**
+
+```
+Make render initial-format-v<N+1> from my review of initial-format-v<N> (notes below). Work on the Mac in the repo.
+Read spec/MASTER_SPEC.md §23 and §25, spec/LESSONS.md, then:
+1. Map every note time (v<N> output timeline) to its cutlist piece via public/video/renders/initial-format-v<N>.json.
+2. Write spec/render/aroll-v<N+1>-edits.json (dropOut, dropSrc, captionFixes), run tighten-cutlist.mjs then time-cutlist.mjs; fix repeated lines.
+3. Visual notes: key stills before/after with aroll-key.py; slide words in slides.mjs/screenplay.mjs; generated clips text-free (Canva, then fal.ai), logged in generations.json and proposed on /frames; community pages captured from my signed-in browser with names and faces blurred.
+4. aroll-render.mjs --plan, then render; check every note at its new time and report "#n: what changed, new time".
+5. Frames + web copy, /feedback done, lessons, spec. Commit, PR, merge, open /review. Publish nothing; do not press the Review PDF sign-off.
+<paste notes here>
+```
+
+**To reuse:** nothing to adapt except the render ids; keep one `aroll-vN-edits.json` per round so every cut stays explainable.
+
 ---
 
 ## 19. Links

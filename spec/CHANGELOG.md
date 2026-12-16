@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.21 · Spec: how one review round becomes the next render
+
+- 📐 New spec §25 **one review round → the next render**: which technique answers which kind of review note (cut out, repeated line, audio gap, key and hair, silent talent, slide text, generated clip, real community page, slide on the wrong line), the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example.
+
 ## 0.7.20 · A-roll render v10: clean key, no gaps, the creator's 13 notes
 
 - 🎬 New render `initial-format-v10` from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.
