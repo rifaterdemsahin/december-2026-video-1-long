@@ -8,6 +8,7 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 - 🚀 Every merge to `main` now deploys from GitHub Actions (`.github/workflows/fly-deploy.yml`: `npm run check` → `flyctl deploy` → waits for `/healthz` to report the new version) with the repository secret `FLY_API_TOKEN`, so the Mac no longer has to stay awake (lesson L03 closed). Spec §10.
 - 📐 Full spec audit of the project (all 36 PRs, the project chat and the A-roll branch): new §22 **where work runs** (cloud agent, the Mac through Remote Control, GitHub Actions, a delegated local agent), §23 **A-roll from the shoot to the first render** (the delegation prompt, sync, key, cut, caption and edit-log defaults from the first A-roll renders), §24 **spec coverage check** (`tools/spec/coverage.mjs` in `npm run check`); six unnamed files added to `REUSABLE_PATTERNS.md`; lesson L26.
 - 🧩 The new-video kit now carries `.github/workflows/`, `public/assets/*.html` (the Studio planner) and `tools/**/*.py` (thumbnail compositor, comic lettering, kokoro-onnx VO) (`spec/templates/tokens.json`, `templates.mjs`).
+- 🔒 The deploy workflow installs flyctl 0.5.36 from the official release, checked against its SHA-256, instead of `superfly/flyctl-actions@master`, so nothing unpinned runs beside the Fly token.
 - 🏠 Shoot-day location defaults to **Home studio**; a one-time store migration replaced the saved street name, and the old name is gone from the changelog (lesson L17 closed). Spec §5.6.
 
 ## 0.7.17 · Lessons & prevention system
