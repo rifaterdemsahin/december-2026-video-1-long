@@ -9,6 +9,21 @@
   },
   "updates": [
     {
+      "version": "0.7.25",
+      "date": "2026-12-16",
+      "title": "Voice clone is for fixes only, local and on Fly",
+      "kind": "rule",
+      "sections": [
+        "§23",
+        "§22"
+      ],
+      "change": "§23 and /tools#voice-clone describe the creator's voice-clone app (MiniMax via fal.ai, Mac localhost:30089 or its Fly.io deploy) and limit it to fixing lines that were never recorded or can't be used. Its MP3 is converted to the master's 48 kHz WAV before splicing.",
+      "why": "A cloned voice is a patch, not a replacement for the real take: viewers should hear the creator, and each cloned line must be traceable in the edit log. The public site doesn't name the live address or voice ID, because the app has no key yet and would spend the creator's fal.ai credit for anyone.",
+      "trigger": "Erdem built the voice-over app and asked for the spec to say it is used to help fix issues only, with Fly.io making it easier to reach.",
+      "pr": 44,
+      "where": "main"
+    },
+    {
       "version": "0.7.24",
       "date": "2026-12-16",
       "title": "A-roll render v10 and the §25 review playbook reach main",
