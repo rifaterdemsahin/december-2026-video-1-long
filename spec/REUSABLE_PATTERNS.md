@@ -40,7 +40,7 @@ next video. Section references are to [`MASTER_SPEC.md`](MASTER_SPEC.md).
 | `GET/POST /api/workflow` | Stage progress, tasks, notes, live checks | §12 |
 | `GET/POST /api/current-page` | 📍 Here marker | §5 |
 | `GET/POST /api/menu` | Nav order + `favorites` (order-only posts keep favorites) | §16 |
-| `GET/POST /api/kanban` | Whole board `{cards}` (POST replaces; clamp/validate) | §16 |
+| `GET/POST /api/kanban` | Whole board `{cards}` (POST replaces; clamp/validate; `deleted[]` remembered); GET merges the repo cards of `public/data/kanban.json` (`mergeKanban`, forward-only) | §16, §27 |
 | `GET/POST /api/strategy`, `/api/okr` | Go-ahead items, hidden OKR lines | §16 |
 | `GET/POST /api/frame-feedback` | Per-frame/per-scene notes by render | §6 |
 | `GET/POST /api/canva`, `GET/DELETE /api/canva/file`, `GET /api/canva/direction.pdf` | Canva PDF + direction + generated PDF | §16 |

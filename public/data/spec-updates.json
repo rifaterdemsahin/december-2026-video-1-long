@@ -9,6 +9,22 @@
   },
   "updates": [
     {
+      "version": "0.7.26",
+      "date": "2026-12-16",
+      "title": "Kanban kept in sync with the finished work",
+      "kind": "rule",
+      "sections": [
+        "§27",
+        "§10",
+        "§16"
+      ],
+      "change": "New §27 and §10 step 8: public/data/kanban.json is the project board every agent updates in the same PR as the work; GET /api/kanban merges it into the saved board forward-only (the creator's moves, wording and deletions win). /kanban gets a What's left panel grouped by owner.",
+      "why": "The board still showed the kit's nine seed cards after 44 merged PRs, so it said nothing about what was done or left. Cards only stay true if moving them is part of shipping the work, not a separate chore for the creator; forward-only merging keeps the creator's own moves safe.",
+      "trigger": "Erdem asked for the kanban to mark finished tasks done, show what is left, and be kept up to date in the background as he works.",
+      "pr": 45,
+      "where": "main"
+    },
+    {
       "version": "0.7.25",
       "date": "2026-12-16",
       "title": "Voice clone is for fixes only, local and on Fly",
