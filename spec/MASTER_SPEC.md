@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.4` (§5.4 UML dependency diagram with feedback per connection, §5.3 voice-over player; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.5` (§8.0 secrets in Key Vault prerequisite, §5.3 ElevenLabs voice-over generated; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -433,6 +433,18 @@ Local-only services (Docker, the Kokoro container, Ollama, mflux) are checked **
   - **Voiceover workflow** checklist (start → test → speak → use extension → fix lines → generate previs VO → captioned VO → `/sanity` → stop). Once Kokoro is ready, the next unticked step becomes the “what to do next” reminder.
   - **Try it:** a text box, a voice picker filled from `/v1/audio/voices`, speed, and playback.
 - **To reuse for another service:** add a check to `/api/prereq-status`, add a stage `{ key, name, fix, cmd }` to `STAGES` in `kokoro.html` (or a copy of it), and add a card on `/prerequisites`.
+
+### 8.0 Secrets in Azure Key Vault (prerequisite, v0.7.5)
+
+Paid API keys and deploy tokens live only in the project Key Vault (`dp-kv-deliverypilot`): `FLY-API-TOKEN` (deploy), `FAL-API-KEY` (fal.ai images and the ElevenLabs voice-over), YouTube OAuth tokens. Tools read them into the environment for one command and never write them to files, logs, commits, the site or chat. **The creator stores or rotates a key himself in a terminal, so it is never typed into chat or shown on screen:**
+
+```sh
+# zsh (macOS default). New key from https://fal.ai/dashboard/keys; delete any key that was pasted in chat.
+read -s "K?fal key: " && az keyvault secret set --vault-name dp-kv-deliverypilot -n FAL-API-KEY --value "$K" -o none; unset K
+# bash: read -rsp 'fal key: ' K && echo && az keyvault secret set --vault-name dp-kv-deliverypilot -n FAL-API-KEY --value "$K" -o none; unset K
+```
+
+The trailing `%` zsh prints after the prompt is only its "no newline" marker. Use it with: `FAL_KEY="$(az keyvault secret show --vault-name dp-kv-deliverypilot -n FAL-API-KEY --query value -o tsv)" node tools/fal/elevenlabs-vo.mjs`. A key that fal rejects ("invalid key credentials") is replaced this way; a key that appeared in chat is always rotated. Listed on `/prerequisites` (table row + checklist item).
 
 ### 8.1 Machine doctor (`npm run doctor`, v0.51)
 
