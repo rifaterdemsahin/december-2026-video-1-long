@@ -210,6 +210,11 @@ if (!BURN_ONLY) {
     }
     item.png = join(WORK, `${item.key}.png`);
     await pg.screenshot({ path: item.png });
+    if (item.beat.slide === 'endscreen') {
+      await pg.setContent(fn({ ...item.beat, noFace: true }), { waitUntil: 'load' });
+      item.noFacePng = join(WORK, `${item.key}-noface.png`);
+      await pg.screenshot({ path: item.noFacePng });
+    }
   }
   console.log('Slides rendered.');
 
@@ -297,7 +302,13 @@ if (!BURN_ONLY) {
       const job = join(WORK, `job-${si}.json`);
       await writeFile(job, JSON.stringify({ bg: shot.png, out: talk, speed: SPEED, grade, parts, box: { x: Math.max(0, box.x - Math.round(padW / 2)), y: box.y, w: renderW, h: renderH } }));
       await run(PY, ['-W', 'ignore', join(ROOT, 'tools/render/aroll-key.py'), 'shot', MOV_PATH, PLATE, job]);
-      if (used < frames) await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', talk, '-loop', '1', '-framerate', '30', '-i', shot.png, '-filter_complex', `[0:v]settb=1/30,format=yuv420p[a];[1:v]settb=1/30,format=yuv420p,trim=end_frame=${frames - used}[b];[a][b]concat=n=2:v=1[o]`, '-map', '[o]', ...enc]);
+      if (used < frames) {
+        const holdPng = shot.noFacePng || shot.png;
+        const holdFilter = shot.noFacePng
+          ? `settb=1/30,scale='iw*(1+0.04*min(1,t/15))':'ih*(1+0.04*min(1,t/15))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p,trim=end_frame=${frames - used}`
+          : `settb=1/30,format=yuv420p,trim=end_frame=${frames - used}`;
+        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', talk, '-loop', '1', '-framerate', '30', '-i', holdPng, '-filter_complex', `[0:v]settb=1/30,format=yuv420p[a];[1:v]${holdFilter}[b];[a][b]concat=n=2:v=1[o]`, '-map', '[o]', ...enc]);
+      }
     }
     done++;
     if (done % 10 === 0 || done === shots.length) console.log(`  rendered ${done}/${shots.length} shots`);

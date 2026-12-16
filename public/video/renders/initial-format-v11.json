@@ -1,0 +1,460 @@
+{
+ "render": "initial-format-v11",
+ "title": "I PASSED THE CLAUDE ARCHITECT EXAM. HERE’S WHAT IT ACTUALLY TESTS",
+ "script": "spec/render/screenplay.mjs",
+ "voice": "Erdem A-roll (Zoom H1n WAV + Sony ZV-1 / Ninja V5 MOV)",
+ "total": 886.53,
+ "outro_s": 3.5,
+ "builtAt": "2026-12-16T22:50:17.511Z",
+ "scenes": [
+  {
+   "scene": "S1",
+   "name": "The hook & the two university fails",
+   "layout": "A-roll: studio desk, crisp light, leaning to camera",
+   "onscreen": "I PASSED. HERE’S WHAT IT TESTS",
+   "start": 0,
+   "video_s": 135.5,
+   "audio_s": 135.5
+  },
+  {
+   "scene": "S2",
+   "name": "Reactive vs. proactive computing",
+   "layout": "A-roll + animated diagram + callout cards",
+   "onscreen": "REACTIVE → PROACTIVE",
+   "start": 135.5,
+   "video_s": 166.8,
+   "audio_s": 166.8
+  },
+  {
+   "scene": "S3",
+   "name": "Pearson VUE pen & paper strategy",
+   "layout": "A-roll + overhead B-roll of a hand sketching",
+   "onscreen": "✍️ BOOK IT IN PERSON",
+   "start": 302.3,
+   "video_s": 77.07,
+   "audio_s": 77.07
+  },
+  {
+   "scene": "S4",
+   "name": "Domain 1: Agent design & orchestration",
+   "layout": "A-roll + Excalidraw diagram",
+   "onscreen": "DOMAIN 01 // AGENT DESIGN & ORCHESTRATION",
+   "start": 379.37,
+   "video_s": 81.97,
+   "audio_s": 81.97
+  },
+  {
+   "scene": "S5",
+   "name": "Domain 2: Tool & MCP integration",
+   "layout": "A-roll + code/JSON overlay",
+   "onscreen": "DOMAIN 02 // TOOL & MCP INTEGRATION",
+   "start": 461.33,
+   "video_s": 83.03,
+   "audio_s": 83.03
+  },
+  {
+   "scene": "S6",
+   "name": "Domain 3: Reliability, evals & security in prod",
+   "layout": "A-roll + evaluation matrix table",
+   "onscreen": "DOMAIN 03 // RELIABILITY IN PRODUCTION",
+   "start": 544.37,
+   "video_s": 69.53,
+   "audio_s": 69.53
+  },
+  {
+   "scene": "S7",
+   "name": "Inside the Skool community",
+   "layout": "A-roll + full-screen Skool screen recording",
+   "onscreen": "INSIDE THE SKOOL CLASSROOM",
+   "start": 613.9,
+   "video_s": 105.53,
+   "audio_s": 105.53
+  },
+  {
+   "scene": "S8",
+   "name": "The career ladder: Delivery Pilot → Forward Deployed Engineer",
+   "layout": "A-roll + animated career ladder",
+   "onscreen": "DELIVERY PILOT → FORWARD DEPLOYED ENGINEER",
+   "start": 719.43,
+   "video_s": 117.37,
+   "audio_s": 117.37
+  },
+  {
+   "scene": "S9",
+   "name": "Outro & call to action",
+   "layout": "A-roll + end-screen frame (next video card right)",
+   "onscreen": "JOIN THE SKOOL COMMUNITY",
+   "start": 836.8,
+   "video_s": 46.23,
+   "audio_s": 46.23
+  }
+ ],
+ "shots": [
+  {
+   "key": "S1-1",
+   "slide": "aroll",
+   "start": 0,
+   "end": 13.43
+  },
+  {
+   "key": "S1-2",
+   "slide": "screen",
+   "start": 13.43,
+   "end": 15.63
+  },
+  {
+   "key": "S1-3",
+   "slide": "aroll",
+   "start": 15.63,
+   "end": 19.4
+  },
+  {
+   "key": "S1-4",
+   "slide": "comicTrex",
+   "start": 19.4,
+   "end": 31.03
+  },
+  {
+   "key": "S1-5",
+   "slide": "uniFails2",
+   "start": 31.03,
+   "end": 39.17
+  },
+  {
+   "key": "S1-6",
+   "slide": "cruiseCanoe",
+   "start": 39.17,
+   "end": 47.23
+  },
+  {
+   "key": "S1-7",
+   "slide": "aroll",
+   "start": 47.23,
+   "end": 70.87
+  },
+  {
+   "key": "S1-8",
+   "slide": "highTechTouch",
+   "start": 70.87,
+   "end": 92.57
+  },
+  {
+   "key": "S1-9",
+   "slide": "memoryVsUse",
+   "start": 92.57,
+   "end": 113.83
+  },
+  {
+   "key": "S1-10",
+   "slide": "aroll",
+   "start": 113.83,
+   "end": 118.83
+  },
+  {
+   "key": "S1-11",
+   "slide": "aroll",
+   "start": 118.83,
+   "end": 135.5
+  },
+  {
+   "key": "S2-1",
+   "slide": "aroll",
+   "start": 135.5,
+   "end": 148.3
+  },
+  {
+   "key": "S2-2",
+   "slide": "eras",
+   "start": 148.3,
+   "end": 173.1
+  },
+  {
+   "key": "S2-3",
+   "slide": "eras",
+   "start": 173.1,
+   "end": 179.87
+  },
+  {
+   "key": "S2-4",
+   "slide": "aroll",
+   "start": 179.87,
+   "end": 199.73
+  },
+  {
+   "key": "S2-5",
+   "slide": "engines",
+   "start": 199.73,
+   "end": 204.7
+  },
+  {
+   "key": "S2-6",
+   "slide": "engines",
+   "start": 204.7,
+   "end": 228.07
+  },
+  {
+   "key": "S2-7",
+   "slide": "aiCostLoop",
+   "start": 228.07,
+   "end": 231.4
+  },
+  {
+   "key": "S2-8",
+   "slide": "engines",
+   "start": 231.4,
+   "end": 263.4
+  },
+  {
+   "key": "S2-9",
+   "slide": "engines",
+   "start": 263.4,
+   "end": 276.73
+  },
+  {
+   "key": "S2-10",
+   "slide": "aroll",
+   "start": 276.73,
+   "end": 302.3
+  },
+  {
+   "key": "S3-1",
+   "slide": "aroll",
+   "start": 302.3,
+   "end": 314.3
+  },
+  {
+   "key": "S3-2",
+   "slide": "onlineVsCenter",
+   "start": 314.3,
+   "end": 331.77
+  },
+  {
+   "key": "S3-3",
+   "slide": "aroll",
+   "start": 331.77,
+   "end": 338.73
+  },
+  {
+   "key": "S3-4",
+   "slide": "topologyMind",
+   "start": 338.73,
+   "end": 361.13
+  },
+  {
+   "key": "S3-5",
+   "slide": "screen",
+   "start": 361.13,
+   "end": 367.03
+  },
+  {
+   "key": "S3-6",
+   "slide": "brollSketch",
+   "start": 367.03,
+   "end": 379.37
+  },
+  {
+   "key": "S4-1",
+   "slide": "aroll",
+   "start": 379.37,
+   "end": 389.97
+  },
+  {
+   "key": "S4-2",
+   "slide": "monolith",
+   "start": 389.97,
+   "end": 410.57
+  },
+  {
+   "key": "S4-3",
+   "slide": "monolith",
+   "start": 410.57,
+   "end": 416.93
+  },
+  {
+   "key": "S4-4",
+   "slide": "bullets",
+   "start": 416.93,
+   "end": 426.57
+  },
+  {
+   "key": "S4-5",
+   "slide": "bullets",
+   "start": 426.57,
+   "end": 438.17
+  },
+  {
+   "key": "S4-6",
+   "slide": "bullets",
+   "start": 438.17,
+   "end": 453.2
+  },
+  {
+   "key": "S4-7",
+   "slide": "bullets",
+   "start": 453.2,
+   "end": 461.33
+  },
+  {
+   "key": "S5-1",
+   "slide": "aroll",
+   "start": 461.33,
+   "end": 471.67
+  },
+  {
+   "key": "S5-2",
+   "slide": "json",
+   "start": 471.67,
+   "end": 496.93
+  },
+  {
+   "key": "S5-3",
+   "slide": "json",
+   "start": 496.93,
+   "end": 504.63
+  },
+  {
+   "key": "S5-4",
+   "slide": "bullets",
+   "start": 504.63,
+   "end": 508.4
+  },
+  {
+   "key": "S5-5",
+   "slide": "bullets",
+   "start": 508.4,
+   "end": 516.13
+  },
+  {
+   "key": "S5-6",
+   "slide": "screen",
+   "start": 516.13,
+   "end": 534.97
+  },
+  {
+   "key": "S5-7",
+   "slide": "bullets",
+   "start": 534.97,
+   "end": 544.37
+  },
+  {
+   "key": "S6-1",
+   "slide": "aroll",
+   "start": 544.37,
+   "end": 551.57
+  },
+  {
+   "key": "S6-2",
+   "slide": "laptopVsProd",
+   "start": 551.57,
+   "end": 561.4
+  },
+  {
+   "key": "S6-3",
+   "slide": "matrix",
+   "start": 561.4,
+   "end": 572.5
+  },
+  {
+   "key": "S6-4",
+   "slide": "matrix",
+   "start": 572.5,
+   "end": 589.4
+  },
+  {
+   "key": "S6-5",
+   "slide": "matrix",
+   "start": 589.4,
+   "end": 613.9
+  },
+  {
+   "key": "S7-1",
+   "slide": "aroll",
+   "start": 613.9,
+   "end": 651.1
+  },
+  {
+   "key": "S7-2",
+   "slide": "screen",
+   "start": 651.1,
+   "end": 667.37
+  },
+  {
+   "key": "S7-3",
+   "slide": "screen",
+   "start": 667.37,
+   "end": 679.6
+  },
+  {
+   "key": "S7-4",
+   "slide": "members",
+   "start": 679.6,
+   "end": 701.27
+  },
+  {
+   "key": "S7-5",
+   "slide": "screen",
+   "start": 701.27,
+   "end": 709.73
+  },
+  {
+   "key": "S7-6",
+   "slide": "aroll",
+   "start": 709.73,
+   "end": 719.43
+  },
+  {
+   "key": "S8-1",
+   "slide": "aroll",
+   "start": 719.43,
+   "end": 734.3
+  },
+  {
+   "key": "S8-2",
+   "slide": "cicdCurve",
+   "start": 734.3,
+   "end": 739.37
+  },
+  {
+   "key": "S8-3",
+   "slide": "ladder",
+   "start": 739.37,
+   "end": 760.5
+  },
+  {
+   "key": "S8-4",
+   "slide": "ladder",
+   "start": 760.5,
+   "end": 814.4
+  },
+  {
+   "key": "S8-5",
+   "slide": "aroll",
+   "start": 814.4,
+   "end": 822.1
+  },
+  {
+   "key": "S8-6",
+   "slide": "supplyDemand",
+   "start": 822.1,
+   "end": 836.8
+  },
+  {
+   "key": "S9-1",
+   "slide": "endscreen",
+   "start": 836.8,
+   "end": 851.6
+  },
+  {
+   "key": "S9-2",
+   "slide": "endscreen",
+   "start": 851.6,
+   "end": 883.03
+  },
+  {
+   "key": "end",
+   "slide": "outro",
+   "start": 883.03,
+   "end": 886.53
+  }
+ ]
+}

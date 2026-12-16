@@ -297,12 +297,13 @@ function ladder(b) {
 
 function endscreen(b) {
   const two = (b.show || 1) >= 2;
-  return page(`<div class="safe" style="display:flex;gap:60px;align-items:center">
-    <div style="flex:1">
-      <div class="panel" style="width:640px;height:420px;border:4px dashed #334155;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:200px">🧑‍💻</div><div class="mono" style="color:${C.dim};font-size:24px">🎥 A-ROLL · ERDEM</div></div>
-      <div class="h2" style="margin-top:32px">🔗 Join the <span class="amber">Skool</span> community</div>
-      <div class="sub">📄 Study pages · ✅ checklists · 🤝 builders passing this exam</div>
-      <div style="margin-top:20px;display:inline-block;background:${C.amber};color:#111;font:800 26px 'JetBrains Mono',monospace;padding:10px 22px;border-radius:12px">💬 Comment below: what do you want to see next?</div>
+  const noFace = !!b.noFace;
+  return page(`<div class="safe" style="display:flex;gap:64px;align-items:center;justify-content:center">
+    <div style="flex:1;${noFace ? 'display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:20px' : ''}">
+      ${noFace ? '' : `<div class="panel" style="width:640px;height:420px;border:4px dashed #334155;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:200px">🧑‍💻</div><div class="mono" style="color:${C.dim};font-size:24px">🎥 A-ROLL · ERDEM</div></div>`}
+      <div class="h2" style="margin-top:${noFace ? '0' : '32px'};${noFace ? 'font-size:60px' : ''}">🔗 Join the <span class="amber">Skool</span> community</div>
+      <div class="sub" style="${noFace ? 'font-size:36px' : ''}">📄 Study pages · ✅ checklists · 🤝 builders passing this exam</div>
+      <div style="margin-top:24px;display:inline-block;background:${C.amber};color:#111;font:800 28px 'JetBrains Mono',monospace;padding:12px 24px;border-radius:12px">💬 Comment below: what do you want to see next?</div>
     </div>
     <div style="width:720px;height:405px;border:5px solid ${two ? C.amber : '#334155'};border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;${two ? 'box-shadow:0 0 120px #f59e0b66' : ''}">
       <div style="font-size:90px">▶️</div><div style="font-size:38px;font-weight:800">NEXT VIDEO</div><div style="font-size:28px;color:${C.dim}">🛠️ What a Forward Deployed Engineer actually does</div>

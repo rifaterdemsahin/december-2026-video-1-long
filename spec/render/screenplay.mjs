@@ -36,7 +36,7 @@ export const scenes = [
       { at: 'And you know what', slide: 'aroll', headline: '⏰ The best wake-up call' },
       { at: 'Today, the tutor', slide: 'highTechTouch' },
       { at: 'And unlike cramming', slide: 'memoryVsUse' },
-      { at: 'That’s why getting', slide: 'aroll', framing: 'MCU', headline: '🎓 Certified, at my age' },
+      { at: 'That’s why getting', slide: 'aroll', framing: 'MCU', headline: '🎓 Certified at age 46', sub: '🎂 Never too late to build for the proactive era' },
       { at: 'And if you are looking', slide: 'aroll', framing: 'MCU', tag: 'LOOKING FOR A JOB?', headline: '💼 Future-proof AI architecture', sub: 'The exact foundation for the jobs that will exist' },
     ],
   },
