@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.27 · Post-upload YouTube Claims & Daily Release Cadence Gate (§25.1)
+
+- ⚖️ Added `tools/youtube/claims-gate.mjs` and documented **§25.1 Post-upload Claims & Daily Release Cadence Gate** in `spec/MASTER_SPEC.md`, `spec/REUSABLE_PATTERNS.md`, and `G3` (`g3-claims-release` in `public/data/lessons.json` / `spec/LESSONS.md`): after uploading as `private`, verify `/claims` (`https://studio.youtube.com/video/<id>/claims`), check whether any video on the channel already released today, and prompt the creator to either publish online (`--publish-now`) or schedule (`--schedule <ISO8601>`).
+
 ## 0.7.26 · MASTER_SPEC sync: §6.5 Generations ledger & latest reusable patterns
 
 - 📐 Added **§6.5 Generations ledger & type filters** and updated §0, §2, and §4 in `spec/MASTER_SPEC.md` so the complete `/generations` taxonomy (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`), `#typeChips`, inline players, copyable IDs, filtered `/api/generations.zip`, `§6.4`, and `§25` live in the portable specification and templates.

@@ -82,6 +82,7 @@ _Before YouTube, Skool, the Short or an ad_
 - [ ] 🧲 Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer (L07, L08) · `/videos`
 - [ ] ☁️ Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage · `/checkpoints`
 - [ ] 🌐 Footer shows the merged version and a fresh “deployed … ago” (L03)
+- [ ] ⚖️ YouTube Studio /claims check passed; check if a video already released today before going Public or scheduling · `/videos`
 - [ ] 🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json · `/lessons#inbox`
 
 ### Lessons register

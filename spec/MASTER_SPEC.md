@@ -96,7 +96,7 @@
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 | ✨ Generations ledger: complete asset catalog (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`), type filter chips, inline players, copyable IDs, filtered ZIP | §6.5 | `public/generations.html`, `public/data/generations.json`, `/api/generations.zip` | v0.7.23 |
 | 🧲 Curiosity packaging: open-loop thumbnail + `≤70`-char title + curiosity description + live `/videos` editor | §6.4 | `spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `public/videos.html`, `/api/publish`, `public/video/assets/thumbnail/presenter-source.jpg` | v0.7.22 |
-| 🖨️ Checkpointed Review PDF Sign-off, Azure Storage release backup & YouTube uploader | §25 | `public/checkpoints.html`, `public/assets/lessons.js`, `/api/azure/backup`, `tools/azure/save-release.mjs`, `public/data/azure-release.json`, `tools/youtube/upload.mjs` | v0.7.22–v0.7.25 |
+| 🖨️ Checkpointed Review PDF Sign-off, Azure Storage release backup & YouTube uploader + claims gate | §25, §25.1 | `public/checkpoints.html`, `public/assets/lessons.js`, `/api/azure/backup`, `tools/azure/save-release.mjs`, `public/data/azure-release.json`, `tools/youtube/upload.mjs`, `tools/youtube/claims-gate.mjs` | v0.7.22–v0.7.27 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
 
@@ -814,6 +814,18 @@ Every release candidate runs through `/checkpoints` (**G3**) before going online
 2. Only the creator clicks **⏳ Confirm Review PDF** (`POST /api/review-signoff`), which clears the online gate, ticks `publish.review-pdf-ok` in `/api/workflow`, and ticks **`g3-pdf`** in `/api/lessons`.
 3. Click **☁️ Save Data to Azure Storage** (`POST /api/azure/backup`, or CLI `node tools/azure/save-release.mjs <render>`) to archive the portable release bundle (`release-manifest.json`, `store.json`, `packaging.json`, `lessons.json`, `generations.json`, `render.json`, `captions.json`, `frames.json`, `youtube-thumbnail.png`, and `frames-review-<render>.pdf`) into Azure Blob Storage (`dpprojects` container `states`, prefix `<app>/<render>/`) using `AZURE_SAS_URL`, `AZURE_STORAGE_CONNECTION_STRING`, or `az storage --auth-mode key`. Writes `public/data/azure-release.json` (URLs without tokens) and ticks **`g3-azure`** in `/api/lessons`.
 4. Upload to YouTube cleanly via `node tools/youtube/upload.mjs --render <id> --privacy private` (checks the online gate, refreshes/re-auths Key Vault `youtube-token-rifaterdemsahin` via Chrome loopback OAuth if needed, uploads in 8 MiB chunks, and sets `youtube-thumbnail.png`). **To reuse:** set `packaging.json` per video; `save-release.mjs` infers `<app>` from `package.json`.
+
+### 25.1 Post-upload Claims & Daily Release Cadence Gate (reusable pattern, v0.7.27)
+
+Every video uploads as **`private`** first and passes `node tools/youtube/claims-gate.mjs <videoId> --open` before going live:
+1. Open `https://studio.youtube.com/video/<videoId>/claims` in Google Chrome and verify copyright/ad-suitability checks pass (`uploadStatus === 'processed'`, `processingStatus === 'succeeded'`, zero claims).
+2. Query the channel's recent uploads (`releasedToday`) for any public or scheduled video already going live on today's date (excluding `<videoId>`).
+3. **Always ask the creator before changing visibility:**
+   - **Claims passed + `releasedToday` is empty:** ask whether to take the video **Public now** (`node tools/youtube/claims-gate.mjs <videoId> --publish-now`).
+   - **Claims passed + `releasedToday` has a release today:** ask whether to **Schedule** for the next open slot (`--schedule <ISO8601>`) instead of publishing two videos on the same day.
+   - **Claims unresolved or pending:** keep `private` until cleared.
+
+Tracked on `/checkpoints` G3 (`g3-claims-release`). **To reuse:** pass the new `videoId` cleanly per release.
 
 ---
 

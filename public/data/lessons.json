@@ -312,6 +312,13 @@
       ]
     },
     {
+      "id": "g3-claims-release",
+      "gate": "G3",
+      "text": "⚖️ YouTube Studio /claims check passed; check if a video already released today before going Public or scheduling",
+      "lessons": [],
+      "page": "/videos"
+    },
+    {
       "id": "g3-lessons",
       "gate": "G3",
       "text": "🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json",

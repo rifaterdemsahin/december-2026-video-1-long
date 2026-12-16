@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:55:23.173Z",
+  "updatedAt": "2026-12-16T23:56:50.626Z",
   "entries": [
+    {
+      "version": "0.7.27",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:56:50.556Z",
+      "title": "Post-upload YouTube Claims & Daily Release Cadence Gate (§25.1)",
+      "items": [
+        "⚖️ Added tools/youtube/claims-gate.mjs and documented §25.1 Post-upload Claims & Daily Release Cadence Gate in spec/MASTER_SPEC.md, spec/REUSABLE_PATTERNS.md, and G3 (g3-claims-release in public/data/lessons.json / sp…"
+      ]
+    },
     {
       "version": "0.7.26",
       "date": "2026-12-16",
