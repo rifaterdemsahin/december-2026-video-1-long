@@ -4,7 +4,7 @@
   "count": 13,
   "items": [
     {
-      "id": "music-bed",
+      "id": "gen-music-bed",
       "kind": "music",
       "scene": "ALL",
       "model": "cassetteai/music-generator",
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "id": "sfx-whoosh",
+      "id": "gen-sfx-whoosh",
       "kind": "sfx",
       "scene": "ALL",
       "model": "ffmpeg-synth (replaced distorted fal SFX)",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "sfx-pop",
+      "id": "gen-sfx-pop",
       "kind": "sfx",
       "scene": "ALL",
       "model": "ffmpeg-synth (replaced distorted fal SFX)",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "id": "sfx-hit",
+      "id": "gen-sfx-hit",
       "kind": "sfx",
       "scene": "ALL",
       "model": "ffmpeg-synth (replaced distorted fal SFX)",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "id": "0",
+      "id": "gen-s1-trex-lecture-fal",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -75,7 +75,7 @@
       "usedIn": []
     },
     {
-      "id": "1",
+      "id": "gen-s1-attempt1-rejected-fal",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -86,7 +86,7 @@
       "usedIn": []
     },
     {
-      "id": "2",
+      "id": "gen-s1-attempt2-denied-fal",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -97,7 +97,7 @@
       "usedIn": []
     },
     {
-      "id": "3",
+      "id": "gen-s3-overhead-sketch-fal",
       "kind": "image",
       "scene": "S3",
       "model": "fal-ai/flux/dev",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "id": "4",
+      "id": "gen-s1-trex-lecture-fal-v2",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "5",
+      "id": "gen-s1-attempt1-rejected-fal-v2",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -134,7 +134,7 @@
       "usedIn": []
     },
     {
-      "id": "6",
+      "id": "gen-s1-attempt2-denied-fal-v2",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -145,7 +145,7 @@
       "usedIn": []
     },
     {
-      "id": "7",
+      "id": "gen-s1-attempt1-rejected-fal-v3",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "id": "8",
+      "id": "gen-s1-attempt2-denied-fal-v3",
       "kind": "image",
       "scene": "S1",
       "model": "fal-ai/flux/dev",

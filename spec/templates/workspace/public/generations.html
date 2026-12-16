@@ -68,9 +68,12 @@
         return `
         <article class="card gen">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong>${x.kind === 'music' ? '🎵' : x.kind === 'sfx' ? '🔊' : '🖼️'} ${esc(x.id)}</strong>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <strong>${x.kind === 'music' ? '🎵' : x.kind === 'sfx' ? '🔊' : '🖼️'} <code>${esc(x.id)}</code></strong>
+              <button class="btn copy-id" type="button" data-copy="${esc(x.id)}" style="padding:2px 8px;font-size:11px" title="Copy unique ID">📋 Copy</button>
+            </div>
             <div style="display:flex;gap:6px;align-items:center">
-              <span class="pill ${isUsed ? 'green' : ''}">${isUsed ? `✅ Used: ${esc(x.usedIn.join(', '))}` : '⏸️ Unused in v6'}</span>
+              <span class="pill ${isUsed ? 'green' : ''}">${isUsed ? `✅ Used: ${esc(x.usedIn.join(', '))}` : '⏸️ Unused in v7'}</span>
               <span class="pill gold">$${Number(x.costUsd || 0).toFixed(3)}</span>
               <a class="btn" href="${esc(x.file)}" download style="padding:3px 9px;font-size:12px" title="Download ${esc(x.id)}">⬇</a>
             </div>
@@ -88,6 +91,15 @@
     document.getElementById('q').addEventListener('input', render);
     document.getElementById('kind').addEventListener('change', render);
     document.getElementById('used').addEventListener('change', render);
+    document.getElementById('list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-id');
+      if (!btn) return;
+      navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✓ Copied';
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      });
+    });
   </script>
 </body>
 </html>
