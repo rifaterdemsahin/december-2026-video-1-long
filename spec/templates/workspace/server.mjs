@@ -492,6 +492,7 @@ function defaultCost() {
       L('time', '🔊 Voice, render & edit', { qty: 0, note: 'Your hours [CONFIRM]' }),
       L('time', '🚀 Publish, ads & retro', { qty: 0, note: 'Your hours [CONFIRM]' }),
       L('aigen', '🖼️ DeepInfra FLUX-1-schnell previs stills', { qty: 6, amount: 0.01, status: 'actual', note: '6 stills ≈ $0.01 each (previs.py ledger)' }),
+      L('aigen', '🎧 fal.ai ElevenLabs voice-over (multilingual-v2)', { qty: 1, amount: 1.01, note: '≈10,100 chars × $0.10/1k (tools/fal/elevenlabs-vo.mjs); see manifest spentUsd [CONFIRM]' }),
       L('aigen', '🎨 fal.ai reference images', { qty: 0, amount: 0, note: 'tools/fal — enter runs [CONFIRM]' }),
       L('aigen', '💻 Local mflux + Kokoro TTS', { qty: 1, amount: 0, status: 'actual', note: 'Runs on the Mac: $0' }),
       L('subs', '🤖 Claude subscription', { qty: 1, share: 25, note: 'Monthly price [CONFIRM] · share of the month used for this video' }),
@@ -2345,18 +2346,38 @@ const server = createServer(async (req, res) => {
       }
       renders.sort((a, b) => Number(a.id.match(/\d+$/)[0]) - Number(b.id.match(/\d+$/)[0]));
       const latest = renders.at(-1);
+      const el = await readJson(join(PUBLIC, 'video/assets/audio/elevenlabs/manifest.json'));
+      const elScenes = el ? perScene((id) => el.scenes?.find((x) => x.id === id)?.text) : null;
       const nodes = [
         { key: 'screenplay', label: 'Screenplay (source of truth)', file: 'spec/render/screenplay.mjs', status: src.length ? 'ok' : 'missing', note: `${src.length} scenes`, update: 'Edit the vo sentences here first (keep beat `at` phrases matching).', pages: ['/script?view=play'] },
         { key: 'emotions', label: 'Delivery cues (emoji per sentence)', file: 'spec/render/emotions.json', status: status(emoScenes), stale: stale(emoScenes), update: 'Give every new or changed sentence an {at, e, cue} entry; then node tools/script/render-emoji.mjs for new emoji.', pages: ['/prompter', '/api/prompter.pdf'] },
         { key: 'seed', label: 'Script seed JSON', file: 'spec/skills/{{SKILL_DIR}}/example/script-ours.json', status: status(seedScenes), stale: stale(seedScenes), update: 'Written by the render script; edit by hand for text-only rounds.', pages: [] },
         { key: 'live', label: 'Live script versions (store)', file: 'GET /api/scripts?doc=ours', status: status(liveScenes), stale: stale(liveScenes), note: live ? `latest ${live.label}` : 'none', update: 'node tools/script/push-script-version.mjs [baseUrl] --notes "why"', pages: ['/script', '/prompter', '/api/prompter.pdf'] },
         { key: 'audio', label: 'Voice-over (Kokoro bm_daniel)', file: 'public/video/assets/audio/<ID>.mp3 + .words.json', status: status(audioScenes), stale: stale(audioScenes), update: 'python3 tools/kokoro/kokoro-onnx-vo.py job.json out --model … --voices … (only the stale scenes)', pages: ['/kokoro'] },
+        { key: 'elevenlabs', label: 'ElevenLabs voice-over (listening copy)', file: 'public/video/assets/audio/elevenlabs/<ID>.mp3 + manifest.json', status: status(elScenes), stale: stale(elScenes), note: el ? `${el.voice} · ${String(el.generatedAt || '').slice(0, 10)}` : 'not generated yet', update: 'FAL_KEY=… node tools/fal/elevenlabs-vo.mjs [--scenes S1,S2] (fal-ai/elevenlabs/tts/multilingual-v2; runs on the Mac, key from Key Vault FAL-API-KEY)', pages: ['/prompter'] },
+        { key: 'prompter', label: 'Prompter + Prompter PDF', file: '/prompter, /api/prompter.pdf', status: [status(liveScenes), status(emoScenes)].every((x) => x === 'ok') ? 'ok' : 'stale', note: 'reads the live script + cues + voice-over', update: 'Nothing to run: it reads the live script, the cues and the voice-over files.', pages: ['/prompter', '/api/prompter.pdf'] },
         { key: 'render', label: 'Latest draft render', file: latest ? `public/video/renders/${latest.id}.mp4` : '—', status: !latest ? 'missing' : latest.captionsOk ? 'ok' : 'stale', note: latest?.id || '', update: 'node tools/render/initial-format-render.mjs initial-format-vN (new N; never overwrite a reviewed render)', pages: ['/review', '/render', '/player'] },
         { key: 'frames', label: 'Frames + Review PDF', file: latest ? `public/video/frames/${latest.id}/frames.json` : '—', status: !latest ? 'missing' : status(latest.frames), stale: stale(latest?.frames), update: 'node tools/hyperframes/extract-frames.mjs <render> --script spec/skills/{{SKILL_DIR}}/example/script-ours.json', pages: latest ? [`/frames?v=${latest.id}`, `/api/frames.pdf?render=${latest.id}`] : [] },
         { key: 'signoff', label: 'Review PDF sign-off (online gate)', file: 'POST /api/review-signoff (Erdem only)', status: latest?.signoff?.confirmed ? 'ok' : 'waiting', note: latest?.signoff?.confirmed ? `confirmed ${latest.signoff.at}` : 'not confirmed for the latest render', update: 'Erdem presses “Confirm Review PDF” on /frames. A new render needs a new sign-off.', pages: ['/frames'] },
         { key: 'publish', label: 'Publish (YouTube, Short, Skool, ads)', file: 'public/videos.html, short.html, ads.html', status: latest?.signoff?.confirmed ? 'ok' : 'blocked', note: 'blocked until the sign-off', update: 'Copy titles/descriptions from the signed-off render only.', pages: ['/videos', '/short', '/ads'] },
       ];
-      return send(res, 200, { checkedAt: new Date().toISOString(), nodes, renders: renders.map(({ frames, ...r }) => ({ ...r, framesOk: frames ? frames.every((x) => x.ok) : null })) });
+      // UML edges (MASTER_SPEC §5.4): from → to with the step that carries the text. Feedback per edge goes to
+      // /api/page-feedback with section "connection: <from> → <to>".
+      const edges = [
+        { from: 'screenplay', to: 'emotions', label: 'cue per sentence (at = first words)' },
+        { from: 'screenplay', to: 'seed', label: 'render writes / hand edit' },
+        { from: 'seed', to: 'live', label: 'push-script-version.mjs' },
+        { from: 'live', to: 'prompter', label: 'latest version' },
+        { from: 'emotions', to: 'prompter', label: 'emoji + cue' },
+        { from: 'screenplay', to: 'audio', label: 'Kokoro bm_daniel' },
+        { from: 'screenplay', to: 'elevenlabs', label: 'fal.ai ElevenLabs' },
+        { from: 'elevenlabs', to: 'prompter', label: 'MP3 player' },
+        { from: 'audio', to: 'render', label: 'ffmpeg + captions' },
+        { from: 'render', to: 'frames', label: 'extract-frames.mjs' },
+        { from: 'frames', to: 'signoff', label: 'Review PDF' },
+        { from: 'signoff', to: 'publish', label: 'online gate' },
+      ];
+      return send(res, 200, { checkedAt: new Date().toISOString(), nodes, edges, renders: renders.map(({ frames, ...r }) => ({ ...r, framesOk: frames ? frames.every((x) => x.ok) : null })) });
     }
 
     if (path === '/api/prompter.pdf' && req.method === 'GET') {

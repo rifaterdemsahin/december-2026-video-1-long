@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.4 · UML dependencies, voice-over player
+
+- 🕸️ `/dependencies` now draws a UML dependency diagram; click any connection to leave feedback on it (saved to `/feedback`). ElevenLabs voice-over and the Prompter are boxes in it. Spec §5.4.
+- 🎧 `/prompter` gets a mobile-friendly voice-over player: big play button, scene chips, scene and full MP3 downloads, ElevenLabs or Kokoro voice, the prompter follows the scene. New `tools/fal/elevenlabs-vo.mjs` makes the ElevenLabs MP3s through fal.ai. 🖨️ Frames PDF link on the Prompter. Spec §5.3.
+
 ## 0.7.3 · Studio, Production, page visibility
 
 - 🟩 Studio page in Previs & B-roll: the 2 m × 4 m green screen A-roll room planner (drag and rotate gear, lens field of view, diagnostics, export feedback); your last layout is kept. Spec §5.5.

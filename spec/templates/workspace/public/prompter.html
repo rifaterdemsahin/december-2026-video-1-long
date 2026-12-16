@@ -23,6 +23,25 @@
     .scn p .cue { display: block; font: 600 .3em/1.2 Inter, sans-serif; color: #94a3b8; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .15em; }
     .scn p.cur { color: #fff; } .scn p:not(.cur) { color: #cbd5e1; }
     #guide { position: absolute; left: 0; right: 0; top: 30%; height: 2px; background: rgba(245,158,11,.55); pointer-events: none; }
+    .vo { margin: 0 0 12px; padding: 12px 14px; }
+    .vo-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .segb { background: transparent; color: var(--muted); border: 0; padding: 6px 12px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+    .segb.on { background: #f59e0b; color: #111827; } .segb:disabled { opacity: .4; cursor: not-allowed; }
+    .vo-main { display: flex; gap: 12px; align-items: center; }
+    .vo-play { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 0; background: #f59e0b; color: #111827; font-size: 28px; cursor: pointer; }
+    .vo-mid { flex: 1; min-width: 0; } .vo-mid audio { width: 100%; height: 40px; }
+    .vo-now { font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vo-dl { display: flex; flex-direction: column; gap: 6px; } .vo-dl .btn { text-decoration: none; white-space: nowrap; text-align: center; }
+    .vo-scenes { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 6px; -webkit-overflow-scrolling: touch; }
+    .vo-scenes button { flex: 0 0 auto; border: 1px solid var(--line); background: #111827; color: #e5e7eb; border-radius: 10px; padding: 8px 10px; font: 600 13px Inter, sans-serif; cursor: pointer; min-height: 40px; }
+    .vo-scenes button.on { border-color: #f59e0b; color: #f59e0b; }
+    @media (max-width: 640px) {
+      .vo-main { flex-wrap: wrap; } .vo-dl { flex-direction: row; width: 100%; } .vo-dl .btn { flex: 1; padding: 10px; }
+      .vo-play { width: 72px; height: 72px; }
+      .pbar label.stat input[type=range] { width: 110px; }
+      #stage { height: 60vh; } #roll { font-size: min(var(--fs, 52px), 34px); }
+    }
     #hud { position: absolute; right: 12px; bottom: 10px; font: 12px ui-monospace, monospace; color: #64748b; }
   </style>
 </head>
@@ -31,6 +50,29 @@
   <main>
     <h1>🎙️ Prompter</h1>
     <p class="lead">Teleprompter for the A-roll shoot, loaded with the <b>latest script version</b> (the same text the voice-over and captions use). One paragraph per sentence, scene headings in amber with the framing note. <b>Space</b> play / pause · <b>↑ ↓</b> speed · <b>← →</b> previous / next scene · <b>F</b> full screen · <b>M</b> mirror for a beam-splitter glass · <b>Esc</b> leave full screen.</p>
+    <section class="vo card" id="vo" aria-label="Voice-over player">
+      <div class="vo-head">
+        <b>🎧 Voice-over</b>
+        <div class="seg" role="tablist" aria-label="Voice">
+          <button type="button" class="segb" data-src="elevenlabs" id="srcEl">ElevenLabs</button>
+          <button type="button" class="segb" data-src="kokoro" id="srcKo">Kokoro</button>
+        </div>
+        <span class="src" id="voInfo">Loading…</span>
+      </div>
+      <div class="vo-main">
+        <button type="button" class="vo-play" id="voPlay" aria-label="Play">▶</button>
+        <div class="vo-mid">
+          <div class="vo-now" id="voNow">—</div>
+          <audio id="voAudio" preload="none" controls playsinline></audio>
+        </div>
+        <div class="vo-dl">
+          <a class="btn" id="voDl" download>⬇ Scene MP3</a>
+          <a class="btn" id="voDlAll" download>⬇ Full MP3</a>
+        </div>
+      </div>
+      <div class="vo-scenes" id="voScenes"></div>
+      <label class="stat"><input type="checkbox" id="voFollow" checked> Prompter follows the scene · <input type="checkbox" id="voAuto" checked> Play the next scene</label>
+    </section>
     <div class="pbar">
       <button class="btn" id="play">▶ Start</button>
       <button class="btn" id="restart">⏮ Top</button>
@@ -42,6 +84,7 @@
       <label class="stat"><input type="checkbox" id="emo" checked> 🎭 Emotions</label>
       <button class="btn" id="full">⛶ Full screen</button>
       <a class="btn" style="text-decoration:none" id="pdf" href="/api/prompter.pdf" download>⬇ PDF</a>
+      <a class="btn" style="text-decoration:none" href="/api/frames.pdf?render=initial-format-v2" target="_blank" rel="noopener" title="Frames review PDF of render initial-format-v2">🖨️ Frames PDF (v2)</a>
       <span class="src" id="src">Loading the latest script…</span>
     </div>
     <div id="stage"><div id="roll"></div><div id="guide"></div><div id="hud"></div></div>
@@ -140,6 +183,43 @@
       else if (e.key === 'm' || e.key === 'M') { $('mirror').checked = !$('mirror').checked; save(); apply(); }
       else if (e.key === 'Escape') { stage.classList.remove('full'); place(); apply(); }
     });
+    // ---- 🎧 Voice-over player (MASTER_SPEC §5.3): ElevenLabs (fal.ai) from audio/elevenlabs/manifest.json, Kokoro fallback ----
+    const vo = { src: localStorage.getItem('prompter-vo') || 'elevenlabs', el: null, i: 0 };
+    const audio = $('voAudio');
+    const voList = () => {
+      if (vo.src === 'elevenlabs' && vo.el) return vo.el.scenes.map((x) => ({ id: x.id, name: x.name, url: `/video/assets/audio/elevenlabs/${x.file}`, dur: x.duration }));
+      return scenes.map((x) => ({ id: x.id, name: x.name, url: `/video/assets/audio/${x.id}.mp3`, dur: null }));
+    };
+    const fullUrl = () => (vo.src === 'elevenlabs' && vo.el && vo.el.full ? `/video/assets/audio/elevenlabs/${vo.el.full.file}` : null);
+    const mmss = (t) => (t ? `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}` : '');
+    function voPaint() {
+      $('srcEl').classList.toggle('on', vo.src === 'elevenlabs'); $('srcKo').classList.toggle('on', vo.src === 'kokoro');
+      $('srcEl').disabled = !vo.el;
+      const list = voList(); const cur = list[vo.i] || list[0];
+      $('voScenes').innerHTML = list.map((x, i) => `<button type="button" data-i="${i}" class="${i === vo.i ? 'on' : ''}" title="${esc(x.name || '')}">${esc(x.id)}${x.dur ? ` · ${mmss(x.dur)}` : ''}</button>`).join('');
+      $('voNow').textContent = cur ? `${cur.id} · ${cur.name || ''}` : 'No voice-over yet';
+      if (cur) { $('voDl').href = cur.url; $('voDl').setAttribute('download', `${vo.src}-${cur.id}.mp3`); }
+      const f = fullUrl(); $('voDlAll').style.display = f ? '' : 'none'; if (f) { $('voDlAll').href = f; $('voDlAll').setAttribute('download', 'elevenlabs-full.mp3'); }
+      $('voInfo').textContent = vo.src === 'elevenlabs' && vo.el ? `${vo.el.generator} · voice ${vo.el.voice} · ${new Date(vo.el.generatedAt).toLocaleDateString()}` : vo.el ? 'Kokoro bm_daniel (render voice)' : 'ElevenLabs not generated yet · playing the Kokoro render voice';
+      $('voPlay').textContent = audio.paused ? '▶' : '⏸'; $('voPlay').setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
+    }
+    function voLoad(i, play) {
+      const list = voList(); if (!list.length) return; vo.i = Math.max(0, Math.min(list.length - 1, i));
+      audio.src = list[vo.i].url; voPaint();
+      if ($('voFollow').checked) { const sec = roll.querySelector(`.scn[data-id="${list[vo.i].id}"]`); if (sec) { y = onGuide(sec.querySelector('p') || sec); apply(); } }
+      if (play) audio.play().catch(() => {});
+    }
+    $('voPlay').onclick = () => { if (!audio.src) voLoad(vo.i, true); else if (audio.paused) audio.play().catch(() => {}); else audio.pause(); };
+    audio.addEventListener('play', voPaint); audio.addEventListener('pause', voPaint);
+    audio.addEventListener('ended', () => { if ($('voAuto').checked && vo.i < voList().length - 1) voLoad(vo.i + 1, true); else voPaint(); });
+    $('voScenes').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) voLoad(Number(b.dataset.i), true); });
+    document.querySelectorAll('.segb').forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; vo.src = b.dataset.src; localStorage.setItem('prompter-vo', vo.src); audio.pause(); audio.removeAttribute('src'); voLoad(vo.i, false); }));
+    fetch('/video/assets/audio/elevenlabs/manifest.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((m) => {
+      vo.el = m && Array.isArray(m.scenes) && m.scenes.length ? m : null;
+      if (!vo.el) vo.src = 'kokoro';
+      const wait = () => (scenes.length || vo.el ? voLoad(0, false) : setTimeout(wait, 200)); wait();
+    });
+
     Promise.all([fetch('/api/scripts?doc=ours').then((r) => r.json()), fetch('/spec/render/emotions.json').then((r) => r.json()).catch(() => ({}))]).then(([d, e]) => {
       emo = e.scenes || {};
       const v = (d.versions || [])[d.versions.length - 1];
