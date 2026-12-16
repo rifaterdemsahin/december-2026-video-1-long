@@ -149,3 +149,12 @@ body.side-closed #duetFbDock, body.side-closed .bell-toast { left: 62px !importa
   .btn, .toolbar button, button.del, .side-toggle { display: none !important; }
   footer { color: #4b5563; font-size: 11px; }
 }
+
+/* 🧭 Production flow bar (spec §5.7): previous / next step and related pages, under the menu. */
+.flow-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; max-width: 1180px; margin: 10px auto -14px; padding: 6px 18px; font-size: 13px; color: var(--muted); }
+.flow-bar a { color: var(--accent); text-decoration: none; }
+.flow-bar a:hover { text-decoration: underline; }
+.flow-bar .flow-step { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.flow-bar .flow-rel { flex: 1 1 100%; }
+@media print { .flow-bar { display: none !important; } }
+body.focus .flow-bar { display: none; }

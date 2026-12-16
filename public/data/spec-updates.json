@@ -9,6 +9,38 @@
   },
   "updates": [
     {
+      "version": "0.7.24",
+      "date": "2026-12-16",
+      "title": "A-roll render v10 and the §25 review playbook reach main",
+      "kind": "fix",
+      "sections": [
+        "§5.7",
+        "§23",
+        "§25"
+      ],
+      "change": "The A-roll branch (v4–v10 renders and tools, §23 defaults, §25 review-round playbook) is merged into main; /generations joins the flow bar next to /review and /frames.",
+      "why": "The A-roll work lived on a side branch, so the spec on main described tools that main did not have, and every main release made the branch harder to merge.",
+      "trigger": "Erdem: “great edit explain what u did in the spec so i can use that in the future” and “git commit merge deploy all”.",
+      "where": "main"
+    },
+    {
+      "version": "0.7.23",
+      "date": "2026-12-16",
+      "title": "Menus by usage, two-way page links, voice clone",
+      "kind": "pattern",
+      "sections": [
+        "§5",
+        "§5.7",
+        "§22",
+        "§23"
+      ],
+      "change": "The menu groups now follow the production order, and the most-used pages come first. Ops pages moved to 📐 Spec & Ops, and an order saved for the old layout is dropped once. Every production page gets a flow bar (← previous · next → and related pages, always linked both ways). `/tools` and §23 add the voice clone for audio gaps that were never recorded, with checkpoint G2.",
+      "why": "About 50 pages in groups that grew by accretion meant hunting through menus during a shoot. Production order puts the next step one click away, and two-way links mean no page is a dead end. Missing lines had no fix after the shoot except a reshoot, and the creator already had a tool for it (lesson L31).",
+      "trigger": "Erdem: “reevaluate the project menus and reorder them based on their usage … bidirectionally link them logically for practical production. Add this project to the tools … where i close the audio gaps that are not recorded”.",
+      "pr": null,
+      "where": "main"
+    },
+    {
       "version": "0.7.22",
       "date": "2026-12-16",
       "title": "Spec updates page",

@@ -1246,6 +1246,8 @@ async function readStore() {
     existing.workflow = existing.workflow || defaultWorkflow();
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.menu.favorites = Array.isArray(existing.menu.favorites) ? existing.menu.favorites : ['frames'];
+    // Menu layout 2 (v0.7.23, MASTER_SPEC §5): groups were rebuilt by usage, so an order saved for the old groups is dropped once (favorites and hidden pages stay).
+    if (existing.menu.layout !== 2) { existing.menu.order = {}; existing.menu.layout = 2; }
     existing.okrHidden = existing.okrHidden || [];
     existing.pageFeedback = existing.pageFeedback || [];
     existing.manualFrames = existing.manualFrames || {};
@@ -2303,7 +2305,7 @@ const server = createServer(async (req, res) => {
       if (Array.isArray(body && body.hidden)) {
         hidden = [...new Set(body.hidden.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter((k) => k && k !== 'menu'))].slice(0, 120);
       }
-      store.menu = { order: hasOrder ? order : (prev.order || {}), favorites, hidden, updatedAt: new Date().toISOString() };
+      store.menu = { layout: 2, order: hasOrder ? order : (prev.order || {}), favorites, hidden, updatedAt: new Date().toISOString() };
       const groupsN = Object.keys(store.menu.order).length;
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       const favText = `${favorites.length} favorite${favorites.length === 1 ? '' : 's'}`;

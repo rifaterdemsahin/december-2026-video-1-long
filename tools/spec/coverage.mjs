@@ -40,6 +40,12 @@ if (existsSync(suPath)) {
   }
 }
 
+// §5.7: every page named in the flow bar's FLOW chain or RELATED pairs is a real menu page.
+const navSrc = read('public/assets/nav.js');
+const navKeys = new Set([...navSrc.matchAll(/key: '([^']+)'/g)].map((m) => m[1]));
+const flowSrc = (navSrc.match(/const FLOW = \[([^\]]*)\]/) || ['', ''])[1] + (navSrc.match(/const RELATED = \[([\s\S]*?)\n    \];/) || ['', ''])[1];
+for (const m of flowSrc.matchAll(/'([^']+)'/g)) if (!navKeys.has(m[1])) gaps.push(`flow bar names '${m[1]}', which is not a menu page in nav.js`);
+
 if (gaps.length) {
   console.error(`spec coverage: ${gaps.length} gap(s). Name each in MASTER_SPEC (pattern section + §0 index) or spec/REUSABLE_PATTERNS.md:\n${[...new Set(gaps)].map((g) => `✗ ${g}`).join('\n')}`);
   process.exit(1);

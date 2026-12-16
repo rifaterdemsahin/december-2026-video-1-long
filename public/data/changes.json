@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-16T22:31:38.354Z",
+  "updatedAt": "2026-12-16T23:11:05.930Z",
   "entries": [
+    {
+      "version": "0.7.24",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:11:05.903Z",
+      "title": "A-roll render v10 and the §25 review playbook reach main",
+      "items": [
+        "🔀 The A-roll branch (renders v4–v10, clean-plate key, waveform cuts, generated clips, real Skool captures, spec §23 defaults and §25) is merged with main v0.7.23: main's production-order menus and flow bar are kept, …"
+      ]
+    },
+    {
+      "version": "0.7.23",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:08:44.602Z",
+      "title": "Menus by usage, two-way page links, voice clone",
+      "items": [
+        "🧭 Menu layout 2: the groups follow the production order (🔎 Research & topic → ✍️ Plan & Script → 🎥 Shoot & Previs → ▶️ Video & Review → 🚀 Publish → 📐 Spec & Ops), and pages are ranked by how often they were used …",
+        "🔗 A flow bar under the menu on every production page: ← previous step · next step → and related pages, always linked both ways (mountFlowBar in nav.js).",
+        "🗣️ /tools gets the creator's voice clone (<https://github.com/rifaterdemsahin/voice-clone>) for audio gaps that were never recorded, with the steps."
+      ]
+    },
     {
       "version": "0.7.22",
       "date": "2026-12-16",

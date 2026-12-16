@@ -67,6 +67,7 @@ _As soon as the footage and audio are off the Ninja V5 and the Zoom H1n_
 
 - [ ] Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch (L16) · `/production#checklist`
 - [ ] Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted (L11) · `/dependencies`
+- [ ] Lines missing from the recording are re-recorded, or cloned in your own voice with voice-clone, then spliced, logged and covered by a slide (L31) · `/tools#voice-clone`
 - [ ] A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident (L19, L20, L28, L29) · `/render`
 - [ ] Frames reviewed on /frames before the render is watched on /review (L21) · `/frames`
 - [ ] Review notes split into one-off fixes and rules; rules go into the spec before the next render (L24) · `/feedback`
@@ -116,5 +117,6 @@ _Before YouTube, Skool, the Short or an ad_
 | L28 | 🎞️ A-roll | Long silences survived the silence trim (v0.7.20) | Silent gaps of 4.6, 6.0 and 10.9 s reached the v9 review although gaps over 0.25 s were supposed to be cut. | Gaps were read from speech-recognition word times, and the recogniser stretches a word across the pause after it. | Measure pauses on the waveform (silencedetect), never on word times. | `tools/render/tighten-cutlist.mjs` | 🟢 prevented |
 | L29 | 🎞️ A-roll | Slides came up on the wrong line (v0.7.20) | The cruise ship slide was on screen for 0.5 s, while the slide before it stayed for 30 s; the two-eras slide came up half-way into its line. | A beat was placed on the first piece with two loosely matching words. | Beats match their phrase in order against the words actually spoken; a weak match stops the render, and --plan prints every slide's start and length before rendering. | `tools/render/aroll-render.mjs` | 🟢 prevented |
 | L30 | 🎞️ A-roll | Placeholder cards reached a review render (v0.7.20) | The wins slide showed '[PROOF] screenshot goes here' cards and an unrelated page. | Real captures were left for later and nothing blocked the render. | Capture the community pages (names and faces blurred) before the render that uses them; check the contact sheet for placeholders at G2. | `public/data/lessons.json` | 🟡 partly |
+| L31 | 🎙️ Delivery | Lines missing from the recording (v0.7.23) | Some lines were never recorded or were unusable, leaving holes in the A-roll audio. | There was no step for patching audio once the shoot was over. | G2: re-record if possible, otherwise clone the line in the creator's own voice (voice-clone), match it to the master, splice it, log it in the edit log and cover it with a slide. | `public/tools.html`, `spec/MASTER_SPEC.md` | 🟢 prevented |
 
 <!-- lessons:generated:end -->

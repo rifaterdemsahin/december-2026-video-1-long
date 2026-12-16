@@ -222,6 +222,15 @@
       "page": "/dependencies"
     },
     {
+      "id": "g2-gaps",
+      "gate": "G2",
+      "text": "Lines missing from the recording are re-recorded, or cloned in your own voice with voice-clone, then spliced, logged and covered by a slide",
+      "lessons": [
+        "L31"
+      ],
+      "page": "/tools#voice-clone"
+    },
+    {
       "id": "g2-cut-rules",
       "gate": "G2",
       "text": "A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident",
@@ -710,6 +719,20 @@
       ],
       "since": "v0.7.20",
       "status": "partly"
+    },
+    {
+      "id": "L31",
+      "area": "🎙️ Delivery",
+      "title": "Lines missing from the recording",
+      "symptom": "Some lines were never recorded or were unusable, leaving holes in the A-roll audio.",
+      "cause": "There was no step for patching audio once the shoot was over.",
+      "prevention": "G2: re-record if possible, otherwise clone the line in the creator's own voice (voice-clone), match it to the master, splice it, log it in the edit log and cover it with a slide.",
+      "enforcedIn": [
+        "public/tools.html",
+        "spec/MASTER_SPEC.md"
+      ],
+      "since": "v0.7.23",
+      "status": "prevented"
     }
   ]
 }
