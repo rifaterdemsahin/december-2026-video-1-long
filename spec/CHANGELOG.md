@@ -11,6 +11,10 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 - 🚢 Cruise ship and canoe paddle clip (Canva, no text in the picture), proposed on /frames; three real Skool captures with names and faces blurred (L30).
 - 📐 The spec now names `/api/generations.zip`, `public/data/generations.json` and `tools/fal/broll-gen.mjs`.
 
+## 0.7.19 · Studio: better key with the setup you have
+
+- 🟩 `/studio` now opens with a **Better green-screen key with the setup you have now** card: zoom to 50 mm so the frame fits the 2 m screen, step forward from 0.55 m to about 1.15 m (positions for talent, boom, key light), screen lights from the sides instead of right behind the talent, the side light as a hair light, the Ninja waveform check (screen flat at 40–50 %), clothes and hair; plus which render to-do items a better shoot removes (only the key). Spec §5.5.1, lessons L14/L15.
+
 ## 0.7.18 · Checkpoints page, deploys from GitHub, Home studio
 
 - 🚦 New `/checkpoints` page (📐 Spec & Ops): the four gates on their own, each check linking to its lesson on `/lessons`; `/lessons` keeps the register and the issue inbox. Shared client `public/assets/lessons.js`. Spec §21.

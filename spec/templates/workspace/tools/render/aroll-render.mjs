@@ -2,9 +2,13 @@
 // A-roll render builder (phase 2): composites keyed Sony ZV-1 / Ninja V5 green-screen A-roll
 // + synced Zoom WAV master audio onto the screenplay slides & B-roll, with 8-12 word captions
 // and -14 LUFS loudness normalization.
-//   node tools/render/aroll-render.mjs [id]   (default: initial-format-v4)
+//   AROLL_CUTLIST=spec/render/aroll-v10-cutlist.json node tools/render/aroll-render.mjs initial-format-v10
+// Cutlist: tighten-cutlist.mjs (waveform pauses, creator cuts) → time-cutlist.mjs (real word times).
+// Key: aroll-key.py against the clean plate spec/render/aroll-clean-plate.png. --plan prints the timeline only.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -15,6 +19,7 @@ process.env.HIDE_DRAFT = '1';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ID = process.argv[2] || 'initial-format-v4';
+const PLAN_ONLY = process.argv.includes('--plan');
 const BURN_ONLY = process.argv.includes('--burn-only');
 const MOV_PATH = process.env.AROLL_MOV || join(process.env.HOME, 'Downloads/NINJAV_S001_S001_T031.MOV');
 const WAV_SYNCED = process.env.AROLL_WAV || '/tmp/aroll-work/wav_synced.wav';
@@ -23,15 +28,21 @@ const RENDERS = join(ROOT, 'public/video/renders');
 const WORK = join(process.env.WORK_DIR || '/tmp', `render-${ID}`);
 const OUTRO_S = 3.5;
 const PAUSE_S1_0 = 2.2;
+const PLATE = process.env.AROLL_PLATE || join(ROOT, 'spec/render/aroll-clean-plate.png');
+const PY = process.env.AROLL_PYTHON || ['/opt/homebrew/opt/python@3.14/bin/python3.14', 'python3'].find((p) => !p.startsWith('/') || existsSync(p));
+const FPS = 30;
+const DISSOLVE_F = 8; // frames: A-roll ↔ slide changes dissolve, so he never just stops on screen
+const fr = (t) => Math.round(t * FPS);
+const snap = (t) => fr(t) / FPS;
 const r2 = (n) => Math.round(n * 100) / 100;
-const r3 = (n) => Math.round(n * 1000) / 1000;
+const r3 = (n) => Math.round(n * 1e6) / 1e6; // keeps 1/30 s frame times exact
 
 await mkdir(WORK, { recursive: true });
 await mkdir(RENDERS, { recursive: true });
 
 const cutData = JSON.parse(await readFile(CUTLIST_PATH, 'utf8'));
 const SPEED = Number(cutData.speed) || 1.0;
-const cuts = cutData.cuts;
+const cuts = cutData.cuts.map((c) => ({ ...c, dur: snap(c.dur) }));
 
 // Group cuts by scene and insert S1[0] pauseAfter (2.2s) + S9 endHold (4s)
 const sceneCuts = {};
@@ -60,7 +71,7 @@ for (const s of scenes) {
       words: c.words,
     });
     tGlobal += c.dur;
-    if (s.id === 'S1' && i === 0) {
+    if (c.holdAfter || (!cuts.some((x) => x.holdAfter) && s.id === 'S1' && i === 0)) {
       streamItems.push({ type: 'hold', scene: s.id, out_start: r3(tGlobal), out_end: r3(tGlobal + PAUSE_S1_0), dur: PAUSE_S1_0 });
       tGlobal += PAUSE_S1_0;
     }
@@ -86,34 +97,33 @@ for (const s of scenes) {
   const sCuts = sItems.filter((x) => x.type === 'cut');
 
   // Match each beat's `at` phrase to the best cut in sCuts (monotonically)
-  let minCutIdx = 0;
+  let minTok = 0;
+  const toks = sCuts.flatMap((c) => c.words.flatMap((w) => norm(w.w.replace(/-/g, ' ')).map((x) => ({ w: x, t: c.out_start - sStart + w.start }))));
   const beats = s.beats.map((b, bi) => {
     let at = 0;
     if (bi > 0 && b.atPause !== undefined) {
       const holdItem = sItems.find((x) => x.type === 'hold');
-      at = holdItem ? r3(holdItem.out_start - sStart + 0.05) : 0;
+      at = holdItem ? r3(holdItem.out_start - sStart) : 0;
+      minTok = toks.findIndex((x) => x.t >= at);
     } else if (bi > 0 && b.at) {
-      const phrase = norm(b.at).slice(0, 4);
-      let matchedCut = null;
-      for (let ci = minCutIdx; ci < sCuts.length; ci++) {
-        const cw = norm(sCuts[ci].text);
-        const hits = phrase.filter((w) => cw.includes(w)).length;
-        if (hits >= Math.min(2, phrase.length)) {
-          matchedCut = sCuts[ci];
-          minCutIdx = ci;
-          break;
+      // Best ordered match of the beat phrase in the words actually spoken after the previous beat.
+      // A weak match is an error: a beat on the wrong line is worse than a stopped render.
+      const phrase = norm(b.at).slice(0, 6);
+      let best = { score: 0 };
+      for (let j = Math.max(0, minTok); j < toks.length; j++) {
+        let q = j, hits = 0, first = -1;
+        for (const w of phrase) {
+          const k = toks.slice(q, q + 3).findIndex((x) => x.w === w || (w.length > 4 && x.w.slice(0, 5) === w.slice(0, 5)));
+          if (k >= 0) { hits++; if (first < 0) first = q + k; q += k + 1; }
         }
+        if (hits > best.score) best = { score: hits, j: first };
+        if (hits === phrase.length) break;
       }
-      if (matchedCut) {
-        // Try to find exact word start within the cut
-        const firstW = phrase[0];
-        const wObj = matchedCut.words.find((w) => norm(w.w)[0] === firstW);
-        const rel = wObj ? Math.max(0, wObj.start - 0.12) : 0;
-        at = r3(matchedCut.out_start - sStart + rel);
-      } else {
-        // Fallback: proportional position
-        at = r3((bi / s.beats.length) * sDur);
-      }
+      if (best.score < Math.max(2, Math.ceil(phrase.length * 0.6))) throw new Error(`${s.id} beat ${bi + 1}: "${b.at}" is not in the spoken words (${best.score}/${phrase.length}); set \`at\` to what is said`);
+      minTok = best.j + 1;
+      at = snap(Math.max(0, toks[best.j].t - 0.1));
+      const hold = sItems.find((x) => x.type === 'hold' && sStart + at >= x.out_start && sStart + at < x.out_end);
+      if (hold) at = r3(hold.out_end - sStart); // the lead-in never reaches back into a silent hold
     }
     if (b.slide === 'bullets') {
       if (b.same) b = { ...lastBullets, ...b };
@@ -133,39 +143,36 @@ for (const s of scenes) {
   });
 
   // Captions: 1 line of 6-8 words max, never crossing sentence boundaries
-  for (const c of sCuts) {
-    let buf = [];
-    const flush = () => {
-      if (!buf.length) return;
-      const cueStart = r3(c.out_start + Math.max(0, buf[0].start));
-      const cueEnd = r3(c.out_start + Math.min(c.dur, buf[buf.length - 1].end + 0.08));
-      cues.push({
-        scene: s.id,
-        start: r2(cueStart),
-        end: r2(cueEnd),
-        text: buf.map((x) => x.w).join(' '),
-        words: buf.map((x) => ({
-          w: x.w,
-          start: r3(c.out_start + Math.max(0, x.start)),
-          end: r3(c.out_start + Math.min(c.dur, x.end + 0.05)),
-        })),
-      });
-      buf = [];
-    };
-    for (const w of c.words) {
-      buf.push(w);
-      const endsSent = /[.?!]$/.test(w.w);
-      if (buf.length >= 7 || (endsSent && buf.length >= 3)) flush();
-    }
-    flush();
-  }
+  // (a sentence now spans several pieces, so cues are built from the scene's words, not per piece)
+  const sWords = sCuts.flatMap((c) => c.words.map((w) => ({ w: w.w, start: r3(c.out_start + Math.max(0, w.start)), end: r3(c.out_start + Math.min(c.dur, w.end)) })));
+  let buf = [];
+  const flush = () => {
+    if (!buf.length) return;
+    cues.push({ scene: s.id, start: r2(buf[0].start), end: r2(buf[buf.length - 1].end + 0.08), text: buf.map((x) => x.w).join(' '), words: buf.map((x) => ({ w: x.w, start: r3(x.start), end: r3(x.end + 0.05) })) });
+    buf = [];
+  };
+  sWords.forEach((w, i) => {
+    const gap = buf.length ? w.start - buf[buf.length - 1].end : 0;
+    if (gap > 1) flush();
+    buf.push(w);
+    const ends = /[.?!]$/.test(w.w), left = sWords.length - i - 1;
+    const toEnd = sWords.slice(i + 1).findIndex((x) => /[.?!]$/.test(x.w)) + 1;
+    if ((ends && (buf.length >= 3 || left === 0)) || (buf.length >= 7 && toEnd !== 1) || buf.length >= 8) flush();
+  });
+  flush();
 
   report.push({ scene: s.id, name: s.name, layout: s.framing, onscreen: s.onscreen, start: r2(sStart), video_s: r2(sDur), audio_s: r2(sDur) });
 }
 
 timeline.push({ key: 'end', scene: 'OUTRO', beat: { slide: 'outro' }, start: r3(tGlobal), end: r3(tGlobal + OUTRO_S) });
 const total = r3(tGlobal + OUTRO_S);
+for (const x of timeline) { x.start = snap(x.start); x.end = snap(x.end); }
 console.log(`Timeline: ${timeline.length} shots, ${cues.length} caption cues, total=${total.toFixed(2)}s (${(total/60).toFixed(2)} min)`);
+
+if (PLAN_ONLY) {
+  for (const x of timeline) console.log(`${x.key.padEnd(6)} ${Math.floor(x.start / 60)}:${(x.start % 60).toFixed(2).padStart(5, '0')}  ${(x.end - x.start).toFixed(2).padStart(6)}s  ${x.beat.slide}  ${x.beat.at || ''}`);
+  process.exit(0);
+}
 
 // 1. Render slide PNGs + measure A-roll panel boxes
 const require = createRequire(import.meta.url);
@@ -197,6 +204,10 @@ if (!BURN_ONLY) {
         h: Math.round(box.height) & ~1,
       };
     }
+    if (item.beat.video) {
+      const v = await pg.locator('.video').first().boundingBox();
+      item.videoBox = { x: Math.round(v.x), y: Math.round(v.y), w: Math.round(v.width) & ~1, h: Math.round(v.height) & ~1 };
+    }
     item.png = join(WORK, `${item.key}.png`);
     await pg.screenshot({ path: item.png });
   }
@@ -213,7 +224,7 @@ if (!BURN_ONLY) {
       const af = SPEED !== 1.0
         ? `atempo=${SPEED},afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`
         : `afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`;
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(srcDur), '-i', WAV_SYNCED, '-af', af, '-t', String(it.dur), '-ar', '48000', '-ac', '2', f]);
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(srcDur + 0.05), '-i', WAV_SYNCED, '-af', `${af},aresample=48000,apad,atrim=end_sample=${fr(it.dur) * 1600}`, '-ar', '48000', '-ac', '2', f]);
     } else {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(it.dur), f]);
     }
@@ -226,91 +237,85 @@ if (!BURN_ONLY) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(WORK, 'audio.txt'), voWav]);
   console.log('Master audio concatenated.');
 
-  // 3. Render each timeline shot to a 1920x1080 30fps segment
-  const segFiles = [];
-  for (let si = 0; si < timeline.length; si++) {
-    const shot = timeline[si];
-    const dur = r3(shot.end - shot.start);
-    if (dur <= 0.02) continue;
-    const segMp4 = join(WORK, `seg-${String(si).padStart(3, '0')}.mp4`);
-    if (!shot.arollBox) {
-      // Check for screen punch-in (S3 exam prep / S7 Skool module) or 5% push-in (engines / matrix)
-      const isPunchScreen = shot.beat.slide === 'screen' && ['skool-exam-prep-q56.jpg', 'skool-cca-module-3.jpg'].includes(shot.beat.img);
+  // 3. Render each timeline shot to a 1920x1080 30fps segment, in parallel, then dissolve the joins
+  const run = (cmd, args) => new Promise((ok, no) => {
+    const p = spawn(cmd, args, { stdio: ['ignore', 'inherit', 'inherit'] });
+    p.on('error', no);
+    p.on('close', (c) => (c ? no(new Error(`${cmd} exited ${c}: ${args.slice(-1)}`)) : ok()));
+  });
+  const pool = async (jobs, n) => { const q = [...jobs]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await q.shift()(); })); };
+  const shots = timeline.filter((x) => fr(x.end) > fr(x.start));
+  const raw = (i) => join(WORK, `raw-${String(i).padStart(3, '0')}.mp4`);
+  let done = 0;
+  const renderShot = async (shot, si) => {
+    const frames = fr(shot.end) - fr(shot.start);
+    const enc = ['-frames:v', String(frames), '-r', '30', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', raw(si)];
+    if (shot.videoBox) {
+      // Generated clip inside the slide, stretched or squeezed to the length of the line
+      const v = shot.videoBox;
+      const clip = join(ROOT, 'public/video/assets/generated', shot.beat.video);
+      const len = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', clip], { encoding: 'utf8' }));
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', shot.png, '-i', clip, '-filter_complex',
+        `[1:v]setpts=PTS*${(frames / FPS / len).toFixed(5)},fps=30,scale=${v.w}:${v.h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${v.w}:${v.h},tpad=stop_mode=clone:stop_duration=1[v];[0:v][v]overlay=${v.x}:${v.y},format=yuv420p[o]`, '-map', '[o]', ...enc]);
+    } else if (!shot.arollBox) {
+      const isPunchScreen = shot.beat.slide === 'screen' && ['skool-exam-prep-q56.jpg'].includes(shot.beat.img);
       const isPush = ['engines', 'matrix'].includes(shot.beat.slide);
       const vf = isPunchScreen
         ? "scale='iw*(1+0.68*min(1,t/2.4))':'ih*(1+0.68*min(1,t/2.4))':eval=frame,crop=1920:1080:'(iw-1920)*0.72':'(ih-1080)*0.42',format=yuv420p"
         : isPush
         ? "scale='iw*(1+0.05*min(1,t/18))':'ih*(1+0.05*min(1,t/18))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p"
         : 'format=yuv420p';
-      execFileSync('ffmpeg', [
-        '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-t', String(dur), '-i', shot.png,
-        '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', segMp4,
-      ]);
+      await run('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', shot.png, '-vf', vf, ...enc]);
     } else {
-      const subParts = [];
-      for (const it of streamItems) {
-        const ov0 = Math.max(shot.start, it.out_start);
-        const ov1 = Math.min(shot.end, it.out_end);
-        if (ov1 - ov0 <= 0.01) continue;
-        if (it.type === 'cut') {
-          const src0 = r3(it.src_start + (ov0 - it.out_start) * SPEED);
-          const outD = r3(ov1 - ov0);
-          subParts.push({ type: 'cut', src_start: src0, src_dur: r3(outD * SPEED), dur: outD });
-        } else {
-          subParts.push({ type: 'hold', dur: r3(ov1 - ov0) });
-        }
-      }
+      // Zero-stretch aspect-matched crop + wider hands-out-of-box overlay (extra wide on title-only slides)
       const box = shot.arollBox;
-      const partFiles = [];
-      for (let pi = 0; pi < subParts.length; pi++) {
-        const sp = subParts[pi];
-        const pMp4 = join(WORK, `seg-${si}-p${pi}.mp4`);
-        if (sp.type === 'cut') {
-          // Zero-stretch aspect-matched crop + wider hands-out-of-box overlay (extra wide on title-only slides)
-          const isLandscape = box.w > box.h;
-          const titleOnly = !shot.beat.sub && !shot.beat.lower;
-          const padW = titleOnly ? 240 : 180;
-          const renderW = isLandscape ? box.w : box.w + padW;
-          const renderH = box.h;
-          const cropH = isLandscape ? 340 : 528;
-          const cropW = Math.round(cropH * (renderW / renderH)) & ~1;
-          const cropX = Math.max(660, Math.round(995 - cropW / 2));
-          const cropY = isLandscape ? 415 : 410;
-          const ovX = isLandscape ? box.x : Math.max(0, box.x - Math.round(padW / 2));
-          const ovY = box.y;
-          const speedFilter = SPEED !== 1.0 ? `setpts=PTS/${SPEED},` : '';
-          const grade = shot.scene === 'S8'
-            ? 'unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.06:brightness=-0.01:saturation=1.04'
-            : 'unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06';
-          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,${grade},chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
-          execFileSync('ffmpeg', [
-            '-y', '-loglevel', 'error',
-            '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
-            '-ss', String(sp.src_start), '-t', String(sp.src_dur), '-i', MOV_PATH,
-            '-filter_complex', fc, '-map', '[out]', '-t', String(sp.dur),
-            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', pMp4,
-          ]);
-        } else {
-          execFileSync('ffmpeg', [
-            '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
-            '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', pMp4,
-          ]);
-        }
-        partFiles.push(`file '${pMp4}'`);
+      const isLandscape = box.w > box.h;
+      const padW = isLandscape ? 0 : !shot.beat.sub && !shot.beat.lower ? 240 : 180;
+      const renderW = box.w + padW, renderH = box.h;
+      const cropH0 = isLandscape ? 340 : 528;
+      const cropAt = (z) => {
+        const ch = Math.round(cropH0 / z) & ~1;
+        const cw = Math.round(ch * (renderW / renderH)) & ~1;
+        return [cw, ch, Math.max(660, Math.round(995 - cw / 2)), isLandscape ? 415 : 410];
+      };
+      const parts = [];
+      let used = 0, prevSrcEnd = null, z = 1;
+      for (const it of streamItems) {
+        const f0 = Math.max(fr(shot.start), fr(it.out_start)), f1 = Math.min(fr(shot.end), fr(it.out_end));
+        if (f1 <= f0) continue;
+        if (it.type !== 'cut') break; // a hold at the end of an A-roll shot shows the slide alone
+        // A jump in the source is a jump cut on his body: alternate a small punch-in so it reads as an angle change
+        if (prevSrcEnd !== null && it.src_start - prevSrcEnd > 1) z = z === 1 ? 1.08 : 1;
+        prevSrcEnd = it.src_end;
+        parts.push({ src: it.src_start + (f0 / FPS - it.out_start) * SPEED, frames: f1 - f0, crop: cropAt(z) });
+        used += f1 - f0;
       }
-      if (partFiles.length === 1) {
-        execFileSync('mv', [join(WORK, `seg-${si}-p0.mp4`), segMp4]);
-      } else {
-        const pTxt = join(WORK, `seg-${si}-parts.txt`);
-        await writeFile(pTxt, partFiles.join('\n'));
-        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', pTxt, '-c', 'copy', segMp4]);
-      }
+      const grade = shot.scene === 'S8'
+        ? 'unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.06:brightness=-0.01:saturation=1.04'
+        : 'unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06';
+      const talk = used < frames ? join(WORK, `talk-${si}.mp4`) : raw(si);
+      const job = join(WORK, `job-${si}.json`);
+      await writeFile(job, JSON.stringify({ bg: shot.png, out: talk, speed: SPEED, grade, parts, box: { x: Math.max(0, box.x - Math.round(padW / 2)), y: box.y, w: renderW, h: renderH } }));
+      await run(PY, ['-W', 'ignore', join(ROOT, 'tools/render/aroll-key.py'), 'shot', MOV_PATH, PLATE, job]);
+      if (used < frames) await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', talk, '-loop', '1', '-framerate', '30', '-i', shot.png, '-filter_complex', `[0:v]settb=1/30,format=yuv420p[a];[1:v]settb=1/30,format=yuv420p,trim=end_frame=${frames - used}[b];[a][b]concat=n=2:v=1[o]`, '-map', '[o]', ...enc]);
     }
-    segFiles.push(`file '${segMp4}'`);
-    if (si % 10 === 0 || si === timeline.length - 1) {
-      console.log(`  rendered shot ${si + 1}/${timeline.length} (${shot.key}, ${dur.toFixed(2)}s${shot.arollBox ? ' + A-ROLL' : ''})`);
-    }
-  }
+    done++;
+    if (done % 10 === 0 || done === shots.length) console.log(`  rendered ${done}/${shots.length} shots`);
+  };
+  const jobsN = Math.max(2, Math.min(6, Math.floor(cpus().length * 0.6)));
+  await pool(shots.map((x, i) => () => renderShot(x, i)), jobsN);
+  const segFiles = shots.map((_, i) => raw(i));
+  await pool(shots.map((x, i) => async () => {
+    const p = shots[i - 1];
+    if (!p || (!x.arollBox && !p.arollBox)) return;
+    const lastF = fr(p.end) - fr(p.start) - 1;
+    const still = join(WORK, `last-${i}.png`), seg = join(WORK, `seg-${String(i).padStart(3, '0')}.mp4`);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw(i - 1), '-vf', `select=eq(n\\,${lastF})`, '-frames:v', '1', still]);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw(i), '-loop', '1', '-framerate', '30', '-t', String(DISSOLVE_F / FPS), '-i', still, '-filter_complex',
+      `[1:v]format=yuva420p,fade=t=out:st=0:d=${(DISSOLVE_F / FPS).toFixed(3)}:alpha=1[f];[0:v][f]overlay=eof_action=pass,format=yuv420p[o]`, '-map', '[o]', '-frames:v', String(fr(x.end) - fr(x.start)), '-r', '30', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', seg]);
+    segFiles[i] = seg;
+  }), jobsN);
+  for (let i = 0; i < segFiles.length; i++) segFiles[i] = `file '${segFiles[i]}'`;
 
   await writeFile(join(WORK, 'video.txt'), segFiles.join('\n'));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(WORK, 'video.txt'), '-c', 'copy', rawVideo]);
@@ -397,7 +402,6 @@ const MUSIC_BED = join(ROOT, 'public/video/assets/audio/music/bed.wav');
 const SFX_WHOOSH = join(ROOT, 'public/video/assets/audio/sfx/whoosh.wav');
 const SFX_POP = join(ROOT, 'public/video/assets/audio/sfx/pop.wav');
 const SFX_HIT = join(ROOT, 'public/video/assets/audio/sfx/hit.wav');
-const { existsSync } = await import('node:fs');
 let mixAudio = voWav;
 
 if (existsSync(MUSIC_BED) && existsSync(SFX_WHOOSH) && existsSync(SFX_POP) && existsSync(SFX_HIT)) {
@@ -408,7 +412,7 @@ if (existsSync(MUSIC_BED) && existsSync(SFX_WHOOSH) && existsSync(SFX_POP) && ex
   for (const sh of timeline) {
     if (sh.beat.slide === 'endscreen') {
       sfxEvents.push({ t: Math.max(0, sh.start - 0.1), file: SFX_HIT, gain: 0.18, why: 'endscreen' });
-    } else if (['screen', 'bullets', 'comicTrex', 'uniFails2', 'cruiseCanoe', 'highTechTouch', 'memoryVsUse', 'aiCostLoop', 'topologyMind', 'laptopVsProd', 'cicdCurve', 'supplyDemand', 'brollSketch', 'matrix', 'ladder'].includes(sh.beat.slide)) {
+    } else if (['screen', 'bullets', 'comicTrex', 'uniFails2', 'cruiseCanoe', 'members', 'highTechTouch', 'memoryVsUse', 'aiCostLoop', 'topologyMind', 'laptopVsProd', 'cicdCurve', 'supplyDemand', 'brollSketch', 'matrix', 'ladder'].includes(sh.beat.slide)) {
       sfxEvents.push({ t: Math.max(0, sh.start - 0.05), file: SFX_POP, gain: 0.12, why: `${sh.key} ${sh.beat.slide}` });
     }
   }
