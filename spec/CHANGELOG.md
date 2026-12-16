@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.23 · Menus by usage, two-way page links, voice clone
+
+- 🧭 Menu layout 2: the groups follow the production order (🔎 Research & topic → ✍️ Plan & Script → 🎥 Shoot & Previs → ▶️ Video & Review → 🚀 Publish → 📐 Spec & Ops), and pages are ranked by how often they were used on this video. Feedback hub, Changes, Kanban and Menu manager moved to 📐 Spec & Ops. An order saved for the old layout is dropped once. Spec §5.7.
+- 🔗 A flow bar under the menu on every production page: ← previous step · next step → and related pages, always linked both ways (`mountFlowBar` in `nav.js`). Spec §5.7.
+- 🗣️ `/tools` gets the creator's voice clone (<https://github.com/rifaterdemsahin/voice-clone>) for audio gaps that were never recorded, with the steps. Spec §23 and §22, checkpoint G2, lesson L31.
+
 ## 0.7.22 · Spec updates page with the rationale
 
 - 📜 New `/spec-updates` page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, **why**, what prompted it, the sections and the PR. Updates still waiting on the A-roll branch (0.7.15, 0.7.16, 0.7.20, 0.7.21 with the review-round section) are marked ⏳. `public/data/spec-updates.json`. Spec §26, §11.
