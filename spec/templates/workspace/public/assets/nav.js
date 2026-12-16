@@ -26,6 +26,7 @@
       label: '🔎 Research',
       items: [
         { href: '/research', label: '🔎 Research', key: 'research' },
+        { href: 'https://reverse-response-marketing.fly.dev/', label: '🎯 Reverse response: what to shoot ↗', key: 'reverse-response', external: true },
         { href: '/questions', label: '❔ Questions', key: 'questions' },
         { href: '/notes', label: '🗒️ Notes', key: 'notes' },
         { href: '/framework', label: '🧭 Framework', key: 'framework' },
