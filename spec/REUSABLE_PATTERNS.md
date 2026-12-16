@@ -145,3 +145,13 @@ Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, sta
 4. Add API routes with validation/clamping and store defaults + migration for existing stores.
 5. Document the contract in the matching MASTER_SPEC section and this file; log the version in both changelogs.
 6. Test with a temp `DATA_DIR` and `SYNC_URL=off`; verify the API and the page, then deploy.
+
+---
+
+## Lessons & prevention system (v0.7.17, MASTER_SPEC §21)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Lessons register + gates | `public/data/lessons.json`, `spec/LESSONS.md` (generated) | `lessons[] {id, area, title, symptom, cause, prevention, enforcedIn[], since, status}`, `gates[]`, `checks[] {id, gate, text, lessons[], page?}`. Keep the lessons for the next video; they are the kit's memory. |
+| `/lessons` page | `public/lessons.html`, `/api/lessons` (store `lessons {checks, notes, inbox}`) | Gate cards with saved ticks and notes, issue inbox, filterable register, copy gate report, ↺ New video. |
+| Validation | `tools/spec/lessons.mjs check` (in `npm run check`), `write` | Enforcing files exist, partly/open lessons have gate checks, LESSONS.md in sync. |

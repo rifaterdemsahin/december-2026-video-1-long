@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lessons & gates · {{VIDEO_TITLE}}</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+    .gate h2 { margin: 0 0 2px; font-size: 18px; }
+    .gate .when { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .gate .bar { height: 8px; background: #1f2937; border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
+    .gate .bar > i { display: block; height: 100%; background: #22c55e; width: 0; transition: width .3s; }
+    .chk { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .chk input[type=checkbox] { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
+    .chk.on .t { color: var(--muted); text-decoration: line-through; }
+    .chk .refs { font: 600 11px ui-monospace, monospace; color: #64748b; }
+    .chk .refs a { color: inherit; }
+    .chk input.note { margin-top: 4px; width: 100%; font-size: 12.5px; padding: 3px 6px; }
+    .chk details summary { font-size: 12px; color: var(--muted); cursor: pointer; }
+    table.reg { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.reg th, table.reg td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+    table.reg th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    table.reg td code { font-size: 11.5px; }
+    table.reg tr:target { outline: 2px solid #f59e0b; }
+    .inbox-row { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .inbox-row.done span.t { color: var(--muted); text-decoration: line-through; }
+    .inbox-row .meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .status { font-size: 13px; color: var(--muted); }
+    #lsFilter { max-width: 260px; }
+  </style>
+</head>
+<body data-page="lessons">
+  <div id="nav"></div>
+  <main>
+    <h1>🧠 Lessons & gates</h1>
+    <p class="lead">Every issue that cost a fix round on a past video, and the check that stops it happening again. Pass the four gates on every video: <b>G0</b> before the script, <b>G1</b> before the shoot, <b>G2</b> after the shoot, <b>G3</b> before anything goes online. The shoot day itself is on <a href="/production#checklist">🎬 Production</a>. Spec: <a href="/spec/LESSONS.md">spec/LESSONS.md</a>, MASTER_SPEC §21. <span class="status" id="status">Loading…</span></p>
+
+    <div class="toolbar" style="margin-bottom:14px">
+      <span class="status" id="total"></span><span style="flex:1"></span>
+      <button class="btn" id="copyReport" title="Copy the gate status as markdown">📋 Copy gate report</button>
+      <button class="btn" id="newVideo" title="Untick every gate and clear the notes for the next video (the inbox is kept)">↺ New video</button>
+    </div>
+
+    <section class="gates" id="gates"></section>
+
+    <section class="card" style="margin-top:14px" id="inbox">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">📥 Issue inbox</h2><span class="status" id="inCount"></span><span style="flex:1"></span><button class="btn" id="copyInbox" title="Copy open issues as a prompt to turn them into lessons">📋 Copy as lessons prompt</button></div>
+      <p class="status" style="margin:4px 0 10px">Something went wrong, or you asked for a fix that should have been there already? One line here, no triage while you work. At the G3 lessons retro each open item becomes a lesson in <code>public/data/lessons.json</code>.</p>
+      <form id="inForm" style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="inArea" style="width:auto"></select>
+        <input id="inText" type="text" placeholder="e.g. the Ninja drive was full at the start of the shoot" style="flex:1;min-width:240px" maxlength="600">
+        <button class="btn" type="submit">＋ Add</button>
+      </form>
+      <div id="inList" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">📚 Lessons register</h2><span class="status" id="regCount"></span><span style="flex:1"></span><input id="lsFilter" type="search" placeholder="Filter lessons…"></div>
+      <table class="reg" style="margin-top:10px">
+        <thead><tr><th>ID</th><th>Area</th><th>Lesson</th><th>What happened</th><th>Root cause</th><th>Prevention</th><th>Enforced in</th><th>Status</th></tr></thead>
+        <tbody id="reg"><tr><td colspan="8">Loading…</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+  <footer>Lessons and gate checks: <code>public/data/lessons.json</code> (validated by <code>npm run check</code>). Ticks, notes and the inbox: <code>/api/lessons</code>. MASTER_SPEC §21.</footer>
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script>
+  (function () {
+    // MASTER_SPEC §21: state = GET/POST /api/lessons {checks{id:bool}, notes{id:text}, inbox[{id,at,area,text,done}]}.
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const STATUS = { prevented: '🟢 prevented', partly: '🟡 partly', open: '🔴 open' };
+    let data = { gates: [], checks: [], lessons: [] };
+    let state = { checks: {}, notes: {}, inbox: [] };
+    let timer = null, pending = false;
+    const LOCAL = 'lessons-state';
+    const body = (note) => JSON.stringify({ checks: state.checks, notes: state.notes, inbox: state.inbox, note });
+
+    function save(note) {
+      clearTimeout(timer); pending = true;
+      try { localStorage.setItem(LOCAL, JSON.stringify({ ...state, savedAt: new Date().toISOString() })); } catch (e) {}
+      $('status').textContent = 'Saving…';
+      timer = setTimeout(async () => {
+        try {
+          const res = await fetch('/api/lessons', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body(note) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          pending = false; $('status').textContent = `✅ Saved ${new Date().toLocaleTimeString()}`;
+        } catch (e) { $('status').textContent = `⚠️ Saved on this device only (${e.message})`; }
+      }, 300);
+    }
+    addEventListener('pagehide', () => { if (pending) navigator.sendBeacon('/api/lessons', new Blob([body('flush on leave')], { type: 'application/json' })); });
+
+    const lessonLink = (id) => `<a href="#${esc(id)}" title="${esc((data.lessons.find((l) => l.id === id) || {}).title || '')}">${esc(id)}</a>`;
+    function renderGates() {
+      let done = 0;
+      $('gates').innerHTML = data.gates.map((g) => {
+        const list = data.checks.filter((c) => c.gate === g.id);
+        const n = list.filter((c) => state.checks[c.id]).length; done += n;
+        return `<div class="card gate"><h2>${esc(g.emoji)} ${esc(g.id)} · ${esc(g.name)}</h2><div class="when">${esc(g.when)}</div>
+          <div class="status">${n}/${list.length} ${n === list.length ? '✅ gate passed' : 'to go'}</div><div class="bar"><i style="width:${list.length ? Math.round(n / list.length * 100) : 0}%"></i></div>
+          ${list.map((c) => `<label class="chk ${state.checks[c.id] ? 'on' : ''}"><input type="checkbox" data-c="${esc(c.id)}" ${state.checks[c.id] ? 'checked' : ''}>
+            <span style="flex:1"><span class="t">${esc(c.text)}</span>${c.page ? ` <a href="${esc(c.page)}" target="_blank" rel="noopener">open ↗</a>` : ''}
+            <span class="refs">${c.lessons.map(lessonLink).join(' ')}</span>
+            <details ${state.notes[c.id] ? 'open' : ''}><summary>note / skipped because…</summary><input class="note" data-n="${esc(c.id)}" value="${esc(state.notes[c.id] || '')}" maxlength="400"></details></span></label>`).join('')}</div>`;
+      }).join('');
+      $('total').textContent = `${done}/${data.checks.length} gate checks done`;
+    }
+    function renderInbox() {
+      const open = state.inbox.filter((x) => !x.done).length;
+      $('inCount').textContent = `${open} open · ${state.inbox.length - open} turned into lessons`;
+      $('inList').innerHTML = state.inbox.map((x, i) => `<div class="inbox-row ${x.done ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${x.done ? 'checked' : ''} title="Turned into a lesson">
+        <span class="meta">${esc(String(x.at).slice(0, 10))}</span><span class="meta">${esc(x.area)}</span><span class="t" style="flex:1">${esc(x.text)}</span><button class="btn" data-del="${i}" title="Remove">✕</button></div>`).join('') || '<p class="status">No open issues.</p>';
+    }
+    function renderReg() {
+      const q = $('lsFilter').value.trim().toLowerCase();
+      const rows = data.lessons.filter((l) => !q || JSON.stringify(l).toLowerCase().includes(q));
+      const byStatus = (s) => data.lessons.filter((l) => l.status === s).length;
+      $('regCount').textContent = `${data.lessons.length} lessons · ${byStatus('prevented')} prevented · ${byStatus('partly')} partly · ${byStatus('open')} open`;
+      $('reg').innerHTML = rows.map((l) => `<tr id="${esc(l.id)}"><td><b>${esc(l.id)}</b></td><td>${esc(l.area)}</td><td><b>${esc(l.title)}</b><br><span class="status">${esc(l.since)}</span></td>
+        <td>${esc(l.symptom)}</td><td>${esc(l.cause)}</td><td>${esc(l.prevention)}</td><td>${l.enforcedIn.map((f) => `<code>${esc(f)}</code>`).join('<br>')}</td><td>${STATUS[l.status] || esc(l.status)}</td></tr>`).join('');
+    }
+    function render() { renderGates(); renderInbox(); renderReg(); }
+
+    $('gates').addEventListener('change', (e) => {
+      const c = e.target.dataset.c; if (!c) return;
+      state.checks[c] = e.target.checked; renderGates(); save(`${c} ${e.target.checked ? 'done' : 'undone'}`);
+    });
+    $('gates').addEventListener('input', (e) => { const n = e.target.dataset.n; if (!n) return; state.notes[n] = e.target.value; save(); });
+    $('inForm').addEventListener('submit', (e) => {
+      e.preventDefault(); const text = $('inText').value.trim(); if (!text) return;
+      state.inbox.unshift({ id: Math.random().toString(36).slice(2, 10), at: new Date().toISOString(), area: $('inArea').value, text, done: false });
+      $('inText').value = ''; renderInbox(); save(`inbox: ${text.slice(0, 80)}`);
+    });
+    $('inList').addEventListener('click', (e) => {
+      const d = e.target.dataset.del; if (d === undefined) return;
+      if (!confirm('Remove this issue?')) return;
+      state.inbox.splice(Number(d), 1); renderInbox(); save('inbox item removed');
+    });
+    $('inList').addEventListener('change', (e) => { const i = e.target.dataset.i; if (i === undefined) return; state.inbox[i].done = e.target.checked; renderInbox(); save(); });
+    $('lsFilter').addEventListener('input', renderReg);
+    $('newVideo').addEventListener('click', () => {
+      if (!confirm('Untick every gate and clear the gate notes for the next video? The inbox is kept.')) return;
+      state.checks = {}; state.notes = {}; render(); save('new video: gates reset');
+    });
+    const copy = async (text, btn) => { try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = '✅ Copied'; setTimeout(() => { btn.textContent = t; }, 1500); } catch (e) { prompt('Copy:', text); } };
+    $('copyReport').addEventListener('click', (e) => {
+      const lines = ['# Gate report', ''];
+      for (const g of data.gates) {
+        lines.push(`## ${g.id} · ${g.name}`);
+        for (const c of data.checks.filter((x) => x.gate === g.id)) lines.push(`- [${state.checks[c.id] ? 'x' : ' '}] ${c.text}${state.notes[c.id] ? ` — _${state.notes[c.id]}_` : ''}`);
+        lines.push('');
+      }
+      copy(lines.join('\n'), e.target);
+    });
+    $('copyInbox').addEventListener('click', (e) => {
+      const open = state.inbox.filter((x) => !x.done);
+      copy(['Turn these production issues into lessons in public/data/lessons.json (MASTER_SPEC §21): for each, write symptom, root cause, prevention, the file that enforces it (enforcedIn) and status; prefer a default over a gate check over a note; add a gate check for anything not fully prevented; run node tools/spec/lessons.mjs write and npm run check.', '',
+        ...open.map((x) => `- ${x.at.slice(0, 10)} ${x.area} ${x.text}`)].join('\n'), e.target);
+    });
+
+    Promise.all([
+      fetch('/data/lessons.json', { cache: 'no-store' }).then((r) => r.json()),
+      fetch('/api/lessons').then((r) => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([d, s]) => {
+      data = d;
+      let local = null; try { local = JSON.parse(localStorage.getItem(LOCAL) || 'null'); } catch (e) {}
+      const server = s || {};
+      const src = local && (!server.updatedAt || (local.savedAt && local.savedAt > server.updatedAt)) ? local : server;
+      state = { checks: src.checks || {}, notes: src.notes || {}, inbox: src.inbox || [] };
+      const areas = [...new Set(data.lessons.map((l) => l.area))];
+      $('inArea').innerHTML = areas.map((a) => `<option>${esc(a)}</option>`).join('') + '<option>❔ Other</option>';
+      render();
+      $('status').textContent = s ? '✅ Loaded' : '⚠️ Server state unavailable; ticks are kept on this device';
+      if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ block: 'center' }); }
+    }).catch((e) => { $('status').textContent = `⚠️ ${e.message}`; });
+  })();
+  </script>
+</body>
+</html>

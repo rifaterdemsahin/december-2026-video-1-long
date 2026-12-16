@@ -1,11 +1,13 @@
 # 📐 MASTER_SPEC: Reusable Video Production & HyperFrames Kit
 
-> **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
+> **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **I Passed the Claude Architect Exam**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.14` (§16.4 Reverse response decides what to shoot; v0.7.13 §5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.17` (§21 Lessons & prevention system: four gates, lessons register, issue inbox, `/lessons`; v0.7.14 §16.4 Reverse response decides what to shoot; v0.7.13 §5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
 
-> **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
+> **Before anything else on a new video:** pass gate **G0** on [`/lessons`](/lessons) (§21). Every check there is a fix round a previous video paid for.
+
+> **This workspace:** *I Passed the Claude Architect Exam. Here’s What It Actually Tests* (Dec 2026). Inherited from the kit and not yet rewritten for this video (lesson L18): problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
 ---
 
@@ -85,6 +87,7 @@
 | `💸 Cost` ledger: 📣 ads (live from `/api/ads`) · ⏳ time · 🎨 AI generation · 🤖 AI subscriptions · 🏗️ infrastructure | §18.1 | `public/cost.html`, `/api/cost`, `sanitizeCost()`, `defaultCost()` | v0.5.0 |
 | `📄 Export PDF` on every page (print dialog → Save as PDF, light print theme, overlays hidden, dated file name) | §5.1 | `public/assets/nav.js` `mountPdfExport()`, `public/assets/site.css` `@media print` | v0.6.0 |
 | Script **focus view**: black-and-white reading view of the latest script, select-to-annotate kept, 🔊 Read per scene, print | §20 | `public/script.html` (`?view=focus` block), `feedback.js` opt-in (`data-feedback`, `data-fb-section`), `kokoro.js` | v0.1–v0.2 |
+| 🧠 Lessons & prevention: four gates (G0 before script · G1 before shoot · G2 after shoot · G3 before online), lessons register with root cause and enforcing file, issue inbox, `npm run check` validation | §21 | `public/lessons.html`, `public/data/lessons.json`, `/api/lessons`, `spec/LESSONS.md`, `tools/spec/lessons.mjs` | v0.7.17 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
@@ -158,6 +161,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/kokoro/speak` | POST | `{ text, voice, speed }` → `audio/mpeg` | §8 |
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
+| `/api/lessons` | GET, POST | Gate ticks, gate notes and the issue inbox `{checks{id:bool}, notes{id:text}, inbox[{id,at,area,text,done}], note?}` (clamped; lessons themselves are `public/data/lessons.json`) | §21 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
 | `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note |
 | `/api/menu/favorite` | POST | `{ key, reason }` → `{ added, favorites }`: adds one page key (must be in `CLEAN_PAGES`) to the favorites, idempotent; render tools call it when a render starts | §16 |
@@ -225,7 +229,7 @@ The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mi
 3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`) · `🎙️ Prompter` (`/prompter`: teleprompter on the latest script, §5.3) · `🟩 Studio` (`/studio`, §5.5) · `🎬 Production` (`/production`, §5.6)
 4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
 5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
-6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `🕸️ Script dependencies` (`/dependencies`, §5.4) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `🕸️ Script dependencies` (`/dependencies`, §5.4) · `🧠 Lessons & gates` (`/lessons`, §21) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 **Left side menu (v0.4.0, `mountSideNav()` in `nav.js`, CSS in `site.css`):** a fixed vertical menu on every page with the same groups and items. ☰ (or the `\` key) collapses it to a 46 px rail; each group header folds open/closed. State lives in `localStorage` (`duet-side` = open|closed, default open at ≥1200 px; `duet-side-groups` per group, default: only the active group open). The body gets `side-open`/`side-closed` padding; the focus view and print hide it; the 💬 dock and bell toast move beside it. Saved `/menu` order applies to both menus (`applyMenuOrder`). **👁 Visibility (v0.7.3):** each item on `/menu` has 👁 Visible / 🙈 Hidden; `POST /api/menu {hidden:[keys]}` stores the list and `applyHidden()` in `nav.js` removes those links from the top menu, the side menu and favorites (a group with every item hidden disappears). A hidden page still opens by URL; `/menu` itself can never be hidden. A group added to `groups` appears in both.
 
@@ -399,6 +403,7 @@ When the ad's end date passes, the owner goes over the video: **how it performed
 
 ## 7. Reusing `spec/` for a New Video (Quick Checklist)
 
+−1. Pass gate **G0** on `/lessons` (§21): topic, project facts in AGENTS.md, Fly slot, keys in Key Vault, Mac-only steps, template clean-up, privacy, claims, terms, generation plan, script freeze.
 0. Open `/why`: write the rationale and score the planned column. Build at 80+ (§18).
 1. Copy `spec/`, `tools/`, `server.mjs`, and `public/` into your new video repo (or fork `claude-duet-video`). To start from the exact kit a finished video used, use its frozen copy in `spec-releases/<app>-v<version>-final/spec/` (§18).
 2. Update `spec/skills/claude-duet-video/example/script-ours.json` with your new scenes.
@@ -411,7 +416,8 @@ When the ad's end date passes, the owner goes over the video: **how it performed
 > **Faster and safer:** steps 1–7 are automated by `npm run new-video -- <dir> --title "…"` (§15). It fills every token, writes starter data, sets the Fly app and sync target, validates by booting the server, and writes a TODO list of the lines to rewrite.
 8. Inspect on `/player`, `/review`, and `/sanity`.
 9. Finish every change with **commit → push → `fly deploy` → check `/healthz`**, and write the new feature back into this spec (§11).
-10. When the video is final: cut the Short (§6.1), then `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
+10. Before the shoot pass **G1**, after it **G2**, and before anything goes online **G3** (`/lessons`, §21).
+11. When the video is final: run the lessons retro (§21: every inbox item becomes a lesson), cut the Short (§6.1), then `npm run spec:snapshot -- --label final`, commit, push, deploy; a week later score the actual column on `/why` (§18).
 
 ---
 
@@ -493,7 +499,8 @@ Any page that saves data uses **`public/assets/save-status.js`** so the user can
 4. **This spec updated and reconciled** with the code: the pattern section, §0 feature index, §3.1 API, §3.2 env vars and §5 nav (§11). **AGENTS.md** is updated if rules, building blocks or the workflow changed.
 5. **Templates captured:** `npm run templates:update`. `npm run check` fails while they're stale. Run `npm run templates:test` when the kit itself changed (§15).
 6. **Workflow updated** on `/workflow` (current stage, ticked tasks, note) so the 🔔 bell reminds of the right next step.
-7. `git commit` → `git push origin main` → `fly deploy` → `curl https://<app>.fly.dev/healthz`.
+7. `git commit` → `git push origin main` → `fly deploy` (on the Mac, under `caffeinate -i`, lesson L03) → `curl https://<app>.fly.dev/healthz` → the footer shows the new version.
+8. **Lesson check (§21):** if the change fixes something a default, gate or rule could have prevented, add it to the `/lessons` inbox or straight to `public/data/lessons.json` (`node tools/spec/lessons.mjs write`) in the same PR.
 
 ---
 
@@ -692,11 +699,33 @@ Every video starts by answering **why build it** and ends by **freezing the kit 
 - **Done check:** open `/script?view=focus`, confirm black-only text, select a phrase → **💬 Feedback on this** appears and the 💬 dock is visible, print preview shows no buttons.
 - **To reuse:** nothing to adapt; it reads whatever `doc=ours` holds. Keep the `duetFb` filter if feedback.js ids change.
 
+## 21. Lessons & prevention system (reusable pattern, v0.7.17)
+
+**Problem.** The first video on this kit took 35 merged PRs and nine A-roll renders in two days, and most fix rounds were the same kinds of problem caught late, one at a time: the shoot-day checklist grew in six rounds, the thumbnail took four, the script changed after the voice-over, the deploy target was guessed wrong, the Mac slept mid-deploy, the studio planner started from the template room, the talent sat 0.55 m from the green screen. §21 turns each of those into something the next video checks **before** it happens. Full write-up and the generated register: [`spec/LESSONS.md`](LESSONS.md).
+
+**Parts.**
+- **Lessons register** (`public/data/lessons.json` → `lessons[]`): `{id: L01…, area, title, symptom, cause, prevention, enforcedIn: [files], since, status: prevented|partly|open}`. A lesson is only `prevented` when a file in `enforcedIn` changes the behaviour (a default in code, a check, a rule in AGENTS.md); a note alone is never enough.
+- **Four gates** (`gates[]`, `checks[]` `{id, gate, text, lessons[], page?}`):
+  - **G0 🧭 Before the script:** topic via Reverse Response (§16.4) · project facts in AGENTS.md (deploy target, token location, repo path, standing rules) · free Fly machine slot · keys in Key Vault and test-called · Mac-only steps listed, deploys under `caffeinate` · TODO-new-video.md worked to zero · privacy (no address or other people's data on the public site) · claims verified or `[CONFIRM]` · caption terms list · generated-shot plan · **script freeze** (read on the Prompter, heard once, `/dependencies` green).
+  - **G1 🟩 Before the shoot:** real room, camera and lens on `/studio` · talent-to-screen distance (< 1.5 m ⇒ hair light + despill preset) · frame width inside the green screen · Zoom H1n 48 kHz / 24-bit and frame rate chosen against delivery · clap slate · rehearsal read · retake rule (pause 2 s, restart the sentence) · platform pages cleaned before capture.
+  - **G2 🎞️ After the shoot, before the first A-roll render:** two-minute shoot retro (missing checklist steps in one batch) · ad-libs decided and kept ones written into the screenplay through `/dependencies` · cut rules (last take only, silence trim, zero-stretch, script-corrected captions) · frames first · review notes split into one-offs and rules.
+  - **G3 🚀 Before anything goes online:** thumbnail QA · no `[CONFIRM]` left · Review PDF confirmed (§6 online gate) · footer shows the merged version · lessons retro.
+- **`/lessons` page** (📐 Spec & Ops): the gates as cards with progress bars, saved ticks and a "note / skipped because…" per check; 📋 Copy gate report; ↺ New video (unticks gates, keeps the inbox); the **📥 issue inbox** (area + one line, no triage while working; 📋 Copy as lessons prompt); the filterable register with root cause, prevention, enforcing files and status. Lesson ids link to their row (`/lessons#L14`).
+- **State:** `GET/POST /api/lessons` → store `lessons {checks, notes, inbox, updatedAt}` (clamped; a device copy in `localStorage` `lessons-state`, flushed with `sendBeacon` on leave, the same save rule as §5.6).
+- **Enforcement:** `npm run check` runs `node tools/spec/lessons.mjs check`: every `enforcedIn` file exists (a warning in a fresh workspace that lacks a tool), every check points at real lessons and a real gate, every `partly`/`open` lesson has a gate check, and `spec/LESSONS.md` matches the JSON (`node tools/spec/lessons.mjs write` regenerates it).
+
+**The loop.** During a video, anything that goes wrong (or any request that fixes what should already have been there) goes into the inbox. At G3 each inbox item becomes a lesson with its enforcing file; prefer a **default** (the kit does it right without being asked) over a **gate check** (someone must remember) over a **note**. Then `templates:update`, so the next video starts with every lesson so far.
+
+**Open lessons on this video:** L03 (deploys still need the Mac awake; a CI deploy with the Fly token as a GitHub secret would remove it), L14 (spill at 0.55 m is a room limit; mitigated, not solved), L17 (the shoot-day location default is a street name on a public page; creator to decide), L18 (§18 rationale and §19 links still describe the kit's earlier video), L19/L20/L24 (the A-roll cut and caption rules live in the A-roll render branch until it merges).
+
+**To reuse:** copy `public/lessons.html`, `public/data/lessons.json`, `tools/spec/lessons.mjs`, `spec/LESSONS.md`; register `lessons` (CLEAN_PAGES, nav, critic); keep the lessons, press ↺ New video, and start at G0.
+
 ---
 
 ## 19. Links
 
-- **This workspace (Claude Duet):** https://claude-duet.fly.dev · https://github.com/rifaterdemsahin/claude-duet
+- **This workspace:** https://claude-architect-exam.fly.dev · https://github.com/rifaterdemsahin/december-2026-video-1-long
+- **Previous workspace (Claude Duet):** https://claude-duet.fly.dev · https://github.com/rifaterdemsahin/claude-duet
 - **Original kit workspace:** https://claude-duet-video.fly.dev
 - **GitHub Repository:** https://github.com/rifaterdemsahin/claude-duet-video
 - **Source video:** https://youtu.be/7chPHR49EA0

@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-16T12:47:26.272Z",
+  "updatedAt": "2026-12-16T20:58:44.888Z",
   "entries": [
+    {
+      "version": "0.7.17",
+      "date": "2026-12-16",
+      "at": "2026-12-16T20:58:44.863Z",
+      "title": "Lessons & prevention system",
+      "items": [
+        "🧠 New /lessons page (📐 Spec & Ops): four gates every video passes (G0 before the script, G1 before the shoot, G2 after the shoot, G3 before anything goes online) with saved ticks and notes, a 📥 issue inbox, and the…",
+        "✅ npm run check validates the register (tools/spec/lessons.mjs): enforcing files exist, every partly/open lesson has a gate check, spec/LESSONS.md is in sync.",
+        "📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and caffeinate deploys; header and §19 links now name this workspace.",
+        "Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch."
+      ]
+    },
     {
       "version": "0.7.14",
       "date": "2026-12-16",
