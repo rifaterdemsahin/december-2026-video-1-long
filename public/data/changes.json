@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-16T11:11:19.856Z",
+  "updatedAt": "2026-12-16T11:15:06.336Z",
   "entries": [
+    {
+      "version": "0.7.12",
+      "date": "2026-12-16",
+      "at": "2026-12-16T11:15:06.306Z",
+      "title": "Face and hands hints, outside-noise check, \"deployed … ago\"",
+      "items": [
+        "🎭 Prompter: every delivery cue now says how to show it on camera, [🙂 face … · ✋ hands …] (face / hands in spec/render/emotions.json, 85 sentences), on screen, in 📋 Copy for Elgato (where the cue changes) and in the…",
+        "✅ Production: 🔇 outside noise check (👶 crying kids, 🐕 dogs, 🚧 building work, 🚗 traffic, 🔔 doorbell, 📵 phone silent, 🪟 window shut while rolling), 30 steps.",
+        "🦶 Footer: App vX · deployed <time> · machine N : Deployed 14 minutes ago, refreshed every minute."
+      ]
+    },
     {
       "version": "0.7.11",
       "date": "2026-12-16",

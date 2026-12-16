@@ -1068,7 +1068,12 @@ async function buildPrompterPdf(version, { dirs = true, only = '', emotions = tr
         const i = await imgFor(c.e);
         if (i >= 0) ops.push(`q 18 0 0 18 ${M} ${(y - 5).toFixed(1)} cm /Im${i} Do Q`);
         ops.push(`${MUT} rg BT /F1 9 Tf ${M + IND} ${(y + 1).toFixed(1)} Td (${pdfEscape(deckAscii(c.cue))}) Tj ET`);
-        y -= 15;
+        y -= 12;
+        if (c.face || c.hands) {
+          // How to show it on camera (MASTER_SPEC §5.3): [face ... | hands ...]
+          ops.push(`${MUT} rg BT /F1 8 Tf ${M + IND} ${(y + 1).toFixed(1)} Td (${pdfEscape(deckAscii(`[face: ${c.face || '-'}  |  hands: ${c.hands || '-'}]`))}) Tj ET`);
+          y -= 13;
+        } else y -= 3;
       }
       text(sents[k], { gap: 9, x: M + IND, width: maxW });
     }

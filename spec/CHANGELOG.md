@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.12 · Face and hands hints, outside-noise check, "deployed … ago"
+
+- 🎭 Prompter: every delivery cue now says how to show it on camera, `[🙂 face … · ✋ hands …]` (`face` / `hands` in `spec/render/emotions.json`, 85 sentences), on screen, in 📋 Copy for Elgato (where the cue changes) and in the PDF. Spec §5.3.
+- ✅ Production: 🔇 outside noise check (👶 crying kids, 🐕 dogs, 🚧 building work, 🚗 traffic, 🔔 doorbell, 📵 phone silent, 🪟 window shut while rolling), 30 steps. Spec §5.6.
+- 🦶 Footer: `App vX · deployed <time> · machine N : Deployed 14 minutes ago`, refreshed every minute. Spec §5.
+
 ## 0.7.11 · Real studio room and Sony ZV-1, red-light check, Clear
 
 - 🟩 Studio: the room is now 2.10 m × 3.30 m; the camera is the Sony ZV-1 with its 24 / 35 / 50 / 70 mm (full-frame equivalent) zoom cone (horizontal FOV = 2·atan(18/f)) and a frame-width readout at the talent; new gear: 🪑 desk, 📺 TV, pegboard and overhead boom bar (resizable length); the door is hinged at the right wall so it opens flat to the wall (with a diagnostic). A layout saved for the old 2 m × 4 m room is scaled into the new one once. Spec §5.5.
