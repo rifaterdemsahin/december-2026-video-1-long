@@ -61,5 +61,12 @@
     "generator": "fal-ai/flux/dev",
     "prompt": "Bold comic-book style panel, halftone shading, action lines. Slapstick gag: a committee of old dinosaurs in navy academic robes slumped fully asleep across a long wooden table, heads lying on the table, eyes shut, mouths open, drool, one snoring with a big bubble from its nose. Behind them a cartoon man in a yellow hard hat stands beside a plain blank white flip chart, looking exasperated. A thick dusty closed binder with a blank cover on the table. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
     "created": "2026-12-15T11:10:03Z"
+  },
+  {
+    "file": "s1-cruise-canoe-canva.mp4",
+    "scene": "S1",
+    "generator": "Canva video generation (H3 Max)",
+    "prompt": "Structured Canva brief. Concept: one continuous image of growing imbalance: the ship swells taller and longer as more and more books and scrolls pile onto its decks, while the paddle in the paddler's hands shrinks from full size to the size of a teaspoon. Setting: open deep navy blue sea at dusk, gentle waves, warm amber glow on the horizon. Style: cartoon, bold clean outlines. Continuity: ship on the left pointing right, canoe lower right; the ship only grows, the paddle only shrinks.",
+    "created": "2026-12-16"
   }
 ]

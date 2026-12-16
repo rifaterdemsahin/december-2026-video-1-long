@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-16T17:41:56.755Z",
   "totalCostUsd": 0.335,
-  "count": 13,
+  "count": 14,
   "items": [
     {
       "id": "gen-music-bed",
@@ -17,7 +17,8 @@
         "initial-format-v6",
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -34,7 +35,8 @@
         "initial-format-v6",
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -51,7 +53,8 @@
         "initial-format-v6",
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -68,7 +71,8 @@
         "initial-format-v6",
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -116,7 +120,8 @@
       "usedIn": [
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -131,7 +136,8 @@
       "usedIn": [
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -168,7 +174,8 @@
       "usedIn": [
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
       ]
     },
     {
@@ -183,9 +190,24 @@
       "usedIn": [
         "initial-format-v7",
         "initial-format-v8",
-        "initial-format-v9"
+        "initial-format-v9",
+        "initial-format-v10"
+      ]
+    },
+    {
+      "id": "gen-s1-cruise-canoe-canva",
+      "kind": "video",
+      "scene": "S1",
+      "model": "Canva video generation (H3 Max)",
+      "costUsd": 0,
+      "costNote": "[CONFIRM] Canva plan credits, not shown as USD",
+      "prompt": "Structured Canva brief. Concept: one continuous image of growing imbalance: the ship swells taller and longer as more and more books and scrolls pile onto its decks, while the paddle in the paddler's hands shrinks from full size to the size of a teaspoon. Setting: open deep navy blue sea at dusk, gentle waves, warm amber glow on the horizon. Style: cartoon, bold clean outlines. Continuity: ship on the left pointing right, canoe lower right; the ship only grows, the paddle only shrinks.",
+      "rationale": "v9 review item 5: requirements (ship) grow while the ability to adapt (paddle) shrinks",
+      "file": "/video/assets/generated/s1-cruise-canoe-canva.mp4",
+      "usedIn": [
+        "initial-format-v10"
       ]
     }
   ],
-  "usedCount": 8
+  "usedCount": 9
 }

@@ -168,6 +168,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/lessons` | GET, POST | Gate ticks, gate notes and the issue inbox `{checks{id:bool}, notes{id:text}, inbox[{id,at,area,text,done}], note?}` (clamped; lessons themselves are `public/data/lessons.json`) | §21 |
+| `/api/generations.zip` | GET | Every generated asset in `public/data/generations.json` (the `/generations` ledger: model, prompt, cost, where used) as one ZIP | §6 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
 | `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note |
 | `/api/menu/favorite` | POST | `{ key, reason }` → `{ added, favorites }`: adds one page key (must be in `CLEAN_PAGES`) to the favorites, idempotent; render tools call it when a render starts | §16 |
@@ -722,7 +723,7 @@ Every video starts by answering **why build it** and ends by **freezing the kit 
 
 **The loop.** During a video, anything that goes wrong (or any request that fixes what should already have been there) goes into the inbox. At G3 each inbox item becomes a lesson with its enforcing file; prefer a **default** (the kit does it right without being asked) over a **gate check** (someone must remember) over a **note**. Then `templates:update`, so the next video starts with every lesson so far.
 
-**Open lessons on this video:** L03 and L17 were closed in v0.7.18 (GitHub deploys, "Home studio"); still open or partly: L14 (spill at 0.55 m is a room limit; mitigated, not solved), L18 (§18 rationale and §19 links still describe the kit's earlier video), L19/L20/L24 (the A-roll cut and caption rules live in the A-roll render branch until it merges).
+**Open lessons on this video:** L03 and L17 were closed in v0.7.18 (GitHub deploys, "Home studio"); still open or partly: L14 (spill at 0.55 m is a room limit; mitigated, not solved), L18 (§18 rationale and §19 links still describe the kit's earlier video), L19/L20/L24/L27/L30 (gate checks at G1 and G2).
 
 **To reuse:** copy `public/checkpoints.html`, `public/lessons.html`, `public/assets/lessons.js`, `public/data/lessons.json`, `tools/spec/lessons.mjs`, `spec/LESSONS.md`; register `checkpoints` and `lessons` (CLEAN_PAGES, nav, critic); keep the lessons, press ↺ New video, and start at G0.
 
@@ -760,10 +761,13 @@ Repo: this folder (git pull main first). Read spec/MASTER_SPEC.md (§2, §6, §2
 7. Do not upload, publish or deploy. Do not commit the raw MOV or WAV. Commit code and settings on a new branch and tell me the output paths. If a step fails, stop and say what failed.
 ```
 
-**Defaults learned on the first video** (lessons L11, L12, L14, L19, L20; code on the A-roll branch `feat/a-roll-v4` until it merges: `tools/render/aroll-render.mjs`, `spec/render/aroll-v*-cutlist.json`, `public/video/renders/<id>-edit-log.md`):
+**Defaults learned on the first video** (lessons L11, L12, L14, L19, L20; code: `tools/render/aroll-render.mjs`, `spec/render/aroll-v*-cutlist.json`, `public/video/renders/<id>-edit-log.md`):
 - **Sync:** cross-correlate the master WAV with the camera's guide audio (first video: +42.80 s offset, 0.12 ms drift over 33 min). A clap slate at the start makes this trivial (G1).
-- **Key:** start from `chromakey=0x8be44d:0.12:0.03` + `despill=type=green:mix=0.6:expand=0.12`; tune on the 10 s test clip, not on the full render.
-- **Cuts:** last take only; gaps over 0.25 s trimmed; 0.05–0.06 s head/tail padding and 30 ms audio fades; a repeated line keeps its final clean take.
+- **Key (v0.7.20):** `tools/render/aroll-key.py` keys against a **clean plate**, not one colour: `plate <mov> <plate.png>` builds the empty screen from frames where the talent is out of shot (locked-off camera; alpha = garbage matte), `still` writes one keyed frame for a look, `shot` is called by the renderer. Each pixel is compared with its own screen colour, so a back light behind the head or a dark corner keys as well as the middle. Despill only pulls green down; the edge softening is on the alpha, never on the picture. Needs Python 3 with numpy, scipy and Pillow (`AROLL_PYTHON`). Roll 10 s of empty screen at G1. (v4–v9 used `chromakey=0x8be44d:0.12:0.03`, which ate back-lit hair: L27.)
+- **Cuts (v0.7.20):** last take only. The creator's cut list is `spec/render/aroll-vN-edits.json` (`dropOut` ranges on the reviewed render's timeline, `dropSrc` ranges in source seconds, `captionFixes`). `tools/render/tighten-cutlist.mjs <base> <edits> <out>` applies it and trims every pause over 0.36 s **measured on the waveform** (speech-recognition word times hide pauses: L28), leaving 0.10 s before and 0.14–0.20 s after; pieces are whole 30 fps frames, so hundreds of cuts cannot drift. `tools/render/time-cutlist.mjs <out>` then transcribes the cut voice, re-times the captions and prints repeated phrases.
+- **Beats (v0.7.20):** `at` in the screenplay is matched in order against the spoken words; a weak match stops the render. `node tools/render/aroll-render.mjs <id> --plan` prints each slide's start and length; read it before rendering (L29).
+- **Joins (v0.7.20):** A-roll ↔ slide changes dissolve over 8 frames; a jump cut on the talent alternates a 1.08× punch-in.
+- **Clips on slides (v0.7.20):** a beat with `video: '<file in assets/generated>'` fills the slide's `.video` box, time-stretched to the line; generated clips carry no text, the words stay on the slide.
 - **Framing:** crop from the source with the target panel's exact aspect ratio (zero stretch); the keyed layer may extend past the panel so gesturing hands are not cut off.
 - **Captions:** correct the ASR text against `spec/render/screenplay.mjs` and the G0 terms list before burning (first video: "few shock" → few-shot, "cloth" → Claude, "Pearson View" → Pearson VUE, "evils" → evals, "skimmer" → schema).
 - **Edit log** (`<id>-edit-log.md`): source media, sync, key settings, scene timestamps with source ranges, flagged lines (skipped / repeated / paraphrased / ad-libbed). At G2 every ad-lib is decided: kept lines go into the screenplay through `/dependencies` (§5.4).

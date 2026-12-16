@@ -338,33 +338,37 @@ function uniFails2(b) {
     <div class="panel" style="flex:1;height:750px;overflow:hidden;position:relative;border:3px solid ${C.red}">
       <img src="${gen('s1-attempt1-rejected-fal-v3.jpg')}" style="width:100%;height:390px;object-fit:cover;display:block">
       <div style="padding:20px 28px">
-        <div class="tag" style="color:${C.red};border-color:${C.red}">🏛️ CAMPUS · BRICK &amp; MORTAR</div>
-        <div class="h2 red" style="margin-top:12px">1. 🚫 Kicked out / Rejected</div>
-        <div class="sub" style="margin-top:8px;font-size:25px">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
+        <div class="tag" style="color:${C.red};border-color:${C.red}">🏛️ CAMPUS</div>
+        <div class="h2 red" style="margin-top:14px">🚫 Failed at 18</div>
+        <div class="sub" style="margin-top:12px;font-size:34px">Because I was not interested.</div>
       </div>
     </div>
     <div class="panel ${two ? '' : 'ghost'}" style="flex:1;height:750px;overflow:hidden;position:relative;border:3px solid ${C.amber}">
       <img src="${gen('s1-attempt2-denied-fal-v3.jpg')}" style="width:100%;height:390px;object-fit:cover;display:block">
       <div style="padding:20px 28px">
-        <div class="tag">💻 ONLINE · REMOTE DEGREE</div>
-        <div class="h2 amber" style="margin-top:12px">2. ⛔ Could not complete</div>
-        <div class="sub" style="margin-top:8px;font-size:25px">Slow committee loops · outdated before graduation</div>
+        <div class="tag">💻 ONLINE UNI</div>
+        <div class="h2 amber" style="margin-top:14px">⛔ Failed at 28</div>
+        <div class="sub" style="margin-top:12px;font-size:34px">28: I failed because I was too interested.</div>
       </div>
     </div></div>`);
 }
 
 function cruiseCanoe() {
-  return page(`<div class="safe" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
-    <div class="tag">TURNING AN ACADEMIC CURRICULUM</div>
-    <div class="panel" style="width:1500px;height:640px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0b1020 0%,#0f294a 60%,#1e40af 100%)">
-      <div style="position:absolute;left:130px;top:36px;font-size:64px;letter-spacing:8px">📚🏛️📜⚖️📚</div>
-      <div style="position:absolute;left:150px;top:114px;font-size:58px;letter-spacing:10px">📖🎓🏛️📘</div>
-      <div style="position:absolute;left:95px;top:175px;font-size:210px;line-height:1">🚢</div>
-      <div style="position:absolute;left:380px;top:185px;background:#1e293b;border:3px solid ${C.red};border-radius:16px;padding:18px 28px;font:800 32px Inter">🏛️ Society’s Knowledge Burden<div style="font-size:22px;color:${C.dim};margin-top:6px">Piled-up legacy syllabus · 100,000 tons</div></div>
-      <div style="position:absolute;right:190px;bottom:125px;font-size:130px;line-height:1">🛶</div>
-      <div style="position:absolute;right:225px;bottom:215px;font-size:85px">🧑‍💻</div>
-      <div style="position:absolute;right:70px;bottom:55px;background:${C.amber};color:#111;border-radius:14px;padding:12px 24px;font:800 28px 'JetBrains Mono',monospace">🛶 1 Canoe Paddle</div>
+  // `.video` is filled with the beat's generated clip by aroll-render.mjs; all words stay on the slide
+  return page(`<div class="safe" style="display:flex;gap:44px;align-items:center">
+    <div class="panel video" style="width:1240px;height:708px;flex:none;border:none;border-radius:0;background:#0b1020"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:40px">
+      <div class="panel" style="padding:30px;border-color:${C.red}"><div style="font-size:72px">🚢📈</div><div class="h2 red" style="font-size:42px;margin-top:10px">Requirements</div><div class="sub" style="font-size:28px;margin-top:10px">Academic content and expectations keep growing</div></div>
+      <div class="panel" style="padding:30px;border-color:${C.amber}"><div style="font-size:72px">🛶📉</div><div class="h2 amber" style="font-size:42px;margin-top:10px">Ability to adapt</div><div class="sub" style="font-size:28px;margin-top:10px">The canoe paddle keeps shrinking</div></div>
     </div></div>`);
+}
+
+// Real community pages (names and faces blurred before capture)
+function members(b) {
+  const card = (f, w) => `<div class="panel" style="width:${w}px;flex:none;overflow:hidden;background:#fff;box-shadow:0 30px 90px #0008"><img src="${shot(f)}" style="display:block;width:100%"></div>`;
+  return page(`<div class="safe">
+    <div class="h2">${esc(b.headline)} <span class="mono" style="font-size:24px;color:${C.dim}">${esc(b.url)}</span></div>
+    <div style="display:flex;gap:44px;margin-top:30px;align-items:center;justify-content:center">${b.imgs.map(([f, w]) => card(f, w)).join('')}</div></div>`);
 }
 
 function highTechTouch() {
@@ -507,4 +511,4 @@ function brollSketch() {
     </div></div>`);
 }
 
-export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro, uniFails2, cruiseCanoe, highTechTouch, memoryVsUse, aiCostLoop, topologyMind, laptopVsProd, cicdCurve, supplyDemand, brollSketch };
+export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro, uniFails2, cruiseCanoe, highTechTouch, memoryVsUse, aiCostLoop, topologyMind, laptopVsProd, cicdCurve, supplyDemand, brollSketch, members };
