@@ -170,7 +170,7 @@
       <span class="stat">🎬 X-sheet / OpenToonz handoff</span>
       <button class="btn-sm" type="button" id="xsheetCsv">⬇ X-sheet CSV</button>
       <button class="btn-sm" type="button" id="xsheetJson">⬇ OT handoff JSON</button>
-      <a class="btn-sm" id="framesPdf" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Simple A4 review print: 4 frames a page, big type, your notes">🖨️ Review PDF</a><button class="btn-sm" type="button" id="signoffBtn" title="Confirm you have checked the Review PDF of this render. Nothing goes online before this.">⏳ Confirm Review PDF</button><span class="stat" id="signoffMsg"></span><a class="btn-sm" id="framesPdfX" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Detailed storyboard: one frame a page with the X-sheet keyframe">⬇ X-sheet PDF</a>
+      <a class="btn-sm" id="framesPdf" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Simple A4 review print: 4 frames a page, big type, your notes">🖨️ Review PDF</a><button class="btn-sm" type="button" id="signoffBtn" title="Confirm you have checked the Review PDF of this render. Nothing goes online before this.">⏳ Confirm Review PDF</button><span class="stat" id="signoffMsg"></span><a class="btn-sm" id="framesPdfX" href="#" target="_blank" style="text-decoration:none" data-no-modal title="Detailed storyboard: one frame a page with the X-sheet keyframe">⬇ X-sheet PDF</a><a class="btn-sm" id="reviewLink" href="/review" style="text-decoration:none" data-no-modal title="Jump to video review for this render">📝 Review video →</a>
       <button class="btn-sm" type="button" id="xsheetCopy">📋 Copy OT brief</button>
       <span class="status" id="xsheetMsg"></span>
     </div>
@@ -266,6 +266,7 @@
       $('framesPdf').href = `/api/frames.pdf?render=${encodeURIComponent(v)}`;
       loadSignoff(v);
       $('framesPdfX').href = `/api/frames.pdf?render=${encodeURIComponent(v)}&layout=xsheet&download=1`;
+      $('reviewLink').href = `/review?v=${encodeURIComponent(v.replace(/^initial-/, ''))}`;
       $('vid').src = data.render;
       render();
     }

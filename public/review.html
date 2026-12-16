@@ -82,6 +82,7 @@
         </select>
       </label>
       <button class="btn" id="implementedBtn" title="Archive current notes as implemented and clear active notes">✅ Mark Implemented &amp; Clear Notes</button>
+      <a class="btn" id="framesLink" href="/frames?v=initial-format-v9">🖼️ Frames →</a>
       <a class="btn" href="/videos">📺 YouTube Publish</a>
       <a class="btn" href="/generations">✨ Generations</a>
     </div>
@@ -213,6 +214,11 @@
     const KEY_PREFIX = 'dp-review-notes-';
     const HIST_KEY = 'dp-review-history-v1';
     const vsel = document.getElementById('vsel');
+    const urlV = new URLSearchParams(location.search).get('v');
+    if (urlV) {
+      const normV = urlV.replace(/^initial-/, '');
+      if ([...vsel.options].some(o => o.value === normV)) vsel.value = normV;
+    }
     let VERSION = vsel.value;
     const notesKey = () => KEY_PREFIX + VERSION;
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -667,6 +673,8 @@
       const opt = vsel.selectedOptions[0];
       const capUrl = (opt.dataset.src || '').replace(/\.mp4$/, '.captions.json');
       const renderId = (opt.dataset.src || '').split('/').pop().replace(/\.mp4$/, '');
+      const fLink = document.getElementById('framesLink');
+      if (fLink) fLink.href = `/frames?v=${encodeURIComponent(renderId)}`;
       const subSel = document.getElementById('subSel');
       fetch(capUrl).then(r => r.json()).then(d => {
         const cues = d.cues || [];
