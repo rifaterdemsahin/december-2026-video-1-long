@@ -70,7 +70,8 @@
     <div class="toolbar" style="margin:0 0 12px">
       <label class="stat">Render version
         <select id="vsel" style="width:auto;min-width:220px">
-          <option value="format-v5" data-src="/video/renders/initial-format-v5.mp4" data-json="/video/renders/initial-format-v5.json" selected>format-v5 · A-roll v2: zoomed MCU crop + fixed head key, fal.ai music &amp; SFX (−14 LUFS), animated red-in-white captions · 17:45</option>
+          <option value="format-v6" data-src="/video/renders/initial-format-v6.mp4" data-json="/video/renders/initial-format-v6.json" selected>format-v6 · A-roll v3: 1.1x pace, silence-trimmed, last-take-only, zero-stretch + hands-out-of-box, clean SFX, script-fixed non-overlapping red-in-white captions · 14:53</option>
+          <option value="format-v5" data-src="/video/renders/initial-format-v5.mp4" data-json="/video/renders/initial-format-v5.json">format-v5 · A-roll v2: zoomed MCU crop + fixed head key, fal.ai music &amp; SFX (−14 LUFS), animated red-in-white captions · 17:45 · superseded by v6</option>
           <option value="format-v4" data-src="/video/renders/initial-format-v4.mp4" data-json="/video/renders/initial-format-v4.json">format-v4 · A-roll v1: first green-screen + Zoom WAV composite · 17:45 · superseded by v5</option>
           <option value="format-v1" data-src="/video/renders/initial-format-v1.mp4" data-json="/video/renders/initial-format-v1.json">format-v1 · Initial draft from the screenplay: Kokoro bm_daniel VO, A-roll placeholders, comic panels, diagrams, 8–12-word captions · 10:09 (current)</option>
           <option value="format-v3" data-src="/video/renders/initial-format-v3.mp4" data-json="/video/renders/initial-format-v3.json">format-v3 · Frames candidate: v2 + prompter script edits (S1 “which”, S2 “AI”, S9 upcoming video), S1/S2/S9 re-voiced · 10:06 · 🔒 awaiting frames approval (review /frames?v=initial-format-v3 first)</option>
@@ -79,11 +80,27 @@
       </label>
       <button class="btn" id="implementedBtn" title="Archive current notes as implemented and clear active notes">✅ Mark Implemented &amp; Clear Notes</button>
       <a class="btn" href="/videos">📺 YouTube Publish</a>
+      <a class="btn" href="/generations">✨ Generations</a>
+    </div>
+    <div class="toolbar" style="margin:0 0 12px;gap:10px;flex-wrap:wrap">
+      <label class="stat">Subtitle cue
+        <select id="subSel" style="width:auto;max-width:440px"><option value="">Loading subtitles…</option></select>
+      </label>
+      <label class="stat">Sound effect
+        <select id="sfxSel" style="width:auto">
+          <option value="/video/assets/audio/sfx/whoosh.wav">whoosh.wav (scene cut)</option>
+          <option value="/video/assets/audio/sfx/pop.wav">pop.wav (card/screen pop)</option>
+          <option value="/video/assets/audio/sfx/hit.wav">hit.wav (endscreen chime)</option>
+          <option value="/video/assets/audio/music/bed.wav">music/bed.wav (ambient bed)</option>
+        </select>
+      </label>
+      <button class="btn" id="sfxPlayBtn" type="button">🔊 Play SFX</button>
+      <audio id="sfxAud" preload="none"></audio>
     </div>
 
     <div class="rev-grid">
       <div class="rev-left">
-        <video id="vid" controls preload="metadata" playsinline src="/video/renders/initial-format-v5.mp4?v={{APP_VERSION}}"></video>
+        <video id="vid" controls preload="metadata" playsinline src="/video/renders/initial-format-v6.mp4?v={{APP_VERSION}}"></video>
         <div class="toolbar" style="margin:0">
           <button class="btn" data-k="j">⏪ J −5s</button>
           <button class="btn primary" data-k="k">⏯ K / Space</button>
@@ -594,6 +611,30 @@
       updateNow();
     }).catch((err) => {
       document.getElementById('nowLine').textContent = `Could not load the render metadata: ${err.message}`;
+    });
+
+    function loadSubtitles() {
+      const opt = vsel.selectedOptions[0];
+      const capUrl = (opt.dataset.src || '').replace(/\.mp4$/, '.captions.json');
+      const subSel = document.getElementById('subSel');
+      fetch(capUrl).then(r => r.json()).then(d => {
+        const cues = d.cues || [];
+        subSel.innerHTML = `<option value="">Jump to subtitle (${cues.length} cues)…</option>` +
+          cues.map(c => `<option value="${c.start}">[${fmt(c.start)}] ${esc(c.scene)} · ${esc(c.text)}</option>`).join('');
+      }).catch(() => { subSel.innerHTML = '<option value="">No captions JSON for this render</option>'; });
+    }
+    loadSubtitles();
+    vsel.addEventListener('change', loadSubtitles);
+    document.getElementById('subSel').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      vid.currentTime = Number(e.target.value) || 0;
+      vid.play().catch(() => {});
+    });
+    document.getElementById('sfxPlayBtn').addEventListener('click', () => {
+      const a = document.getElementById('sfxAud');
+      a.src = document.getElementById('sfxSel').value + '?v={{APP_VERSION}}';
+      a.currentTime = 0;
+      a.play().catch(() => {});
     });
   </script>
 </body>

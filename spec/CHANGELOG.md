@@ -2,6 +2,13 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.16 · Review feedback learner, /generations ledger, 1.1x v6 A-roll render
+
+- 🧠 Skill: added `spec/skills/review-feedback-learner/SKILL.md` to extract reusable production rules from `/review` bulk feedback into `spec/MASTER_SPEC.md`.
+- ✨ Generations: added `/generations` (`public/generations.html`, `public/data/generations.json`) listing every AI-generated music, SFX, and B-roll asset with model, cost, prompt, and rationale. Spec §6.
+- 🎬 Review UI: added Subtitle cue jump dropdown (`#subSel`) and Sound Effect audition dropdown (`#sfxSel`) to `/review`, defaulting to `initial-format-v6.mp4` (`14:53`).
+- 🎞️ Render v6 (`tools/render/aroll-render.mjs`, `tools/render/slides.mjs`): `1.1x` speed-up, silence-trimmed (`> 0.42 s` gaps removed), last-take-only cuts, zero-stretch aspect-matched A-roll with hands-out-of-box framing, smooth `ffmpeg`-synthesized SFX, script-corrected non-overlapping red-in-white captions, blurred `.ghost` previews, and 9 new review-requested visual slides.
+
 ## 0.7.15 · Early fal.ai music & SFX, zoomed A-roll key, word-animated red-in-white captions
 
 - 🎵 Sound & Music: `tools/fal/music-and-sfx.mjs` generates the ambient music bed (`cassetteai/music-generator`) and transition SFX (`whoosh`, `pop`, `hit` via `cassetteai/sound-effects-generator`) early on for initial renders, mixed with ducking at `-14 LUFS` in `tools/render/aroll-render.mjs`. Spec §6.

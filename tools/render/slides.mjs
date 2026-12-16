@@ -20,7 +20,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200p
 .amber{color:${C.amber}}.cyan{color:${C.cyan}}.ok{color:${C.ok}}.red{color:${C.red}}
 .tag{display:inline-block;font:700 24px 'JetBrains Mono',monospace;letter-spacing:3px;color:${C.amber};border:2px solid ${C.amber};padding:8px 18px;border-radius:10px}
 .mono{font-family:'JetBrains Mono',monospace}
-.ghost{opacity:.18;filter:grayscale(1)}
+.ghost{opacity:.22;filter:grayscale(1) blur(5px)}
 .lower{position:absolute;left:90px;top:760px;height:86px;display:flex;align-items:center;gap:22px;background:${C.amber};color:#111;font:800 34px 'JetBrains Mono',monospace;padding:0 34px;border-radius:14px;letter-spacing:1px}
 .draft{position:absolute;right:28px;top:22px;font:700 18px 'JetBrains Mono',monospace;color:#475569;letter-spacing:2px}
 ${extra}</style></head><body>${body}<div class="draft">DRAFT · PREVIS</div></body></html>`;
@@ -303,9 +303,9 @@ function endscreen(b) {
   return page(`<div class="safe" style="display:flex;gap:60px;align-items:center">
     <div style="flex:1">
       <div class="panel" style="width:640px;height:420px;border:4px dashed #334155;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:200px">🧑‍💻</div><div class="mono" style="color:${C.dim};font-size:24px">🎥 A-ROLL · ERDEM</div></div>
-      <div class="h2" style="margin-top:40px">🔗 Join the <span class="amber">Skool</span> community</div>
+      <div class="h2" style="margin-top:32px">🔗 Join the <span class="amber">Skool</span> community</div>
       <div class="sub">📄 Study pages · ✅ checklists · 🤝 builders passing this exam</div>
-      <div class="sub">⬆️ Link at the top of the description</div>
+      <div style="margin-top:20px;display:inline-block;background:${C.amber};color:#111;font:800 26px 'JetBrains Mono',monospace;padding:10px 22px;border-radius:12px">💬 Comment below: what do you want to see next?</div>
     </div>
     <div style="width:720px;height:405px;border:5px solid ${two ? C.amber : '#334155'};border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;${two ? 'box-shadow:0 0 120px #f59e0b66' : ''}">
       <div style="font-size:90px">▶️</div><div style="font-size:38px;font-weight:800">NEXT VIDEO</div><div style="font-size:28px;color:${C.dim}">🛠️ What a Forward Deployed Engineer actually does</div>
@@ -335,4 +335,157 @@ function screen(b) {
   </div>`);
 }
 
-export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro };
+function uniFails2(b) {
+  const two = (b.show || 1) >= 2;
+  return page(`<div class="safe" style="display:flex;gap:44px">
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.red}">
+      <div class="tag" style="color:${C.red};border-color:${C.red}">BRICK &amp; MORTAR · ATTEMPT 1</div>
+      <div style="font-size:130px;margin-top:34px">🏛️</div>
+      <div class="h2" style="margin-top:24px">Traditional University</div>
+      <div style="margin-top:36px;font-size:38px;font-weight:800;color:${C.red}">1. 🚫 Kicked out / Rejected</div>
+      <div class="sub">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
+    </div>
+    <div class="panel ${two ? '' : 'ghost'}" style="flex:1;padding:54px;border-color:${C.amber}">
+      <div class="tag">ONLINE UNIVERSITY · ATTEMPT 2</div>
+      <div style="font-size:130px;margin-top:34px">💻</div>
+      <div class="h2" style="margin-top:24px">Online Degree Program</div>
+      <div style="margin-top:36px;font-size:38px;font-weight:800;color:${C.amber}">2. ⛔ Could not complete</div>
+      <div class="sub">Slow committee loops · outdated before graduation</div>
+    </div></div>`);
+}
+
+function cruiseCanoe() {
+  return page(`<div class="safe" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px">
+    <div class="tag">TURNING AN ACADEMIC CURRICULUM</div>
+    <div class="panel" style="width:1500px;height:620px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0f172a 0%,#0b2545 62%,#1d4ed8 100%)">
+      <div style="position:absolute;left:90px;top:90px;font-size:210px;line-height:1">🚢</div>
+      <div style="position:absolute;left:360px;top:145px;background:#1e293b;border:3px solid ${C.dim};border-radius:16px;padding:18px 30px;font:800 38px Inter">🏛️ ACADEMIC CURRICULUM (100,000 tons)</div>
+      <div style="position:absolute;right:180px;bottom:140px;font-size:140px;line-height:1">🛶</div>
+      <div style="position:absolute;right:215px;bottom:235px;font-size:90px">🧑‍💻</div>
+      <div style="position:absolute;right:80px;bottom:70px;background:${C.amber};color:#111;border-radius:14px;padding:12px 24px;font:800 30px 'JetBrains Mono',monospace">🛶 Canoe paddle</div>
+    </div></div>`);
+}
+
+function highTechTouch() {
+  return page(`<div class="safe" style="display:flex;gap:44px;align-items:stretch">
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.cyan};display:flex;flex-direction:column;justify-content:center;gap:24px">
+      <div class="tag" style="color:${C.cyan};border-color:${C.cyan}">HIGH-TECH</div>
+      <div style="font-size:140px">🤖</div>
+      <div class="h1 cyan">AI Tutor</div>
+      <div class="sub">24/7 partner beside you: ask, build, test, and iterate at your own pace.</div>
+    </div>
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.amber};display:flex;flex-direction:column;justify-content:center;gap:24px">
+      <div class="tag">HIGH-TOUCH</div>
+      <div style="font-size:140px">🤝</div>
+      <div class="h1 amber">Human Pilots</div>
+      <div class="sub">Real builders &amp; mentors in the community who ship production systems.</div>
+    </div></div>`);
+}
+
+function memoryVsUse() {
+  return page(`<div class="safe" style="display:flex;flex-direction:column;gap:24px">
+    <div class="h2">📉 Memorizing vs. 📈 Actual Use</div>
+    <div class="panel" style="flex:1;padding:40px;display:flex;align-items:center;gap:50px">
+      <svg viewBox="0 0 900 480" style="width:960px;height:480px;flex:none">
+        <line x1="80" y1="420" x2="860" y2="420" stroke="#334155" stroke-width="4"/>
+        <line x1="80" y1="40" x2="80" y2="420" stroke="#334155" stroke-width="4"/>
+        <path d="M 100 100 Q 320 260 820 390" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 100 380 Q 450 320 820 70" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+        <text x="540" y="340" fill="#f87171" font-size="30" font-weight="800" font-family="Inter">📉 Memorize &amp; forget</text>
+        <text x="480" y="100" fill="#34d399" font-size="32" font-weight="800" font-family="Inter">📈 Compounding AI use</text>
+      </svg>
+      <div style="flex:1;display:flex;flex-direction:column;gap:28px">
+        <div class="panel" style="padding:26px;border-color:${C.red}"><div class="h2 red">↘️ Disposable</div><div class="sub">Cramming theory decays to zero after exam day.</div></div>
+        <div class="panel" style="padding:26px;border-color:${C.ok}"><div class="h2 ok">↗️ Compounding</div><div class="sub">Architecting with AI grows more valuable every day.</div></div>
+      </div>
+    </div></div>`);
+}
+
+function aiCostLoop() {
+  return page(`<div class="safe" style="display:flex;flex-direction:column;justify-content:center;gap:34px">
+    <div class="h2">💸 Paying for tokens to evaluate tokens</div>
+    <div style="display:flex;align-items:center;gap:30px">
+      <div class="panel" style="flex:1;padding:48px;border-color:${C.cyan};text-align:center">
+        <div style="font-size:120px">🤖</div>
+        <div class="h2 cyan" style="margin-top:14px">Builder Agent</div>
+        <div class="sub">Generates &amp; runs actions</div>
+        <div style="margin-top:24px;font:800 42px 'JetBrains Mono',monospace;color:${C.amber}">💲 Token Cost</div>
+      </div>
+      <div style="font-size:80px;color:${C.amber}">⇄</div>
+      <div class="panel" style="flex:1;padding:48px;border-color:${C.amber};text-align:center">
+        <div style="font-size:120px">⚖️</div>
+        <div class="h2 amber" style="margin-top:14px">Evaluator AI</div>
+        <div class="sub">Grades &amp; refines outputs</div>
+        <div style="margin-top:24px;font:800 42px 'JetBrains Mono',monospace;color:${C.amber}">💲 Token Cost</div>
+      </div>
+    </div></div>`);
+}
+
+function topologyMind() {
+  return page(`<div class="safe" style="display:flex;gap:44px;align-items:center">
+    <div class="panel" style="width:680px;height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border-color:${C.cyan}">
+      <div style="font-size:160px">🧠</div>
+      <div class="h2 cyan" style="text-align:center">Holding the entire topology<br>in your head</div>
+      <div class="sub" style="text-align:center">Sub-agents · MCP · Context · Fallbacks</div>
+    </div>
+    <div class="panel" style="flex:1;height:680px;padding:44px;display:flex;flex-direction:column;justify-content:space-around;font:700 30px 'JetBrains Mono',monospace">
+      <div>🔀 Multi-Agent Orchestrator ──▶ 🤖 Sub-agent A</div>
+      <div style="padding-left:80px">├──▶ 🔌 MCP Server 1 (Auth)</div>
+      <div style="padding-left:80px">├──▶ 🔌 MCP Server 2 (DB)</div>
+      <div style="padding-left:80px">└──▶ 🧯 Fallback &amp; Context Boundary</div>
+      <div style="color:${C.amber}">✍️ Sketch it on paper → answer jumps off the page</div>
+    </div></div>`);
+}
+
+function laptopVsProd() {
+  return page(`<div class="safe" style="display:flex;gap:44px">
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.dim}">
+      <div class="tag" style="color:${C.dim};border-color:${C.dim}">PROTOTYPE</div>
+      <div style="font-size:140px;margin-top:30px">💻</div>
+      <div class="h1" style="margin-top:20px">Works 1×</div>
+      <div class="sub">Happy path on your laptop</div>
+    </div>
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.ok};box-shadow:0 0 90px #34d39933">
+      <div class="tag" style="color:${C.ok};border-color:${C.ok}">PRODUCTION</div>
+      <div style="font-size:140px;margin-top:30px">🏭</div>
+      <div class="h1 ok" style="margin-top:20px">Works 10,000×</div>
+      <div class="sub">Evals · Model tier routing · Runtime guardrails</div>
+    </div></div>`);
+}
+
+function cicdCurve() {
+  return page(`<div class="safe" style="display:flex;flex-direction:column;gap:28px">
+    <div class="h2">🚀 CI → CD → CD · The Career J-Curve</div>
+    <div style="display:flex;gap:24px;align-items:center">
+      <div class="panel" style="flex:1;padding:28px;text-align:center"><div class="h2 cyan">1. Integration</div><div class="sub">AI writes glue &amp; merges PRs</div></div>
+      <div style="font-size:44px;color:${C.amber}">➜</div>
+      <div class="panel" style="flex:1;padding:28px;text-align:center;border-color:${C.amber}"><div class="h2 amber">2. ✈️ Delivery Pilot</div><div class="sub">Concept → working delivery</div></div>
+      <div style="font-size:44px;color:${C.ok}">➜</div>
+      <div class="panel" style="flex:1;padding:28px;text-align:center;border-color:${C.ok}"><div class="h2 ok">3. 🛠️ FDE</div><div class="sub">Ongoing live deployment</div></div>
+    </div>
+    <div class="panel" style="flex:1;padding:30px;display:flex;align-items:center;justify-content:center">
+      <svg viewBox="0 0 1400 300" style="width:100%;height:280px">
+        <path d="M 80 180 Q 320 280 560 220 T 1300 40" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="560" cy="220" r="14" fill="#f59e0b"/><text x="480" y="275" fill="#f59e0b" font-size="26" font-weight="800" font-family="Inter">✈️ Delivery Pilot</text>
+        <circle cx="1150" cy="85" r="14" fill="#34d399"/><text x="980" y="55" fill="#34d399" font-size="26" font-weight="800" font-family="Inter">🛠️ Forward Deployed Engineer</text>
+      </svg>
+    </div></div>`);
+}
+
+function supplyDemand() {
+  return page(`<div class="safe" style="display:flex;gap:44px;align-items:stretch">
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.ok};display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div class="tag" style="color:${C.ok};border-color:${C.ok}">MARKET DEMAND</div>
+      <div style="font-size:130px">📈</div>
+      <div class="h1 ok">Massive Demand</div>
+      <div class="sub">Every enterprise needs agents deployed &amp; maintained in production.</div>
+    </div>
+    <div class="panel" style="flex:1;padding:54px;border-color:${C.amber};display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div class="tag">TRAINED SUPPLY</div>
+      <div style="font-size:130px">📉</div>
+      <div class="h1 amber">Tiny Competition</div>
+      <div class="sub">Universities aren’t training Pilots or FDEs yet.</div>
+    </div></div>`);
+}
+
+export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro, uniFails2, cruiseCanoe, highTechTouch, memoryVsUse, aiCostLoop, topologyMind, laptopVsProd, cicdCurve, supplyDemand };

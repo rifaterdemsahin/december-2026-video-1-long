@@ -16,7 +16,7 @@ const ID = process.argv[2] || 'initial-format-v4';
 const BURN_ONLY = process.argv.includes('--burn-only');
 const MOV_PATH = process.env.AROLL_MOV || join(process.env.HOME, 'Downloads/NINJAV_S001_S001_T031.MOV');
 const WAV_SYNCED = process.env.AROLL_WAV || '/tmp/aroll-work/wav_synced.wav';
-const CUTLIST_PATH = process.env.AROLL_CUTLIST || '/tmp/aroll-work/cutlist.json';
+const CUTLIST_PATH = process.env.AROLL_CUTLIST || '/tmp/aroll-work/cutlist_v6.json';
 const RENDERS = join(ROOT, 'public/video/renders');
 const WORK = join(process.env.WORK_DIR || '/tmp', `render-${ID}`);
 const OUTRO_S = 3.5;
@@ -28,6 +28,7 @@ await mkdir(WORK, { recursive: true });
 await mkdir(RENDERS, { recursive: true });
 
 const cutData = JSON.parse(await readFile(CUTLIST_PATH, 'utf8'));
+const SPEED = Number(cutData.speed) || 1.0;
 const cuts = cutData.cuts;
 
 // Group cuts by scene and insert S1[0] pauseAfter (2.2s) + S9 endHold (4s)
@@ -52,6 +53,7 @@ for (const s of scenes) {
       dur: c.dur,
       src_start: c.src_start,
       src_end: c.src_end,
+      src_dur: c.src_dur || r3(c.src_end - c.src_start),
       text: c.text,
       words: c.words,
     });
@@ -198,13 +200,18 @@ if (!BURN_ONLY) {
   }
   console.log('Slides rendered.');
 
-  // 2. Build master synced VO WAV from WAV_SYNCED + holds
+  // 2. Build master synced VO WAV from WAV_SYNCED + holds (atempo=SPEED + smooth 25ms fades)
   const alist = [];
   for (let i = 0; i < streamItems.length; i++) {
     const it = streamItems[i];
     const f = join(WORK, `aud-${i}.wav`);
     if (it.type === 'cut') {
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(it.dur), '-i', WAV_SYNCED, '-ar', '48000', '-ac', '2', f]);
+      const srcDur = it.src_dur || r3(it.src_end - it.src_start);
+      const fadeOutSt = Math.max(0, it.dur - 0.025).toFixed(3);
+      const af = SPEED !== 1.0
+        ? `atempo=${SPEED},afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`
+        : `afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`;
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(srcDur), '-i', WAV_SYNCED, '-af', af, '-t', String(it.dur), '-ar', '48000', '-ac', '2', f]);
     } else {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(it.dur), f]);
     }
@@ -236,8 +243,9 @@ if (!BURN_ONLY) {
         const ov1 = Math.min(shot.end, it.out_end);
         if (ov1 - ov0 <= 0.01) continue;
         if (it.type === 'cut') {
-          const src0 = r3(it.src_start + (ov0 - it.out_start));
-          subParts.push({ type: 'cut', src_start: src0, dur: r3(ov1 - ov0) });
+          const src0 = r3(it.src_start + (ov0 - it.out_start) * SPEED);
+          const outD = r3(ov1 - ov0);
+          subParts.push({ type: 'cut', src_start: src0, src_dur: r3(outD * SPEED), dur: outD });
         } else {
           subParts.push({ type: 'hold', dur: r3(ov1 - ov0) });
         }
@@ -248,13 +256,23 @@ if (!BURN_ONLY) {
         const sp = subParts[pi];
         const pMp4 = join(WORK, `seg-${si}-p${pi}.mp4`);
         if (sp.type === 'cut') {
-          const cropExpr = box.w > box.h ? 'crop=520:340:735:415' : 'crop=480:528:755:410';
-          const fc = `[1:v]fps=30,${cropExpr},scale=${box.w}:${box.h}:flags=lanczos,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[out]`;
+          // Zero-stretch aspect-matched crop + hands-out-of-box wider overlay for portrait panels
+          const isLandscape = box.w > box.h;
+          const renderW = isLandscape ? box.w : box.w + 180;
+          const renderH = box.h;
+          const cropH = isLandscape ? 340 : 528;
+          const cropW = Math.round(cropH * (renderW / renderH)) & ~1;
+          const cropX = Math.max(660, Math.round(995 - cropW / 2));
+          const cropY = isLandscape ? 415 : 410;
+          const ovX = isLandscape ? box.x : Math.max(0, box.x - 90);
+          const ovY = box.y;
+          const speedFilter = SPEED !== 1.0 ? `setpts=PTS/${SPEED},` : '';
+          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
           execFileSync('ffmpeg', [
             '-y', '-loglevel', 'error',
             '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
-            '-ss', String(sp.src_start), '-t', String(sp.dur), '-i', MOV_PATH,
-            '-filter_complex', fc, '-map', '[out]',
+            '-ss', String(sp.src_start), '-t', String(sp.src_dur), '-i', MOV_PATH,
+            '-filter_complex', fc, '-map', '[out]', '-t', String(sp.dur),
             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', pMp4,
           ]);
         } else {
@@ -294,11 +312,11 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const baseCapHtml = `<!doctype html><html><head><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:220px;background:transparent;display:flex;align-items:center;justify-content:center;padding:0 120px 24px 120px}
-.pill{background:rgba(255,255,255,0.96);border-radius:20px;padding:16px 36px;box-shadow:0 10px 35px rgba(0,0,0,0.45);border:2px solid rgba(220,38,38,0.18)}
-.c{font:800 44px/1.25 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#0f172a;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 13px}
-.w{display:inline-block;transition:none}
+.pill{background:rgba(255,255,255,0.96);border-radius:20px;padding:14px 34px;box-shadow:0 12px 32px rgba(0,0,0,0.55);border:2px solid rgba(220,38,38,0.2)}
+.c{font:800 42px/1.3 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#0f172a;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.w{display:inline-block;padding:2px 4px;border-radius:8px}
 .w.done{color:#334155}
-.w.active{color:#dc2626;transform:scale(1.14);text-shadow:0 2px 10px rgba(220,38,38,0.28)}
+.w.active{color:#dc2626;background:#fee2e2;transform:scale(1.08);margin:0 5px;padding:2px 8px;text-shadow:0 1px 4px rgba(220,38,38,0.18)}
 </style></head><body><div id="root"></div></body></html>`;
 await capPg.setContent(baseCapHtml, { waitUntil: 'load' });
 const blankCap = join(WORK, 'cap-blank.png');
@@ -357,13 +375,13 @@ let mixAudio = voWav;
 if (existsSync(MUSIC_BED) && existsSync(SFX_WHOOSH) && existsSync(SFX_POP) && existsSync(SFX_HIT)) {
   const sfxEvents = [];
   for (const s of report) {
-    if (s.start > 0.5) sfxEvents.push({ t: Math.max(0, s.start - 0.25), file: SFX_WHOOSH, gain: 0.28, why: `cut ${s.scene}` });
+    if (s.start > 0.5) sfxEvents.push({ t: Math.max(0, s.start - 0.2), file: SFX_WHOOSH, gain: 0.14, why: `cut ${s.scene}` });
   }
   for (const sh of timeline) {
     if (sh.beat.slide === 'endscreen') {
-      sfxEvents.push({ t: Math.max(0, sh.start - 0.1), file: SFX_HIT, gain: 0.35, why: 'endscreen' });
-    } else if (['screen', 'bullets', 'comicTrex', 'comicFails', 'matrix', 'ladder'].includes(sh.beat.slide)) {
-      sfxEvents.push({ t: Math.max(0, sh.start - 0.05), file: SFX_POP, gain: 0.22, why: `${sh.key} ${sh.beat.slide}` });
+      sfxEvents.push({ t: Math.max(0, sh.start - 0.1), file: SFX_HIT, gain: 0.18, why: 'endscreen' });
+    } else if (['screen', 'bullets', 'comicTrex', 'uniFails2', 'cruiseCanoe', 'highTechTouch', 'memoryVsUse', 'aiCostLoop', 'topologyMind', 'laptopVsProd', 'cicdCurve', 'supplyDemand', 'matrix', 'ladder'].includes(sh.beat.slide)) {
+      sfxEvents.push({ t: Math.max(0, sh.start - 0.05), file: SFX_POP, gain: 0.12, why: `${sh.key} ${sh.beat.slide}` });
     }
   }
   sfxEvents.sort((a, b) => a.t - b.t);

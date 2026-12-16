@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-16T15:38:20.885Z",
+  "updatedAt": "2026-12-16T17:50:41.852Z",
   "entries": [
+    {
+      "version": "0.7.16",
+      "date": "2026-12-16",
+      "at": "2026-12-16T17:50:41.839Z",
+      "title": "Review feedback learner, /generations ledger, 1.1x v6 A-roll render",
+      "items": [
+        "🧠 Skill: added spec/skills/review-feedback-learner/SKILL.md to extract reusable production rules from /review bulk feedback into spec/MASTER_SPEC.md.",
+        "✨ Generations: added /generations (public/generations.html, public/data/generations.json) listing every AI-generated music, SFX, and B-roll asset with model, cost, prompt, and rationale.",
+        "🎬 Review UI: added Subtitle cue jump dropdown (#subSel) and Sound Effect audition dropdown (#sfxSel) to /review, defaulting to initial-format-v6.mp4 (14:53).",
+        "🎞️ Render v6 (tools/render/aroll-render.mjs, tools/render/slides.mjs): 1.1x speed-up, silence-trimmed (> 0.42 s gaps removed), last-take-only cuts, zero-stretch aspect-matched A-roll with hands-out-of-box framing, sm…"
+      ]
+    },
     {
       "version": "0.7.15",
       "date": "2026-12-16",

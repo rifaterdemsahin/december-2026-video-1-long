@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="app-version" content="{{APP_VERSION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generations · I Passed the Claude Architect Exam. Here’s What It Actually Tests</title>
+  <link rel="stylesheet" href="/assets/site.css?v={{APP_VERSION}}">
+  <style>
+    .gen{display:flex;flex-direction:column;gap:8px}
+    .gen .why{border-left:3px solid var(--brand);padding:6px 10px;font-size:13px;background:rgba(245,158,11,.07);border-radius:6px}
+    .gen .prompt{font-size:12px;opacity:.78;line-height:1.45;background:#0b1020;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+    .gen img{width:100%;border-radius:8px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+    .gen audio{width:100%;height:36px}
+  </style>
+</head>
+<body data-page="generations">
+  <div id="nav"></div>
+  <main>
+    <h1>✨ Generations · AI &amp; Audio Assets</h1>
+    <p class="lead">Every generated music bed, sound effect, and B-roll/comic image used in the video, with its model, estimated cost, prompt, and rationale. Source: <code>public/data/generations.json</code>.</p>
+    <div class="toolbar">
+      <input id="q" placeholder="🔎 Filter by id, scene, model, or rationale" style="max-width:340px">
+      <select id="kind">
+        <option value="all">All kinds</option>
+        <option value="music">🎵 Music</option>
+        <option value="sfx">🔊 Sound Effects</option>
+        <option value="image">🖼️ Images</option>
+      </select>
+      <span class="stat" id="summary"></span>
+    </div>
+    <div class="grid cols-3" id="list"></div>
+  </main>
+  <footer>Reads <code>/data/generations.json</code> · linked with <code>/cost</code> (MASTER_SPEC §6).</footer>
+
+  <script src="/assets/nav.js?v={{APP_VERSION}}"></script>
+  <script src="/assets/media-modal.js?v={{APP_VERSION}}"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let data = { items: [], totalCostUsd: 0 };
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const k = document.getElementById('kind').value;
+      const items = (data.items || []).filter((x) => {
+        if (k !== 'all' && x.kind !== k) return false;
+        if (!q) return true;
+        return [x.id, x.scene, x.model, x.rationale, x.prompt].join(' ').toLowerCase().includes(q);
+      });
+      const shownCost = items.reduce((s, x) => s + (Number(x.costUsd) || 0), 0);
+      document.getElementById('summary').textContent = `${items.length} asset(s) · $${shownCost.toFixed(3)} shown · $${Number(data.totalCostUsd || 0).toFixed(3)} total`;
+      document.getElementById('list').innerHTML = items.map((x) => `
+        <article class="card gen">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>${x.kind === 'music' ? '🎵' : x.kind === 'sfx' ? '🔊' : '🖼️'} ${esc(x.id)}</strong>
+            <span class="pill gold">$${Number(x.costUsd || 0).toFixed(3)}</span>
+          </div>
+          <div class="stat">${esc(x.scene)} · <code>${esc(x.model)}</code></div>
+          ${x.kind === 'image'
+            ? `<a href="${esc(x.file)}"><img src="${esc(x.file)}?v={{APP_VERSION}}" alt="${esc(x.id)}"></a>`
+            : `<audio controls preload="none" src="${esc(x.file)}?v={{APP_VERSION}}"></audio>`}
+          <div class="why"><b>Rationale:</b> ${esc(x.rationale)}</div>
+          ${x.prompt ? `<div class="prompt"><b>Prompt:</b> ${esc(x.prompt)}</div>` : ''}
+        </article>`).join('') || '<div class="card">No matching generations.</div>';
+    }
+    fetch('/data/generations.json?v={{APP_VERSION}}').then((r) => r.json()).then((d) => { data = d; render(); });
+    document.getElementById('q').addEventListener('input', render);
+    document.getElementById('kind').addEventListener('change', render);
+  </script>
+</body>
+</html>
