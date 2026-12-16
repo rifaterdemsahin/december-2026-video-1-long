@@ -1,51 +1,49 @@
 // Shared top menu with logical groups. Every page has <div id="nav"></div> and this fills it in.
 (function () {
+  // Menu layout 2 (v0.7.23, MASTER_SPEC §5): groups in production order, items by how often the creator used them
+  // in the first video (most used first). Rarely used pages sit at the end of their group or in 📐 Spec & Ops.
   const groups = [
+    {
+      id: 'research',
+      label: '🔎 Research & topic',
+      items: [
+        { href: 'https://reverse-response-marketing.fly.dev/', label: '🎯 Reverse response: what to shoot ↗', key: 'reverse-response', external: true },
+        { href: '/research', label: '🔎 Research', key: 'research' },
+        { href: '/notes', label: '🗒️ Notes', key: 'notes' },
+        { href: '/questions', label: '❔ Questions', key: 'questions' },
+        { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
+        { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
+        { href: '/framework', label: '🧭 Framework', key: 'framework' },
+      ],
+    },
     {
       id: 'plan',
       label: '✍️ Plan & Script',
       items: [
-        { href: '/about', label: '🏠 About', key: 'index' },
-        { href: '/why', label: '❓ Why', key: 'why' },
         { href: '/script', label: '✍️ Script', key: 'script' },
-        { href: '/okr', label: '🎯 OKRs', key: 'okr' },
-        { href: '/strategy', label: '✳️ Strategy', key: 'strategy' },
         { href: '/script?view=play', label: '🎞️ Screenplay', key: 'screenplay' },
+        { href: '/why', label: '❓ Why', key: 'why' },
+        { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
+        { href: '/strategy', label: '✳️ Strategy', key: 'strategy' },
+        { href: '/okr', label: '🎯 OKRs', key: 'okr' },
         { href: '/design', label: '🎨 Design', key: 'design' },
         { href: '/emojis', label: '😀 Emojis', key: 'emojis' },
-        { href: '/shotlist', label: '🎥 Shotlist', key: 'shotlist' },
-        { href: '/changes', label: '🔀 Changes', key: 'changes' },
-        { href: '/feedback', label: '🗨️ Feedback hub', key: 'feedback' },
-        { href: '/kanban', label: '🗂️ Kanban', key: 'kanban' },
-        { href: '/menu', label: '🧭 Menu manager', key: 'menu' },
         { href: '/canva', label: '📄 Canva', key: 'canva' },
-      ],
-    },
-    {
-      id: 'research',
-      label: '🔎 Research',
-      items: [
-        { href: '/research', label: '🔎 Research', key: 'research' },
-        { href: 'https://reverse-response-marketing.fly.dev/', label: '🎯 Reverse response: what to shoot ↗', key: 'reverse-response', external: true },
-        { href: '/questions', label: '❔ Questions', key: 'questions' },
-        { href: '/notes', label: '🗒️ Notes', key: 'notes' },
-        { href: '/framework', label: '🧭 Framework', key: 'framework' },
-        { href: '/competitor', label: '🆚 Competitor', key: 'competitor' },
-        { href: '/inspiration', label: '💡 Script inspiration', key: 'inspiration' },
+        { href: '/about', label: '🏠 About', key: 'index' },
       ],
     },
     {
       id: 'previs',
-      label: '🎬 Previs & B-roll',
+      label: '🎥 Shoot & Previs',
       items: [
+        { href: '/prompter', label: '🎙️ Prompter', key: 'prompter' },
+        { href: '/production', label: '🎬 Production', key: 'production' },
+        { href: '/studio', label: '🟩 Studio', key: 'studio' },
         { href: '/storyboard', label: '🎞️ Storyboard', key: 'storyboard' },
-        { href: '/format', label: '🖼️ Format', key: 'format' },
         { href: '/broll', label: '🎞️ B-roll', key: 'broll' },
         { href: '/previs', label: '🎬 Previs', key: 'previs' },
+        { href: '/format', label: '🖼️ Format', key: 'format' },
         { href: '/avatar', label: '🧑‍🎤 Avatar', key: 'avatar' },
-        { href: '/prompter', label: '🎙️ Prompter', key: 'prompter' },
-        { href: '/studio', label: '🟩 Studio', key: 'studio' },
-        { href: '/production', label: '🎬 Production', key: 'production' },
       ],
     },
     {
@@ -76,17 +74,21 @@
       id: 'spec',
       label: '📐 Spec & Ops',
       items: [
-        { href: '/sanity', label: '🩺 Sanity', key: 'sanity' },
-        { href: '/cost', label: '💸 Cost', key: 'cost' },
-        { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
-        { href: '/dependencies', label: '🕸️ Script dependencies', key: 'dependencies' },
         { href: '/checkpoints', label: '🚦 Checkpoints', key: 'checkpoints' },
         { href: '/lessons', label: '🧠 Lessons', key: 'lessons' },
-        { href: '/spec', label: '📐 Master spec', key: 'spec' },
+        { href: '/dependencies', label: '🕸️ Script dependencies', key: 'dependencies' },
         { href: '/spec-updates', label: '📜 Spec updates', key: 'spec-updates' },
-        { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
-        { href: '/kokoro', label: '🔊 Kokoro guide & alerts', key: 'kokoro' },
+        { href: '/spec', label: '📐 Master spec', key: 'spec' },
         { href: '/tools', label: '🧰 Tools', key: 'tools' },
+        { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
+        { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
+        { href: '/feedback', label: '🗨️ Feedback hub', key: 'feedback' },
+        { href: '/changes', label: '🔀 Changes', key: 'changes' },
+        { href: '/kanban', label: '🗂️ Kanban', key: 'kanban' },
+        { href: '/menu', label: '🧭 Menu manager', key: 'menu' },
+        { href: '/sanity', label: '🩺 Sanity', key: 'sanity' },
+        { href: '/cost', label: '💸 Cost', key: 'cost' },
+        { href: '/kokoro', label: '🔊 Kokoro guide & alerts', key: 'kokoro' },
         { href: '/skills', label: '🧩 Skills', key: 'skills' },
         { href: 'https://github.com/rifaterdemsahin/claude-architect-exam', label: '🐙 GitHub Repo ↗', key: 'github', external: true },
       ],
@@ -123,6 +125,46 @@
       <button type="button" class="nav-drop-btn" id="pdfExportBtn" title="Export this page as a PDF (print dialog → Save as PDF)" style="border-color:var(--line);font-size:12px">📄 Export PDF</button>
       <a class="link" href="https://www.youtube.com/watch?v=3fHMwRqD8Mo" target="_blank" rel="noopener">Source video ↗</a>
     </div></header>`;
+
+  // ---------- 🧭 Production flow bar (spec §5.7, v0.7.23) ----------
+  // Every page on the production path shows ← previous step · next step → and its related pages.
+  // FLOW is one ordered chain and RELATED is a list of pairs; both are made two-way here, so a link
+  // from A to B always has a link back from B to A. Change the chain or the pairs, never one page.
+  (function mountFlowBar() {
+    const FLOW = ['research', 'why', 'script', 'dependencies', 'prompter', 'shotlist', 'checkpoints', 'studio', 'production', 'frames', 'review', 'videos', 'short', 'retro', 'lessons'];
+    const RELATED = [
+      ['research', 'notes'], ['research', 'inspiration'], ['research', 'questions'], ['research', 'competitor'],
+      ['why', 'strategy'], ['why', 'checkpoints'], ['why', 'okr'],
+      ['script', 'screenplay'], ['script', 'inspiration'], ['script', 'emojis'],
+      ['dependencies', 'frames'], ['dependencies', 'spec'],
+      ['prompter', 'production'], ['prompter', 'frames'], ['prompter', 'screenplay'],
+      ['shotlist', 'broll'], ['shotlist', 'storyboard'], ['shotlist', 'frames'],
+      ['checkpoints', 'production'], ['checkpoints', 'frames'], ['checkpoints', 'videos'], ['checkpoints', 'lessons'],
+      ['studio', 'tools'], ['production', 'tools'], ['production', 'prerequisites'],
+      ['frames', 'render'], ['frames', 'feedback'], ['review', 'render'], ['review', 'feedback'], ['review', 'critic'], ['review', 'recommendations'],
+      ['videos', 'ads'], ['ads', 'ads-runbook'], ['ads', 'retro'], ['retro', 'cost'],
+      ['lessons', 'spec-updates'], ['spec-updates', 'spec'], ['spec-updates', 'changes'], ['spec', 'workflow'],
+      ['tools', 'prerequisites'], ['prerequisites', 'kokoro'], ['feedback', 'changes'],
+    ];
+    const byKey = new Map(groups.flatMap((g) => g.items).filter((i) => !i.external).map((i) => [i.key, i]));
+    const rel = new Map();
+    for (const [a, b] of RELATED) { if (!rel.has(a)) rel.set(a, []); if (!rel.has(b)) rel.set(b, []); rel.get(a).push(b); rel.get(b).push(a); }
+    const at = FLOW.indexOf(page);
+    const related = [...new Set(rel.get(page) || [])].filter((k) => byKey.has(k) && (at < 0 || (k !== FLOW[at - 1] && k !== FLOW[at + 1])));
+    if (at < 0 && !related.length) return;
+    const link = (k, txt) => { const i = byKey.get(k); return i ? `<a href="${i.href}" data-key="${k}">${txt || i.label}</a>` : ''; };
+    const bar = document.createElement('nav');
+    bar.className = 'flow-bar';
+    bar.setAttribute('aria-label', 'Production flow');
+    bar.innerHTML = [
+      at > 0 ? `<span class="flow-prev">← ${link(FLOW[at - 1])}</span>` : '',
+      at >= 0 ? `<span class="flow-step" title="Step ${at + 1} of ${FLOW.length} on the production path">🧭 Step ${at + 1}/${FLOW.length}</span>` : '',
+      at >= 0 && at < FLOW.length - 1 ? `<span class="flow-next">${link(FLOW[at + 1])} →</span>` : '',
+      related.length ? `<span class="flow-rel">🔗 ${related.map((k) => link(k)).join(' · ')}</span>` : '',
+    ].filter(Boolean).join('');
+    nav.after(bar);
+    window.DUET_FLOW = { FLOW, RELATED };
+  })();
 
   // ---------- 📄 Export PDF (spec §5.1) ----------
   // Every page: the browser's print dialog → "Save as PDF", with the light print theme in site.css.

@@ -11,7 +11,20 @@
   <div id="nav"></div>
   <main>
     <h1>🧰 Tools</h1>
-    <p class="lead">Set-up notes for the tools this project uses on this machine. Commands are in <code>tools/kokoro/</code> in the repo, so you can run them again.</p>
+    <p class="lead">The tools this project uses outside the site: the 🗣️ <a href="#voice-clone">voice clone</a> for missing audio, then the set-up notes for this machine. Commands are in <code>tools/kokoro/</code> in the repo, so you can run them again.</p>
+
+    <section class="card" id="voice-clone" style="margin-bottom:18px">
+      <h2 style="margin-top:0">🗣️ Voice clone: close the audio gaps that were not recorded</h2>
+      <p><a href="https://github.com/{{GITHUB_OWNER}}/voice-clone" target="_blank" rel="noopener">github.com/{{GITHUB_OWNER}}/voice-clone ↗</a> is the creator's own tool for patching the A-roll's master voice. When a line was never recorded, was cut off or can't be used, it speaks that line in the creator's cloned voice so the cut has no hole. It runs on the Mac (MASTER_SPEC §22), next to the raw Zoom WAV.</p>
+      <ol>
+        <li><b>Find the gaps.</b> The A-roll edit log lists skipped lines and unusable takes (<code>public/video/renders/&lt;id&gt;-edit-log.md</code>, MASTER_SPEC §23). Re-record first if you can, and clone only what can't be re-shot.</li>
+        <li><b>Generate</b> each missing line, word for word from <code>spec/render/screenplay.mjs</code>, in the creator's own voice only (never anyone else's).</li>
+        <li><b>Match it</b> to the master: same sample rate (48 kHz), loudness and room tone, with short fades at both ends.</li>
+        <li><b>Splice and log it.</b> Insert it into the synced WAV before the render, list every patched line (scene, sentence, start and end) in the edit log, and add the run to <a href="/cost">/cost</a>.</li>
+        <li><b>Review it</b> on <a href="/frames">/frames</a> and <a href="/review">/review</a> like any other line. The talent isn't speaking on screen, so cover a cloned line with a slide or B-roll.</li>
+      </ol>
+      <p class="stat">Checkpoint G2 on <a href="/checkpoints">/checkpoints</a> asks for this before the first A-roll render. Related: <a href="/production">🎬 Production</a> · <a href="/prompter">🎙️ Prompter</a> · <a href="/dependencies">🕸️ Script dependencies</a>.</p>
+    </section>
 
     <h2>Kokoro: text-to-speech voice</h2>
     <p>Kokoro is an open-source text-to-speech model. It turns a script into a voice, so you can test how a line sounds before you record it. It runs in Docker on this machine and answers requests on <code>http://localhost:8880</code>.</p>

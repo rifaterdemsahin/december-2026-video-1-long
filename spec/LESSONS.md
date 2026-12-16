@@ -66,6 +66,7 @@ _As soon as the footage and audio are off the Ninja V5 and the Zoom H1n_
 
 - [ ] Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch (L16) · `/production#checklist`
 - [ ] Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted (L11) · `/dependencies`
+- [ ] Lines missing from the recording are re-recorded, or cloned in your own voice with voice-clone, then spliced, logged and covered by a slide (L31) · `/tools#voice-clone`
 - [ ] First A-roll render uses last-take-only, silence trim, zero-stretch A-roll and script-corrected captions (L19, L20) · `/render`
 - [ ] Frames reviewed on /frames before the render is watched on /review (L21) · `/frames`
 - [ ] Review notes split into one-off fixes and rules; rules go into the spec before the next render (L24) · `/feedback`
@@ -110,5 +111,6 @@ _Before YouTube, Skool, the Short or an ad_
 | L24 | 📝 Review | Big batches of review notes (initial-format-v6) | 58 review notes arrived at once for the A-roll render. | One-off fixes and reusable rules were mixed. | Split notes: one-offs go to the next render, rules go to the spec first (review-feedback learner). | `public/data/lessons.json` | 🟡 partly |
 | L25 | 🎯 Topic | How the topic was chosen was not recorded (v0.7.14) | The Reverse Response step was added after the script was written. | Step 0 was not in the kit. | Step 0: pick the topic in Reverse Response and write why on /why (§16.4). | `public/assets/nav.js`, `spec/MASTER_SPEC.md` | 🟢 prevented |
 | L26 | 📐 Spec | Features landed in code but not in the spec (v0.7.18) | The creator had to ask whether the spec was updated; an audit found six shipped files named nowhere in the spec, and the A-roll handoff and the cloud/Mac split were only in chat. | Spec updates depended on remembering; nothing checked them. | npm run check runs tools/spec/coverage.mjs: every page, API, tool, workflow, asset, data file and spec doc must be named in the spec (§24). | `tools/spec/coverage.mjs`, `package.json` | 🟢 prevented |
+| L31 | 🎙️ Delivery | Lines missing from the recording (v0.7.23) | Some lines were never recorded or were unusable, leaving holes in the A-roll audio. | There was no step for patching audio once the shoot was over. | G2: re-record if possible, otherwise clone the line in the creator's own voice (voice-clone), match it to the master, splice it, log it in the edit log and cover it with a slide. | `public/tools.html`, `spec/MASTER_SPEC.md` | 🟢 prevented |
 
 <!-- lessons:generated:end -->

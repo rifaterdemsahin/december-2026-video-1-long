@@ -9,6 +9,23 @@
   },
   "updates": [
     {
+      "version": "0.7.23",
+      "date": "2026-12-16",
+      "title": "Menus by usage, two-way page links, voice clone",
+      "kind": "pattern",
+      "sections": [
+        "§5",
+        "§5.7",
+        "§22",
+        "§23"
+      ],
+      "change": "The menu groups now follow the production order, and the most-used pages come first. Ops pages moved to 📐 Spec & Ops, and an order saved for the old layout is dropped once. Every production page gets a flow bar (← previous · next → and related pages, always linked both ways). `/tools` and §23 add the voice clone for audio gaps that were never recorded, with checkpoint G2.",
+      "why": "About 50 pages in groups that grew by accretion meant hunting through menus during a shoot. Production order puts the next step one click away, and two-way links mean no page is a dead end. Missing lines had no fix after the shoot except a reshoot, and the creator already had a tool for it (lesson L31).",
+      "trigger": "Erdem: “reevaluate the project menus and reorder them based on their usage … bidirectionally link them logically for practical production. Add this project to the tools … where i close the audio gaps that are not recorded”.",
+      "pr": null,
+      "where": "main"
+    },
+    {
       "version": "0.7.22",
       "date": "2026-12-16",
       "title": "Spec updates page",
