@@ -27,6 +27,11 @@
         <option value="sfx">🔊 Sound Effects</option>
         <option value="image">🖼️ Images</option>
       </select>
+      <select id="used">
+        <option value="all">All usage</option>
+        <option value="used">✅ Used in render</option>
+        <option value="unused">⏸️ Unused in v6</option>
+      </select>
       <span class="stat" id="summary"></span>
     </div>
     <div class="grid cols-3" id="list"></div>
@@ -41,18 +46,28 @@
     function render() {
       const q = document.getElementById('q').value.trim().toLowerCase();
       const k = document.getElementById('kind').value;
+      const u = document.getElementById('used').value;
       const items = (data.items || []).filter((x) => {
         if (k !== 'all' && x.kind !== k) return false;
+        const isUsed = Array.isArray(x.usedIn) && x.usedIn.length > 0;
+        if (u === 'used' && !isUsed) return false;
+        if (u === 'unused' && isUsed) return false;
         if (!q) return true;
-        return [x.id, x.scene, x.model, x.rationale, x.prompt].join(' ').toLowerCase().includes(q);
+        return [x.id, x.scene, x.model, x.rationale, x.prompt, ...(x.usedIn || [])].join(' ').toLowerCase().includes(q);
       });
       const shownCost = items.reduce((s, x) => s + (Number(x.costUsd) || 0), 0);
-      document.getElementById('summary').textContent = `${items.length} asset(s) · $${shownCost.toFixed(3)} shown · $${Number(data.totalCostUsd || 0).toFixed(3)} total`;
-      document.getElementById('list').innerHTML = items.map((x) => `
+      const usedTotal = (data.items || []).filter((x) => x.usedIn && x.usedIn.length).length;
+      document.getElementById('summary').textContent = `${items.length} asset(s) · ${usedTotal}/${(data.items || []).length} used · $${shownCost.toFixed(3)} shown · $${Number(data.totalCostUsd || 0).toFixed(3)} total`;
+      document.getElementById('list').innerHTML = items.map((x) => {
+        const isUsed = Array.isArray(x.usedIn) && x.usedIn.length > 0;
+        return `
         <article class="card gen">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <strong>${x.kind === 'music' ? '🎵' : x.kind === 'sfx' ? '🔊' : '🖼️'} ${esc(x.id)}</strong>
-            <span class="pill gold">$${Number(x.costUsd || 0).toFixed(3)}</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="pill ${isUsed ? 'green' : ''}">${isUsed ? `✅ Used: ${esc(x.usedIn.join(', '))}` : '⏸️ Unused in v6'}</span>
+              <span class="pill gold">$${Number(x.costUsd || 0).toFixed(3)}</span>
+            </div>
           </div>
           <div class="stat">${esc(x.scene)} · <code>${esc(x.model)}</code></div>
           ${x.kind === 'image'
@@ -60,11 +75,13 @@
             : `<audio controls preload="none" src="${esc(x.file)}?v={{APP_VERSION}}"></audio>`}
           <div class="why"><b>Rationale:</b> ${esc(x.rationale)}</div>
           ${x.prompt ? `<div class="prompt"><b>Prompt:</b> ${esc(x.prompt)}</div>` : ''}
-        </article>`).join('') || '<div class="card">No matching generations.</div>';
+        </article>`;
+      }).join('') || '<div class="card">No matching generations.</div>';
     }
     fetch('/data/generations.json?v={{APP_VERSION}}').then((r) => r.json()).then((d) => { data = d; render(); });
     document.getElementById('q').addEventListener('input', render);
     document.getElementById('kind').addEventListener('change', render);
+    document.getElementById('used').addEventListener('change', render);
   </script>
 </body>
 </html>

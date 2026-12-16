@@ -11,7 +11,11 @@
       "costUsd": 0.05,
       "prompt": "",
       "rationale": "Ambient music bed generated early via fal.ai",
-      "file": "/video/assets/audio/music/bed.wav"
+      "file": "/video/assets/audio/music/bed.wav",
+      "usedIn": [
+        "initial-format-v5",
+        "initial-format-v6"
+      ]
     },
     {
       "id": "sfx-whoosh",
@@ -21,7 +25,11 @@
       "costUsd": 0.02,
       "prompt": "",
       "rationale": "Soft zero-distortion transition SFX (replaced distorted fal.ai SFX)",
-      "file": "/video/assets/audio/sfx/whoosh.wav"
+      "file": "/video/assets/audio/sfx/whoosh.wav",
+      "usedIn": [
+        "initial-format-v5",
+        "initial-format-v6"
+      ]
     },
     {
       "id": "sfx-pop",
@@ -31,7 +39,11 @@
       "costUsd": 0.02,
       "prompt": "",
       "rationale": "Soft zero-distortion transition SFX (replaced distorted fal.ai SFX)",
-      "file": "/video/assets/audio/sfx/pop.wav"
+      "file": "/video/assets/audio/sfx/pop.wav",
+      "usedIn": [
+        "initial-format-v5",
+        "initial-format-v6"
+      ]
     },
     {
       "id": "sfx-hit",
@@ -41,7 +53,11 @@
       "costUsd": 0.02,
       "prompt": "",
       "rationale": "Soft zero-distortion transition SFX (replaced distorted fal.ai SFX)",
-      "file": "/video/assets/audio/sfx/hit.wav"
+      "file": "/video/assets/audio/sfx/hit.wav",
+      "usedIn": [
+        "initial-format-v5",
+        "initial-format-v6"
+      ]
     },
     {
       "id": "0",
@@ -51,7 +67,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style illustrated panel, halftone shading, action lines. A massive T-Rex wearing tweed glasses stands behind a stone podium in a dusty prehistoric university lecture hall, pointing a tiny arm at a dusty chalkboard covered in 1990s flowcharts, while students sit frozen in stone desks. Jungle ferns around the edges. Warm amber and navy palette.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-trex-lecture-fal.jpg"
+      "file": "/video/assets/generated/s1-trex-lecture-fal.jpg",
+      "usedIn": []
     },
     {
       "id": "1",
@@ -61,7 +78,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man in a blazer walks up to an ivory-tower university gate carrying a glowing blue blueprint labeled 'AI Agents & MCP'; a grumpy dinosaur dean in academic robes slams a giant wooden rubber stamp onto the man's forehead. Big red stamp text 'REJECTED', a comic sound-effect bubble 'THUD!', banner at the top 'UNIVERSITY ATTEMPT #1'. Warm amber and navy palette.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt1-rejected-fal.jpg"
+      "file": "/video/assets/generated/s1-attempt1-rejected-fal.jpg",
+      "usedIn": []
     },
     {
       "id": "2",
@@ -71,7 +89,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man wearing a yellow hard hat presents a sleek curriculum pitch on a flip chart to a university committee of old dinosaurs in academic robes who have all fallen fast asleep snoring 'Zzz...' over a thick dusty binder titled 'Syllabus 2014'. Big red stamp text 'DENIED', comic sound effect 'BOING! CRASH!', banner at the top 'UNIVERSITY ATTEMPT #2'. Warm amber and navy palette.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt2-denied-fal.jpg"
+      "file": "/video/assets/generated/s1-attempt2-denied-fal.jpg",
+      "usedIn": []
     },
     {
       "id": "3",
@@ -81,7 +100,8 @@
       "costUsd": 0.025,
       "prompt": "Photorealistic overhead top-down shot of a clean wooden desk under crisp studio light. A hand holding a black pen sketches boxes, arrows and small sub-agent nodes on a blank white sheet of paper: an orchestrator box connected to three worker boxes, state-flow arrows, one bottleneck circled in red. Shallow depth of field, cinematic.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s3-overhead-sketch-fal.jpg"
+      "file": "/video/assets/generated/s3-overhead-sketch-fal.jpg",
+      "usedIn": []
     },
     {
       "id": "4",
@@ -91,7 +111,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style illustrated panel, halftone shading, action lines. A massive T-Rex wearing a brown tweed jacket and round clear reading glasses stands behind a stone podium in a dusty prehistoric university lecture hall, pointing a tiny arm at a dusty chalkboard covered in simple flowchart boxes and arrows, while students sit frozen in stone desks. Jungle ferns around the edges. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-trex-lecture-fal-v2.jpg"
+      "file": "/video/assets/generated/s1-trex-lecture-fal-v2.jpg",
+      "usedIn": []
     },
     {
       "id": "5",
@@ -101,7 +122,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man in a blazer walks up to an ivory-tower university gate carrying a glowing blue blueprint with simple node diagrams; a grumpy dinosaur dean in academic robes slams a giant wooden rubber stamp onto the man's forehead. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt1-rejected-fal-v2.jpg"
+      "file": "/video/assets/generated/s1-attempt1-rejected-fal-v2.jpg",
+      "usedIn": []
     },
     {
       "id": "6",
@@ -111,7 +133,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. A cartoon man wearing a yellow hard hat presents a flip chart with simple shapes to a university committee of old dinosaurs in academic robes who have all fallen fast asleep, eyes closed, heads down on the table, beside a thick dusty closed binder with a blank cover. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt2-denied-fal-v2.jpg"
+      "file": "/video/assets/generated/s1-attempt2-denied-fal-v2.jpg",
+      "usedIn": []
     },
     {
       "id": "7",
@@ -121,7 +144,8 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. Close-up slapstick gag: a giant wooden rubber stamp with a round handle, mid-slam, pressing flat onto the cartoon man's forehead, impact lines bursting around it, the man's eyes crossed, his blazer rumpled, a glowing blue blueprint flying from his hand. The stamp is gripped by the clawed hand of a grumpy dinosaur dean in navy academic robes. Plain stone university gate behind, no flags. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt1-rejected-fal-v3.jpg"
+      "file": "/video/assets/generated/s1-attempt1-rejected-fal-v3.jpg",
+      "usedIn": []
     },
     {
       "id": "8",
@@ -131,7 +155,9 @@
       "costUsd": 0.025,
       "prompt": "Bold comic-book style panel, halftone shading, action lines. Slapstick gag: a committee of old dinosaurs in navy academic robes slumped fully asleep across a long wooden table, heads lying on the table, eyes shut, mouths open, drool, one snoring with a big bubble from its nose. Behind them a cartoon man in a yellow hard hat stands beside a plain blank white flip chart, looking exasperated. A thick dusty closed binder with a blank cover on the table. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
-      "file": "/video/assets/generated/s1-attempt2-denied-fal-v3.jpg"
+      "file": "/video/assets/generated/s1-attempt2-denied-fal-v3.jpg",
+      "usedIn": []
     }
-  ]
+  ],
+  "usedCount": 4
 }
