@@ -251,7 +251,7 @@
       data = framesRes;
       { const bust = (u) => (u && !u.includes('?') ? `${u}?c=${encodeURIComponent(Date.parse(data.createdAt || 0).toString(36))}` : u);
         data.frames.forEach((f) => { f.img = bust(f.img); f.thumb = bust(f.thumb); }); }
-      meta = await fetch(String(data.render).replace(/\.mp4$/, '.json') + `?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({}));
+      meta = await fetch(String(data.render).replace(/(-web)?\.mp4$/, '.json') + `?ts=${Date.now()}`).then((x) => x.json()).catch(() => ({}));
       fb = fbRes.items || {};
       manualItems = manualRes.items || [];
       anim = animRes.items || {};

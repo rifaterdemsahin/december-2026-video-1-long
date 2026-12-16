@@ -95,14 +95,14 @@ async function rendersStatus() {
   let names = [];
   try { names = await readdir(dir); } catch { /* no renders yet */ }
   const ids = [...new Set(names.filter((n) => /\.(mp4|json|ass)$/.test(n))
-    .map((n) => n.replace(/(-animated)?(\.captions|\.progress)?\.(mp4|json|ass)$/, '')))].filter((id) => /^[\w.-]+$/.test(id));
+    .map((n) => n.replace(/(-animated|-web)?(\.captions|\.progress)?\.(mp4|json|ass)$/, '')))].filter((id) => /^[\w.-]+$/.test(id));
   const plan = await readJson(join(PUBLIC, 'data/animation-plan.json'));
   const critique = await readJson(join(PUBLIC, 'data/critique.json'));
   let current = null;
   try { current = ((await readFile(join(PUBLIC, 'review.html'), 'utf8')).match(/data-src="\/video\/renders\/([\w.-]+?)(?:-animated)?\.mp4"[^>]*>[^<]*\(current\)/) || [])[1] || null; } catch { /* no review page */ }
   const renders = [];
   for (const id of ids) {
-    const draft = await info(join(dir, `${id}.mp4`)), animated = await info(join(dir, `${id}-animated.mp4`));
+    const draft = (await info(join(dir, `${id}.mp4`))) || (await info(join(dir, `${id}-web.mp4`))), animated = await info(join(dir, `${id}-animated.mp4`));
     const meta = await readJson(join(dir, `${id}.json`)), anim = await readJson(join(dir, `${id}-animated.json`));
     const caps = await readJson(join(dir, `${id}.captions.json`));
     const fr = await readJson(join(PUBLIC, 'video/frames', id, 'frames.json'));

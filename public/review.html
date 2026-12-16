@@ -44,7 +44,7 @@
   <div id="nav"></div>
   <main>
     <h1>📝 Video Review Tool</h1>
-    <p class="lead">Watch the current draft (<code>initial-format-v1.mp4</code>, 10:09, from the screenplay), jump by scene, and leave timecoded feedback notes. Notes are stored per render version. Attach screenshots or reference images to a note — pick, drop or paste them — to show the fix you want.</p>
+    <p class="lead">Watch the newest render, jump by scene, and leave timecoded feedback notes. Notes are stored per render version. Attach screenshots or reference images to a note — pick, drop or paste them — to show the fix you want.</p>
 
     <section class="card" style="margin:0 0 14px;padding:14px 16px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
@@ -632,7 +632,7 @@
     });
 
     Promise.all([
-      fetch(vsel.selectedOptions[0].dataset.json || vsel.selectedOptions[0].dataset.src.replace(/\.mp4$/, '.json')).then(r => r.json()),
+      fetch(vsel.selectedOptions[0].dataset.json || vsel.selectedOptions[0].dataset.src.replace(/(-web)?\.mp4$/, '.json')).then(r => r.json()),
       fetch('/api/scripts?doc=ours').then(r => r.json()),
       fetch('/previs/manifest.json').then(r => r.json())
     ]).then(([render, script, mf]) => {
@@ -672,8 +672,8 @@
 
     function loadSubtitles() {
       const opt = vsel.selectedOptions[0];
-      const capUrl = (opt.dataset.src || '').replace(/\.mp4$/, '.captions.json');
-      const renderId = (opt.dataset.src || '').split('/').pop().replace(/\.mp4$/, '');
+      const capUrl = (opt.dataset.src || '').replace(/(-web)?\.mp4$/, '.captions.json');
+      const renderId = (opt.dataset.src || '').split('/').pop().replace(/(-web)?\.mp4$/, '');
       const fLink = document.getElementById('framesLink');
       if (fLink) fLink.href = `/frames?v=${encodeURIComponent(renderId)}`;
       const subSel = document.getElementById('subSel');
