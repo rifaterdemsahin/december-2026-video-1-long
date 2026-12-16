@@ -26,21 +26,21 @@
   }
   addEventListener('pagehide', () => { if (pending) navigator.sendBeacon('/api/lessons', new Blob([body('flush on leave')], { type: 'application/json' })); });
 
-  const lessonLink = (id) => `<a href="${$('reg') ? '' : '/lessons'}#${esc(id)}" title="${esc((data.lessons.find((l) => l.id === id) || {}).title || '')}">${esc(id)}</a>`;
+  const lessonLink = (id) => `<a href="${$('reg') ? '' : '/lessons'}#${esc(id)}" title="${esc((data.lessons.find((l) => l.id === id) || {}).title || '')}">📚 ${esc(id)}</a>`;
   function renderGates() {
     if (!$('gates')) return;
     let done = 0;
     $('gates').innerHTML = data.gates.map((g) => {
       const list = data.checks.filter((c) => c.gate === g.id);
       const n = list.filter((c) => state.checks[c.id]).length; done += n;
-      return `<div class="card gate"><h2>${esc(g.emoji)} ${esc(g.id)} · ${esc(g.name)}</h2><div class="when">${esc(g.when)}</div>
-        <div class="status">${n}/${list.length} ${n === list.length ? '✅ gate passed' : 'to go'}</div><div class="bar"><i style="width:${list.length ? Math.round(n / list.length * 100) : 0}%"></i></div>
+      return `<div class="card gate"><h2>${esc(g.emoji)} ${esc(g.id)} · ${esc(g.name)}</h2><div class="when">🕒 ${esc(g.when)}</div>
+        <div class="status">${n === list.length ? '✅' : '⏳'} ${n}/${list.length} ${n === list.length ? '✅ gate passed' : 'to go'}</div><div class="bar"><i style="width:${list.length ? Math.round(n / list.length * 100) : 0}%"></i></div>
         ${list.map((c) => `<label class="chk ${state.checks[c.id] ? 'on' : ''}"><input type="checkbox" data-c="${esc(c.id)}" ${state.checks[c.id] ? 'checked' : ''}>
-          <span style="flex:1"><span class="t">${esc(c.text)}</span>${c.page ? ` <a href="${esc(c.page)}" target="_blank" rel="noopener">open ↗</a>` : ''}
+          <span style="flex:1"><span class="t">${esc(c.text)}</span>${c.page ? ` <a href="${esc(c.page)}" target="_blank" rel="noopener">🔗 open ↗</a>` : ''}
           <span class="refs">${c.lessons.map(lessonLink).join(' ')}</span>
-          <details ${state.notes[c.id] ? 'open' : ''}><summary>note / skipped because…</summary><input class="note" data-n="${esc(c.id)}" value="${esc(state.notes[c.id] || '')}" maxlength="400"></details></span></label>`).join('')}</div>`;
+          <details ${state.notes[c.id] ? 'open' : ''}><summary>📝 note / skipped because…</summary><input class="note" data-n="${esc(c.id)}" value="${esc(state.notes[c.id] || '')}" maxlength="400"></details></span></label>`).join('')}</div>`;
     }).join('');
-    if ($('total')) $('total').textContent = `${done}/${data.checks.length} gate checks done`;
+    if ($('total')) $('total').textContent = `📊 ${done}/${data.checks.length} gate checks done`;
   }
   function renderInbox() {
     if (!$('inList')) return;
@@ -110,8 +110,8 @@
       const item = activeRender && signoff.items ? signoff.items[activeRender] : signoff.latest;
       const ok = !!(item && item.confirmed);
       $('releaseMeta').innerHTML = activeRender
-        ? `Render <code>${esc(activeRender)}</code> · ${ok ? `✅ Signed off by ${esc(item.by || 'Erdem')} (${new Date(item.at).toLocaleString()})` : '🔒 Waiting for your Review PDF sign-off'}`
-        : 'No extracted render frames yet.';
+        ? `🎬 Render <code>${esc(activeRender)}</code> · ${ok ? `✅ Signed off by ${esc(item.by || 'Erdem')} (${new Date(item.at).toLocaleString()})` : '🔒 Waiting for your Review PDF sign-off'}`
+        : '⚠️ No extracted render frames yet.';
       const sb = $('cpSignoffBtn');
       sb.textContent = ok ? `✅ Confirmed (${esc(activeRender)}) — click to withdraw` : '⏳ Confirm Review PDF (Sign off)';
       sb.className = ok ? 'btn' : 'btn primary';

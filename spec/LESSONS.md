@@ -35,54 +35,54 @@ _Generated from `public/data/lessons.json` by `node tools/spec/lessons.mjs write
 
 _Day 0, before npm run new-video and before any script is written_
 
-- [ ] Topic picked in Reverse Response and the reason written on /why (L25) · `/why`
-- [ ] Project facts in AGENTS.md: deploy target (Fly app + region), where tokens live (Key Vault + secret names), repo path on the Mac, standing rules (commit → push → merge → deploy → open the page; update the spec) (L01, L23)
-- [ ] Fly account has a free machine slot for the new app (limit 160); free one before day 1 (L02)
-- [ ] Every API key is in Key Vault (read -s, never pasted in chat) and was test-called once (L04) · `/prerequisites`
-- [ ] Mac-only steps listed (fal.ai, Canva media, live-store writes, Reverse Response); FLY_API_TOKEN saved as a GitHub secret so deploys run from GitHub (L03, L05)
-- [ ] TODO-new-video.md worked through: no names, numbers or links from the previous video left (spec header, §18 rationale, §19 links, pages) (L18)
-- [ ] No home address, family or other people's data on public pages (the site has no login) (L17)
-- [ ] Every number and claim in the script is verified or tagged [CONFIRM] (L08) · `/script`
-- [ ] Terms list written (product names, acronyms, people) for caption correction (L19)
-- [ ] Generated-shot plan: text-free prompts, Canva first and fal.ai second, credits checked, cost on /cost (L06) · `/shotlist`
-- [ ] Script read aloud on the Prompter and heard once with the voice-over, edits applied, /dependencies all green: script frozen (L10) · `/dependencies`
+- [ ] 🎯 Topic picked in Reverse Response and the reason written on /why (L25) · `/why`
+- [ ] 📋 Project facts in AGENTS.md: deploy target (Fly app + region), where tokens live (Key Vault + secret names), repo path on the Mac, standing rules (commit → push → merge → deploy → open the page; update the spec) (L01, L23)
+- [ ] 🪰 Fly account has a free machine slot for the new app (limit 160); free one before day 1 (L02)
+- [ ] 🔐 Every API key is in Key Vault (read -s, never pasted in chat) and was test-called once (L04) · `/prerequisites`
+- [ ] 💻 Mac-only steps listed (fal.ai, Canva media, live-store writes, Reverse Response); FLY_API_TOKEN saved as a GitHub secret so deploys run from GitHub (L03, L05)
+- [ ] 🧹 TODO-new-video.md worked through: no names, numbers or links from the previous video left (spec header, §18 rationale, §19 links, pages) (L18)
+- [ ] 🛡️ No home address, family or other people's data on public pages (the site has no login) (L17)
+- [ ] ✅ Every number and claim in the script is verified or tagged [CONFIRM] (L08) · `/script`
+- [ ] 🏷️ Terms list written (product names, acronyms, people) for caption correction (L19)
+- [ ] 🎨 Generated-shot plan: text-free prompts, Canva first and fal.ai second, credits checked, cost on /cost (L06) · `/shotlist`
+- [ ] ❄️ Script read aloud on the Prompter and heard once with the voice-over, edits applied, /dependencies all green: script frozen (L10) · `/dependencies`
 
 ### 🟩 G1 · Before the shoot
 
 _The day before the A-roll shoot (the shoot-day routine on /production is the day itself)_
 
-- [ ] Studio holds the real room, camera and lens (not the template room) (L13) · `/studio`
-- [ ] Talent-to-screen distance checked; under 1.5 m means rim/back light on the hair and the despill preset are planned (L14) · `/studio`
-- [ ] Frame width at the talent fits inside the green screen (ZV-1 at 50 mm in a 2.10 × 3.30 m room) (L15) · `/studio`
-- [ ] Zoom H1n at 48 kHz / 24-bit; Ninja frame rate chosen against the delivery frame rate (L12)
-- [ ] Clap slate planned at the start of every recording, with both red lights on (L12)
-- [ ] One rehearsal read with the voice-over player; lines that do not feel natural are rewritten now, not on the day (L11) · `/prompter`
-- [ ] Retake rule agreed: on a slip, pause 2 s and restart the whole sentence (the render keeps the last take) (L11, L20)
-- [ ] Platform pages cleaned before any capture or screen recording (badges, other communities, placeholder text, other people) (L09) · `/shotlist`
-- [ ] Roll 10 seconds of the empty green screen, same light and locked camera, before sitting down (L14, L27) · `/production#checklist`
+- [ ] 🎥 Studio holds the real room, camera and lens (not the template room) (L13) · `/studio`
+- [ ] 🟩 Talent-to-screen distance checked; under 1.5 m means rim/back light on the hair and the despill preset are planned (L14) · `/studio`
+- [ ] 📐 Frame width at the talent fits inside the green screen (ZV-1 at 50 mm in a 2.10 × 3.30 m room) (L15) · `/studio`
+- [ ] 🎙️ Zoom H1n at 48 kHz / 24-bit; Ninja frame rate chosen against the delivery frame rate (L12)
+- [ ] 🎬 Clap slate planned at the start of every recording, with both red lights on (L12)
+- [ ] 🗣️ One rehearsal read with the voice-over player; lines that do not feel natural are rewritten now, not on the day (L11) · `/prompter`
+- [ ] 🔁 Retake rule agreed: on a slip, pause 2 s and restart the whole sentence (the render keeps the last take) (L11, L20)
+- [ ] 🧽 Platform pages cleaned before any capture or screen recording (badges, other communities, placeholder text, other people) (L09) · `/shotlist`
+- [ ] ⏱️ Roll 10 seconds of the empty green screen, same light and locked camera, before sitting down (L14, L27) · `/production#checklist`
 
 ### 🎞️ G2 · After the shoot, before the first A-roll render
 
 _As soon as the footage and audio are off the Ninja V5 and the Zoom H1n_
 
-- [ ] Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch (L16) · `/production#checklist`
-- [ ] Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted (L11) · `/dependencies`
-- [ ] A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident (L19, L20, L28, L29) · `/render`
-- [ ] Frames reviewed on /frames before the render is watched on /review (L21) · `/frames`
-- [ ] Review notes split into one-off fixes and rules; rules go into the spec before the next render (L24) · `/feedback`
-- [ ] Contact sheet shows no placeholder or [PROOF] card; every community page is a real, blurred capture (L30) · `/frames`
+- [ ] ⏪ Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch (L16) · `/production#checklist`
+- [ ] 🔀 Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted (L11) · `/dependencies`
+- [ ] ✂️ A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident (L19, L20, L28, L29) · `/render`
+- [ ] 🖼️ Frames reviewed on /frames before the render is watched on /review (L21) · `/frames`
+- [ ] 💬 Review notes split into one-off fixes and rules; rules go into the spec before the next render (L24) · `/feedback`
+- [ ] 🚫 Contact sheet shows no placeholder or [PROOF] card; every community page is a real, blurred capture (L30) · `/frames`
 
 ### 🚀 G3 · Before anything goes online
 
 _Before YouTube, Skool, the Short or an ad_
 
-- [ ] Thumbnail QA: text in front of the face, no hard edges or leftover outlines, rings or icons, solid text colours, readable at 168 × 94 (L07) · `/review`
-- [ ] No [CONFIRM] left on the thumbnail, title, description or screen (L08)
-- [ ] Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off) (L22) · `/checkpoints`
-- [ ] Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer (L07, L08) · `/videos`
-- [ ] Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage · `/checkpoints`
-- [ ] Footer shows the merged version and a fresh “deployed … ago” (L03)
-- [ ] Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json · `/lessons#inbox`
+- [ ] 🔍 Thumbnail QA: text in front of the face, no hard edges or leftover outlines, rings or icons, solid text colours, readable at 168 × 94 (L07) · `/review`
+- [ ] ✨ No [CONFIRM] left on the thumbnail, title, description or screen (L08)
+- [ ] 🖨️ Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off) (L22) · `/checkpoints`
+- [ ] 🧲 Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer (L07, L08) · `/videos`
+- [ ] ☁️ Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage · `/checkpoints`
+- [ ] 🌐 Footer shows the merged version and a fresh “deployed … ago” (L03)
+- [ ] 🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json · `/lessons#inbox`
 
 ### Lessons register
 

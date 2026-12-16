@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.25 · Checkpoints: visual emojis across every gate check & control
+
+- ✨ Prefixed all `33` gate checks across `G0`–`G3` in `public/data/lessons.json` (`spec/LESSONS.md`) with clear topic emojis (`🎯`, `📋`, `🪰`, `🔐`, `💻`, `🧹`, `🛡️`, `✅`, `🏷️`, `🎨`, `❄️`, `🎥`, `🟩`, `📐`, `🎙️`, `🎬`, `🗣️`, `🔁`, `🧽`, `⏱️`, `⏪`, `🔀`, `✂️`, `🖼️`, `💬`, `🚫`, `🔍`, `✨`, `🖨️`, `🧲`, `☁️`, `🌐`, `🧠`), plus visual emojis across `public/checkpoints.html` and `public/assets/lessons.js` (`🕒`, `🔗`, `📚`, `📝`, `📊`, `🔄`, `🛟`).
+
 ## 0.7.24 · Private YouTube upload & reusable Data API uploader
 
 - 📺 Added `tools/youtube/upload.mjs` (reusable YouTube Data API v3 resumable uploader with Chrome loopback OAuth refresh into Key Vault `youtube-token-rifaterdemsahin`, online gate verification, chunked MP4 upload, and custom thumbnail set).

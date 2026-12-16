@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:53:17.681Z",
+  "updatedAt": "2026-12-16T23:54:34.370Z",
   "entries": [
+    {
+      "version": "0.7.25",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:54:34.353Z",
+      "title": "Checkpoints: visual emojis across every gate check & control",
+      "items": [
+        "✨ Prefixed all 33 gate checks across G0–G3 in public/data/lessons.json (spec/LESSONS.md) with clear topic emojis (🎯, 📋, 🪰, 🔐, 💻, 🧹, 🛡️, ✅, 🏷️, 🎨, ❄️, 🎥, 🟩, 📐, 🎙️, 🎬, 🗣️, 🔁, 🧽, ⏱️, ⏪, 🔀, ✂️, 🖼️, 💬, …"
+      ]
+    },
     {
       "version": "0.7.24",
       "date": "2026-12-16",

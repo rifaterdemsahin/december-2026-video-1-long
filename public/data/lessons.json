@@ -31,7 +31,7 @@
     {
       "id": "g0-topic",
       "gate": "G0",
-      "text": "Topic picked in Reverse Response and the reason written on /why",
+      "text": "🎯 Topic picked in Reverse Response and the reason written on /why",
       "lessons": [
         "L25"
       ],
@@ -40,7 +40,7 @@
     {
       "id": "g0-facts",
       "gate": "G0",
-      "text": "Project facts in AGENTS.md: deploy target (Fly app + region), where tokens live (Key Vault + secret names), repo path on the Mac, standing rules (commit → push → merge → deploy → open the page; update the spec)",
+      "text": "📋 Project facts in AGENTS.md: deploy target (Fly app + region), where tokens live (Key Vault + secret names), repo path on the Mac, standing rules (commit → push → merge → deploy → open the page; update the spec)",
       "lessons": [
         "L01",
         "L23"
@@ -49,7 +49,7 @@
     {
       "id": "g0-fly-slot",
       "gate": "G0",
-      "text": "Fly account has a free machine slot for the new app (limit 160); free one before day 1",
+      "text": "🪰 Fly account has a free machine slot for the new app (limit 160); free one before day 1",
       "lessons": [
         "L02"
       ]
@@ -57,7 +57,7 @@
     {
       "id": "g0-keys",
       "gate": "G0",
-      "text": "Every API key is in Key Vault (read -s, never pasted in chat) and was test-called once",
+      "text": "🔐 Every API key is in Key Vault (read -s, never pasted in chat) and was test-called once",
       "lessons": [
         "L04"
       ],
@@ -66,7 +66,7 @@
     {
       "id": "g0-mac-steps",
       "gate": "G0",
-      "text": "Mac-only steps listed (fal.ai, Canva media, live-store writes, Reverse Response); FLY_API_TOKEN saved as a GitHub secret so deploys run from GitHub",
+      "text": "💻 Mac-only steps listed (fal.ai, Canva media, live-store writes, Reverse Response); FLY_API_TOKEN saved as a GitHub secret so deploys run from GitHub",
       "lessons": [
         "L03",
         "L05"
@@ -75,7 +75,7 @@
     {
       "id": "g0-template",
       "gate": "G0",
-      "text": "TODO-new-video.md worked through: no names, numbers or links from the previous video left (spec header, §18 rationale, §19 links, pages)",
+      "text": "🧹 TODO-new-video.md worked through: no names, numbers or links from the previous video left (spec header, §18 rationale, §19 links, pages)",
       "lessons": [
         "L18"
       ]
@@ -83,7 +83,7 @@
     {
       "id": "g0-privacy",
       "gate": "G0",
-      "text": "No home address, family or other people's data on public pages (the site has no login)",
+      "text": "🛡️ No home address, family or other people's data on public pages (the site has no login)",
       "lessons": [
         "L17"
       ]
@@ -91,7 +91,7 @@
     {
       "id": "g0-claims",
       "gate": "G0",
-      "text": "Every number and claim in the script is verified or tagged [CONFIRM]",
+      "text": "✅ Every number and claim in the script is verified or tagged [CONFIRM]",
       "lessons": [
         "L08"
       ],
@@ -100,7 +100,7 @@
     {
       "id": "g0-terms",
       "gate": "G0",
-      "text": "Terms list written (product names, acronyms, people) for caption correction",
+      "text": "🏷️ Terms list written (product names, acronyms, people) for caption correction",
       "lessons": [
         "L19"
       ]
@@ -108,7 +108,7 @@
     {
       "id": "g0-gen-plan",
       "gate": "G0",
-      "text": "Generated-shot plan: text-free prompts, Canva first and fal.ai second, credits checked, cost on /cost",
+      "text": "🎨 Generated-shot plan: text-free prompts, Canva first and fal.ai second, credits checked, cost on /cost",
       "lessons": [
         "L06"
       ],
@@ -117,7 +117,7 @@
     {
       "id": "g0-script-freeze",
       "gate": "G0",
-      "text": "Script read aloud on the Prompter and heard once with the voice-over, edits applied, /dependencies all green: script frozen",
+      "text": "❄️ Script read aloud on the Prompter and heard once with the voice-over, edits applied, /dependencies all green: script frozen",
       "lessons": [
         "L10"
       ],
@@ -126,7 +126,7 @@
     {
       "id": "g1-studio",
       "gate": "G1",
-      "text": "Studio holds the real room, camera and lens (not the template room)",
+      "text": "🎥 Studio holds the real room, camera and lens (not the template room)",
       "lessons": [
         "L13"
       ],
@@ -135,7 +135,7 @@
     {
       "id": "g1-spill",
       "gate": "G1",
-      "text": "Talent-to-screen distance checked; under 1.5 m means rim/back light on the hair and the despill preset are planned",
+      "text": "🟩 Talent-to-screen distance checked; under 1.5 m means rim/back light on the hair and the despill preset are planned",
       "lessons": [
         "L14"
       ],
@@ -144,7 +144,7 @@
     {
       "id": "g1-framing",
       "gate": "G1",
-      "text": "Frame width at the talent fits inside the green screen (ZV-1 at 50 mm in a 2.10 × 3.30 m room)",
+      "text": "📐 Frame width at the talent fits inside the green screen (ZV-1 at 50 mm in a 2.10 × 3.30 m room)",
       "lessons": [
         "L15"
       ],
@@ -153,7 +153,7 @@
     {
       "id": "g1-av",
       "gate": "G1",
-      "text": "Zoom H1n at 48 kHz / 24-bit; Ninja frame rate chosen against the delivery frame rate",
+      "text": "🎙️ Zoom H1n at 48 kHz / 24-bit; Ninja frame rate chosen against the delivery frame rate",
       "lessons": [
         "L12"
       ]
@@ -161,7 +161,7 @@
     {
       "id": "g1-slate",
       "gate": "G1",
-      "text": "Clap slate planned at the start of every recording, with both red lights on",
+      "text": "🎬 Clap slate planned at the start of every recording, with both red lights on",
       "lessons": [
         "L12"
       ]
@@ -169,7 +169,7 @@
     {
       "id": "g1-rehearse",
       "gate": "G1",
-      "text": "One rehearsal read with the voice-over player; lines that do not feel natural are rewritten now, not on the day",
+      "text": "🗣️ One rehearsal read with the voice-over player; lines that do not feel natural are rewritten now, not on the day",
       "lessons": [
         "L11"
       ],
@@ -178,7 +178,7 @@
     {
       "id": "g1-retake",
       "gate": "G1",
-      "text": "Retake rule agreed: on a slip, pause 2 s and restart the whole sentence (the render keeps the last take)",
+      "text": "🔁 Retake rule agreed: on a slip, pause 2 s and restart the whole sentence (the render keeps the last take)",
       "lessons": [
         "L11",
         "L20"
@@ -187,7 +187,7 @@
     {
       "id": "g1-screens",
       "gate": "G1",
-      "text": "Platform pages cleaned before any capture or screen recording (badges, other communities, placeholder text, other people)",
+      "text": "🧽 Platform pages cleaned before any capture or screen recording (badges, other communities, placeholder text, other people)",
       "lessons": [
         "L09"
       ],
@@ -196,7 +196,7 @@
     {
       "id": "g1-clean-plate",
       "gate": "G1",
-      "text": "Roll 10 seconds of the empty green screen, same light and locked camera, before sitting down",
+      "text": "⏱️ Roll 10 seconds of the empty green screen, same light and locked camera, before sitting down",
       "lessons": [
         "L14",
         "L27"
@@ -206,7 +206,7 @@
     {
       "id": "g2-retro",
       "gate": "G2",
-      "text": "Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch",
+      "text": "⏪ Two-minute shoot retro: every missing shoot-day step goes into the checklist now, in one batch",
       "lessons": [
         "L16"
       ],
@@ -215,7 +215,7 @@
     {
       "id": "g2-adlibs",
       "gate": "G2",
-      "text": "Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted",
+      "text": "🔀 Ad-libs and paraphrases from the edit log decided: keep → into the screenplay through /dependencies, cut → noted",
       "lessons": [
         "L11"
       ],
@@ -224,7 +224,7 @@
     {
       "id": "g2-cut-rules",
       "gate": "G2",
-      "text": "A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident",
+      "text": "✂️ A-roll cutlist run through tighten-cutlist (waveform pauses) and time-cutlist (no repeated lines, captions corrected); aroll-render --plan read once: no slide under 2 s by accident",
       "lessons": [
         "L19",
         "L20",
@@ -236,7 +236,7 @@
     {
       "id": "g2-frames",
       "gate": "G2",
-      "text": "Frames reviewed on /frames before the render is watched on /review",
+      "text": "🖼️ Frames reviewed on /frames before the render is watched on /review",
       "lessons": [
         "L21"
       ],
@@ -245,7 +245,7 @@
     {
       "id": "g2-feedback",
       "gate": "G2",
-      "text": "Review notes split into one-off fixes and rules; rules go into the spec before the next render",
+      "text": "💬 Review notes split into one-off fixes and rules; rules go into the spec before the next render",
       "lessons": [
         "L24"
       ],
@@ -254,7 +254,7 @@
     {
       "id": "g2-no-placeholders",
       "gate": "G2",
-      "text": "Contact sheet shows no placeholder or [PROOF] card; every community page is a real, blurred capture",
+      "text": "🚫 Contact sheet shows no placeholder or [PROOF] card; every community page is a real, blurred capture",
       "lessons": [
         "L30"
       ],
@@ -263,7 +263,7 @@
     {
       "id": "g3-thumb",
       "gate": "G3",
-      "text": "Thumbnail QA: text in front of the face, no hard edges or leftover outlines, rings or icons, solid text colours, readable at 168 × 94",
+      "text": "🔍 Thumbnail QA: text in front of the face, no hard edges or leftover outlines, rings or icons, solid text colours, readable at 168 × 94",
       "lessons": [
         "L07"
       ],
@@ -272,7 +272,7 @@
     {
       "id": "g3-claims",
       "gate": "G3",
-      "text": "No [CONFIRM] left on the thumbnail, title, description or screen",
+      "text": "✨ No [CONFIRM] left on the thumbnail, title, description or screen",
       "lessons": [
         "L08"
       ]
@@ -280,7 +280,7 @@
     {
       "id": "g3-pdf",
       "gate": "G3",
-      "text": "Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off)",
+      "text": "🖨️ Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off)",
       "lessons": [
         "L22"
       ],
@@ -289,7 +289,7 @@
     {
       "id": "g3-curiosity",
       "gate": "G3",
-      "text": "Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer",
+      "text": "🧲 Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer",
       "lessons": [
         "L07",
         "L08"
@@ -299,14 +299,14 @@
     {
       "id": "g3-azure",
       "gate": "G3",
-      "text": "Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage",
+      "text": "☁️ Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage",
       "lessons": [],
       "page": "/checkpoints"
     },
     {
       "id": "g3-live",
       "gate": "G3",
-      "text": "Footer shows the merged version and a fresh “deployed … ago”",
+      "text": "🌐 Footer shows the merged version and a fresh “deployed … ago”",
       "lessons": [
         "L03"
       ]
@@ -314,7 +314,7 @@
     {
       "id": "g3-lessons",
       "gate": "G3",
-      "text": "Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json",
+      "text": "🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json",
       "lessons": [],
       "page": "/lessons#inbox"
     }
