@@ -11,6 +11,8 @@ import { createRequire } from 'node:module';
 import { scenes, TITLE } from '../../spec/render/screenplay.mjs';
 import { SLIDES } from './slides.mjs';
 
+process.env.HIDE_DRAFT = '1';
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ID = process.argv[2] || 'initial-format-v4';
 const BURN_ONLY = process.argv.includes('--burn-only');
@@ -130,7 +132,7 @@ for (const s of scenes) {
     timeline.push({ key: `${s.id}-${bi + 1}`, scene: s.id, beat: b, start: r3(sStart + b.at), end: r3(sStart + end) });
   });
 
-  // Captions: 8-12 words per cue, never crossing sentence boundaries (keep word timings for word-level animation)
+  // Captions: 1 line of 6-8 words max, never crossing sentence boundaries
   for (const c of sCuts) {
     let buf = [];
     const flush = () => {
@@ -153,7 +155,7 @@ for (const s of scenes) {
     for (const w of c.words) {
       buf.push(w);
       const endsSent = /[.?!]$/.test(w.w);
-      if (buf.length >= 11 || (endsSent && buf.length >= 4)) flush();
+      if (buf.length >= 7 || (endsSent && buf.length >= 3)) flush();
     }
     flush();
   }
@@ -232,9 +234,17 @@ if (!BURN_ONLY) {
     if (dur <= 0.02) continue;
     const segMp4 = join(WORK, `seg-${String(si).padStart(3, '0')}.mp4`);
     if (!shot.arollBox) {
+      // Check for screen punch-in (S3 exam prep / S7 Skool module) or 5% push-in (engines / matrix)
+      const isPunchScreen = shot.beat.slide === 'screen' && ['skool-exam-prep-q56.jpg', 'skool-cca-module-3.jpg'].includes(shot.beat.img);
+      const isPush = ['engines', 'matrix'].includes(shot.beat.slide);
+      const vf = isPunchScreen
+        ? "scale='iw*(1+0.68*min(1,t/2.4))':'ih*(1+0.68*min(1,t/2.4))':eval=frame,crop=1920:1080:'(iw-1920)*0.72':'(ih-1080)*0.42',format=yuv420p"
+        : isPush
+        ? "scale='iw*(1+0.05*min(1,t/18))':'ih*(1+0.05*min(1,t/18))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p"
+        : 'format=yuv420p';
       execFileSync('ffmpeg', [
         '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-t', String(dur), '-i', shot.png,
-        '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', segMp4,
+        '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', segMp4,
       ]);
     } else {
       const subParts = [];
@@ -256,18 +266,23 @@ if (!BURN_ONLY) {
         const sp = subParts[pi];
         const pMp4 = join(WORK, `seg-${si}-p${pi}.mp4`);
         if (sp.type === 'cut') {
-          // Zero-stretch aspect-matched crop + hands-out-of-box wider overlay for portrait panels
+          // Zero-stretch aspect-matched crop + wider hands-out-of-box overlay (extra wide on title-only slides)
           const isLandscape = box.w > box.h;
-          const renderW = isLandscape ? box.w : box.w + 180;
+          const titleOnly = !shot.beat.sub && !shot.beat.lower;
+          const padW = titleOnly ? 240 : 180;
+          const renderW = isLandscape ? box.w : box.w + padW;
           const renderH = box.h;
           const cropH = isLandscape ? 340 : 528;
           const cropW = Math.round(cropH * (renderW / renderH)) & ~1;
           const cropX = Math.max(660, Math.round(995 - cropW / 2));
           const cropY = isLandscape ? 415 : 410;
-          const ovX = isLandscape ? box.x : Math.max(0, box.x - 90);
+          const ovX = isLandscape ? box.x : Math.max(0, box.x - Math.round(padW / 2));
           const ovY = box.y;
           const speedFilter = SPEED !== 1.0 ? `setpts=PTS/${SPEED},` : '';
-          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
+          const grade = shot.scene === 'S8'
+            ? 'unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.06:brightness=-0.01:saturation=1.04'
+            : 'unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06';
+          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,${grade},chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
           execFileSync('ffmpeg', [
             '-y', '-loglevel', 'error',
             '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
@@ -312,15 +327,28 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const baseCapHtml = `<!doctype html><html><head><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:220px;background:transparent;display:flex;align-items:center;justify-content:center;padding:0 120px 24px 120px}
-.pill{background:rgba(255,255,255,0.96);border-radius:20px;padding:14px 34px;box-shadow:0 12px 32px rgba(0,0,0,0.55);border:2px solid rgba(220,38,38,0.2)}
-.c{font:800 42px/1.3 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#0f172a;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.pill{background:rgba(255,255,255,0.96);border-radius:18px;padding:12px 30px;box-shadow:0 12px 32px rgba(0,0,0,0.55);border:2px solid rgba(15,23,42,0.12)}
+.c{font:800 38px/1.25 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#0f172a;text-align:center;display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:0 12px}
 .w{display:inline-block;padding:2px 4px;border-radius:8px}
 .w.done{color:#334155}
-.w.active{color:#dc2626;background:#fee2e2;transform:scale(1.08);margin:0 5px;padding:2px 8px;text-shadow:0 1px 4px rgba(220,38,38,0.18)}
+.w.active{color:#dc2626;background:#fee2e2;transform:scale(1.06);margin:0 4px;padding:2px 8px;text-shadow:0 1px 4px rgba(220,38,38,0.18)}
 </style></head><body><div id="root"></div></body></html>`;
 await capPg.setContent(baseCapHtml, { waitUntil: 'load' });
 const blankCap = join(WORK, 'cap-blank.png');
 await capPg.screenshot({ path: blankCap, omitBackground: true });
+
+const KEYWORDS = new Set([
+  'anthropic', 'anthropics', 'claude', 'architect', 'architecture', 'architectural',
+  'mcp', 'eval', 'evals', 'evaluation', 'agent', 'agents', 'agentic', 'schema', 'schemas',
+  'tool', 'tools', 'guardrail', 'guardrails', 'fde', 'fdes', 'delivery', 'pilot', 'pilots',
+  'forward', 'deployed', 'engineer', 'engineers', 'pearson', 'vue', 'skool',
+  'proactive', 'reactive', 'deterministic', 'autonomous', 'prompt', 'prompts', 'templates',
+  'tokens', 'security', 'production', 'compounding', 'curriculum', 'workflow', 'workflows',
+  'state', 'memory', 'termination', 'context', 'budgeting', 'routing', 'regression',
+  'injection', 'exfiltration', 'certification', 'loops', 'bot', 'bots', 'api', 'apis',
+  'server', 'servers', 'dinosaur', 'cruise', 'canoe', 'palantir', 'fail', 'vibes', 'fluff',
+]);
+const isKw = (word) => KEYWORDS.has(word.toLowerCase().replace(/[^a-z0-9]/g, ''));
 
 const capConcat = [];
 let tCur = 0;
@@ -347,7 +375,7 @@ for (let ci = 0; ci < cues.length; ci++) {
     }
     const nextStart = wi < ws.length - 1 ? ws[wi + 1].start : c.end;
     const wEnd = Math.max(tCur + 0.035, Math.max(ws[wi].end, nextStart));
-    const html = `<div class="pill"><div class="c">${ws.map((x, idx) => `<span class="w${idx === wi ? ' active' : idx < wi ? ' done' : ''}">${esc(x.w)}</span>`).join('')}</div></div>`;
+    const html = `<div class="pill"><div class="c">${ws.map((x, idx) => `<span class="w${idx === wi && isKw(x.w) ? ' active' : idx < wi ? ' done' : ''}">${esc(x.w)}</span>`).join('')}</div></div>`;
     await capPg.evaluate((h) => { document.getElementById('root').innerHTML = h; }, html);
     const wPng = join(WORK, `cap-${ci}-${wi}.png`);
     await capPg.screenshot({ path: wPng, omitBackground: true });
@@ -425,8 +453,8 @@ execFileSync('ffmpeg', [
   '-i', mixAudio,
   '-filter_complex', '[0:v][1:v]overlay=0:860:shortest=1,fade=t=in:st=0:d=0.15,format=yuv420p[v]',
   '-map', '[v]', '-map', '2:a',
-  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
-  '-c:a', 'aac', '-b:a', '160k',
+  '-c:v', 'libx264', '-preset', 'medium', '-b:v', '10M', '-minrate', '8M', '-maxrate', '12M', '-bufsize', '20M',
+  '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
   '-shortest', '-movflags', '+faststart', outMp4,
 ], { stdio: 'inherit' });
 

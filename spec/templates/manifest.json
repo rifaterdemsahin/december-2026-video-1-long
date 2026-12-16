@@ -838,6 +838,22 @@
       "text": "-d '{\"model\":\"kokoro\",\"input\":\"Hello from Delivery Pilot. Kokoro is running in Docker.\",\"voice\":\"af_heart\",\"response_format\":\"mp3\"}' \\"
     },
     {
+      "file": "tools/render/aroll-render.mjs",
+      "line": 238,
+      "words": [
+        "skool"
+      ],
+      "text": "const isPunchScreen = shot.beat.slide === 'screen' && ['skool-exam-prep-q56.jpg', 'skool-cca-module-3.jpg'].includes(shot.beat.img);"
+    },
+    {
+      "file": "tools/render/aroll-render.mjs",
+      "line": 344,
+      "words": [
+        "skool"
+      ],
+      "text": "'forward', 'deployed', 'engineer', 'engineers', 'pearson', 'vue', 'skool',"
+    },
+    {
       "file": "tools/render/slides.mjs",
       "line": 256,
       "words": [

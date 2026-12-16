@@ -209,7 +209,7 @@ export const scenes = [
       { at: 'In our community', slide: 'cicdCurve' },
       { at: 'First is the Delivery', slide: 'ladder', show: 1 },
       { at: 'Second is the Forward', slide: 'ladder', show: 2 },
-      { at: 'Simply put', slide: 'aroll', framing: 'MCU', headline: '✈️ Pilots deliver · 🛠️ FDEs deploy & evolve' },
+      { at: 'Simply put', slide: 'aroll', headline: '✈️ Pilots deliver · 🛠️ FDEs deploy & evolve' },
       { at: 'Universities aren’t', slide: 'supplyDemand' },
     ],
   },
@@ -220,7 +220,7 @@ export const scenes = [
       "If you want access to the exact study pages, checklists, and the community of builders who are already passing this exam and stepping into these roles, I’ve put the link to join our Skool community right at the top of the description.",
       "And if you want to go deeper into that second step, what a Forward Deployed Engineer actually does day-to-day, what the job ads look like, and why nobody is training you for it, watch the upcoming video for it.",
     ],
-    endHold: 4,
+    endHold: 12,
     beats: [
       { at: 'If you want access', slide: 'endscreen', show: 1 },
       { at: 'And if you want to go', slide: 'endscreen', show: 2 },

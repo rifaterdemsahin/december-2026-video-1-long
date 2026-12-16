@@ -14,7 +14,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const page = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 70% 20%,#16224a 0%,${C.bg} 60%);color:${C.ink};font-family:Inter,'Noto Color Emoji',sans-serif}
-.safe{position:absolute;left:90px;right:90px;top:70px;height:790px}
+.safe{position:absolute;left:90px;right:90px;top:60px;height:760px}
 .h1{font-size:76px;font-weight:800;letter-spacing:-1px;line-height:1.05}
 .h2{font-size:52px;font-weight:800;line-height:1.1}
 .sub{font-size:34px;color:${C.dim};margin-top:18px}
@@ -25,7 +25,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200p
 .ghost{opacity:.22;filter:grayscale(1) blur(5px)}
 .lower{position:absolute;left:90px;top:760px;height:86px;display:flex;align-items:center;gap:22px;background:${C.amber};color:#111;font:800 34px 'JetBrains Mono',monospace;padding:0 34px;border-radius:14px;letter-spacing:1px}
 .draft{position:absolute;right:28px;top:22px;font:700 18px 'JetBrains Mono',monospace;color:#475569;letter-spacing:2px}
-${extra}</style></head><body>${body}<div class="draft">DRAFT · PREVIS</div></body></html>`;
+${extra}</style></head><body>${body}${process.env.HIDE_DRAFT === '1' ? '' : '<div class="draft">DRAFT · PREVIS</div>'}</body></html>`;
 
 // Face-cam placeholder until the A-roll is shot.
 function aroll(b) {
@@ -335,20 +335,20 @@ function screen(b) {
 function uniFails2(b) {
   const two = (b.show || 1) >= 2;
   return page(`<div class="safe" style="display:flex;gap:40px">
-    <div class="panel" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.red}">
-      <img src="${gen('s1-attempt1-rejected-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
-      <div style="padding:24px 32px">
+    <div class="panel" style="flex:1;height:750px;overflow:hidden;position:relative;border:3px solid ${C.red}">
+      <img src="${gen('s1-attempt1-rejected-fal-v3.jpg')}" style="width:100%;height:390px;object-fit:cover;display:block">
+      <div style="padding:20px 28px">
         <div class="tag" style="color:${C.red};border-color:${C.red}">🏛️ CAMPUS · BRICK &amp; MORTAR</div>
-        <div class="h2 red" style="margin-top:14px">1. 🚫 Kicked out / Rejected</div>
-        <div class="sub" style="margin-top:8px;font-size:26px">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
+        <div class="h2 red" style="margin-top:12px">1. 🚫 Kicked out / Rejected</div>
+        <div class="sub" style="margin-top:8px;font-size:25px">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
       </div>
     </div>
-    <div class="panel ${two ? '' : 'ghost'}" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.amber}">
-      <img src="${gen('s1-attempt2-denied-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
-      <div style="padding:24px 32px">
+    <div class="panel ${two ? '' : 'ghost'}" style="flex:1;height:750px;overflow:hidden;position:relative;border:3px solid ${C.amber}">
+      <img src="${gen('s1-attempt2-denied-fal-v3.jpg')}" style="width:100%;height:390px;object-fit:cover;display:block">
+      <div style="padding:20px 28px">
         <div class="tag">💻 ONLINE · REMOTE DEGREE</div>
-        <div class="h2 amber" style="margin-top:14px">2. ⛔ Could not complete</div>
-        <div class="sub" style="margin-top:8px;font-size:26px">Slow committee loops · outdated before graduation</div>
+        <div class="h2 amber" style="margin-top:12px">2. ⛔ Could not complete</div>
+        <div class="sub" style="margin-top:8px;font-size:25px">Slow committee loops · outdated before graduation</div>
       </div>
     </div></div>`);
 }
@@ -387,15 +387,15 @@ function memoryVsUse() {
   return page(`<div class="safe" style="display:flex;flex-direction:column;gap:24px">
     <div class="h2">📉 Memorizing vs. 📈 Actual Use</div>
     <div class="panel" style="flex:1;padding:40px;display:flex;align-items:center;gap:50px">
-      <svg viewBox="0 0 900 480" style="width:960px;height:480px;flex:none">
+      <svg viewBox="0 0 900 480" style="width:960px;height:480px;flex:none;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif">
         <line x1="80" y1="420" x2="860" y2="420" stroke="#334155" stroke-width="4"/>
         <line x1="80" y1="40" x2="80" y2="420" stroke="#334155" stroke-width="4"/>
-        <text x="26" y="230" fill="#94a3b8" font-size="24" font-weight="800" font-family="JetBrains Mono" transform="rotate(-90 26 230)">VALUE ↑</text>
-        <text x="430" y="462" fill="#94a3b8" font-size="24" font-weight="800" font-family="JetBrains Mono">TIME →</text>
+        <text x="26" y="230" fill="#94a3b8" font-size="24" font-weight="800" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif" transform="rotate(-90 26 230)">VALUE ↑</text>
+        <text x="430" y="462" fill="#94a3b8" font-size="24" font-weight="800" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif">TIME →</text>
         <path d="M 100 100 Q 320 260 820 390" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
         <path d="M 100 380 Q 450 320 820 70" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
-        <text x="540" y="340" fill="#f87171" font-size="30" font-weight="800" font-family="Inter">📉 Memorize &amp; forget</text>
-        <text x="480" y="100" fill="#34d399" font-size="32" font-weight="800" font-family="Inter">📈 Compounding AI use</text>
+        <text x="490" y="405" fill="#f87171" font-size="30" font-weight="800" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif">📉 Memorize &amp; forget</text>
+        <text x="430" y="46" fill="#34d399" font-size="32" font-weight="800" font-family="Inter,-apple-system,BlinkMacSystemFont,sans-serif">📈 Compounding AI use</text>
       </svg>
       <div style="flex:1;display:flex;flex-direction:column;gap:28px">
         <div class="panel" style="padding:26px;border-color:${C.red}"><div class="h2 red">↘️ Disposable</div><div class="sub">Cramming theory decays to zero after exam day.</div></div>
