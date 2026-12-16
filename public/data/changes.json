@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:11:05.930Z",
+  "updatedAt": "2026-12-16T23:18:10.515Z",
   "entries": [
+    {
+      "version": "0.7.25",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:18:10.484Z",
+      "title": "Voice clone is for fixes only, local and on Fly",
+      "items": [
+        "🗣️ Spec §23 and /tools#voice-clone now describe the creator's own voice-clone app: MiniMax through fal.ai, run on the Mac at http://localhost:30089/ or from its Fly.io deploy."
+      ]
+    },
     {
       "version": "0.7.24",
       "date": "2026-12-16",
