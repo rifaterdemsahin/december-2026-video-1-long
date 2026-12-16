@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-16T08:23:31.352Z",
+  "updatedAt": "2026-12-16T08:33:59.675Z",
   "entries": [
+    {
+      "version": "0.7.5",
+      "date": "2026-12-16",
+      "at": "2026-12-16T08:33:59.629Z",
+      "title": "Key Vault prerequisite, ElevenLabs voice-over",
+      "items": [
+        "Prerequisite: store the fal.ai key in Key Vault from a terminal without showing it (read -s … az keyvault secret set …), on /prerequisites and in spec §8.0, with the rotation rule.",
+        "The 🎧 Prompter player gets the ElevenLabs voice-over (fal.ai, voice Daniel) once generated on the Mac."
+      ]
+    },
     {
       "version": "0.7.4",
       "date": "2026-12-16",

@@ -160,6 +160,7 @@ curl -s https://{{APP_NAME}}.fly.dev/healthz</code></pre>
           <tr><td>Previs frames (DeepInfra)</td><td>Python 3, <code>DEEPINFRA_API_KEY</code></td><td>Generates FLUX-1-schnell mood boards in <code>previs.py</code></td><td><span class="pill gold">~$0.01 / image</span></td></tr>
           <tr><td>Draft render + slides</td><td>Python 3 + Pillow, Google Chrome, ffmpeg</td><td>Slide graphics, headless screenshots, <code>initial-format-*.mp4</code></td><td><span class="pill green">$0 (local)</span></td></tr>
           <tr><td>Slide illustrations (fal.ai)</td><td><code>FAL_KEY</code> in the shell</td><td>Text-free art via <code>tools/fal/scene-art.mjs</code> (dry-run first, $2 cap)</td><td><span class="pill gold">~$0.015 / image</span></td></tr>
+          <tr><td>ElevenLabs voice-over (fal.ai)</td><td><code>FAL-API-KEY</code> in Key Vault <code>dp-kv-deliverypilot</code>, Azure CLI, ffmpeg</td><td>Prompter 🎧 player MP3s via <code>tools/fal/elevenlabs-vo.mjs</code> (dry-run first, $2 cap)</td><td><span class="pill gold">~$0.10 / 1,000 chars</span></td></tr>
           <tr><td>Hosting</td><td>Fly.io account and CLI</td><td>Public site and script versions</td><td><span class="pill gold">pay-as-you-go</span></td></tr>
           <tr><td>YouTube upload (Key Vault)</td><td>Azure CLI (<code>az login</code>) &amp; paid Azure invoice</td><td>Reads YouTube OAuth tokens from <code>dp-kv-deliverypilot</code> (<a href="https://portal.azure.com/#@infodeliverypilot.onmicrosoft.com/resource/subscriptions/b85b029d-9f7c-4c5a-8939-819480780c5d/invoices" target="_blank" rel="noopener">Pay Azure invoice ↗</a>)</td><td><span class="pill gold">invoice paid</span></td></tr>
           <tr><td>Community</td><td>Skool account</td><td>Where the video is posted</td><td><span class="pill green">$0</span></td></tr>
@@ -193,6 +194,7 @@ curl -s https://{{APP_NAME}}.fly.dev/healthz</code></pre>
       'Start Kokoro container (bash tools/kokoro/start.sh) and test — needed for the “Send to Kokoro TTS” Chrome extension',
       'Set DEEPINFRA_API_KEY and run previs.py --dry-run',
       'For slide art: export FAL_KEY in the shell only and run node tools/fal/scene-art.mjs --dry-run first',
+      'Store the fal.ai key in Key Vault without showing it (zsh): <code>read -s "K?fal key: " && az keyvault secret set --vault-name dp-kv-deliverypilot -n FAL-API-KEY --value "$K" -o none; unset K</code> — new key from fal.ai/dashboard/keys, never pasted in chat',
       'Set up camera, mic and a quiet room for your own takes',
       'Read the script on /script in teleprompter view once',
       'Install and log in to the Fly.io CLI',

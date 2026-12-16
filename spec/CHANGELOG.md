@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.5 · Key Vault prerequisite, ElevenLabs voice-over
+
+- Prerequisite: store the fal.ai key in Key Vault from a terminal without showing it (`read -s … az keyvault secret set …`), on `/prerequisites` and in spec §8.0, with the rotation rule.
+- The 🎧 Prompter player gets the ElevenLabs voice-over (fal.ai, voice Daniel) once generated on the Mac.
+
 ## 0.7.4 · UML dependencies, voice-over player
 
 - 🕸️ `/dependencies` now draws a UML dependency diagram; click any connection to leave feedback on it (saved to `/feedback`). ElevenLabs voice-over and the Prompter are boxes in it. Spec §5.4.
