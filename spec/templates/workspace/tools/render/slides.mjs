@@ -37,7 +37,8 @@ function aroll(b) {
       <div class="mono" style="font-size:22px;color:#475569">face-cam goes here in phase 2</div>
     </div>
     <div style="flex:1">
-      ${b.headline ? `<div class="h1">${esc(b.headline)}</div>` : ''}
+      ${b.tag ? `<div class="tag" style="margin-bottom:22px">${esc(b.tag)}</div>` : ''}
+      ${b.headline ? `<div class="h1" style="white-space:pre-line">${esc(b.headline)}</div>` : ''}
       ${b.sub ? `<div class="sub">${esc(b.sub)}</div>` : ''}
     </div></div>
     ${b.lower ? `<div class="lower">▍${esc(b.lower)}</div>` : ''}`);
@@ -234,9 +235,9 @@ function json(b) {
 function matrix(b) {
   const n = b.show || 0;
   const rows = [
-    ['⚡ Fast tier', '🏷️ Classify', 'Low', '[CONFIRM]', '🛡️ Input filter'],
-    ['🧠 Reasoning tier', '🧩 Synthesis', 'High', '[CONFIRM]', '🙋 Human gate'],
-    ['⚡ Fast tier', '🔌 Tool call', 'Low', '[CONFIRM]', '🔒 Least privilege'],
+    ['⚡ Fast tier', '🏷️ Classify', 'Low', '≥ 98% (deterministic)', '🛡️ Input filter'],
+    ['🧠 Reasoning tier', '🧩 Synthesis', 'High', '≥ 92% (LLM judge)', '🙋 Human gate'],
+    ['⚡ Fast tier', '🔌 Tool call', 'Low', '100% (schema suite)', '🔒 Least privilege'],
   ];
   const tips = [['🧪', 'Evals over vibes', 'grading scripts · LLM-as-a-judge · regression suites'], ['🪜', 'Model tier routing', 'cheap tiers classify · heavy models synthesise'], ['🛡️', 'Runtime guardrails', 'tool-borne injection · least privilege · human-in-the-loop']];
   return page(`<div class="safe">
@@ -337,7 +338,7 @@ function uniFails2(b) {
     <div class="panel" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.red}">
       <img src="${gen('s1-attempt1-rejected-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
       <div style="padding:24px 32px">
-        <div class="tag" style="color:${C.red};border-color:${C.red}">BRICK &amp; MORTAR · ATTEMPT 1</div>
+        <div class="tag" style="color:${C.red};border-color:${C.red}">🏛️ CAMPUS · BRICK &amp; MORTAR</div>
         <div class="h2 red" style="margin-top:14px">1. 🚫 Kicked out / Rejected</div>
         <div class="sub" style="margin-top:8px;font-size:26px">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
       </div>
@@ -345,7 +346,7 @@ function uniFails2(b) {
     <div class="panel ${two ? '' : 'ghost'}" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.amber}">
       <img src="${gen('s1-attempt2-denied-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
       <div style="padding:24px 32px">
-        <div class="tag">ONLINE UNIVERSITY · ATTEMPT 2</div>
+        <div class="tag">💻 ONLINE · REMOTE DEGREE</div>
         <div class="h2 amber" style="margin-top:14px">2. ⛔ Could not complete</div>
         <div class="sub" style="margin-top:8px;font-size:26px">Slow committee loops · outdated before graduation</div>
       </div>
@@ -353,14 +354,16 @@ function uniFails2(b) {
 }
 
 function cruiseCanoe() {
-  return page(`<div class="safe" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px">
+  return page(`<div class="safe" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
     <div class="tag">TURNING AN ACADEMIC CURRICULUM</div>
-    <div class="panel" style="width:1500px;height:620px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0f172a 0%,#0b2545 62%,#1d4ed8 100%)">
-      <div style="position:absolute;left:90px;top:90px;font-size:210px;line-height:1">🚢</div>
-      <div style="position:absolute;left:360px;top:145px;background:#1e293b;border:3px solid ${C.dim};border-radius:16px;padding:18px 30px;font:800 38px Inter">🏛️ ACADEMIC CURRICULUM (100,000 tons)</div>
-      <div style="position:absolute;right:180px;bottom:140px;font-size:140px;line-height:1">🛶</div>
-      <div style="position:absolute;right:215px;bottom:235px;font-size:90px">🧑‍💻</div>
-      <div style="position:absolute;right:80px;bottom:70px;background:${C.amber};color:#111;border-radius:14px;padding:12px 24px;font:800 30px 'JetBrains Mono',monospace">🛶 Canoe paddle</div>
+    <div class="panel" style="width:1500px;height:640px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0b1020 0%,#0f294a 60%,#1e40af 100%)">
+      <div style="position:absolute;left:130px;top:36px;font-size:64px;letter-spacing:8px">📚🏛️📜⚖️📚</div>
+      <div style="position:absolute;left:150px;top:114px;font-size:58px;letter-spacing:10px">📖🎓🏛️📘</div>
+      <div style="position:absolute;left:95px;top:175px;font-size:210px;line-height:1">🚢</div>
+      <div style="position:absolute;left:380px;top:185px;background:#1e293b;border:3px solid ${C.red};border-radius:16px;padding:18px 28px;font:800 32px Inter">🏛️ Society’s Knowledge Burden<div style="font-size:22px;color:${C.dim};margin-top:6px">Piled-up legacy syllabus · 100,000 tons</div></div>
+      <div style="position:absolute;right:190px;bottom:125px;font-size:130px;line-height:1">🛶</div>
+      <div style="position:absolute;right:225px;bottom:215px;font-size:85px">🧑‍💻</div>
+      <div style="position:absolute;right:70px;bottom:55px;background:${C.amber};color:#111;border-radius:14px;padding:12px 24px;font:800 28px 'JetBrains Mono',monospace">🛶 1 Canoe Paddle</div>
     </div></div>`);
 }
 
@@ -387,6 +390,8 @@ function memoryVsUse() {
       <svg viewBox="0 0 900 480" style="width:960px;height:480px;flex:none">
         <line x1="80" y1="420" x2="860" y2="420" stroke="#334155" stroke-width="4"/>
         <line x1="80" y1="40" x2="80" y2="420" stroke="#334155" stroke-width="4"/>
+        <text x="26" y="230" fill="#94a3b8" font-size="24" font-weight="800" font-family="JetBrains Mono" transform="rotate(-90 26 230)">VALUE ↑</text>
+        <text x="430" y="462" fill="#94a3b8" font-size="24" font-weight="800" font-family="JetBrains Mono">TIME →</text>
         <path d="M 100 100 Q 320 260 820 390" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
         <path d="M 100 380 Q 450 320 820 70" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
         <text x="540" y="340" fill="#f87171" font-size="30" font-weight="800" font-family="Inter">📉 Memorize &amp; forget</text>
@@ -452,20 +457,24 @@ function laptopVsProd() {
 }
 
 function cicdCurve() {
-  return page(`<div class="safe" style="display:flex;flex-direction:column;gap:28px">
+  return page(`<div class="safe" style="display:flex;flex-direction:column;gap:24px">
     <div class="h2">🚀 CI → CD → CD · The Career J-Curve</div>
     <div style="display:flex;gap:24px;align-items:center">
-      <div class="panel" style="flex:1;padding:28px;text-align:center"><div class="h2 cyan">1. Integration</div><div class="sub">AI writes glue &amp; merges PRs</div></div>
+      <div class="panel" style="flex:1;padding:24px;text-align:center"><div class="h2 cyan">1. Integration</div><div class="sub" style="font-size:26px">AI writes glue &amp; merges PRs</div></div>
       <div style="font-size:44px;color:${C.amber}">➜</div>
-      <div class="panel" style="flex:1;padding:28px;text-align:center;border-color:${C.amber}"><div class="h2 amber">2. ✈️ Delivery Pilot</div><div class="sub">Concept → working delivery</div></div>
+      <div class="panel" style="flex:1;padding:24px;text-align:center;border-color:${C.amber};box-shadow:0 0 40px #f59e0b33"><div class="h2 amber">2. ✈️ Delivery Pilot</div><div class="sub" style="font-size:26px">J-curve bottom · concept → delivery</div></div>
       <div style="font-size:44px;color:${C.ok}">➜</div>
-      <div class="panel" style="flex:1;padding:28px;text-align:center;border-color:${C.ok}"><div class="h2 ok">3. 🛠️ FDE</div><div class="sub">Ongoing live deployment</div></div>
+      <div class="panel" style="flex:1;padding:24px;text-align:center;border-color:${C.ok};box-shadow:0 0 40px #34d39933"><div class="h2 ok">3. 🛠️ FDE</div><div class="sub" style="font-size:26px">Upside · live ongoing deployment</div></div>
     </div>
-    <div class="panel" style="flex:1;padding:30px;display:flex;align-items:center;justify-content:center">
-      <svg viewBox="0 0 1400 300" style="width:100%;height:280px">
-        <path d="M 80 180 Q 320 280 560 220 T 1300 40" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="560" cy="220" r="14" fill="#f59e0b"/><text x="480" y="275" fill="#f59e0b" font-size="26" font-weight="800" font-family="Inter">✈️ Delivery Pilot</text>
-        <circle cx="1150" cy="85" r="14" fill="#34d399"/><text x="980" y="55" fill="#34d399" font-size="26" font-weight="800" font-family="Inter">🛠️ Forward Deployed Engineer</text>
+    <div class="panel" style="flex:1;padding:26px;display:flex;align-items:center;justify-content:center">
+      <svg viewBox="0 0 1400 320" style="width:100%;height:300px">
+        <line x1="80" y1="280" x2="1340" y2="280" stroke="#334155" stroke-width="3"/>
+        <line x1="80" y1="20" x2="80" y2="280" stroke="#334155" stroke-width="3"/>
+        <text x="30" y="160" fill="#94a3b8" font-size="22" font-family="JetBrains Mono" transform="rotate(-90 30 160)">IMPACT ↑</text>
+        <path d="M 100 130 Q 280 265 560 245 Q 880 220 1280 35" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="180" cy="185" r="12" fill="#38bdf8"/><text x="120" y="110" fill="#38bdf8" font-size="24" font-weight="800" font-family="Inter">1. Integration</text>
+        <circle cx="560" cy="245" r="16" fill="#f59e0b"/><text x="430" y="210" fill="#f59e0b" font-size="28" font-weight="800" font-family="Inter">✈️ Delivery Pilot (J-curve bottom)</text>
+        <circle cx="1180" cy="70" r="16" fill="#34d399"/><text x="900" y="55" fill="#34d399" font-size="28" font-weight="800" font-family="Inter">🛠️ Forward Deployed Engineer</text>
       </svg>
     </div></div>`);
 }

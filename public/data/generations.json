@@ -15,7 +15,8 @@
       "usedIn": [
         "initial-format-v5",
         "initial-format-v6",
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "usedIn": [
         "initial-format-v5",
         "initial-format-v6",
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -45,7 +47,8 @@
       "usedIn": [
         "initial-format-v5",
         "initial-format-v6",
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -60,7 +63,8 @@
       "usedIn": [
         "initial-format-v5",
         "initial-format-v6",
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -106,7 +110,8 @@
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s3-overhead-sketch-fal.jpg",
       "usedIn": [
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -119,7 +124,8 @@
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-trex-lecture-fal-v2.jpg",
       "usedIn": [
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -154,7 +160,8 @@
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-attempt1-rejected-fal-v3.jpg",
       "usedIn": [
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     },
     {
@@ -167,7 +174,8 @@
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-attempt2-denied-fal-v3.jpg",
       "usedIn": [
-        "initial-format-v7"
+        "initial-format-v7",
+        "initial-format-v8"
       ]
     }
   ],

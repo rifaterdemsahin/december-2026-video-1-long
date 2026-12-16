@@ -267,7 +267,7 @@ if (!BURN_ONLY) {
           const ovX = isLandscape ? box.x : Math.max(0, box.x - 90);
           const ovY = box.y;
           const speedFilter = SPEED !== 1.0 ? `setpts=PTS/${SPEED},` : '';
-          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
+          const fc = `[1:v]${speedFilter}fps=30,crop=${cropW}:${cropH}:${cropX}:${cropY},scale=${renderW}:${renderH}:flags=lanczos,unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${ovX}:${ovY}:shortest=1,format=yuv420p[out]`;
           execFileSync('ffmpeg', [
             '-y', '-loglevel', 'error',
             '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
@@ -423,9 +423,9 @@ execFileSync('ffmpeg', [
   '-i', rawVideo,
   '-f', 'concat', '-safe', '0', '-i', capTxt,
   '-i', mixAudio,
-  '-filter_complex', '[0:v][1:v]overlay=0:860:shortest=1,format=yuv420p[v]',
+  '-filter_complex', '[0:v][1:v]overlay=0:860:shortest=1,fade=t=in:st=0:d=0.15,format=yuv420p[v]',
   '-map', '[v]', '-map', '2:a',
-  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
   '-c:a', 'aac', '-b:a', '160k',
   '-shortest', '-movflags', '+faststart', outMp4,
 ], { stdio: 'inherit' });

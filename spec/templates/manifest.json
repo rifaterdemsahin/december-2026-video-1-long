@@ -839,7 +839,7 @@
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 255,
+      "line": 256,
       "words": [
         "skool"
       ],
@@ -847,7 +847,7 @@
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 259,
+      "line": 260,
       "words": [
         "skool"
       ],
@@ -855,7 +855,7 @@
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 321,
+      "line": 322,
       "words": [
         "Delivery Pilot",
         "skool"
@@ -864,23 +864,23 @@
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 460,
+      "line": 465,
       "words": [
         "Delivery Pilot"
       ],
-      "text": " 2. ✈️ Delivery Pilot Concept → working delivery "
+      "text": " 2. ✈️ Delivery Pilot J-curve bottom · concept → delivery "
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 467,
+      "line": 476,
       "words": [
         "Delivery Pilot"
       ],
-      "text": " ✈️ Delivery Pilot "
+      "text": " ✈️ Delivery Pilot (J-curve bottom) "
     },
     {
       "file": "tools/render/slides.mjs",
-      "line": 501,
+      "line": 510,
       "words": [
         "skool"
       ],

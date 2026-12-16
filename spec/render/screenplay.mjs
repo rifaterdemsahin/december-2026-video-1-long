@@ -27,7 +27,7 @@ export const scenes = [
     ],
     pauseAfter: { 0: 2.2 },
     beats: [
-      { at: 'I just passed', slide: 'aroll', headline: '❌ Clever prompts', sub: '❌ Few-shot templates' },
+      { at: 'I just passed', slide: 'aroll', tag: 'ANTHROPIC CLAUDE ARCHITECT EXAM', headline: '❌ Clever prompts\n❌ Few-shot templates', sub: '🎯 Why you are here: what the exam ACTUALLY tests' },
       { atPause: 0, slide: 'screen', img: 'linkedin-certifications.jpg', url: 'linkedin.com · Licenses & certifications', tag: 'PROOF', headline: '🏅 Claude Certified Architect – Professional', sub: 'Anthropic · issued Jul 2026', shot: 'cert-linkedin' },
       { at: 'Look, I’m coming', slide: 'aroll', headline: '🦖 The dinosaur era of education' },
       { at: 'Sitting in passive', slide: 'comicTrex' },
@@ -36,7 +36,8 @@ export const scenes = [
       { at: 'And you know what', slide: 'aroll', headline: '⏰ The best wake-up call' },
       { at: 'Today, the tutor', slide: 'highTechTouch' },
       { at: 'And unlike cramming', slide: 'memoryVsUse' },
-      { at: 'That’s why getting', slide: 'aroll', framing: 'MCU', headline: '🎓 Certified, at my age', sub: '💼 The foundation for the jobs that will exist' },
+      { at: 'That’s why getting', slide: 'aroll', framing: 'MCU', headline: '🎓 Certified, at my age' },
+      { at: 'And if you are looking', slide: 'aroll', framing: 'MCU', tag: 'LOOKING FOR A JOB?', headline: '💼 Future-proof AI architecture', sub: 'The exact foundation for the jobs that will exist' },
     ],
   },
   {
