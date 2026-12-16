@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.11 · Real studio room and Sony ZV-1, red-light check, Clear
+
+- 🟩 Studio: the room is now 2.10 m × 3.30 m; the camera is the Sony ZV-1 with its 24 / 35 / 50 / 70 mm (full-frame equivalent) zoom cone (horizontal FOV = 2·atan(18/f)) and a frame-width readout at the talent; new gear: 🪑 desk, 📺 TV, pegboard and overhead boom bar (resizable length); the door is hinged at the right wall so it opens flat to the wall (with a diagnostic). A layout saved for the old 2 m × 4 m room is scaled into the new one once. Spec §5.5.
+- ✅ Production: 🔴🔴 see both red lights (Zoom H1n audio, Ninja V5 video) before the script rolls (29 steps); 🧹 Clear empties the whole board (ticks, notes, every scene's status and takes) after a confirm. Spec §5.6.
+
 ## 0.7.10 · Four more shoot-day checks
 
 - ✅ New steps: 📅 check the next meeting (record after a long one), 🔌 cables to the Ninja V5 and Zoom H1n without moving them, 🖥️ front and side confidence monitors, 🟩 green screen key test on the test shot (28 steps). Spec §5.6.

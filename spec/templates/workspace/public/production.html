@@ -51,7 +51,7 @@
     </section>
 
     <section class="card" style="margin-bottom:14px">
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0" id="checklist">✅ Shoot-day checklist</h2><span class="status" id="clCount"></span><span class="status" id="clSaved"></span><span style="flex:1"></span><button class="btn" id="clReset" title="Untick everything for a new shoot day">↺ New shoot day</button></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0" id="checklist">✅ Shoot-day checklist</h2><span class="status" id="clCount"></span><span class="status" id="clSaved"></span><span style="flex:1"></span><button class="btn" id="clReset" title="Untick everything for a new shoot day">↺ New shoot day</button><button class="btn" id="clClear" title="Clear the whole board: checklist ticks, notes, and every scene's status, takes, best take and note">🧹 Clear</button></div>
       <p class="status" style="margin:4px 0 12px">Your routine, in your order. Ticks save to the site, so the list is the same on the Mac mini and your phone.</p>
       <div class="gear" id="gear"></div>
     </section>
@@ -105,6 +105,7 @@
         ['test-audio', '🎙️ Audio check: record a test clip and play it back, levels around −12 dB'],
         ['confidence', '🖥️ Front and side confidence monitors: both on, you can see yourself and the prompter text'],
         ['key-test', '🟩 Green screen test: key the test shot and check it pulls clean (no spill, no holes, hair edges OK)'],
+        ['red-lights', '🔴🔴 Before the script rolls, see both red lights: one on the Zoom H1n (audio recording) and one on the Ninja V5 (video recording)'],
       ]],
       ['🧹 Wrap up', [
         ['tidy', '🧹 Tidy up the room for next time'],
@@ -181,6 +182,12 @@
     ['date', 'call', 'location', 'notes'].forEach((k) => $('d-' + k).addEventListener('input', (e) => { state.day = { ...state.day, [k]: e.target.value }; save(`shoot day ${k}`); }));
     $('gear').addEventListener('change', (e) => { const k = e.target.dataset.gear; if (!k) return; state.gear = { ...state.gear, [k]: e.target.checked }; e.target.closest('label').classList.toggle('on', e.target.checked); summary(); save(`checklist ${k} ${e.target.checked ? 'done' : 'undone'}`); });
     $('clReset').onclick = () => { state.gear = {}; state.day = { ...state.day, date: today(), call: nowHm(), location: state.day.location || 'Petersfield Mansions' }; render(); save('checklist reset for a new shoot day'); };
+    $('clClear').onclick = () => {
+      if (!confirm('Clear the whole board? This unticks the checklist, empties the notes and resets every scene to "to shoot" with 0 takes.')) return;
+      state.gear = {}; state.scenes = {};
+      state.day = { date: today(), call: nowHm(), location: state.day.location || 'Petersfield Mansions', notes: '' };
+      render(); save('board cleared');
+    };
     $('d-now').onclick = () => { state.day = { ...state.day, date: today(), call: nowHm() }; render(); save('shoot day set to now'); };
     $('rows').addEventListener('change', (e) => {
       const f = e.target.dataset.f; if (!f) return;
