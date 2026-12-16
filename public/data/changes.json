@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T08:33:59.675Z",
+  "updatedAt": "2026-12-16T09:41:44.007Z",
   "entries": [
+    {
+      "version": "0.7.6",
+      "date": "2026-12-16",
+      "at": "2026-12-16T09:41:43.973Z",
+      "title": "Copy the script for Elgato Prompter",
+      "items": [
+        "🎙️ Prompter: 📋 Copy for Elgato copies the script as plain text (scene markers, one sentence a line, emoji cues when Emotions is on, the picked scene only when filtered), ready to paste into Elgato Prompter."
+      ]
+    },
     {
       "version": "0.7.5",
       "date": "2026-12-16",

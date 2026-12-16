@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.6 · Copy the script for Elgato Prompter
+
+- 🎙️ Prompter: **📋 Copy for Elgato** copies the script as plain text (scene markers, one sentence a line, emoji cues when Emotions is on, the picked scene only when filtered), ready to paste into Elgato Prompter. Spec §5.3.
+
 ## 0.7.5 · Key Vault prerequisite, ElevenLabs voice-over
 
 - Prerequisite: store the fal.ai key in Key Vault from a terminal without showing it (`read -s … az keyvault secret set …`), on `/prerequisites` and in spec §8.0, with the rotation rule.
