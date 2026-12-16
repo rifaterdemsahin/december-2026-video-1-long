@@ -12,8 +12,13 @@
     .prow label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
     .bar { height: 10px; background: #1f2937; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
     .bar > i { display: block; height: 100%; background: #22c55e; width: 0; transition: width .3s; }
-    .gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
-    .gear label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+    .gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px 22px; }
+    .gear h3 { margin: 0 0 6px; font-size: 14px; color: #f59e0b; }
+    .gear label { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; padding: 5px 0; }
+    .gear label input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
+    .gear label.on span { color: var(--muted); text-decoration: line-through; }
+    .gear .n { font: 700 11px ui-monospace, monospace; color: #64748b; min-width: 18px; margin-top: 3px; }
+    .gear a { margin-left: 4px; font-size: 13px; }
     table.shoot { width: 100%; border-collapse: collapse; font-size: 14px; }
     table.shoot th, table.shoot td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
     table.shoot th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
@@ -30,7 +35,7 @@
   <div id="nav"></div>
   <main>
     <h1>🎬 Production</h1>
-    <p class="lead">The A-roll shoot day on one page: when and where, the gear check, and every scene's status and takes. Scenes come from the latest script version; the room plan is on <a href="/studio">🟩 Studio</a> and you read from the <a href="/prompter">🎙️ Prompter</a>. Everything saves automatically. <span class="status" id="status">Loading…</span></p>
+    <p class="lead">The A-roll shoot day on one page: when and where, your shoot-day checklist, and every scene's status and takes. Scenes come from the latest script version; the room plan is on <a href="/studio">🟩 Studio</a> and you read from the <a href="/prompter">🎙️ Prompter</a>. Everything saves automatically. <span class="status" id="status">Loading…</span></p>
 
     <section class="card" style="margin-bottom:14px">
       <h2 style="margin-top:0">📅 Shoot day</h2>
@@ -45,7 +50,8 @@
     </section>
 
     <section class="card" style="margin-bottom:14px">
-      <h2 style="margin-top:0">🧰 Gear &amp; set check</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0" id="checklist">✅ Shoot-day checklist</h2><span class="status" id="clCount"></span><span style="flex:1"></span><button class="btn" id="clReset" title="Untick everything for a new shoot day">↺ New shoot day</button></div>
+      <p class="status" style="margin:4px 0 12px">Your routine, in your order. Ticks save to the site, so the list is the same on the Mac mini and your phone.</p>
       <div class="gear" id="gear"></div>
     </section>
 
@@ -65,12 +71,42 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
     const sentences = (t) => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(0-9])/).filter(Boolean);
-    const GEAR = [
-      ['screen', '🟩 Green screen up, wrinkle-free, evenly lit'], ['screenLights', '💡 Screen LEDs on, no hot spots'], ['key', '🔆 Key softbox set (Studio layout)'],
-      ['rim', '✨ Rim / hair light set'], ['camera', '🎥 Camera framed, 4K/1080p 30 fps, focus locked'], ['battery', '🔋 Batteries + spare charged'],
-      ['card', '💾 Card formatted, enough space'], ['mic', '🎙️ Mic on boom, levels −12 dB, test clip played back'], ['prompter', '📜 Prompter loaded with the latest script'],
-      ['wardrobe', '👕 Wardrobe: no green, no fine stripes'], ['quiet', '🔕 Phone silent, door shut, fans off'], ['slate', '🎬 Slate each take (scene + take)'],
+    // Erdem's shoot-day routine (2026-12-16), in his order. [key, label, link?, linkText?]
+    const ROUTINE = [
+      ['🏠 Power up', [
+        ['room-lights', '💡 Turn the lights on in the room'],
+        ['mac-mini', '🖥️ Turn on the Mac mini'],
+        ['brew', '🍺 Upgrade Homebrew (brew update && brew upgrade)'],
+        ['claude', '🤖 Open the Claude project'],
+      ]],
+      ['📜 Prompter & monitors', [
+        ['prompter-md', '📋 Get the prompter text (📋 Copy for Elgato)', '/prompter', 'Prompter'],
+        ['elgato', '📜 Paste it into Elgato Prompter'],
+        ['frames-vertical', '🖼️ Open the frames review on the vertical monitor', '/frames?v=initial-format-v3', 'Frames v3'],
+        ['text-landscape', '🖥️ Put the script text on the landscape monitor', '/prompter', 'Prompter'],
+      ]],
+      ['🔆 Lights', [
+        ['three-lights', '🔆 Turn on the 3 lights: main key, back light, side light'],
+        ['room-light', '💡 Room light'],
+        ['support-lights', '✨ Support lights'],
+      ]],
+      ['🎥 Set & camera', [
+        ['mat', '🟫 Place the mat for positioning', '/studio', 'Studio layout'],
+        ['ninja', '💾 Put the hard drive in the Ninja V5 and check its placement'],
+        ['temp', '🌡️ Check the temperature, aim for 20 °C; open the window if needed'],
+      ]],
+      ['🧹 Wrap up', [
+        ['tidy', '🧹 Tidy up the room for next time'],
+        ['storage', '📦 Move items to storage'],
+      ]],
+      ['🌐 Pages to open', [
+        ['open-prompter', '🎙️ Open the Prompter page', '/prompter', 'open'],
+        ['open-frames', '🖼️ Open the Frames page', '/frames?v=initial-format-v3', 'open'],
+        ['open-checklist', '✅ Open this checklist page', '/production#checklist', 'open'],
+        ['open-studio', '🟩 Open the Studio page', '/studio', 'open'],
+      ]],
     ];
+    const GEAR = ROUTINE.flatMap(([, items]) => items);
     const STATUS = { todo: '⬜ To shoot', shot: '🎥 Shot', good: '✅ Good take', reshoot: '🔁 Reshoot' };
     let state = { day: {}, gear: {}, scenes: {} }, scenes = [], emo = {}, timer = null;
 
@@ -85,11 +121,13 @@
       const takes = scenes.reduce((a, s) => a + ((state.scenes[s.id] || {}).takes || 0), 0);
       const g = GEAR.filter(([k]) => state.gear[k]).length;
       $('bar').style.width = n ? `${Math.round((good / n) * 100)}%` : '0';
-      $('summary').textContent = `${good}/${n} scenes with a good take · ${takes} takes · gear ${g}/${GEAR.length} checked`;
+      $('summary').textContent = `${good}/${n} scenes with a good take · ${takes} takes · checklist ${g}/${GEAR.length}`;
+      $('clCount').textContent = `${g}/${GEAR.length} done`;
     }
     function render() {
       $('d-date').value = state.day.date || ''; $('d-call').value = state.day.call || ''; $('d-location').value = state.day.location || ''; $('d-notes').value = state.day.notes || '';
-      $('gear').innerHTML = GEAR.map(([k, l]) => `<label><input type="checkbox" data-gear="${k}" ${state.gear[k] ? 'checked' : ''}> ${esc(l)}</label>`).join('');
+      let num = 0;
+      $('gear').innerHTML = ROUTINE.map(([title, items]) => `<div><h3>${esc(title)}</h3>${items.map(([k, l, href, txt]) => `<label class="${state.gear[k] ? 'on' : ''}"><span class="n">${++num}</span><input type="checkbox" data-gear="${k}" ${state.gear[k] ? 'checked' : ''}><span>${esc(l)}${href ? ` <a href="${esc(href)}" target="_blank" rel="noopener">${esc(txt)} ↗</a>` : ''}</span></label>`).join('')}</div>`).join('');
       $('rows').innerHTML = scenes.map((s) => {
         const r = state.scenes[s.id] || { status: 'todo', takes: 0, best: '', note: '' };
         const words = String(s.vo || '').split(/\s+/).filter(Boolean).length;
@@ -117,7 +155,8 @@
     }
     const row = (el) => { const id = el.closest('tr').dataset.id; state.scenes[id] = state.scenes[id] || { status: 'todo', takes: 0, best: '', note: '' }; return [id, state.scenes[id]]; };
     ['date', 'call', 'location', 'notes'].forEach((k) => $('d-' + k).addEventListener('input', (e) => { state.day = { ...state.day, [k]: e.target.value }; save(`shoot day ${k}`); }));
-    $('gear').addEventListener('change', (e) => { const k = e.target.dataset.gear; if (!k) return; state.gear = { ...state.gear, [k]: e.target.checked }; summary(); save(`gear ${k} ${e.target.checked ? 'checked' : 'unchecked'}`); });
+    $('gear').addEventListener('change', (e) => { const k = e.target.dataset.gear; if (!k) return; state.gear = { ...state.gear, [k]: e.target.checked }; e.target.closest('label').classList.toggle('on', e.target.checked); summary(); save(`checklist ${k} ${e.target.checked ? 'done' : 'undone'}`); });
+    $('clReset').onclick = () => { state.gear = {}; render(); save('checklist reset for a new shoot day'); };
     $('rows').addEventListener('change', (e) => {
       const f = e.target.dataset.f; if (!f) return;
       const [id, r] = row(e.target); r[f] = e.target.value;

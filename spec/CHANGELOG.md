@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.7 · Shoot-day checklist, Studio export to image
+
+- 🎬 Production: the checklist is now your shoot-day routine, in your order (power up, prompter & monitors, lights, set & camera, wrap up, pages to open) with links to the Prompter, Frames and Studio pages, a done count and ↺ New shoot day. Spec §5.6.
+- 🟩 Studio: 🖼️ Export to image saves the floor plan, spacing telemetry and studio check as a PNG (`public/assets/dom-to-png.js`, no library). Spec §5.5.
+
 ## 0.7.6 · Copy the script for Elgato Prompter
 
 - 🎙️ Prompter: **📋 Copy for Elgato** copies the script as plain text (scene markers, one sentence a line, emoji cues when Emotions is on, the picked scene only when filtered), ready to paste into Elgato Prompter. Spec §5.3.

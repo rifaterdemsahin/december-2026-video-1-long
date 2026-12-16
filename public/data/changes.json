@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-16T09:41:44.007Z",
+  "updatedAt": "2026-12-16T09:51:56.566Z",
   "entries": [
+    {
+      "version": "0.7.7",
+      "date": "2026-12-16",
+      "at": "2026-12-16T09:51:56.528Z",
+      "title": "Shoot-day checklist, Studio export to image",
+      "items": [
+        "🎬 Production: the checklist is now your shoot-day routine, in your order (power up, prompter & monitors, lights, set & camera, wrap up, pages to open) with links to the Prompter, Frames and Studio pages, a done count…",
+        "🟩 Studio: 🖼️ Export to image saves the floor plan, spacing telemetry and studio check as a PNG (public/assets/dom-to-png.js, no library)."
+      ]
+    },
     {
       "version": "0.7.6",
       "date": "2026-12-16",
