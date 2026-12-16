@@ -42,7 +42,8 @@
       <div class="prow">
         <label>Date <input type="date" id="d-date"></label>
         <label>Call time <input type="time" id="d-call"></label>
-        <label>Location <input type="text" id="d-location" placeholder="Home studio · 2 m × 4 m green screen room"></label>
+        <label>Location <input type="text" id="d-location" placeholder="Petersfield Mansions"></label>
+        <label>&nbsp;<button class="btn" type="button" id="d-now" title="Set the date and call time to now">🕒 Now</button></label>
       </div>
       <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-top:10px">Notes <textarea id="d-notes" rows="2" placeholder="Wardrobe, background plate, anything to remember"></textarea></label>
       <div class="bar"><i id="bar"></i></div>
@@ -50,7 +51,7 @@
     </section>
 
     <section class="card" style="margin-bottom:14px">
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0" id="checklist">✅ Shoot-day checklist</h2><span class="status" id="clCount"></span><span style="flex:1"></span><button class="btn" id="clReset" title="Untick everything for a new shoot day">↺ New shoot day</button></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0" id="checklist">✅ Shoot-day checklist</h2><span class="status" id="clCount"></span><span class="status" id="clSaved"></span><span style="flex:1"></span><button class="btn" id="clReset" title="Untick everything for a new shoot day">↺ New shoot day</button></div>
       <p class="status" style="margin:4px 0 12px">Your routine, in your order. Ticks save to the site, so the list is the same on the Mac mini and your phone.</p>
       <div class="gear" id="gear"></div>
     </section>
@@ -78,6 +79,8 @@
         ['mac-mini', '🖥️ Turn on the Mac mini'],
         ['brew', '🍺 Upgrade Homebrew (brew update && brew upgrade)'],
         ['claude', '🤖 Open the Claude project'],
+        ['tea', '🍵 Make tea and have it in the room before shooting'],
+        ['pen-paper', '📝 Pen and paper on the desk'],
       ]],
       ['📜 Prompter & monitors', [
         ['prompter-md', '📋 Get the prompter text (📋 Copy for Elgato)', '/prompter', 'Prompter'],
@@ -94,6 +97,11 @@
         ['mat', '🟫 Place the mat for positioning', '/studio', 'Studio layout'],
         ['ninja', '💾 Put the hard drive in the Ninja V5 and check its placement'],
         ['temp', '🌡️ Check the temperature, aim for 20 °C; open the window if needed'],
+      ]],
+      ['🎬 Test shot & checks', [
+        ['test-visual', '🎥 Test shot, visual check: framing, focus, exposure, even green screen', '/studio', 'Studio'],
+        ['test-audio', '🎙️ Audio check: record a test clip and play it back, levels around −12 dB'],
+        ['confidence', '🖥️ Confidence monitor check: you can see yourself and the prompter text'],
       ]],
       ['🧹 Wrap up', [
         ['tidy', '🧹 Tidy up the room for next time'],
@@ -142,21 +150,35 @@
       }).join('') || '<tr><td colspan="9">No script yet: add one on /script.</td></tr>';
       summary();
     }
+    // Saves (MASTER_SPEC §5.6): every change is mirrored to localStorage at once and POSTed 300 ms later;
+    // a pending save is flushed with sendBeacon when the page is hidden or closed, so a tick is never lost.
+    const LOCAL = 'production-state';
+    let pending = false;
+    const body = (note) => JSON.stringify({ ...state, note });
+    function mirror() { try { localStorage.setItem(LOCAL, JSON.stringify({ ...state, savedAt: new Date().toISOString() })); } catch (e) {} }
+    function saved(msg) { $('status').textContent = msg; const c = $('clSaved'); if (c) c.textContent = msg; }
     function save(note) {
-      clearTimeout(timer);
-      $('status').textContent = 'Saving…';
+      clearTimeout(timer); mirror(); pending = true;
+      saved('Saving…');
       timer = setTimeout(async () => {
         try {
-          const res = await fetch('/api/production', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...state, note }) });
+          const res = await fetch('/api/production', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body(note) });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          $('status').textContent = `✅ Saved ${new Date().toLocaleTimeString()}`;
-        } catch (e) { $('status').textContent = `Could not save: ${e.message}`; }
-      }, 400);
+          pending = false;
+          saved(`✅ Saved ${new Date().toLocaleTimeString()}`);
+        } catch (e) { saved(`⚠️ Saved on this device only (${e.message}); retrying on the next change`); }
+      }, 300);
     }
+    addEventListener('pagehide', () => { if (pending) navigator.sendBeacon('/api/production', new Blob([body('flush on leave')], { type: 'application/json' })); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending) navigator.sendBeacon('/api/production', new Blob([body('flush on hide')], { type: 'application/json' })); });
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const nowHm = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
     const row = (el) => { const id = el.closest('tr').dataset.id; state.scenes[id] = state.scenes[id] || { status: 'todo', takes: 0, best: '', note: '' }; return [id, state.scenes[id]]; };
     ['date', 'call', 'location', 'notes'].forEach((k) => $('d-' + k).addEventListener('input', (e) => { state.day = { ...state.day, [k]: e.target.value }; save(`shoot day ${k}`); }));
     $('gear').addEventListener('change', (e) => { const k = e.target.dataset.gear; if (!k) return; state.gear = { ...state.gear, [k]: e.target.checked }; e.target.closest('label').classList.toggle('on', e.target.checked); summary(); save(`checklist ${k} ${e.target.checked ? 'done' : 'undone'}`); });
-    $('clReset').onclick = () => { state.gear = {}; render(); save('checklist reset for a new shoot day'); };
+    $('clReset').onclick = () => { state.gear = {}; state.day = { ...state.day, date: today(), call: nowHm(), location: state.day.location || 'Petersfield Mansions' }; render(); save('checklist reset for a new shoot day'); };
+    $('d-now').onclick = () => { state.day = { ...state.day, date: today(), call: nowHm() }; render(); save('shoot day set to now'); };
     $('rows').addEventListener('change', (e) => {
       const f = e.target.dataset.f; if (!f) return;
       const [id, r] = row(e.target); r[f] = e.target.value;
@@ -177,8 +199,18 @@
       const v = (d.versions || [])[d.versions.length - 1];
       scenes = (v && v.scenes) || [];
       state = { day: p.day || {}, gear: p.gear || {}, scenes: p.scenes || {} };
+      // a newer copy on this device (saved while offline) wins over the server copy
+      let local = null; try { local = JSON.parse(localStorage.getItem(LOCAL) || 'null'); } catch (e) {}
+      const newerLocal = local && local.savedAt && (!p.updatedAt || local.savedAt > p.updatedAt);
+      if (newerLocal) state = { day: local.day || {}, gear: local.gear || {}, scenes: local.scenes || {} };
+      // shoot day auto-fills with now and the studio location when empty
+      let filled = false;
+      if (!state.day.date || state.day.date < today()) { state.day.date = today(); state.day.call = nowHm(); filled = true; }
+      if (!state.day.call) { state.day.call = nowHm(); filled = true; }
+      if (!state.day.location) { state.day.location = 'Petersfield Mansions'; filled = true; }
       emo = e.scenes || {};
       render();
+      if (newerLocal || filled) save(newerLocal ? 'restored the checklist saved on this device' : 'shoot day auto-filled');
       $('status').textContent = v ? `Script ${v.label} · ${scenes.length} scenes${p.updatedAt ? ` · last saved ${new Date(p.updatedAt).toLocaleString()}` : ''}` : '';
     }).catch((err) => { $('status').textContent = 'Could not load: ' + err.message; });
   })();

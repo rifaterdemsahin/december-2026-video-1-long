@@ -2152,7 +2152,7 @@ const server = createServer(async (req, res) => {
         }
       }
       store.production = { day, gear: body.gear ? gear : prev.gear, scenes: body.scenes ? scenes : prev.scenes, updatedAt: new Date().toISOString() };
-      if (body.note) { store.activity.push({ id: randomUUID(), at: store.production.updatedAt, action: 'production', detail: str(body.note, 160) }); store.activity = store.activity.slice(-300); }
+      if (body.note && !/^flush/.test(String(body.note))) { store.activity.push({ id: randomUUID(), at: store.production.updatedAt, action: 'production', detail: str(body.note, 160) }); store.activity = store.activity.slice(-300); }
       await writeStore(store);
       return send(res, 200, store.production);
     }
