@@ -47,6 +47,10 @@ node tools/spec/lessons.mjs write # regenerate spec/LESSONS.md after editing pub
 - **APIs.** Add routes in the router in `server.mjs`, return through `send(res, status, json)`, validate and clamp all input (see `sanitizeScenes`). Persist metadata only through `readStore` / `writeStore` under `DATA_DIR`; large binaries (the Canva PDF at `DATA_DIR/canva/source.pdf`) sit beside the store under `DATA_DIR`, with their name/size/date recorded in the store.
 - **Local-only services.** Docker, Kokoro (`:8880`), Ollama and mflux exist only on the developer's Mac. Checks against them must time out quickly and fail soft. They will fail on Fly.io, and that's expected.
 
+## Keep the kanban in sync (spec §27)
+
+Every change you ship updates [`public/data/kanban.json`](public/data/kanban.json) in the same PR: move the cards it finishes to `done` (or `doing` if it is only started), add a card for any leftover it creates, and add the PR number to `prs`. The board on `/kanban` merges the file on every load, forward-only, so the creator sees what is done and what is left without moving cards by hand. Never mark an `owner: "erdem"` card done (shot approval, Review PDF sign-off, uploads, consent) until the creator has done it.
+
 ## Keep the spec alive
 
 Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](spec/MASTER_SPEC.md) as a **reusable** pattern, following §11 (Spec iteration protocol), and logged in `spec/CHANGELOG.md`. Follow §10 (Definition of done) for every change. Reusable building blocks so far:

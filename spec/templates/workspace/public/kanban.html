@@ -22,14 +22,35 @@
     .kb-actions button:hover { border-color: var(--brand); }
     .kb-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .kb-add input { min-width: 360px; }
+    #editModal[hidden] { display: none !important; } /* the inline display:flex used to override [hidden], so the modal showed on load */
+    .kb-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; }
+    .kb-meta a { color: var(--muted); }
+    .left-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .left-grid { grid-template-columns: 1fr; } }
+    .left-grid h3 { margin: 0 0 6px; font-size: 15px; }
+    .left-grid ol { margin: 0; padding-left: 20px; } .left-grid li { margin: 3px 0; font-size: 13px; line-height: 1.4; }
+    .kb-bar { height: 10px; background: #0b1020; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 8px 0 12px; }
+    .kb-bar span { display: block; height: 100%; background: var(--ok); }
   </style>
 </head>
 <body data-page="kanban">
   <div id="nav"></div>
   <main>
     <h1>🗂️ Kanban</h1>
-    <p class="stat" style="margin-top:-8px">Kanban page <b>v1.0</b> · app <b data-app-version>…</b> · <a href="/changes">changes</a></p>
+    <p class="stat" style="margin-top:-8px">Kanban page <b>v1.1</b> · app <b data-app-version>…</b> · <a href="/changes">changes</a></p>
     <p class="lead">The todo list for this video: drag a card between columns, or use the arrows. Every change saves to the workspace; notes and titles are editable. Copy the board to paste it into a message or another tool.</p>
+    <p class="stat">🔗 Cards marked <b>repo</b> are kept in sync with the finished work (<code>public/data/kanban.json</code>, spec §27): every change an agent ships moves its card in the same PR, and a card only ever moves forward, so where you put a card wins.</p>
+
+    <div class="card" id="leftover" style="margin-bottom:14px">
+      <h2 style="margin-top:0">📌 What's left</h2>
+      <div class="stat" id="leftSummary">…</div>
+      <div class="kb-bar"><span id="leftBar" style="width:0%"></span></div>
+      <div class="left-grid">
+        <div><h3>👤 Only you</h3><ol id="leftErdem"></ol></div>
+        <div><h3>🤝 Claude prepares, you confirm</h3><ol id="leftBoth"></ol></div>
+        <div><h3>🤖 Claude can do</h3><ol id="leftClaude"></ol></div>
+      </div>
+    </div>
 
     <div class="card" style="margin-bottom:14px">
       <div class="kb-add">
@@ -76,6 +97,9 @@
     const ORDER = ['todo', 'doing', 'done'];
     const status = (msg, cls = '') => { const el = document.getElementById('kbStatus'); el.textContent = msg; el.className = 'status ' + cls; };
     let cards = [];
+    let deleted = [];
+    const OWNER = { erdem: '👤 you', claude: '🤖 Claude', both: '🤝 both' };
+    const REPO = 'https://github.com/{{GITHUB_OWNER}}/december-2026-video-1-long/pull/';
     let editing = null;
     let timer = null;
 
@@ -89,6 +113,7 @@
           <div class="kb-card ${c.status}" draggable="true" data-id="${esc(c.id)}">
             <div class="kb-title">${esc(c.title)}</div>
             ${c.note ? `<div class="kb-note">${esc(c.note)}</div>` : ''}
+            ${c.source === 'repo' || c.owner ? `<div class="kb-meta">${c.source === 'repo' ? '<span class="pill green">🔗 repo</span>' : ''}${c.owner ? `<span class="pill">${OWNER[c.owner] || esc(c.owner)}</span>` : ''}${(c.prs || []).map((n) => `<a href="${REPO}${n}" target="_blank" rel="noopener">#${n}</a>`).join(' ')}</div>` : ''}
             <div class="kb-actions">
               <button type="button" data-move="left" title="Move left">←</button>
               <button type="button" data-move="right" title="Move right">→</button>
@@ -98,6 +123,19 @@
           </div>`).join('') || '<p class="stat" style="padding:6px">Nothing here.</p>';
       });
       document.getElementById('kbCounts').textContent = `${groups[0].length} todo · ${groups[1].length} doing · ${groups[2].length} done`;
+      renderLeft(groups);
+    }
+
+    function renderLeft(groups) {
+      const open = [...groups[1], ...groups[0]];
+      const total = cards.length || 1;
+      document.getElementById('leftSummary').innerHTML = `<b>${open.length}</b> left (${groups[1].length} in progress, ${groups[0].length} to do) · <b>${groups[2].length}</b> of ${cards.length} done`;
+      document.getElementById('leftBar').style.width = Math.round(groups[2].length / total * 100) + '%';
+      const li = (c) => `<li>${c.status === 'doing' ? '🔵 ' : ''}${esc(c.title)}${c.note ? ` <span class="stat">· ${esc(c.note)}</span>` : ''}</li>`;
+      const fill = (id, list) => { document.getElementById(id).innerHTML = list.map(li).join('') || '<li class="stat">Nothing left.</li>'; };
+      fill('leftErdem', open.filter((c) => c.owner === 'erdem'));
+      fill('leftBoth', open.filter((c) => c.owner === 'both' || !c.owner));
+      fill('leftClaude', open.filter((c) => c.owner === 'claude'));
     }
 
     function scheduleSave(msg = 'Saved') {
@@ -107,10 +145,11 @@
     }
     async function save(msg) {
       try {
-        const r = await fetch('/api/kanban', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cards }) });
+        const r = await fetch('/api/kanban', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cards, deleted }) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
         cards = d.cards || cards;
+        deleted = [];
         render();
         status(`✅ ${msg} at ${new Date().toLocaleTimeString()}`);
       } catch (e) { status('Not saved: ' + e.message, 'err'); }
@@ -132,7 +171,7 @@
       if (e.target.closest('[data-move]')) return move(c.id, e.target.closest('[data-move]').dataset.move === 'left' ? -1 : 1);
       if (e.target.closest('[data-del]')) {
         if (!confirm(`Delete “${c.title}”?`)) return;
-        cards = cards.filter((x) => x.id !== c.id); render(); scheduleSave('Deleted'); return;
+        deleted.push(c.id); cards = cards.filter((x) => x.id !== c.id); render(); scheduleSave('Deleted'); return;
       }
       if (e.target.closest('[data-edit]') || !e.target.closest('button')) openEdit(c);
     });
@@ -152,14 +191,18 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('editModal').hidden) closeEdit(); });
     document.getElementById('editSave').onclick = () => {
       if (!editing) return;
-      editing.title = document.getElementById('editTitle').value.trim() || editing.title;
-      editing.note = document.getElementById('editNote').value;
+      const t = document.getElementById('editTitle').value.trim() || editing.title;
+      const n = document.getElementById('editNote').value;
+      if (t !== editing.title || n !== (editing.note || '')) editing.edited = true; // your wording wins over the repo's
+      editing.title = t;
+      editing.note = n;
       editing.status = document.getElementById('editStatus').value;
       editing.order = Math.max(-1, ...cards.filter((x) => x.status === editing.status && x.id !== editing.id).map((x) => x.order || 0)) + 1;
       render(); closeEdit(); scheduleSave('Card updated');
     };
     document.getElementById('editDelete').onclick = () => {
       if (!editing) return;
+      deleted.push(editing.id);
       cards = cards.filter((x) => x.id !== editing.id);
       render(); closeEdit(); scheduleSave('Card deleted');
     };
@@ -180,7 +223,7 @@
       const lines = ['# Kanban · {{VIDEO_TITLE}}', `At: ${new Date().toISOString()}`, ''];
       ORDER.forEach((st, i) => {
         lines.push(`## ${st.toUpperCase()} (${groups[i].length})`);
-        groups[i].forEach((c) => lines.push(`- ${c.title}${c.note ? ` — ${c.note}` : ''}`));
+        groups[i].forEach((c) => lines.push(`- ${c.title}${c.owner ? ` [${c.owner}]` : ''}${c.note ? ` — ${c.note}` : ''}`));
         lines.push('');
       });
       try { await navigator.clipboard.writeText(lines.join('\n')); status('📋 Board copied'); }
@@ -211,7 +254,7 @@
         const r = await fetch('/api/kanban', { cache: 'no-store' });
         const d = await r.json();
         cards = d.cards || [];
-        render(); status('Ready.');
+        render(); status(d.synced ? `Ready · ${d.synced} card(s) synced from the finished work.` : 'Ready.');
       } catch (e) { status('Could not load: ' + e.message, 'err'); }
     }
     load();

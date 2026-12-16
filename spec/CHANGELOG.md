@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.26 · Kanban kept in sync with the finished work
+
+- 🗂️ `/kanban` now shows the real state of the project: `public/data/kanban.json` holds the project's cards (the kit's seed cards plus everything shipped in PRs 1–45 and what is still left), and `GET /api/kanban` merges it into the saved board by id (`mergeKanban`). A card's column only moves forward and only when the repo changed it, so a move you made stays; your wording wins once you edit a card; a repo card you deleted stays deleted.
+- 📌 New **What's left** panel on `/kanban`: open cards grouped by who can do them (only you / Claude prepares, you confirm / Claude can do) with a done bar; repo cards show a 🔗 repo pill, the owner and their PR links.
+- 📐 Spec §27 and a new §10 step: every change updates the kanban file in the same PR, so the board completes in the background as work lands. AGENTS.md and the workflow's after-every-change list say the same.
+
 ## 0.7.25 · Voice clone is for fixes only, local and on Fly
 
 - 🗣️ Spec §23 and `/tools#voice-clone` now describe the creator's own voice-clone app: MiniMax through fal.ai, run on the Mac at `http://localhost:30089/` or from its Fly.io deploy. It is **for fixes only**: never a whole video, script, ad or Short. The MP3 it returns is converted to the master's 48 kHz WAV before splicing. Its live address and voice ID stay out of this public repo while its endpoints take calls without a key.
