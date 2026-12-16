@@ -83,6 +83,7 @@
         { href: '/checkpoints', label: '🚦 Checkpoints', key: 'checkpoints' },
         { href: '/lessons', label: '🧠 Lessons', key: 'lessons' },
         { href: '/spec', label: '📐 Master spec', key: 'spec' },
+        { href: '/spec-updates', label: '📜 Spec updates', key: 'spec-updates' },
         { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
         { href: '/kokoro', label: '🔊 Kokoro guide & alerts', key: 'kokoro' },
         { href: '/tools', label: '🧰 Tools', key: 'tools' },
