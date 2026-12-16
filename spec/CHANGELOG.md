@@ -2,6 +2,12 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.9 · Checklist saves for sure, shoot day auto-fill, more checks
+
+- ✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved. Spec §5.6.
+- 📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.
+- New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps).
+
 ## 0.7.8 · Studio image shows form values
 
 - 🖼️ Export to image now keeps typed text, sliders and selections (the Selected item name and rotation were blank). `dom-to-png.js` copies form state. Spec §5.5.

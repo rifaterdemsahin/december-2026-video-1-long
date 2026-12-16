@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-16T09:54:33.256Z",
+  "updatedAt": "2026-12-16T10:21:33.775Z",
   "entries": [
+    {
+      "version": "0.7.9",
+      "date": "2026-12-16",
+      "at": "2026-12-16T10:21:33.737Z",
+      "title": "Checklist saves for sure, shoot day auto-fill, more checks",
+      "items": [
+        "✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved.",
+        "📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.",
+        "New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps)."
+      ]
+    },
     {
       "version": "0.7.8",
       "date": "2026-12-16",
