@@ -173,3 +173,9 @@ Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, sta
 | Part | Files | Contract / how to reuse |
 |---|---|---|
 | Coverage check | `tools/spec/coverage.mjs` (in `npm run check`) | Fails when a page, API route, tool, asset, data file or spec doc exists but is named nowhere in MASTER_SPEC, AGENTS.md or this file. |
+
+## Spec updates (v0.7.22, MASTER_SPEC §26)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Spec updates page | `public/spec-updates.html`, `public/data/spec-updates.json` | `updates[] {version, date, title, kind, sections, change, why, trigger, pr, where}`; one per CHANGELOG version, checked by `tools/spec/coverage.mjs`. Keep the kit's history in a new video. |

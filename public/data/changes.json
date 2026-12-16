@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-12-16T21:06:34.659Z",
+  "updatedAt": "2026-12-16T22:31:38.354Z",
   "entries": [
+    {
+      "version": "0.7.22",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:31:38.302Z",
+      "title": "Spec updates page with the rationale",
+      "items": [
+        "📜 New /spec-updates page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, why, what prompted it, the sections and the PR.",
+        "✅ npm run check fails when a CHANGELOG version has no entry with its reason (tools/spec/coverage.mjs).",
+        "Version note: 0.7.20–0.7.21 are used by the A-roll branch (PRs 40, 41)."
+      ]
+    },
+    {
+      "version": "0.7.19",
+      "date": "2026-12-16",
+      "at": "2026-12-16T21:56:58.000Z",
+      "title": "Studio: better key with the setup you have",
+      "items": [
+        "🟩 /studio now opens with a Better green-screen key with the setup you have now card: zoom to 50 mm so the frame fits the 2 m screen, step forward from 0.55 m to about 1.15 m (positions for talent, boom, key light), s…"
+      ]
+    },
     {
       "version": "0.7.18",
       "date": "2026-12-16",
