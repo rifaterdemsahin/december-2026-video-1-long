@@ -25,7 +25,19 @@ jobs:
           node-version: 20
       - name: npm run check
         run: npm run check
-      - uses: superfly/flyctl-actions/setup-flyctl@master
+      # flyctl is pinned to one release and checked against its SHA-256, so no third-party action
+      # or "latest" build runs in the job that holds the Fly token. To upgrade: change both values
+      # (sha256sum of the new flyctl_<v>_Linux_x86_64.tar.gz) and merge.
+      - name: Install flyctl (pinned)
+        env:
+          FLYCTL_VERSION: 0.5.36
+          FLYCTL_SHA256: 47122bb40fedd1411c38f07d71859664299821609059489a31d8a63ef2871766
+        run: |
+          curl -fsSL -o /tmp/flyctl.tgz "https://github.com/superfly/flyctl/releases/download/v${FLYCTL_VERSION}/flyctl_${FLYCTL_VERSION}_Linux_x86_64.tar.gz"
+          echo "${FLYCTL_SHA256}  /tmp/flyctl.tgz" | sha256sum -c -
+          mkdir -p "$HOME/.fly/bin" && tar xzf /tmp/flyctl.tgz -C "$HOME/.fly/bin" flyctl
+          echo "$HOME/.fly/bin" >> "$GITHUB_PATH"
+          "$HOME/.fly/bin/flyctl" version
       - name: fly deploy
         run: flyctl deploy --remote-only -a claude-architect-exam
         env:
