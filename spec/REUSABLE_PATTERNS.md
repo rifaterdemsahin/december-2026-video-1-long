@@ -145,3 +145,31 @@ Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, sta
 4. Add API routes with validation/clamping and store defaults + migration for existing stores.
 5. Document the contract in the matching MASTER_SPEC section and this file; log the version in both changelogs.
 6. Test with a temp `DATA_DIR` and `SYNC_URL=off`; verify the API and the page, then deploy.
+
+---
+
+## Lessons & prevention system (v0.7.17, MASTER_SPEC §21)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Lessons register + gates | `public/data/lessons.json`, `spec/LESSONS.md` (generated) | `lessons[] {id, area, title, symptom, cause, prevention, enforcedIn[], since, status}`, `gates[]`, `checks[] {id, gate, text, lessons[], page?}`. Keep the lessons for the next video; they are the kit's memory. |
+| `/checkpoints` + `/lessons` pages | `public/checkpoints.html`, `public/lessons.html`, `public/assets/lessons.js`, `/api/lessons` (store `lessons {checks, notes, inbox}`) | Checkpoints: gate cards with saved ticks and skip notes, copy gate report, ↺ New video. Lessons: issue inbox and filterable register. |
+| GitHub deploy | `.github/workflows/fly-deploy.yml`, repo secret `FLY_API_TOKEN` | Merge to main → check → `flyctl deploy` → `/healthz` version wait. Change the app name for a new video. |
+| Validation | `tools/spec/lessons.mjs check` (in `npm run check`), `write` | Enforcing files exist, partly/open lessons have gate checks, LESSONS.md in sync. |
+
+---
+
+## Files the spec coverage check found unnamed (added v0.7.18)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Script workshop client | `public/assets/script.js` | `/script` editor: our script (editable, versioned through `/api/scripts?doc=ours`) beside the reference (read-only); 150 wpm timing. Reuse as is. |
+| HyperFrames v5 composition + keynote runtime | `tools/hyperframes/build-composition-v5.mjs`, `tools/hyperframes/keynote-runtime.js`, `tools/hyperframes/keynote.css` | v5 builds `public/video/index.html` from `public/previs/manifest.json` (spaced karaoke captions, presenter push-ins, chapter label + progress bar, swipe + whoosh, full-frame CTA); the runtime drives every `a-*` animation class (`a-pop`, `a-draw`, `a-motion`, `a-strike`) from `data-*` times. Copy all three together. |
+| Render recommendations | `public/data/recommendations.json` | `/recommendations` reads `{versions:[…]}`; append a version after each render review (§6). Starts empty. |
+| Reference beats | `public/data/reference-script.json` | `/inspiration` left column: `{title, channel, url, duration, note, beats:[{id,time,…}]}` of the video you reverse-engineer (§16). Replace for every video. |
+
+## Spec coverage check (v0.7.18, MASTER_SPEC §24)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Coverage check | `tools/spec/coverage.mjs` (in `npm run check`) | Fails when a page, API route, tool, asset, data file or spec doc exists but is named nowhere in MASTER_SPEC, AGENTS.md or this file. |

@@ -2,6 +2,31 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.20 · A-roll render v10: clean key, no gaps, the creator's 13 notes
+
+- 🎬 New render `initial-format-v10` from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.
+- 🟩 New green-screen key against a clean plate (`tools/render/aroll-key.py`): the head and hair stay whole with a light behind them. Spec §23, lesson L27.
+- ✂️ `tools/render/tighten-cutlist.mjs` and `time-cutlist.mjs`: pauses measured on the waveform, frame-exact pieces, repeated lines reported (L28).
+- 🧭 `aroll-render.mjs` refuses a slide whose line is not spoken, has `--plan`, dissolves between talent and slides, and plays generated clips inside a slide (L29).
+- 🚢 Cruise ship and canoe paddle clip (Canva, no text in the picture), proposed on /frames; three real Skool captures with names and faces blurred (L30).
+- 📐 The spec now names `/api/generations.zip`, `public/data/generations.json` and `tools/fal/broll-gen.mjs`.
+
+## 0.7.18 · Checkpoints page, deploys from GitHub, Home studio
+
+- 🚦 New `/checkpoints` page (📐 Spec & Ops): the four gates on their own, each check linking to its lesson on `/lessons`; `/lessons` keeps the register and the issue inbox. Shared client `public/assets/lessons.js`. Spec §21.
+- 🚀 Every merge to `main` now deploys from GitHub Actions (`.github/workflows/fly-deploy.yml`: `npm run check` → `flyctl deploy` → waits for `/healthz` to report the new version) with the repository secret `FLY_API_TOKEN`, so the Mac no longer has to stay awake (lesson L03 closed). Spec §10.
+- 📐 Full spec audit of the project (all 36 PRs, the project chat and the A-roll branch): new §22 **where work runs** (cloud agent, the Mac through Remote Control, GitHub Actions, a delegated local agent), §23 **A-roll from the shoot to the first render** (the delegation prompt, sync, key, cut, caption and edit-log defaults from the first A-roll renders), §24 **spec coverage check** (`tools/spec/coverage.mjs` in `npm run check`); six unnamed files added to `REUSABLE_PATTERNS.md`; lesson L26.
+- 🧩 The new-video kit now carries `.github/workflows/`, `public/assets/*.html` (the Studio planner) and `tools/**/*.py` (thumbnail compositor, comic lettering, kokoro-onnx VO) (`spec/templates/tokens.json`, `templates.mjs`).
+- 🔒 The deploy workflow installs flyctl 0.5.36 from the official release, checked against its SHA-256, instead of `superfly/flyctl-actions@master`, so nothing unpinned runs beside the Fly token.
+- 🏠 Shoot-day location defaults to **Home studio**; a one-time store migration replaced the saved street name, and the old name is gone from the changelog (lesson L17 closed). Spec §5.6.
+
+## 0.7.17 · Lessons & prevention system
+
+- 🧠 New `/lessons` page (📐 Spec & Ops): **four gates** every video passes (G0 before the script, G1 before the shoot, G2 after the shoot, G3 before anything goes online) with saved ticks and notes, a **📥 issue inbox**, and the **lessons register**: 25 lessons from this video (deploy target, Fly limit, Mac asleep mid-deploy, keys in chat, blocked hosts, thumbnail rounds, unverified 92%, screenshot hygiene, script edits after VO, delivery drift, sync, template room, green spill, lens wider than the screen, checklist growing piecemeal, location privacy, template leftovers, caption terms, cut rules…), each with root cause, prevention and the file that enforces it. `/api/lessons`, `public/data/lessons.json`, spec §21, `spec/LESSONS.md`.
+- ✅ `npm run check` validates the register (`tools/spec/lessons.mjs`): enforcing files exist, every partly/open lesson has a gate check, `spec/LESSONS.md` is in sync.
+- 📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and `caffeinate` deploys; header and §19 links now name this workspace. AGENTS.md gets a **Project facts** table (deploy target, Key Vault, repo path, Mac-only steps, standing rules). Workflow: gate tasks in the script, shoot and publish stages.
+- Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch.
+
 ## 0.7.16 · Review feedback learner, /generations ledger, 1.1x v6 A-roll render
 
 - 🧠 Skill: added `spec/skills/review-feedback-learner/SKILL.md` to extract reusable production rules from `/review` bulk feedback into `spec/MASTER_SPEC.md`.
@@ -40,7 +65,7 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 ## 0.7.9 · Checklist saves for sure, shoot day auto-fill, more checks
 
 - ✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved. Spec §5.6.
-- 📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.
+- 📅 Shoot day fills itself with today, the current time and the studio location; 🕒 Now resets the time.
 - New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps).
 
 ## 0.7.8 · Studio image shows form values

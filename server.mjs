@@ -49,7 +49,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations', 'lessons', 'checkpoints']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -1254,6 +1254,12 @@ async function readStore() {
     existing.kanban = existing.kanban || defaultKanban();
     existing.canva = existing.canva || defaultCanva();
     existing.production = existing.production || { day: {}, gear: {}, scenes: {}, updatedAt: null };
+    // One-time privacy migration (MASTER_SPEC §21 lesson L17): the shoot-day location is public, so it becomes the generic "Home studio".
+    existing.migrations = existing.migrations || {};
+    if (!existing.migrations.homeStudio) {
+      if (existing.production.day && existing.production.day.location) existing.production.day.location = 'Home studio';
+      existing.migrations.homeStudio = new Date().toISOString();
+    }
     // Migrate: add newly introduced docs (e.g. competitor2) without wiping the store.
     for (const key of DOCS_KEYS) {
       if (existing[key] && Array.isArray(existing[key].versions)) continue;
@@ -2224,6 +2230,34 @@ const server = createServer(async (req, res) => {
       if (body.note && !/^flush/.test(String(body.note))) { store.activity.push({ id: randomUUID(), at: store.production.updatedAt, action: 'production', detail: str(body.note, 160) }); store.activity = store.activity.slice(-300); }
       await writeStore(store);
       return send(res, 200, store.production);
+    }
+
+    // MASTER_SPEC §21 🧠 Lessons & prevention: gate ticks + the issue inbox. Lessons themselves live in public/data/lessons.json.
+    if (path === '/api/lessons' && req.method === 'GET') {
+      const store = await readStore();
+      return send(res, 200, store.lessons || { checks: {}, notes: {}, inbox: [], updatedAt: null });
+    }
+    if (path === '/api/lessons' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 64 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      const prev = store.lessons || { checks: {}, notes: {}, inbox: [] };
+      const str = (v, n) => String(v ?? '').slice(0, n);
+      const key = (k) => str(k, 40).replace(/[^\w-]/g, '');
+      const checks = {}, notes = {};
+      if (body.checks && typeof body.checks === 'object') for (const [k, v] of Object.entries(body.checks).slice(0, 120)) if (key(k)) checks[key(k)] = !!v;
+      if (body.notes && typeof body.notes === 'object') for (const [k, v] of Object.entries(body.notes).slice(0, 120)) if (key(k) && String(v).trim()) notes[key(k)] = str(v, 400);
+      const inbox = Array.isArray(body.inbox) ? body.inbox.slice(0, 200).map((x) => ({
+        id: key(x && x.id) || randomUUID().slice(0, 8),
+        at: str(x && x.at, 30) || new Date().toISOString(),
+        area: str(x && x.area, 40),
+        text: str(x && x.text, 600),
+        done: !!(x && x.done),
+      })).filter((x) => x.text.trim()) : prev.inbox;
+      store.lessons = { checks: body.checks ? checks : prev.checks, notes: body.notes ? notes : prev.notes, inbox, updatedAt: new Date().toISOString() };
+      if (body.note && !/^flush/.test(String(body.note))) { store.activity.push({ id: randomUUID(), at: store.lessons.updatedAt, action: 'lessons', detail: str(body.note, 160) }); store.activity = store.activity.slice(-300); }
+      await writeStore(store);
+      return send(res, 200, store.lessons);
     }
 
     if (path === '/api/menu' && req.method === 'GET') {

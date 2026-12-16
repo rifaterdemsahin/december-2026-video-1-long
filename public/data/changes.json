@@ -1,6 +1,43 @@
 {
-  "updatedAt": "2026-12-16T17:50:41.852Z",
+  "updatedAt": "2026-12-16T22:07:29.584Z",
   "entries": [
+    {
+      "version": "0.7.20",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:07:29.530Z",
+      "title": "A-roll render v10: clean key, no gaps, the creator's 13 notes",
+      "items": [
+        "🎬 New render initial-format-v10 from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.",
+        "🟩 New green-screen key against a clean plate (tools/render/aroll-key.py): the head and hair stay whole with a light behind them.",
+        "✂️ tools/render/tighten-cutlist.mjs and time-cutlist.mjs: pauses measured on the waveform, frame-exact pieces, repeated lines reported (L28).",
+        "🧭 aroll-render.mjs refuses a slide whose line is not spoken, has --plan, dissolves between talent and slides, and plays generated clips inside a slide (L29).",
+        "🚢 Cruise ship and canoe paddle clip (Canva, no text in the picture), proposed on /frames; three real Skool captures with names and faces blurred (L30).",
+        "📐 The spec now names /api/generations.zip, public/data/generations.json and tools/fal/broll-gen.mjs."
+      ]
+    },
+    {
+      "version": "0.7.18",
+      "date": "2026-12-16",
+      "at": "2026-12-16T21:06:34.629Z",
+      "title": "Checkpoints page, deploys from GitHub, Home studio",
+      "items": [
+        "🚦 New /checkpoints page (📐 Spec & Ops): the four gates on their own, each check linking to its lesson on /lessons; /lessons keeps the register and the issue inbox.",
+        "🚀 Every merge to main now deploys from GitHub Actions (.github/workflows/fly-deploy.yml: npm run check → flyctl deploy → waits for /healthz to report the new version) with the repository secret FLY_API_TOKEN, so the …",
+        "🏠 Shoot-day location defaults to Home studio; a one-time store migration replaced the saved street name, and the old name is gone from the changelog (lesson L17 closed)."
+      ]
+    },
+    {
+      "version": "0.7.17",
+      "date": "2026-12-16",
+      "at": "2026-12-16T20:58:44.863Z",
+      "title": "Lessons & prevention system",
+      "items": [
+        "🧠 New /lessons page (📐 Spec & Ops): four gates every video passes (G0 before the script, G1 before the shoot, G2 after the shoot, G3 before anything goes online) with saved ticks and notes, a 📥 issue inbox, and the…",
+        "✅ npm run check validates the register (tools/spec/lessons.mjs): enforcing files exist, every partly/open lesson has a gate check, spec/LESSONS.md is in sync.",
+        "📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and caffeinate deploys; header and §19 links now name this workspace.",
+        "Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch."
+      ]
+    },
     {
       "version": "0.7.16",
       "date": "2026-12-16",
@@ -78,7 +115,7 @@
       "title": "Checklist saves for sure, shoot day auto-fill, more checks",
       "items": [
         "✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved.",
-        "📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.",
+        "📅 Shoot day fills itself with today, the current time and the studio location; 🕒 Now resets the time.",
         "New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps)."
       ]
     },

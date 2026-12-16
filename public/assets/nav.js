@@ -81,6 +81,8 @@
         { href: '/cost', label: '💸 Cost', key: 'cost' },
         { href: '/workflow', label: '🔄 Workflow', key: 'workflow' },
         { href: '/dependencies', label: '🕸️ Script dependencies', key: 'dependencies' },
+        { href: '/checkpoints', label: '🚦 Checkpoints', key: 'checkpoints' },
+        { href: '/lessons', label: '🧠 Lessons', key: 'lessons' },
         { href: '/spec', label: '📐 Master spec', key: 'spec' },
         { href: '/prerequisites', label: '✅ Prerequisites', key: 'prerequisites' },
         { href: '/kokoro', label: '🔊 Kokoro guide & alerts', key: 'kokoro' },
