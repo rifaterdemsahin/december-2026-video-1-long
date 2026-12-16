@@ -83,6 +83,7 @@
       <label class="stat"><input type="checkbox" id="dirs" checked> Framing notes</label>
       <label class="stat"><input type="checkbox" id="emo" checked> 🎭 Emotions</label>
       <button class="btn" id="full">⛶ Full screen</button>
+      <button class="btn" type="button" id="copy" title="Copy the script as plain text for Elgato Prompter (follows the scene filter and the Emotions toggle)">📋 Copy for Elgato</button>
       <a class="btn" style="text-decoration:none" id="pdf" href="/api/prompter.pdf" download>⬇ PDF</a>
       <a class="btn" style="text-decoration:none" href="/api/frames.pdf?render=initial-format-v2" target="_blank" rel="noopener" title="Frames review PDF of render initial-format-v2">🖨️ Frames PDF (v2)</a>
       <span class="src" id="src">Loading the latest script…</span>
@@ -169,6 +170,21 @@
     $('size').addEventListener('input', () => { save(); roll.style.setProperty('--fs', $('size').value + 'px'); place(); apply(); });
     $('dirs').onchange = () => { save(); build(); };
     $('emo').onchange = () => { save(); build(); };
+    // 📋 Copy for Elgato Prompter (MASTER_SPEC §5.3): plain text, a short "S1 · name" marker line per scene,
+    // one sentence per line, a blank line between scenes; emoji cue before each sentence when 🎭 Emotions is on.
+    function plainScript() {
+      const only = $('scene').value;
+      return scenes.filter((s) => !only || s.id === only).map((s) => {
+        const ss = sentences(s.vo); const cs = $('emo').checked ? cuesFor(ss, emo[s.id]) : [];
+        return [`[${s.id} · ${s.name || ''}]`, ...ss.map((p, k) => (cs[k] ? `${cs[k].e} ${p}` : p))].join('\n');
+      }).join('\n\n');
+    }
+    $('copy').onclick = async () => {
+      const text = plainScript(); const b = $('copy'); const was = '📋 Copy for Elgato';
+      try { await navigator.clipboard.writeText(text); }
+      catch { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+      b.textContent = `✅ Copied ${text.split(/\s+/).filter(Boolean).length} words`; setTimeout(() => { b.textContent = was; }, 2500);
+    };
     $('scene').onchange = build;
     $('full').onclick = () => { stage.classList.toggle('full'); place(); apply(); };
     stage.addEventListener('wheel', (e) => { e.preventDefault(); y = Math.max(0, y + e.deltaY); apply(); }, { passive: false });
