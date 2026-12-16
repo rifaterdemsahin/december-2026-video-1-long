@@ -14,7 +14,8 @@
       "file": "/video/assets/audio/music/bed.wav",
       "usedIn": [
         "initial-format-v5",
-        "initial-format-v6"
+        "initial-format-v6",
+        "initial-format-v7"
       ]
     },
     {
@@ -28,7 +29,8 @@
       "file": "/video/assets/audio/sfx/whoosh.wav",
       "usedIn": [
         "initial-format-v5",
-        "initial-format-v6"
+        "initial-format-v6",
+        "initial-format-v7"
       ]
     },
     {
@@ -42,7 +44,8 @@
       "file": "/video/assets/audio/sfx/pop.wav",
       "usedIn": [
         "initial-format-v5",
-        "initial-format-v6"
+        "initial-format-v6",
+        "initial-format-v7"
       ]
     },
     {
@@ -56,7 +59,8 @@
       "file": "/video/assets/audio/sfx/hit.wav",
       "usedIn": [
         "initial-format-v5",
-        "initial-format-v6"
+        "initial-format-v6",
+        "initial-format-v7"
       ]
     },
     {
@@ -101,7 +105,9 @@
       "prompt": "Photorealistic overhead top-down shot of a clean wooden desk under crisp studio light. A hand holding a black pen sketches boxes, arrows and small sub-agent nodes on a blank white sheet of paper: an orchestrator box connected to three worker boxes, state-flow arrows, one bottleneck circled in red. Shallow depth of field, cinematic.",
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s3-overhead-sketch-fal.jpg",
-      "usedIn": []
+      "usedIn": [
+        "initial-format-v7"
+      ]
     },
     {
       "id": "4",
@@ -112,7 +118,9 @@
       "prompt": "Bold comic-book style illustrated panel, halftone shading, action lines. A massive T-Rex wearing a brown tweed jacket and round clear reading glasses stands behind a stone podium in a dusty prehistoric university lecture hall, pointing a tiny arm at a dusty chalkboard covered in simple flowchart boxes and arrows, while students sit frozen in stone desks. Jungle ferns around the edges. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-trex-lecture-fal-v2.jpg",
-      "usedIn": []
+      "usedIn": [
+        "initial-format-v7"
+      ]
     },
     {
       "id": "5",
@@ -145,7 +153,9 @@
       "prompt": "Bold comic-book style panel, halftone shading, action lines. Close-up slapstick gag: a giant wooden rubber stamp with a round handle, mid-slam, pressing flat onto the cartoon man's forehead, impact lines bursting around it, the man's eyes crossed, his blazer rumpled, a glowing blue blueprint flying from his hand. The stamp is gripped by the clawed hand of a grumpy dinosaur dean in navy academic robes. Plain stone university gate behind, no flags. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-attempt1-rejected-fal-v3.jpg",
-      "usedIn": []
+      "usedIn": [
+        "initial-format-v7"
+      ]
     },
     {
       "id": "8",
@@ -156,8 +166,10 @@
       "prompt": "Bold comic-book style panel, halftone shading, action lines. Slapstick gag: a committee of old dinosaurs in navy academic robes slumped fully asleep across a long wooden table, heads lying on the table, eyes shut, mouths open, drool, one snoring with a big bubble from its nose. Behind them a cartoon man in a yellow hard hat stands beside a plain blank white flip chart, looking exasperated. A thick dusty closed binder with a blank cover on the table. Warm amber and navy palette. No text, no letters, no speech bubbles, leave clear empty space at the top for a caption banner.",
       "rationale": "Generated B-roll / comic frame",
       "file": "/video/assets/generated/s1-attempt2-denied-fal-v3.jpg",
-      "usedIn": []
+      "usedIn": [
+        "initial-format-v7"
+      ]
     }
   ],
-  "usedCount": 4
+  "usedCount": 8
 }

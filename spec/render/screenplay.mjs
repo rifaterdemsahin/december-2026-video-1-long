@@ -97,7 +97,7 @@ export const scenes = [
       { at: 'For an architect exam', slide: 'aroll', headline: '✍️ Draw the question out' },
       { at: 'You are going to be hit', slide: 'topologyMind' },
       { at: 'Trying to hold', slide: 'screen', img: 'skool-exam-prep-q56.jpg', img2: 'skool-animated-questions.jpg', url: 'skool.com · Students-> Exam Prep', tag: 'EXAM PREP', headline: '🎬 57 animated exam questions', sub: 'Pause, pick, name the constraint, then watch the reveal', shot: 'skool-exam-prep' },
-      { at: 'Being able to quickly', slide: 'sketch', show: 2 },
+      { at: 'Being able to quickly', slide: 'brollSketch' },
     ],
   },
   {

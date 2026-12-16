@@ -380,7 +380,7 @@ if (existsSync(MUSIC_BED) && existsSync(SFX_WHOOSH) && existsSync(SFX_POP) && ex
   for (const sh of timeline) {
     if (sh.beat.slide === 'endscreen') {
       sfxEvents.push({ t: Math.max(0, sh.start - 0.1), file: SFX_HIT, gain: 0.18, why: 'endscreen' });
-    } else if (['screen', 'bullets', 'comicTrex', 'uniFails2', 'cruiseCanoe', 'highTechTouch', 'memoryVsUse', 'aiCostLoop', 'topologyMind', 'laptopVsProd', 'cicdCurve', 'supplyDemand', 'matrix', 'ladder'].includes(sh.beat.slide)) {
+    } else if (['screen', 'bullets', 'comicTrex', 'uniFails2', 'cruiseCanoe', 'highTechTouch', 'memoryVsUse', 'aiCostLoop', 'topologyMind', 'laptopVsProd', 'cicdCurve', 'supplyDemand', 'brollSketch', 'matrix', 'ladder'].includes(sh.beat.slide)) {
       sfxEvents.push({ t: Math.max(0, sh.start - 0.05), file: SFX_POP, gain: 0.12, why: `${sh.key} ${sh.beat.slide}` });
     }
   }

@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 // Shot-list screenshots (public/video/assets/broll/screens/*.jpg) are inlined as data URLs,
 // because the slide HTML is loaded with setContent and cannot read file:// paths.
 const SCREENS = new URL('../../public/video/assets/broll/screens/', import.meta.url);
+const GENERATED = new URL('../../public/video/assets/generated/', import.meta.url);
 const shot = (f) => `data:image/jpeg;base64,${readFileSync(new URL(f, SCREENS)).toString('base64')}`;
+const gen = (f) => `data:image/jpeg;base64,${readFileSync(new URL(f, GENERATED)).toString('base64')}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const page = (body, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -59,17 +61,11 @@ const comicCss = `.comic{position:relative;border:8px solid #111;border-radius:6
 .cap{position:absolute;left:0;top:0;background:#111;color:#fde68a;font:900 30px Inter;padding:10px 22px;letter-spacing:2px}`;
 
 function comicTrex() {
-  return page(`<div class="safe" style="display:flex;justify-content:center">
-    <div class="comic" style="width:1500px;height:780px;background:linear-gradient(#a7f3d0,#fde68a)">
-      <div class="cap">MEANWHILE, IN THE LECTURE HALL…</div>
-      <div style="position:absolute;left:120px;top:90px;width:760px;height:420px;background:#1f2937;border:10px solid #78350f;border-radius:8px;color:#e5e7eb;font:700 30px 'JetBrains Mono';padding:30px;line-height:1.6">
-        ┌──────┐ → ┌──────┐<br>│ INPUT│   │ 1997 │<br>└──────┘   └──────┘<br>FLOWCHART v1.0 (static theory)</div>
-      <div style="position:absolute;right:140px;top:110px;font-size:330px;transform:scaleX(-1)">🦖</div>
-      <div style="position:absolute;right:270px;top:215px;font-size:80px">👓</div>
-      <div style="position:absolute;right:120px;top:480px;width:420px;height:190px;background:#78716c;border:8px solid #111;border-radius:6px"></div>
-      <div style="position:absolute;left:150px;bottom:40px;font-size:120px;letter-spacing:40px;filter:grayscale(.6)">🗿🗿🗿🗿</div>
-      <div class="bubble" style="right:520px;top:40px">Memorize. Then forget.</div>
-    </div></div>`, comicCss);
+  return page(`<div class="safe" style="display:flex;justify-content:center;align-items:center">
+    <div class="panel" style="width:1460px;height:780px;overflow:hidden;position:relative;border:4px solid ${C.amber}">
+      <img src="${gen('s1-trex-lecture-fal-v2.jpg')}" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;left:24px;top:24px;background:#111;color:#fde68a;font:900 28px Inter;padding:10px 22px;border-radius:10px;letter-spacing:2px">🦖 MEANWHILE, IN THE LECTURE HALL…</div>
+    </div></div>`);
 }
 
 function comicFails(b) {
@@ -337,20 +333,22 @@ function screen(b) {
 
 function uniFails2(b) {
   const two = (b.show || 1) >= 2;
-  return page(`<div class="safe" style="display:flex;gap:44px">
-    <div class="panel" style="flex:1;padding:54px;border-color:${C.red}">
-      <div class="tag" style="color:${C.red};border-color:${C.red}">BRICK &amp; MORTAR · ATTEMPT 1</div>
-      <div style="font-size:130px;margin-top:34px">🏛️</div>
-      <div class="h2" style="margin-top:24px">Traditional University</div>
-      <div style="margin-top:36px;font-size:38px;font-weight:800;color:${C.red}">1. 🚫 Kicked out / Rejected</div>
-      <div class="sub">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
+  return page(`<div class="safe" style="display:flex;gap:40px">
+    <div class="panel" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.red}">
+      <img src="${gen('s1-attempt1-rejected-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
+      <div style="padding:24px 32px">
+        <div class="tag" style="color:${C.red};border-color:${C.red}">BRICK &amp; MORTAR · ATTEMPT 1</div>
+        <div class="h2 red" style="margin-top:14px">1. 🚫 Kicked out / Rejected</div>
+        <div class="sub" style="margin-top:8px;font-size:26px">Static 2014 syllabus · wouldn’t adapt to AI Agents &amp; MCP</div>
+      </div>
     </div>
-    <div class="panel ${two ? '' : 'ghost'}" style="flex:1;padding:54px;border-color:${C.amber}">
-      <div class="tag">ONLINE UNIVERSITY · ATTEMPT 2</div>
-      <div style="font-size:130px;margin-top:34px">💻</div>
-      <div class="h2" style="margin-top:24px">Online Degree Program</div>
-      <div style="margin-top:36px;font-size:38px;font-weight:800;color:${C.amber}">2. ⛔ Could not complete</div>
-      <div class="sub">Slow committee loops · outdated before graduation</div>
+    <div class="panel ${two ? '' : 'ghost'}" style="flex:1;overflow:hidden;position:relative;border:3px solid ${C.amber}">
+      <img src="${gen('s1-attempt2-denied-fal-v3.jpg')}" style="width:100%;height:480px;object-fit:cover;display:block">
+      <div style="padding:24px 32px">
+        <div class="tag">ONLINE UNIVERSITY · ATTEMPT 2</div>
+        <div class="h2 amber" style="margin-top:14px">2. ⛔ Could not complete</div>
+        <div class="sub" style="margin-top:8px;font-size:26px">Slow committee loops · outdated before graduation</div>
+      </div>
     </div></div>`);
 }
 
@@ -488,4 +486,16 @@ function supplyDemand() {
     </div></div>`);
 }
 
-export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro, uniFails2, cruiseCanoe, highTechTouch, memoryVsUse, aiCostLoop, topologyMind, laptopVsProd, cicdCurve, supplyDemand };
+function brollSketch() {
+  return page(`<div class="safe" style="display:flex;gap:44px;align-items:center">
+    <div style="width:460px;flex:none">
+      <div class="tag">B-ROLL · PEN &amp; PAPER</div>
+      <div class="h2" style="margin-top:24px">✍️ Sketch the boxes &amp; arrows</div>
+      <div class="sub">Draw state flow, MCP boundaries, and bottlenecks on paper — the right answer jumps off the page.</div>
+    </div>
+    <div class="panel" style="flex:1;height:760px;overflow:hidden;border:3px solid ${C.ok}">
+      <img src="${gen('s3-overhead-sketch-fal.jpg')}" style="width:100%;height:100%;object-fit:cover;display:block">
+    </div></div>`);
+}
+
+export const SLIDES = { screen, aroll, badge, comicTrex, comicFails, split, eras, engines, onlineVsCenter, sketch, monolith, bullets, json, matrix, skool, wins, ladder, endscreen, outro, uniFails2, cruiseCanoe, highTechTouch, memoryVsUse, aiCostLoop, topologyMind, laptopVsProd, cicdCurve, supplyDemand, brollSketch };
