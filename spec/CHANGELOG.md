@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.26 · MASTER_SPEC sync: §6.5 Generations ledger & latest reusable patterns
+
+- 📐 Added **§6.5 Generations ledger & type filters** and updated §0, §2, and §4 in `spec/MASTER_SPEC.md` so the complete `/generations` taxonomy (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`), `#typeChips`, inline players, copyable IDs, filtered `/api/generations.zip`, `§6.4`, and `§25` live in the portable specification and templates.
+
 ## 0.7.25 · Checkpoints: visual emojis across every gate check & control
 
 - ✨ Prefixed all `33` gate checks across `G0`–`G3` in `public/data/lessons.json` (`spec/LESSONS.md`) with clear topic emojis (`🎯`, `📋`, `🪰`, `🔐`, `💻`, `🧹`, `🛡️`, `✅`, `🏷️`, `🎨`, `❄️`, `🎥`, `🟩`, `📐`, `🎙️`, `🎬`, `🗣️`, `🔁`, `🧽`, `⏱️`, `⏪`, `🔀`, `✂️`, `🖼️`, `💬`, `🚫`, `🔍`, `✨`, `🖨️`, `🧲`, `☁️`, `🌐`, `🧠`), plus visual emojis across `public/checkpoints.html` and `public/assets/lessons.js` (`🕒`, `🔗`, `📚`, `📝`, `📊`, `🔄`, `🛟`).

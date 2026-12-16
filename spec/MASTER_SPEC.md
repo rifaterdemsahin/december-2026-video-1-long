@@ -94,6 +94,9 @@
 | ✅ Spec coverage check: every page, API, tool, asset, data file and spec doc must be named in the spec | §24 | `tools/spec/coverage.mjs` (in `npm run check`) | v0.7.18 |
 | 🚀 Deploy from GitHub Actions on every merge to main (`npm run check` → `flyctl deploy` → `/healthz` version check), Fly token as repo secret `FLY_API_TOKEN` | §10, §21 (L03) | `.github/workflows/fly-deploy.yml` | v0.7.18 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
+| ✨ Generations ledger: complete asset catalog (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`), type filter chips, inline players, copyable IDs, filtered ZIP | §6.5 | `public/generations.html`, `public/data/generations.json`, `/api/generations.zip` | v0.7.23 |
+| 🧲 Curiosity packaging: open-loop thumbnail + `≤70`-char title + curiosity description + live `/videos` editor | §6.4 | `spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `public/videos.html`, `/api/publish`, `public/video/assets/thumbnail/presenter-source.jpg` | v0.7.22 |
+| 🖨️ Checkpointed Review PDF Sign-off, Azure Storage release backup & YouTube uploader | §25 | `public/checkpoints.html`, `public/assets/lessons.js`, `/api/azure/backup`, `tools/azure/save-release.mjs`, `public/data/azure-release.json`, `tools/youtube/upload.mjs` | v0.7.22–v0.7.25 |
 
 **Portable index:** [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) is the consolidated, scanned catalogue of every reusable part (files, API contract, reuse steps); update it when a pattern is added or changed.
 
@@ -118,7 +121,7 @@ Produce high-trust, **1920×1080 (30 fps)** landscape videos combining:
 | **Render Engine** | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 |
 | **Subtitles** | **Animated, timed subtitles** (8–12 words per beat) in the bottom safe zone — never a static bottom text box. A cue never crosses a sentence end; punctuation stays on its word; numbers use the script's spelling; a sentence under 8 words stays whole (two may share a cue up to 12); a 13–15-word sentence splits at its clause break. For A-roll renders (`tools/render/aroll-render.mjs`), **always correct Whisper ASR errors against `spec/render/screenplay.mjs` + domain dictionary**, and animate each spoken word in **red (`#dc2626`) inside a crisp white pill with drop shadow and non-overlapping spacing**. |
 | **A-Roll & Audio Cuts** | **Last-take-only + silence removal**: when the speaker repeats a line, keep only the final clean take; trim silent gaps `> 0.25 s` and apply smooth `30 ms` audio fades. Match source crop aspect ratio to the target panel (`zero stretch`) and allow gesturing hands to extend cleanly outside the A-roll panel box. |
-| **Generations Ledger** | Every AI-generated asset (music, SFX, images, B-roll) is logged with model, prompt/rationale, and cost on `/generations` (`public/generations.html`), placed in `▶️ Video & Review` between `/frames` and `/review`. |
+| **Generations Ledger** | Every completed project generation (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`) is logged with `id`, `scene`, `model`, `costUsd`, `prompt`, `rationale`, `file`, and `usedIn` on `/generations` (`public/generations.html`, placed between `/frames` and `/review`), with type filter dropdown + synced clickable count chips (`#typeChips`), usage filter, copyable IDs, inline audio/video/modal players, and type-filtered ZIP download (§6.5). |
 | **Lower-Thirds** | Animated concept & identity bars (e.g., Presenter Name + LinkedIn, `DELIVERY PILOT`, `IKIGAI`, `FORWARD DEPLOYED ENGINEER`) |
 | **Motion Graphics** | Scene-matched SVG/HTML overlays (inversion panels, price bars, ranking podium, decision tree, capability cards) |
 
@@ -169,7 +172,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 | `/api/activity` | GET, POST | Activity feed (saves, syncs, workflow changes) | §12 |
 | `/api/current-page` | GET, POST | The 📌 marked page shown in the nav pill | §5 |
 | `/api/lessons` | GET, POST | Gate ticks, gate notes and the issue inbox `{checks{id:bool}, notes{id:text}, inbox[{id,at,area,text,done}], note?}` (clamped; lessons themselves are `public/data/lessons.json`) | §21 |
-| `/api/generations.zip` | GET | Every generated asset in `public/data/generations.json` (the `/generations` ledger: model, prompt, cost, where used) as one ZIP | §6 |
+| `/api/generations.zip` | GET | Generated assets in `public/data/generations.json` matching optional `?kind=<type>&used=<all|used|unused>&q=<text>` filters as one ZIP | §6.5 |
 | `/api/frame-feedback`, `/api/shotlist` | GET, POST | Per-frame notes, shot list | §6 |
 | `/api/menu` | GET, POST | `{ order: { group: [keys] }, favorites: [keys] }` for the nav manager; order-only posts keep favorites; auto-saved with a note |
 | `/api/menu/favorite` | POST | `{ key, reason }` → `{ added, favorites }`: adds one page key (must be in `CLEAN_PAGES`) to the favorites, idempotent; render tools call it when a render starts | §16 |
@@ -420,6 +423,15 @@ Every video's publish package (**thumbnail + title + top-2 description lines**) 
 - **Description:** first two lines raise the stakes above the fold, followed immediately by the primary action CTA, then curiosity-labeled chapters (`renders/<id>.json`), next-video teaser, and zero `[CONFIRM]` tags. Gated on G3 (`g3-curiosity` on `/checkpoints`).
 
 **To reuse:** edit `spec/render/packaging.json` per video and run `node tools/render/build-thumbnail.mjs`.
+
+### 6.5 Generations ledger & type filters (reusable pattern, v0.7.23)
+
+Every finished AI/TTS/media artifact across the workspace is tracked in one typed ledger (`public/data/generations.json`) and surfaced on `/generations` (`public/generations.html`, between `/frames` and `/review` in `▶️ Video & Review`):
+- **Schema (`items[]`):** `{ id, kind, scene, model, costUsd, prompt, rationale, file, usedIn[] }`, plus top-level `{ updatedAt, count, usedCount, totalCostUsd }`.
+- **Supported `kind` taxonomy:** `voice-clone` (creator voice clone MP3s, e.g. `vc_*.mp3`), `tts` (narrator/scratch TTS, e.g. ElevenLabs & Kokoro), `image` (generated stills, lettered comics, Canva frames), `video` (generated clips), `thumbnail` (1280×720 YouTube cover), `music` (background beds), and `sfx` (transition & impact effects).
+- **UI & API contract:** `#kind` dropdown and synced clickable `#typeChips` (`All types (N)` + per-kind counts), `#used` filter (`used` / `unused`), live text search, unique ID `📋 Copy` button, type-aware inline players (`<img>` via `media-modal.js`, `<video>`, `<audio>`), live cost/usage tally, and **⬇ Download ZIP** backed by `GET /api/generations.zip?kind=…&used=…&q=…`.
+
+**To reuse:** log every paid/local generation into `public/data/generations.json` under its matching `kind` so `/generations` and `/cost` stay complete across every video.
 
 ---
 

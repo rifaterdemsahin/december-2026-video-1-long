@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:54:34.370Z",
+  "updatedAt": "2026-12-16T23:55:23.173Z",
   "entries": [
+    {
+      "version": "0.7.26",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:55:23.156Z",
+      "title": "MASTER_SPEC sync: §6.5 Generations ledger & latest reusable patterns",
+      "items": [
+        "📐 Added §6.5 Generations ledger & type filters and updated §0, §2, and §4 in spec/MASTER_SPEC.md so the complete /generations taxonomy (voice-clone, tts, image, video, thumbnail, music, sfx), #typeChips, inline playe…"
+      ]
+    },
     {
       "version": "0.7.25",
       "date": "2026-12-16",
