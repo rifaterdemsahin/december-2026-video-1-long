@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **Claude Duet**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.13` (§5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.14` (§16.4 Reverse response decides what to shoot; v0.7.13 §5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
 
 > **This workspace:** *What Will You Do in the Future with AI?* Problem framework in [`spec/FRAMEWORK.md`](FRAMEWORK.md), format in [`spec/reference/FORMAT_ANALYSIS.md`](reference/FORMAT_ANALYSIS.md), new page `/framework` (registered in `CLEAN_PAGES`, `nav.js`, `critic.js`).
 
@@ -221,7 +221,7 @@ Every video workspace follows this layout so `spec/` and `tools/` are 100% porta
 The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mirrored by a **collapsible left side menu**:
 
 1. **✍️ Plan & Script**: `🏠 About` (`/about`, same page as `/`) · `❓ Why` (`/why`, rationale + go/no-go score, §18) · `🎯 OKRs` (`/okr`, delete any line to feedback) · `✳️ Strategy` (`/strategy`, pre-production go-ahead) · `✍️ Script` (`/script`) · `🎞️ Screenplay` (`/script?view=play`, scene notes + 🔊) · `🖖 Focus view` (`/script?view=focus`, black-and-white script only, select-to-annotate + 🔊, §20) · `🎨 Design` (`/design`) · `😀 Emojis` (`/emojis`: emoji dictionary + consistency check; §16.2) · `🎥 Shotlist` (`/shotlist`) · `🔀 Changes` (`/changes`) · `🗨️ Feedback hub` (`/feedback`) · `🗂️ Kanban` (`/kanban`) · `🧭 Menu manager` (`/menu`) · `📄 Canva` (`/canva`, import/export the Canva PDF + direction)
-2. **🔎 Research**: `🔎 Research` (`/research`) · `❔ Questions` (`/questions`: ask about the current script, infographics, the script; §16.1) · `🗒️ Notes` (`/notes`: the creator's working docs, preview + download; §16.3) · `🧭 Framework` (`/framework`) · `🆚 Competitor` (`/competitor`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync)
+2. **🔎 Research**: `🔎 Research` (`/research`) · `🎯 Reverse response: what to shoot ↗` (external, <https://reverse-response-marketing.fly.dev/>, §16.4) · `❔ Questions` (`/questions`: ask about the current script, infographics, the script; §16.1) · `🗒️ Notes` (`/notes`: the creator's working docs, preview + download; §16.3) · `🧭 Framework` (`/framework`) · `🆚 Competitor` (`/competitor`) · `💡 Script inspiration` (`/inspiration`, side-by-side editor with autosave + sync)
 3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`) · `🎙️ Prompter` (`/prompter`: teleprompter on the latest script, §5.3) · `🟩 Studio` (`/studio`, §5.5) · `🎬 Production` (`/production`, §5.6)
 4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
 5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
@@ -627,6 +627,10 @@ The page edits only the dictionary; fixes go into the source files. Reuse: copy 
 - **Linked from** `/research` (header line) and the 🔎 Research menu.
 - **Adding docs:** copy into `public/notes/`, add the entry (with `bytes` from `stat`), commit → push → deploy. Personal or private docs stay out: the site has no login.
 - **To reuse:** copy `public/notes.html`, register `notes` (CLEAN_PAGES, nav, critic), start `notes.json` with `{ "docs": [] }`.
+
+### 16.4 Reverse response: deciding what to shoot (v0.7.14)
+
+**Step 0 of every video, before the script:** the topic is chosen with the creator's reverse-response marketing tool, <https://reverse-response-marketing.fly.dev/>. This is how we decide what to shoot. The 🔎 Research menu links to it (external item `reverse-response` in `nav.js`, opens in a new tab). Record the chosen topic and why it won in `/why` (rationale, §18) and `/strategy`, then write the script (§4). To reuse: keep the menu item and run the tool before you scaffold a new video (`npm run new-video`).
 
 ## 17. Kokoro listening, diagnostics and the Mac tunnel (reusable pattern)
 

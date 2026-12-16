@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.14 · Reverse response: how we decide what to shoot
+
+- 🔎 Research menu: 🎯 **Reverse response: what to shoot ↗** links to <https://reverse-response-marketing.fly.dev/>, the creator's tool for deciding the next video's topic. Spec §16.4.
+
 ## 0.7.13 · Your studio layout saved
 
 - 🟩 Studio: **Your Layout** is now the real room as exported on 16 Dec (desk behind the camera side, TV on the left wall, pegboard on the right wall, boom bar over the talent); the export is kept in `spec/studio/layout-2026-12-16.txt`. Spec §5.5.
