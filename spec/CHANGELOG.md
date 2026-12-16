@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.22 · Spec updates page with the rationale
+
+- 📜 New `/spec-updates` page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, **why**, what prompted it, the sections and the PR. Updates still waiting on the A-roll branch (0.7.15, 0.7.16, 0.7.20, 0.7.21 with the review-round section) are marked ⏳. `public/data/spec-updates.json`. Spec §26, §11.
+- ✅ `npm run check` fails when a CHANGELOG version has no entry with its reason (`tools/spec/coverage.mjs`).
+- Version note: 0.7.20–0.7.21 are used by the A-roll branch (PRs 40, 41).
 ## 0.7.21 · Spec: how one review round becomes the next render
 
 - 📐 New spec §25 **one review round → the next render**: which technique answers which kind of review note (cut out, repeated line, audio gap, key and hair, silent talent, slide text, generated clip, real community page, slide on the wrong line), the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example.

@@ -3,7 +3,7 @@
 > **How to use this file:** This is the comprehensive, reusable master specification for producing **release-breakdown and explainer videos (this workspace: **I Passed the Claude Architect Exam**). Everything in `spec/` is designed to be copied into any new video repository.
 > **Living spec:** every new feature added to a workspace is written back here as a reusable pattern (see §11), so the next video starts with it.
 > Setup & prerequisites: [`/prerequisites`](/prerequisites) · Kokoro guide & alerts: [`/kokoro`](/kokoro) · Workflow tracker & UML: [`/workflow`](/workflow) · Skill kit: [`spec/README.md`](/spec/README.md) · Agent rules: `AGENTS.md`
-> **Spec version:** matches app `v0.7.19` (v0.7.19 §5.5.1 better key with the gear you have; v0.7.18 §22 where work runs, §23 A-roll shoot → first render, §24 spec coverage check, §21 checkpoints on their own page `/checkpoints`, deploys from GitHub Actions, shoot-day location "Home studio"; v0.7.17 §21 Lessons & prevention system: four gates, lessons register, issue inbox, `/lessons`; v0.7.14 §16.4 Reverse response decides what to shoot; v0.7.13 §5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
+> **Spec version:** matches app `v0.7.22` (v0.7.22 §26 spec updates with their rationale on `/spec-updates`; v0.7.19 §5.5.1 better key with the gear you have; v0.7.18 §22 where work runs, §23 A-roll shoot → first render, §24 spec coverage check, §21 checkpoints on their own page `/checkpoints`, deploys from GitHub Actions, shoot-day location "Home studio"; v0.7.17 §21 Lessons & prevention system: four gates, lessons register, issue inbox, `/lessons`; v0.7.14 §16.4 Reverse response decides what to shoot; v0.7.13 §5.5 Your Layout = the saved real room; v0.7.12 §5.3 face/hands hints, §5.6 noise check, footer "deployed … ago"; v0.7.11 §5.5 Studio room 2.10 m × 3.30 m + Sony ZV-1, §5.6 red-light check and Clear; see `spec/CHANGELOG.md`).
 
 > **Before anything else on a new video:** pass checkpoint **G0** on [`/checkpoints`](/checkpoints) (§21). Every check there is a fix round a previous video paid for.
 
@@ -91,6 +91,7 @@
 | 🧭 Where work runs (cloud agent / Mac via Remote Control / GitHub Actions / delegated local agent) | §22 | AGENTS.md *Project facts* | v0.7.18 |
 | 🎬 A-roll from the shoot to the first render: delegation prompt, sync, key, cut, caption and edit-log defaults | §23 | `tools/render/aroll-render.mjs` (A-roll branch), `<id>-edit-log.md` | v0.7.18 |
 | ✅ Spec coverage check: every page, API, tool, asset, data file and spec doc must be named in the spec | §24 | `tools/spec/coverage.mjs` (in `npm run check`) | v0.7.18 |
+| 📜 Spec updates with their rationale: every version's what / why / prompted by, enforced by `npm run check` | §26 | `public/spec-updates.html`, `public/data/spec-updates.json`, `tools/spec/coverage.mjs` | v0.7.22 |
 | 🚀 Deploy from GitHub Actions on every merge to main (`npm run check` → `flyctl deploy` → `/healthz` version check), Fly token as repo secret `FLY_API_TOKEN` | §10, §21 (L03) | `.github/workflows/fly-deploy.yml` | v0.7.18 |
 | `❓ Why` page: rationale + weighted planned/actual score; final spec snapshot (`npm run spec:snapshot`) | §18 | `public/why.html`, `/api/why`, `tools/spec/snapshot.mjs`, `spec-releases/`, `public/data/spec-releases.json` | v0.63 |
 
@@ -236,7 +237,7 @@ The top menu (`public/assets/nav.js`) is organized into **6 logical groups**, mi
 3. **🎬 Previs & B-roll**: `🎞️ Storyboard` (`/storyboard`) · `🖼️ Format` (`/format`) · `🎞️ B-roll` (`/broll`) · `🎬 Previs` (`/previs`) · `🧑‍🎤 Avatar` (`/avatar`) · `🎙️ Prompter` (`/prompter`: teleprompter on the latest script, §5.3) · `🟩 Studio` (`/studio`, §5.5) · `🎬 Production` (`/production`, §5.6)
 4. **▶️ Video & Review**: `🖼️ Frames` (`/frames`) · `📝 Review` (`/review`) · `▶️ Player` (`/player`) · `🎭 Critic & EDL` (`/critic`) · `💡 Recommendations` (`/recommendations`) · `🤖 AI Studio` (`/ai-studio-feedback`)
 5. **🚀 Publish**: `📺 YouTube Publish` (`/videos`: title, chaptered description, thumbnail, embed) · `📱 Short` (`/short`: the vertical Short, its copyable title/description and segments, §6.1) · `📣 YouTube Ads` (`/ads`: a capped cold-audience ad test, readiness, launch log and spend guard, §6.2) · `📘 Ad runbook` (`/ads-runbook`: make and launch the ad, launch-day ticks) · `🔁 Retro` (`/retro`: performance + learnings after the ad ends, §6.3). Every page that prepares an upload lives here; entering the `publish` workflow stage pins `/videos` to ⭐ Favorites.
-6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `🕸️ Script dependencies` (`/dependencies`, §5.4) · `🚦 Checkpoints` (`/checkpoints`, the four gates, §21) · `🧠 Lessons` (`/lessons`, register + issue inbox, §21) · `📐 Master spec` (`/spec`) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
+6. **📐 Spec & Ops**: `🩺 Sanity` (`/sanity`) · `💸 Cost` (`/cost`) · `🔄 Workflow` (`/workflow`) · `🕸️ Script dependencies` (`/dependencies`, §5.4) · `🚦 Checkpoints` (`/checkpoints`, the four gates, §21) · `🧠 Lessons` (`/lessons`, register + issue inbox, §21) · `📐 Master spec` (`/spec`) · `📜 Spec updates` (`/spec-updates`, every change with its why, §26) · `✅ Prerequisites` (`/prerequisites`) · `🔊 Kokoro guide & alerts` (`/kokoro`, sub-page of Prerequisites) · `🧰 Tools` (`/tools`) · `🧩 Skills` (`/skills`) · `🐙 GitHub Repo ↗`
 
 **Left side menu (v0.4.0, `mountSideNav()` in `nav.js`, CSS in `site.css`):** a fixed vertical menu on every page with the same groups and items. ☰ (or the `\` key) collapses it to a 46 px rail; each group header folds open/closed. State lives in `localStorage` (`duet-side` = open|closed, default open at ≥1200 px; `duet-side-groups` per group, default: only the active group open). The body gets `side-open`/`side-closed` padding; the focus view and print hide it; the 💬 dock and bell toast move beside it. Saved `/menu` order applies to both menus (`applyMenuOrder`). **👁 Visibility (v0.7.3):** each item on `/menu` has 👁 Visible / 🙈 Hidden; `POST /api/menu {hidden:[keys]}` stores the list and `applyHidden()` in `nav.js` removes those links from the top menu, the side menu and favorites (a group with every item hidden disappears). A hidden page still opens by URL; `/menu` itself can never be hidden. A group added to `groups` appears in both.
 
@@ -523,6 +524,7 @@ This file is iterated, not frozen. When the user asks for a new feature:
 - Put it in the matching section, or add a numbered section before **Links**. Keep sections short: rules, endpoints, files, and a “to reuse” line.
 - Update §3 (layout), §5 (navigation) and §10 (done) when files, pages or steps change.
 - Run `npm run templates:update` so the change reaches the next video (§15).
+- Add the version's entry to `public/data/spec-updates.json` with **why** it changed and what prompted it (§26); `npm run check` fails without it.
 - Log the change in `spec/CHANGELOG.md` under the new version, and mention the spec section touched. Add or update its row in the **§0 Feature index**, and bump the *Spec version* line at the top.
 - **Scan `/changes` for reusable parts:** when a release adds a page, API, asset or tool, add it to [`spec/REUSABLE_PATTERNS.md`](REUSABLE_PATTERNS.md) (files, contract, reuse steps) alongside the matching MASTER_SPEC section. That file is the consolidated kit index; the executable copies still live in the workspace and reach `spec/templates/workspace/` through `templates:update`.
 - **Reconcile, don't just append:** before closing a change, re-read every section the change touches and check it against the code. That includes fixes made after the first write-up, such as edge cases found in testing. Update endpoints (§3.1), env vars (§3.2), layout (§3) and navigation (§5) so the spec never describes an older behaviour.
@@ -820,6 +822,14 @@ Read spec/MASTER_SPEC.md §23 and §25, spec/LESSONS.md, then:
 ```
 
 **To reuse:** nothing to adapt except the render ids; keep one `aroll-vN-edits.json` per round so every cut stays explainable.
+## 26. Spec updates with their rationale (reusable pattern, v0.7.22)
+
+**Rule:** every spec change records **why**, not only what. A rule without its reason can't be judged on the next video, so it gets dropped or repeated blindly.
+
+- **Data:** `public/data/spec-updates.json` → `updates[] {version, date, title, kind: rule|pattern|fix|content, sections[], change, why, trigger, pr, where}`, newest first. `trigger` is what prompted it (the creator's request, a review note, a failure); `where` is `main` or the branch it still waits on.
+- **Page:** `/spec-updates` (📐 Spec & Ops): one card per version with What changed / Why / Prompted by, section tags, the PR link and a ⏳ badge for work not yet on `main`; filter by kind, search, deep links (`/spec-updates#v0.7.17`), 📋 Copy as markdown.
+- **Enforced:** `tools/spec/coverage.mjs` (§24) fails `npm run check` when a version in `CHANGELOG.md` has no entry, or an entry has no `change`, `why` or `trigger`. Write the entry in the same PR as the change (§11).
+- **To reuse:** copy `public/spec-updates.html` and the JSON (keep the kit's history; it is the reasoning behind every rule the new video inherits), register `spec-updates` (CLEAN_PAGES, nav, critic).
 
 ---
 

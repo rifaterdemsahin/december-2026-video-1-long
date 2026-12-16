@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-12-16T22:10:21.241Z",
+  "updatedAt": "2026-12-16T22:31:38.354Z",
   "entries": [
+    {
+      "version": "0.7.22",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:31:38.302Z",
+      "title": "Spec updates page with the rationale",
+      "items": [
+        "📜 New /spec-updates page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, why, what prompted it, the sections and the PR.",
+        "✅ npm run check fails when a CHANGELOG version has no entry with its reason (tools/spec/coverage.mjs)."
+      ]
+    },
+    {
+      "version": "0.7.21",
+      "date": "2026-12-16",
+      "at": "2026-12-16T22:27:00.000Z",
+      "title": "Spec: how one review round becomes the next render",
+      "items": [
+        "📐 New spec §25 one review round → the next render: which technique answers which kind of review note, the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example."
+      ]
+    },
     {
       "version": "0.7.20",
       "date": "2026-12-16",

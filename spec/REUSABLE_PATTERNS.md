@@ -183,3 +183,8 @@ Reuse: copy `public/notes.html`, register `notes` in CLEAN_PAGES/nav/critic, sta
 | Key | `tools/render/aroll-key.py`, `spec/render/aroll-clean-plate.png` | `plate`, `still`, `shot`. Region and thresholds are constants at the top; rebuild the plate for every shoot. |
 | Render | `tools/render/aroll-render.mjs`, `tools/render/slides.mjs`, `spec/render/screenplay.mjs` | `AROLL_CUTLIST=… node tools/render/aroll-render.mjs <id> [--plan]`. |
 | Generated-asset ledger | `tools/fal/broll-gen.mjs`, `public/data/generations.json`, `/generations`, `/api/generations.zip` | fal.ai stills with prompt, model, cost and the renders that use them. Assets made elsewhere (Canva) are added to the same JSON by hand. |
+## Spec updates (v0.7.22, MASTER_SPEC §26)
+
+| Part | Files | Contract / how to reuse |
+|---|---|---|
+| Spec updates page | `public/spec-updates.html`, `public/data/spec-updates.json` | `updates[] {version, date, title, kind, sections, change, why, trigger, pr, where}`; one per CHANGELOG version, checked by `tools/spec/coverage.mjs`. Keep the kit's history in a new video. |
