@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.23 · Generations ledger: complete asset catalog & type filters
+
+- ✨ Updated `public/data/generations.json` (`41` items, `$1.39` tracked spend) to include every completed generation across the project: **Voice Clone** (`voice-clone`: `vc_s1_bridge`, `vc_s7_lab`, `vc_s9_cta`), **TTS Voice-Over** (`tts`: ElevenLabs + Kokoro), **Images** (`image`: fal.ai, lettered comics, Canva still), **Video** (`video`: Canva H3 Max clip), **Thumbnails** (`thumbnail`: curiosity cover), **Music** (`music`), and **Sound Effects** (`sfx`).
+- 🔍 Updated `public/generations.html` with synced `#kind` dropdown + clickable type-count chips (including `🗣️ Voice Clone`), inline video/audio/image players, and ZIP bulk download filtered by type (`/api/generations.zip?kind=…`).
+
 ## 0.7.22 · Curiosity Packaging, Checkpointed Sign-Off & Azure Release Backup
 
 - 🧲 **Curiosity Packaging Rule (§6.4):** Thumbnail, title (`≤70` chars), and top-2 description lines always open an information gap without spoiling the payoff or using unverified numbers (`spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `GET/POST /api/publish`, `public/videos.html`).
