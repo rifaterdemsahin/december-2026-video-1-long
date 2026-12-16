@@ -101,6 +101,7 @@
     "tools/kokoro/test.sh",
     "tools/kokoro/tunnel.sh",
     "tools/kokoro/word-timings.mjs",
+    "tools/render/aroll-render.mjs",
     "tools/render/capture-animatic.mjs",
     "tools/render/initial-format-render.mjs",
     "tools/render/make-short.mjs",
