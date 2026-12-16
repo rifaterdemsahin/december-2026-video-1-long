@@ -447,7 +447,17 @@
       if (local) parts.push('local server');
       else if (stamp) parts.push(`deployed ${stamp}`);
       if (!local && d.machine && d.machine !== 'local') parts.push(`machine ${String(d.machine).slice(-6)}`);
-      meta.textContent = parts.join(' · ');
+      // "Deployed 14 minutes ago" (MASTER_SPEC §5.1 footer), refreshed every minute.
+      const ago = () => {
+        const m = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+        if (m < 1) return 'just now';
+        if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `${h} hour${h === 1 ? '' : 's'}${m % 60 ? ` ${m % 60} min` : ''} ago`;
+        const dd = Math.floor(h / 24); return `${dd} day${dd === 1 ? '' : 's'} ago`;
+      };
+      const paint = () => { meta.textContent = parts.join(' · ') + (!local && when ? ` : Deployed ${ago()}` : ''); };
+      paint(); if (!local && when) setInterval(paint, 60000);
       meta.title = [`App v${d.version}`, `last deployment ${d.deployedAt || 'unknown'}`, d.machine ? `machine ${d.machine}` : '', d.host || ''].filter(Boolean).join(' · ');
     }).catch(() => {});
   })();

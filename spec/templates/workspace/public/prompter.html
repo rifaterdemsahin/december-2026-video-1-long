@@ -20,6 +20,7 @@
     .scn .dir { font: 600 .36em/1.3 Inter, sans-serif; color: #94a3b8; margin: 0 0 .5em; }
     .scn p { margin: 0 0 .55em; }
     .scn p .em { font-size: .8em; margin-right: .25em; }
+    .scn p .cue .how { text-transform: none; color: #fbbf24; font-weight: 500; }
     .scn p .cue { display: block; font: 600 .3em/1.2 Inter, sans-serif; color: #94a3b8; letter-spacing: .04em; text-transform: uppercase; margin-bottom: .15em; }
     .scn p.cur { color: #fff; } .scn p:not(.cur) { color: #cbd5e1; }
     #guide { position: absolute; left: 0; right: 0; top: 30%; height: 2px; background: rgba(245,158,11,.55); pointer-events: none; }
@@ -101,6 +102,8 @@
     const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim();
     // Delivery cue per sentence from spec/render/emotions.json: the entry whose `at` starts the sentence, else the previous one.
     let emo = {};
+    // How to show the cue on camera: [🙂 face … · ✋ hands …] from the entry's face / hands fields.
+    const howOf = (c) => (c && (c.face || c.hands) ? `[🙂 ${c.face || '–'} · ✋ ${c.hands || '–'}]` : '');
     const cuesFor = (sents, list = []) => { let prev = null; return sents.map((p) => { const hit = list.find((x) => norm(p).startsWith(norm(x.at))); if (hit) prev = hit; return hit || prev; }); };
     let scenes = [], y = 0, playing = false, last = 0, words = 0;
     const roll = $('roll'), stage = $('stage');
@@ -114,7 +117,7 @@
       const list = scenes.filter((s) => !only || s.id === only);
       $('pdf').href = `/api/prompter.pdf?${new URLSearchParams({ ...(only ? { scene: only } : {}), dirs: $('dirs').checked ? '1' : '0', emo: $('emo').checked ? '1' : '0' })}`;
       $('pdf').title = `Download ${only || 'the whole script'} as a big-type A4 PDF`;
-      roll.innerHTML = list.map((s) => `<section class="scn" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.name || '')}</h3>${$('dirs').checked && s.framing ? `<div class="dir">🎥 ${esc(s.framing)}</div>` : ''}${(() => { const ss = sentences(s.vo); const cs = $('emo').checked ? cuesFor(ss, emo[s.id]) : []; return ss.map((p, k) => `<p>${cs[k] ? `<span class="cue">${esc(cs[k].e)} ${esc(cs[k].cue)}</span><span class="em">${esc(cs[k].e)}</span>` : ''}${esc(p)}</p>`).join(''); })()}</section>`).join('') || '<p>No script yet.</p>';
+      roll.innerHTML = list.map((s) => `<section class="scn" data-id="${esc(s.id)}"><h3>${esc(s.id)} · ${esc(s.name || '')}</h3>${$('dirs').checked && s.framing ? `<div class="dir">🎥 ${esc(s.framing)}</div>` : ''}${(() => { const ss = sentences(s.vo); const cs = $('emo').checked ? cuesFor(ss, emo[s.id]) : []; return ss.map((p, k) => `<p>${cs[k] ? `<span class="cue">${esc(cs[k].e)} ${esc(cs[k].cue)} <span class="how">${esc(howOf(cs[k]))}</span></span><span class="em">${esc(cs[k].e)}</span>` : ''}${esc(p)}</p>`).join(''); })()}</section>`).join('') || '<p>No script yet.</p>';
       words = list.reduce((n, s) => n + String(s.vo || '').split(/\s+/).filter(Boolean).length, 0);
       y = 0; roll.style.setProperty('--fs', $('size').value + 'px'); place(); apply();
     }
@@ -171,12 +174,13 @@
     $('dirs').onchange = () => { save(); build(); };
     $('emo').onchange = () => { save(); build(); };
     // 📋 Copy for Elgato Prompter (MASTER_SPEC §5.3): plain text, a short "S1 · name" marker line per scene,
-    // one sentence per line, a blank line between scenes; emoji cue before each sentence when 🎭 Emotions is on.
+    // one sentence per line, a blank line between scenes; emoji cue before each sentence when 🎭 Emotions is on,
+    // plus a [cue · face · hands] hint where the cue changes.
     function plainScript() {
       const only = $('scene').value;
       return scenes.filter((s) => !only || s.id === only).map((s) => {
         const ss = sentences(s.vo); const cs = $('emo').checked ? cuesFor(ss, emo[s.id]) : [];
-        return [`[${s.id} · ${s.name || ''}]`, ...ss.map((p, k) => (cs[k] ? `${cs[k].e} ${p}` : p))].join('\n');
+        return [`[${s.id} · ${s.name || ''}]`, ...ss.map((p, k) => (cs[k] ? `${cs[k].e} ${cs[k] !== cs[k - 1] ? `[${cs[k].cue} · face: ${cs[k].face || '–'} · hands: ${cs[k].hands || '–'}] ` : ''}${p}` : p))].join('\n');
       }).join('\n\n');
     }
     $('copy').onclick = async () => {
