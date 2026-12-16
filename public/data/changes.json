@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-16T12:47:26.272Z",
+  "updatedAt": "2026-12-16T15:38:20.885Z",
   "entries": [
+    {
+      "version": "0.7.15",
+      "date": "2026-12-16",
+      "at": "2026-12-16T15:38:20.870Z",
+      "title": "Early fal.ai music & SFX, zoomed A-roll key, word-animated red-in-white captions",
+      "items": [
+        "🎵 Sound & Music: tools/fal/music-and-sfx.mjs generates the ambient music bed (cassetteai/music-generator) and transition SFX (whoosh, pop, hit via cassetteai/sound-effects-generator) early on for initial renders, mix…",
+        "🎬 A-roll & Subtitles: tools/render/aroll-render.mjs zooms in on the talent (crop=480:528:755:410), fixes hair/head keying (chromakey=0x8be44d:0.12:0.03 + despill), keeps .lower bars clear of the A-roll panel, and ren…"
+      ]
+    },
     {
       "version": "0.7.14",
       "date": "2026-12-16",

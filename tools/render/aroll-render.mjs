@@ -128,16 +128,23 @@ for (const s of scenes) {
     timeline.push({ key: `${s.id}-${bi + 1}`, scene: s.id, beat: b, start: r3(sStart + b.at), end: r3(sStart + end) });
   });
 
-  // Captions: 8-12 words per cue, never crossing sentence boundaries
+  // Captions: 8-12 words per cue, never crossing sentence boundaries (keep word timings for word-level animation)
   for (const c of sCuts) {
     let buf = [];
     const flush = () => {
       if (!buf.length) return;
+      const cueStart = r3(c.out_start + Math.max(0, buf[0].start));
+      const cueEnd = r3(c.out_start + Math.min(c.dur, buf[buf.length - 1].end + 0.08));
       cues.push({
         scene: s.id,
-        start: r2(c.out_start + Math.max(0, buf[0].start)),
-        end: r2(c.out_start + Math.min(c.dur, buf[buf.length - 1].end + 0.08)),
+        start: r2(cueStart),
+        end: r2(cueEnd),
         text: buf.map((x) => x.w).join(' '),
+        words: buf.map((x) => ({
+          w: x.w,
+          start: r3(c.out_start + Math.max(0, x.start)),
+          end: r3(c.out_start + Math.min(c.dur, x.end + 0.05)),
+        })),
       });
       buf = [];
     };
@@ -172,8 +179,9 @@ if (!BURN_ONLY) {
     let html = fn(item.beat);
     const hasAroll = item.beat.slide === 'aroll' || item.beat.slide === 'endscreen';
     if (hasAroll) {
-      // Hide the placeholder emoji & text inside the A-roll panel so the panel is a clean #101a33 backdrop
-      html = html.replace('</style>', `.panel > *{visibility:hidden !important} .panel{border-style:solid !important;border-color:#1f2b4d !important;overflow:hidden !important}</style>`);
+      // Hide the placeholder emoji & text inside the A-roll panel; shift .lower to right of panel so A-roll never covers it
+      const lowerLeft = item.beat.framing === 'MCU' ? 980 : 880;
+      html = html.replace('</style>', `.panel > *{visibility:hidden !important} .panel{border-style:solid !important;border-color:#1f2b4d !important;overflow:hidden !important} .lower{left:${lowerLeft}px !important;font-size:26px !important;padding:0 24px !important}</style>`);
     }
     await pg.setContent(html, { waitUntil: 'load' });
     if (hasAroll) {
@@ -240,8 +248,8 @@ if (!BURN_ONLY) {
         const sp = subParts[pi];
         const pMp4 = join(WORK, `seg-${si}-p${pi}.mp4`);
         if (sp.type === 'cut') {
-          const cropExpr = box.w > box.h ? 'crop=620:406:685:420' : 'crop=600:660:695:415';
-          const fc = `[1:v]fps=30,${cropExpr},scale=${box.w}:${box.h}:flags=lanczos,chromakey=0x9be85a:0.12:0.03,despill=type=green:mix=0.6:expand=0.12[fg];[0:v][fg]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[out]`;
+          const cropExpr = box.w > box.h ? 'crop=520:340:735:415' : 'crop=480:528:755:410';
+          const fc = `[1:v]fps=30,${cropExpr},scale=${box.w}:${box.h}:flags=lanczos,chromakey=0x8be44d:0.12:0.03,despill=type=green:mix=0.55:expand=0.10[fg];[0:v][fg]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[out]`;
           execFileSync('ffmpeg', [
             '-y', '-loglevel', 'error',
             '-loop', '1', '-framerate', '30', '-t', String(sp.dur), '-i', shot.png,
@@ -275,33 +283,60 @@ if (!BURN_ONLY) {
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(WORK, 'video.txt'), '-c', 'copy', rawVideo]);
 }
 
-// 4. Burn captions via transparent Playwright PNGs + -14 LUFS audio normalization
+// 4. Burn word-by-word animated red-in-white captions + mix fal.ai music & SFX at -14 LUFS
 const ts = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${sec}`; };
-const ass = `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Inter,50,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,1,2,160,160,70,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`
+const ass = `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Inter,48,&H000F172A,&H002626DC,&H00FFFFFF,&HFFFFFFFF,-1,0,0,0,100,100,0,0,3,16,0,2,160,160,70,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`
   + cues.map((c) => `Dialogue: 0,${ts(c.start)},${ts(c.end)},Cap,,0,0,0,,{\\fad(80,60)}${c.text.replace(/[{}]/g, '')}`).join('\n') + '\n';
 await writeFile(join(RENDERS, `${ID}.ass`), ass);
 
 const capPg = await browser.newPage({ viewport: { width: 1920, height: 220 } });
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const capHtml = (txt) => `<!doctype html><html><head><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:220px;background:transparent;display:flex;align-items:center;justify-content:center;padding:0 160px 24px 160px}.c{font:800 50px/1.2 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#fff;text-align:center;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 3px 10px rgba(0,0,0,0.85)}</style></head><body>${txt ? `<div class="c">${esc(txt)}</div>` : ''}</body></html>`;
+const baseCapHtml = `<!doctype html><html><head><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:220px;background:transparent;display:flex;align-items:center;justify-content:center;padding:0 120px 24px 120px}
+.pill{background:rgba(255,255,255,0.96);border-radius:20px;padding:16px 36px;box-shadow:0 10px 35px rgba(0,0,0,0.45);border:2px solid rgba(220,38,38,0.18)}
+.c{font:800 44px/1.25 Inter,-apple-system,'Noto Color Emoji',sans-serif;color:#0f172a;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 13px}
+.w{display:inline-block;transition:none}
+.w.done{color:#334155}
+.w.active{color:#dc2626;transform:scale(1.14);text-shadow:0 2px 10px rgba(220,38,38,0.28)}
+</style></head><body><div id="root"></div></body></html>`;
+await capPg.setContent(baseCapHtml, { waitUntil: 'load' });
 const blankCap = join(WORK, 'cap-blank.png');
-await capPg.setContent(capHtml(''), { waitUntil: 'load' });
 await capPg.screenshot({ path: blankCap, omitBackground: true });
 
 const capConcat = [];
 let tCur = 0;
+let wordPngCount = 0;
 for (let ci = 0; ci < cues.length; ci++) {
   const c = cues[ci];
+  const ws = c.words && c.words.length ? c.words : [{ w: c.text, start: c.start, end: c.end }];
   const cStart = Math.max(tCur, c.start);
   if (cStart - tCur > 0.02) {
     capConcat.push(`file '${blankCap}'\nduration ${(cStart - tCur).toFixed(3)}`);
+    tCur = cStart;
   }
-  const cEnd = Math.max(cStart + 0.05, c.end);
-  const cPng = join(WORK, `cap-${ci}.png`);
-  await capPg.setContent(capHtml(c.text), { waitUntil: 'load' });
-  await capPg.screenshot({ path: cPng, omitBackground: true });
-  capConcat.push(`file '${cPng}'\nduration ${(cEnd - cStart).toFixed(3)}`);
-  tCur = cEnd;
+  for (let wi = 0; wi < ws.length; wi++) {
+    const wStart = Math.max(tCur, ws[wi].start);
+    if (wi === 0 && wStart - tCur > 0.02) {
+      // Hold first word slightly before it speaks if cue started early
+      const html = `<div class="pill"><div class="c">${ws.map((x) => `<span class="w">${esc(x.w)}</span>`).join('')}</div></div>`;
+      await capPg.evaluate((h) => { document.getElementById('root').innerHTML = h; }, html);
+      const p = join(WORK, `cap-${ci}-pre.png`);
+      await capPg.screenshot({ path: p, omitBackground: true });
+      capConcat.push(`file '${p}'\nduration ${(wStart - tCur).toFixed(3)}`);
+      tCur = wStart;
+      wordPngCount++;
+    }
+    const nextStart = wi < ws.length - 1 ? ws[wi + 1].start : c.end;
+    const wEnd = Math.max(tCur + 0.035, Math.max(ws[wi].end, nextStart));
+    const html = `<div class="pill"><div class="c">${ws.map((x, idx) => `<span class="w${idx === wi ? ' active' : idx < wi ? ' done' : ''}">${esc(x.w)}</span>`).join('')}</div></div>`;
+    await capPg.evaluate((h) => { document.getElementById('root').innerHTML = h; }, html);
+    const wPng = join(WORK, `cap-${ci}-${wi}.png`);
+    await capPg.screenshot({ path: wPng, omitBackground: true });
+    capConcat.push(`file '${wPng}'\nduration ${(wEnd - tCur).toFixed(3)}`);
+    tCur = wEnd;
+    wordPngCount++;
+  }
 }
 if (total - tCur > 0.02) capConcat.push(`file '${blankCap}'\nduration ${(total - tCur).toFixed(3)}`);
 capConcat.push(`file '${blankCap}'`);
@@ -309,18 +344,71 @@ await browser.close();
 
 const capTxt = join(WORK, 'captions-concat.txt');
 await writeFile(capTxt, capConcat.join('\n'));
-console.log(`Caption PNGs rendered (${cues.length} cues).`);
+console.log(`Animated red-in-white caption PNGs rendered (${wordPngCount} word frames across ${cues.length} cues).`);
+
+// Mix fal.ai music bed (ducked under voice) + fal.ai SFX (whoosh, pop, hit)
+const MUSIC_BED = join(ROOT, 'public/video/assets/audio/music/bed.wav');
+const SFX_WHOOSH = join(ROOT, 'public/video/assets/audio/sfx/whoosh.wav');
+const SFX_POP = join(ROOT, 'public/video/assets/audio/sfx/pop.wav');
+const SFX_HIT = join(ROOT, 'public/video/assets/audio/sfx/hit.wav');
+const { existsSync } = await import('node:fs');
+let mixAudio = voWav;
+
+if (existsSync(MUSIC_BED) && existsSync(SFX_WHOOSH) && existsSync(SFX_POP) && existsSync(SFX_HIT)) {
+  const sfxEvents = [];
+  for (const s of report) {
+    if (s.start > 0.5) sfxEvents.push({ t: Math.max(0, s.start - 0.25), file: SFX_WHOOSH, gain: 0.28, why: `cut ${s.scene}` });
+  }
+  for (const sh of timeline) {
+    if (sh.beat.slide === 'endscreen') {
+      sfxEvents.push({ t: Math.max(0, sh.start - 0.1), file: SFX_HIT, gain: 0.35, why: 'endscreen' });
+    } else if (['screen', 'bullets', 'comicTrex', 'comicFails', 'matrix', 'ladder'].includes(sh.beat.slide)) {
+      sfxEvents.push({ t: Math.max(0, sh.start - 0.05), file: SFX_POP, gain: 0.22, why: `${sh.key} ${sh.beat.slide}` });
+    }
+  }
+  sfxEvents.sort((a, b) => a.t - b.t);
+  const keptSfx = [];
+  for (const ev of sfxEvents) {
+    if (ev.t < total - 0.5 && !keptSfx.some((p) => Math.abs(p.t - ev.t) < 1.2)) keptSfx.push(ev);
+  }
+  // Build SFX track
+  const sfxTrack = join(WORK, 'sfx-track.wav');
+  const sfxInputs = ['-f', 'lavfi', '-i', `anullsrc=r=48000:cl=stereo:d=${total}`];
+  const sfxFilters = [];
+  keptSfx.forEach((ev, idx) => {
+    sfxInputs.push('-i', ev.file);
+    const ms = Math.round(ev.t * 1000);
+    sfxFilters.push(`[${idx + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${ev.gain},adelay=${ms}|${ms}[s${idx}]`);
+  });
+  const mixIns = ['[0:a]', ...keptSfx.map((_, i) => `[s${i}]`)].join('');
+  sfxFilters.push(`${mixIns}amix=inputs=${keptSfx.length + 1}:normalize=0[sfx]`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...sfxInputs, '-filter_complex', sfxFilters.join(';'), '-map', '[sfx]', '-t', String(total), sfxTrack]);
+
+  // Mix VO + ducked music bed + SFX track
+  const mixedWav = join(WORK, 'vo-music-sfx.wav');
+  execFileSync('ffmpeg', [
+    '-y', '-loglevel', 'error',
+    '-i', voWav,
+    '-stream_loop', '-1', '-t', String(total), '-i', MUSIC_BED,
+    '-i', sfxTrack,
+    '-filter_complex',
+    `[0:a]asplit=2[vo][vo_sc];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.14[mus];[mus][vo_sc]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=350[ducked];[vo][ducked][2:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1[out]`,
+    '-map', '[out]', '-ar', '48000', '-ac', '2', mixedWav,
+  ]);
+  mixAudio = mixedWav;
+  console.log(`Mixed VO + fal.ai music bed + ${keptSfx.length} fal.ai SFX events at -14 LUFS.`);
+}
 
 const outMp4 = join(RENDERS, `${ID}.mp4`);
 execFileSync('ffmpeg', [
   '-y', '-loglevel', 'error',
   '-i', rawVideo,
   '-f', 'concat', '-safe', '0', '-i', capTxt,
-  '-i', voWav,
+  '-i', mixAudio,
   '-filter_complex', '[0:v][1:v]overlay=0:860:shortest=1,format=yuv420p[v]',
   '-map', '[v]', '-map', '2:a',
   '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
-  '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1',
+  '-c:a', 'aac', '-b:a', '160k',
   '-shortest', '-movflags', '+faststart', outMp4,
 ], { stdio: 'inherit' });
 

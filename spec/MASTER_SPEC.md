@@ -49,7 +49,7 @@
 | Stage deck PDF for Canva (`/canva`) | §16 | `buildStageDeckPdf` (frames + subtitle script), `GET/POST /api/canva/stage-deck` | v0.37–v0.38 |
 | Render downloads on `/render` (draft, animated, mixed MP4 + JSON) | §6 | `public/render.html`, `GET /api/renders` | v0.55 |
 | Presenter on screen, supporting visuals, B-roll `clip`, critic recommendations prompt box | §6 | `make-cards.py`, `public/video/assets/visuals/`, `/critic` `#recBox` | v0.56–v0.57 |
-| Publish-ready polish: no chrome, locked `wide` camera, caption band clear, music + SFX mix at −14 LUFS | §6 | `tools/render/mix-audio.mjs`, `animatic-render.html` (`SHOW_META`) | v0.58 |
+| Publish-ready polish: no chrome, locked `wide` camera, caption band clear, music + SFX mix at −14 LUFS (generated early via `fal.ai` `tools/fal/music-and-sfx.mjs` for initial renders too) | §6 | `tools/render/mix-audio.mjs`, `tools/fal/music-and-sfx.mjs`, `tools/render/aroll-render.mjs`, `animatic-render.html` (`SHOW_META`) | v0.58, v0.7.15 |
 | Destructive actions confirm first (`/review` 🗑️ Clear all) | §6 | `public/review.html` | v0.58.1 |
 | Review notes → next render loop (every note on `/review` becomes a numbered fix in the next version) | §6 | `/review`, `spec/animation/plan.json`, `critique.json` | v0.59 |
 | YouTube thumbnail card (1280×720) generated with the cards, shown on `/review` and `/videos` | §6 | `make-cards.py` (`youtube-thumbnail.png`), `public/review.html`, `public/videos.html` | v0.59.1 |
@@ -108,7 +108,7 @@ Produce high-trust, **1920×1080 (30 fps)** landscape videos combining:
 | **Resolution & FPS** | `1920×1080` (16:9 landscape), `30 fps`, H.264 + AAC |
 | **Color Palette** | Background `#0b1020` (deep navy) · Panels `#101a33` · Brand `#f59e0b` (amber) · Accent `#38bdf8` (cyan) · OK `#34d399` (emerald) |
 | **Render Engine** | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4 |
-| **Subtitles** | **Animated, timed subtitles** (8–12 words per beat) in the bottom safe zone — never a static bottom text box. A cue never crosses a sentence end; punctuation stays on its word; numbers use the script's spelling; a sentence under 8 words stays whole (two may share a cue up to 12); a 13–15-word sentence splits at its clause break. Built by `tools/hyperframes/build-captions.mjs` from Kokoro word timings. |
+| **Subtitles** | **Animated, timed subtitles** (8–12 words per beat) in the bottom safe zone — never a static bottom text box. A cue never crosses a sentence end; punctuation stays on its word; numbers use the script's spelling; a sentence under 8 words stays whole (two may share a cue up to 12); a 13–15-word sentence splits at its clause break. For A-roll renders (`tools/render/aroll-render.mjs`), each spoken word is animated in **red (`#dc2626`) inside a crisp white pill** using Whisper word timestamps. Built by `tools/hyperframes/build-captions.mjs` (Kokoro) or `tools/render/aroll-render.mjs` (A-roll). |
 | **Lower-Thirds** | Animated concept & identity bars (e.g., Presenter Name + LinkedIn, `DELIVERY PILOT`, `IKIGAI`, `FORWARD DEPLOYED ENGINEER`) |
 | **Motion Graphics** | Scene-matched SVG/HTML overlays (inversion panels, price bars, ranking podium, decision tree, capability cards) |
 

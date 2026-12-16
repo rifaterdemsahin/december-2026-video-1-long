@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.15 · Early fal.ai music & SFX, zoomed A-roll key, word-animated red-in-white captions
+
+- 🎵 Sound & Music: `tools/fal/music-and-sfx.mjs` generates the ambient music bed (`cassetteai/music-generator`) and transition SFX (`whoosh`, `pop`, `hit` via `cassetteai/sound-effects-generator`) early on for initial renders, mixed with ducking at `-14 LUFS` in `tools/render/aroll-render.mjs`. Spec §6.
+- 🎬 A-roll & Subtitles: `tools/render/aroll-render.mjs` zooms in on the talent (`crop=480:528:755:410`), fixes hair/head keying (`chromakey=0x8be44d:0.12:0.03` + `despill`), keeps `.lower` bars clear of the A-roll panel, and renders word-by-word animated **red-in-white** captions from Whisper word timestamps (`initial-format-v5`). Spec §2, §6.
+
 ## 0.7.14 · Reverse response: how we decide what to shoot
 
 - 🔎 Research menu: 🎯 **Reverse response: what to shoot ↗** links to <https://reverse-response-marketing.fly.dev/>, the creator's tool for deciding the next video's topic. Spec §16.4.

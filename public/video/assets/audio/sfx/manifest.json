@@ -1,0 +1,28 @@
+{
+  "items": {
+    "music-bed": {
+      "model": "cassetteai/music-generator",
+      "duration": 120,
+      "bytes": 21168074,
+      "file": "public/video/assets/audio/music/bed.wav"
+    },
+    "sfx-whoosh": {
+      "model": "cassetteai/sound-effects-generator",
+      "duration": 2,
+      "bytes": 352878,
+      "file": "public/video/assets/audio/sfx/whoosh.wav"
+    },
+    "sfx-pop": {
+      "model": "cassetteai/sound-effects-generator",
+      "duration": 1,
+      "bytes": 176478,
+      "file": "public/video/assets/audio/sfx/pop.wav"
+    },
+    "sfx-hit": {
+      "model": "cassetteai/sound-effects-generator",
+      "duration": 2,
+      "bytes": 352878,
+      "file": "public/video/assets/audio/sfx/hit.wav"
+    }
+  }
+}
