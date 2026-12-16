@@ -2,6 +2,14 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.18 · Checkpoints page, deploys from GitHub, Home studio
+
+- 🚦 New `/checkpoints` page (📐 Spec & Ops): the four gates on their own, each check linking to its lesson on `/lessons`; `/lessons` keeps the register and the issue inbox. Shared client `public/assets/lessons.js`. Spec §21.
+- 🚀 Every merge to `main` now deploys from GitHub Actions (`.github/workflows/fly-deploy.yml`: `npm run check` → `flyctl deploy` → waits for `/healthz` to report the new version) with the repository secret `FLY_API_TOKEN`, so the Mac no longer has to stay awake (lesson L03 closed). Spec §10.
+- 📐 Full spec audit of the project (all 36 PRs, the project chat and the A-roll branch): new §22 **where work runs** (cloud agent, the Mac through Remote Control, GitHub Actions, a delegated local agent), §23 **A-roll from the shoot to the first render** (the delegation prompt, sync, key, cut, caption and edit-log defaults from the first A-roll renders), §24 **spec coverage check** (`tools/spec/coverage.mjs` in `npm run check`); six unnamed files added to `REUSABLE_PATTERNS.md`; lesson L26.
+- 🧩 The new-video kit now carries `.github/workflows/`, `public/assets/*.html` (the Studio planner) and `tools/**/*.py` (thumbnail compositor, comic lettering, kokoro-onnx VO) (`spec/templates/tokens.json`, `templates.mjs`).
+- 🏠 Shoot-day location defaults to **Home studio**; a one-time store migration replaced the saved street name, and the old name is gone from the changelog (lesson L17 closed). Spec §5.6.
+
 ## 0.7.17 · Lessons & prevention system
 
 - 🧠 New `/lessons` page (📐 Spec & Ops): **four gates** every video passes (G0 before the script, G1 before the shoot, G2 after the shoot, G3 before anything goes online) with saved ticks and notes, a **📥 issue inbox**, and the **lessons register**: 25 lessons from this video (deploy target, Fly limit, Mac asleep mid-deploy, keys in chat, blocked hosts, thumbnail rounds, unverified 92%, screenshot hygiene, script edits after VO, delivery drift, sync, template room, green spill, lens wider than the screen, checklist growing piecemeal, location privacy, template leftovers, caption terms, cut rules…), each with root cause, prevention and the file that enforces it. `/api/lessons`, `public/data/lessons.json`, spec §21, `spec/LESSONS.md`.
@@ -35,7 +43,7 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 ## 0.7.9 · Checklist saves for sure, shoot day auto-fill, more checks
 
 - ✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved. Spec §5.6.
-- 📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.
+- 📅 Shoot day fills itself with today, the current time and the studio location; 🕒 Now resets the time.
 - New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps).
 
 ## 0.7.8 · Studio image shows form values

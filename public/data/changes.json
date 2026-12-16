@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-16T20:58:44.888Z",
+  "updatedAt": "2026-12-16T21:06:34.659Z",
   "entries": [
+    {
+      "version": "0.7.18",
+      "date": "2026-12-16",
+      "at": "2026-12-16T21:06:34.629Z",
+      "title": "Checkpoints page, deploys from GitHub, Home studio",
+      "items": [
+        "🚦 New /checkpoints page (📐 Spec & Ops): the four gates on their own, each check linking to its lesson on /lessons; /lessons keeps the register and the issue inbox.",
+        "🚀 Every merge to main now deploys from GitHub Actions (.github/workflows/fly-deploy.yml: npm run check → flyctl deploy → waits for /healthz to report the new version) with the repository secret FLY_API_TOKEN, so the …",
+        "🏠 Shoot-day location defaults to Home studio; a one-time store migration replaced the saved street name, and the old name is gone from the changelog (lesson L17 closed)."
+      ]
+    },
     {
       "version": "0.7.17",
       "date": "2026-12-16",
@@ -68,7 +79,7 @@
       "title": "Checklist saves for sure, shoot day auto-fill, more checks",
       "items": [
         "✅ The shoot-day checklist saves at once (device copy + server, flushed when you leave the page) and shows ✅ Saved.",
-        "📅 Shoot day fills itself with today, the current time and Petersfield Mansions; 🕒 Now resets the time.",
+        "📅 Shoot day fills itself with today, the current time and the studio location; 🕒 Now resets the time.",
         "New steps: 🍵 tea in the room, 📝 pen and paper, 🎥 visual test shot, 🎙️ audio check, 🖥️ confidence monitor check (25 steps)."
       ]
     },

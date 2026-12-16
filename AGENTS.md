@@ -15,8 +15,9 @@ The source of truth for production rules is [`spec/MASTER_SPEC.md`](spec/MASTER_
 | Deploy target | Fly.io app `claude-architect-exam` (region `fra`, volume `dp_data`). Never Azure App Service. |
 | Tokens | Azure Key Vault `dp-kv-deliverypilot` (`FLY-API-TOKEN`, `FAL-API-KEY`), read with the `az` login on the creator's MacBook Pro. Never ask for a key in chat. |
 | Repo on the Mac | `~/projects/december-2026-video-1-long` |
-| Runs only on the Mac | `fly deploy`, live-store writes, fal.ai, Canva media, Reverse Response. Deploy under `caffeinate -i fly deploy -a claude-architect-exam` so the Mac does not sleep mid-deploy (L03). |
-| Standing rules | Every round: update the spec → commit → push → merge → deploy → open `/review` (or the changed page). When the script changes, update every dependent place until `/dependencies` is green. |
+| Deploys | **Every merge to `main` deploys** through GitHub Actions (`.github/workflows/fly-deploy.yml`, repo secret `FLY_API_TOKEN`). Don't run `fly deploy` by hand unless Actions is down; then `caffeinate -i fly deploy -a claude-architect-exam` on the Mac (L03). |
+| Runs only on the Mac | Live-store writes, fal.ai, Canva media, Reverse Response. |
+| Standing rules | Every round: update the spec → commit → push → merge (that deploys; check the Actions run) → open `/review` (or the changed page). When the script changes, update every dependent place until `/dependencies` is green. |
 
 ## Commands
 
@@ -33,7 +34,7 @@ curl -s localhost:8080/healthz    # {"ok":true,"version":"…"}
 curl -s localhost:8080/api/prereq-status   # Docker + Kokoro readiness
 bash tools/kokoro/start.sh        # Colima + Kokoro TTS on :8880
 npm run build:video               # VO → line-art → audio mix
-caffeinate -i fly deploy -a claude-architect-exam # deploy (after every finished change; on the Mac)
+# deploy = merge to main (GitHub Actions, .github/workflows/fly-deploy.yml); fallback on the Mac: caffeinate -i fly deploy -a claude-architect-exam
 node tools/spec/lessons.mjs write # regenerate spec/LESSONS.md after editing public/data/lessons.json
 ```
 
@@ -78,7 +79,9 @@ Every feature the user asks for gets written back into [`spec/MASTER_SPEC.md`](s
 - **Shot gate (spec §6):** new or generated shots land in `/frames` first (`status:'proposed'` in `shotlist.json`, or a frames-candidate render); they get a beat and the render becomes `(current)` on `/review` only after the creator approves the frames.
 - **Generated shots (spec §6):** Canva `generate-image` first, fal.ai (`fal-ai/flux/dev`) only if Canva can't; fal key only from Key Vault `FAL-API-KEY`, never in files, commits or replies; save to `public/video/assets/generated/` + `manifest.json`; no real likeness, no logos; label the generator.
 - **Platform screenshots (spec §6):** capture real screens in the creator's signed-in Chrome (Claude in Chrome, never type passwords), crop to the subject, save to `public/video/assets/broll/screens/`, add `{scene,id,title,desc,img,source,captured}` to `public/data/shotlist.json` `broll`.
-- **Lessons & gates (spec §21):** `/lessons` holds four gates (G0 before script, G1 before shoot, G2 after shoot, G3 before online) and the lessons register in `public/data/lessons.json`. When a request fixes something a default, gate or rule could have prevented, add a lesson (or an inbox item through `/api/lessons`) in the same PR, with the file that enforces it in `enforcedIn`; then `node tools/spec/lessons.mjs write`. `npm run check` fails if `spec/LESSONS.md` is stale or a lesson names a missing file. Never mark a lesson `prevented` on the strength of a note.
+- **Spec coverage (spec §24):** `npm run check` fails if a page, API, tool, workflow, asset, data file or spec doc is not named in MASTER_SPEC, AGENTS.md or REUSABLE_PATTERNS.md. Write the pattern; never weaken the check.
+- **Where work runs (spec §22) and A-roll (spec §23):** plan each step's machine at G0; raw footage work is delegated to a local agent with the §23 prompt and its defaults.
+- **Checkpoints & lessons (spec §21):** `/checkpoints` holds the four gates (G0 before script, G1 before shoot, G2 after shoot, G3 before online); `/lessons` holds the register (`public/data/lessons.json`) and the issue inbox. Shoot-day location stays generic ("Home studio"): the site is public. When a request fixes something a default, gate or rule could have prevented, add a lesson (or an inbox item through `/api/lessons`) in the same PR, with the file that enforces it in `enforcedIn`; then `node tools/spec/lessons.mjs write`. `npm run check` fails if `spec/LESSONS.md` is stale or a lesson names a missing file. Never mark a lesson `prevented` on the strength of a note.
 - **What to shoot (spec §16.4):** the topic of a new video is decided first with <https://reverse-response-marketing.fly.dev/> (🔎 Research menu, external link); record the choice in `/why` and `/strategy` before scripting.
 - **Notes page (spec §16.3):** `/notes` (🔎 Research) lists the creator's working docs: files in `public/notes/`, entries in `public/data/notes.json` (`file, title, added, bytes, tags, note, usedIn`). Add a doc by copying it there and adding its entry; never put private docs there (no login).
 - **Emojis page (spec §16.2):** `/emojis` (✍️ Plan & Script, after 🎨 Design) keeps one concept = one emoji: dictionary through `/api/emojis`, usage and clashes computed from `spec/animation/plan.json`, the script and the menu. When you add on-screen labels, use the dictionary emoji.

@@ -16,8 +16,8 @@
       "tasks": [
         {
           "id": "gate-g0",
-          "t": "Pass gate G0 on /lessons before writing the script (topic, project facts, keys, privacy, claims, script freeze)",
-          "page": "/lessons"
+          "t": "Pass gate G0 on /checkpoints before writing the script (topic, project facts, keys, privacy, claims, script freeze)",
+          "page": "/checkpoints"
         },
         {
           "id": "why",
@@ -147,8 +147,8 @@
       "tasks": [
         {
           "id": "gate-g1",
-          "t": "Pass gate G1 on /lessons the day before the shoot (studio, spill, framing, audio, slate, rehearsal)",
-          "page": "/lessons"
+          "t": "Pass gate G1 on /checkpoints the day before the shoot (studio, spill, framing, audio, slate, rehearsal)",
+          "page": "/checkpoints"
         },
         {
           "id": "facecam",
@@ -171,8 +171,8 @@
         },
         {
           "id": "gate-g2",
-          "t": "Pass gate G2 on /lessons after the shoot, before the first A-roll render (shoot retro, ad-libs, cut rules)",
-          "page": "/lessons"
+          "t": "Pass gate G2 on /checkpoints after the shoot, before the first A-roll render (shoot retro, ad-libs, cut rules)",
+          "page": "/checkpoints"
         }
       ]
     },
@@ -199,8 +199,8 @@
         },
         {
           "id": "gate-g3",
-          "t": "Pass gate G3 on /lessons before anything goes online (thumbnail QA, no [CONFIRM], live version, lessons retro)",
-          "page": "/lessons"
+          "t": "Pass gate G3 on /checkpoints before anything goes online (thumbnail QA, no [CONFIRM], live version, lessons retro)",
+          "page": "/checkpoints"
         },
         {
           "id": "review-pdf-ok",
@@ -239,7 +239,7 @@
     "Update spec/MASTER_SPEC.md with the feature as a reusable pattern (and reconcile §0, §3.1, §3.2, §5)",
     "Add a spec/CHANGELOG.md entry and bump package.json",
     "Update AGENTS.md if rules, building blocks or the workflow changed",
-    "If the change fixed something a default, gate or rule could have prevented: add a lesson on /lessons (spec §21)",
+    "If the change fixed something a default, gate or rule could have prevented: add a lesson on /checkpoints (spec §21)",
     "Capture the templates: npm run templates:update (npm run check fails if they're stale)",
     "Update the workflow (current stage, ticked tasks, note) on /workflow",
     "If the video is final: npm run spec:snapshot -- --label final (spec §18)",

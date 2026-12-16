@@ -42,7 +42,7 @@
       <div class="prow">
         <label>Date <input type="date" id="d-date"></label>
         <label>Call time <input type="time" id="d-call"></label>
-        <label>Location <input type="text" id="d-location" placeholder="Petersfield Mansions"></label>
+        <label>Location <input type="text" id="d-location" placeholder="Home studio" title="Public page: keep it generic, never a street address"></label>
         <label>&nbsp;<button class="btn" type="button" id="d-now" title="Set the date and call time to now">🕒 Now</button></label>
       </div>
       <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);margin-top:10px">Notes <textarea id="d-notes" rows="2" placeholder="Wardrobe, background plate, anything to remember"></textarea></label>
@@ -177,16 +177,17 @@
     addEventListener('pagehide', () => { if (pending) navigator.sendBeacon('/api/production', new Blob([body('flush on leave')], { type: 'application/json' })); });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pending) navigator.sendBeacon('/api/production', new Blob([body('flush on hide')], { type: 'application/json' })); });
     const pad = (n) => String(n).padStart(2, '0');
+    const DEFAULT_LOCATION = 'Home studio'; // the site has no login: never a street address (lesson L17)
     const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
     const nowHm = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
     const row = (el) => { const id = el.closest('tr').dataset.id; state.scenes[id] = state.scenes[id] || { status: 'todo', takes: 0, best: '', note: '' }; return [id, state.scenes[id]]; };
     ['date', 'call', 'location', 'notes'].forEach((k) => $('d-' + k).addEventListener('input', (e) => { state.day = { ...state.day, [k]: e.target.value }; save(`shoot day ${k}`); }));
     $('gear').addEventListener('change', (e) => { const k = e.target.dataset.gear; if (!k) return; state.gear = { ...state.gear, [k]: e.target.checked }; e.target.closest('label').classList.toggle('on', e.target.checked); summary(); save(`checklist ${k} ${e.target.checked ? 'done' : 'undone'}`); });
-    $('clReset').onclick = () => { state.gear = {}; state.day = { ...state.day, date: today(), call: nowHm(), location: state.day.location || 'Petersfield Mansions' }; render(); save('checklist reset for a new shoot day'); };
+    $('clReset').onclick = () => { state.gear = {}; state.day = { ...state.day, date: today(), call: nowHm(), location: state.day.location || DEFAULT_LOCATION }; render(); save('checklist reset for a new shoot day'); };
     $('clClear').onclick = () => {
       if (!confirm('Clear the whole board? This unticks the checklist, empties the notes and resets every scene to "to shoot" with 0 takes.')) return;
       state.gear = {}; state.scenes = {};
-      state.day = { date: today(), call: nowHm(), location: state.day.location || 'Petersfield Mansions', notes: '' };
+      state.day = { date: today(), call: nowHm(), location: state.day.location || DEFAULT_LOCATION, notes: '' };
       render(); save('board cleared');
     };
     $('d-now').onclick = () => { state.day = { ...state.day, date: today(), call: nowHm() }; render(); save('shoot day set to now'); };
@@ -218,7 +219,7 @@
       let filled = false;
       if (!state.day.date || state.day.date < today()) { state.day.date = today(); state.day.call = nowHm(); filled = true; }
       if (!state.day.call) { state.day.call = nowHm(); filled = true; }
-      if (!state.day.location) { state.day.location = 'Petersfield Mansions'; filled = true; }
+      if (!state.day.location) { state.day.location = DEFAULT_LOCATION; filled = true; }
       emo = e.scenes || {};
       render();
       if (newerLocal || filled) save(newerLocal ? 'restored the checklist saved on this device' : 'shoot day auto-filled');
