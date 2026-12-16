@@ -484,6 +484,15 @@
       requestAnimationFrame(() => window.DuetAnimatic.drawView(v, cell, t));
     }
     document.addEventListener('click', (e) => {
+      const cpBtn = e.target.closest('[data-copy-fid]');
+      if (cpBtn) {
+        navigator.clipboard.writeText(cpBtn.dataset.copyFid).then(() => {
+          const old = cpBtn.textContent;
+          cpBtn.textContent = '✓ Copied';
+          setTimeout(() => { cpBtn.textContent = old; }, 1200);
+        });
+        return;
+      }
       const fig = e.target.closest('.poses figure');
       if (!fig) return;
       const wrap = fig.closest('.poses'), f = visible.find((x) => x.key === wrap.dataset.key);
@@ -606,11 +615,14 @@
         const prev = li > 0 ? sceneFrames[li - 1].line : '';
         const next = li >= 0 && li < sceneFrames.length - 1 ? sceneFrames[li + 1].line : '';
         const kindLbl = { 'scene-start': '🎬 Scene start', sentence: '💬 Sentence', line: '💬 Caption line', manual: '🖼️ Added frame', end: '🏁 Final frame' }[f.kind];
+        const frameUid = `${data.version}:${f.key}`;
         html += `<div data-fb-section="${esc(`${f.key} · ${tc(f.t)} · ${f.sceneLabel}`)}" class="frame ${hasFb(e) ? 'has-fb ' + (e.severity || '') : ''} ${e && e.status !== 'open' && hasFb(e) ? 'done' : ''}" id="f-${f.key}">
           <div class="fleft">${stillHtml(f, animFor(f), i)}
             ${xsheetBlock(f, animFor(f))}</div>
           <div>
             <div class="fmeta"><span class="tcode">${tc(f.t)}</span><span>${f.t.toFixed(2)} s · frame ${Math.round(f.t * FPS)}</span><span class="kind">${kindLbl}</span>
+              <code style="font-size:11px;padding:2px 6px;border-radius:6px;background:#0b1020;border:1px solid var(--line)">${esc(frameUid)}</code>
+              <button class="btn-sm copy-fid" type="button" data-copy-fid="${esc(frameUid)}" title="Copy unique frame ID">📋 Copy</button>
               ${f.manual ? `<button class="btn-sm" data-edit="${f.id}" title="Edit frame">✎</button><button class="btn-sm" data-del="${f.id}" title="Delete frame">🗑</button>` : ''}
               <span style="flex:1"></span><button class="btn-sm" data-play="${i}">▶ Play line</button></div>
             ${f.line ? `<div class="spoken"><div class="lbl">${f.manual ? '🎬 Beat' : `🎙️ Spoken now · ${tc(f.lineStart)} → ${tc(f.lineEnd)} (${(f.lineEnd - f.lineStart).toFixed(1)} s)`}</div>
