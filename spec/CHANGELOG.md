@@ -2,6 +2,13 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.17 · Lessons & prevention system
+
+- 🧠 New `/lessons` page (📐 Spec & Ops): **four gates** every video passes (G0 before the script, G1 before the shoot, G2 after the shoot, G3 before anything goes online) with saved ticks and notes, a **📥 issue inbox**, and the **lessons register**: 25 lessons from this video (deploy target, Fly limit, Mac asleep mid-deploy, keys in chat, blocked hosts, thumbnail rounds, unverified 92%, screenshot hygiene, script edits after VO, delivery drift, sync, template room, green spill, lens wider than the screen, checklist growing piecemeal, location privacy, template leftovers, caption terms, cut rules…), each with root cause, prevention and the file that enforces it. `/api/lessons`, `public/data/lessons.json`, spec §21, `spec/LESSONS.md`.
+- ✅ `npm run check` validates the register (`tools/spec/lessons.mjs`): enforcing files exist, every partly/open lesson has a gate check, `spec/LESSONS.md` is in sync.
+- 📐 Spec: §21 added; §7 starts with G0 and runs G1–G3; §10 adds the lesson check and `caffeinate` deploys; header and §19 links now name this workspace. AGENTS.md gets a **Project facts** table (deploy target, Key Vault, repo path, Mac-only steps, standing rules). Workflow: gate tasks in the script, shoot and publish stages.
+- Version note: 0.7.15–0.7.16 are used by the unmerged A-roll render branch.
+
 ## 0.7.14 · Reverse response: how we decide what to shoot
 
 - 🔎 Research menu: 🎯 **Reverse response: what to shoot ↗** links to <https://reverse-response-marketing.fly.dev/>, the creator's tool for deciding the next video's topic. Spec §16.4.
