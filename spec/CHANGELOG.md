@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.24 · Private YouTube upload & reusable Data API uploader
+
+- 📺 Added `tools/youtube/upload.mjs` (reusable YouTube Data API v3 resumable uploader with Chrome loopback OAuth refresh into Key Vault `youtube-token-rifaterdemsahin`, online gate verification, chunked MP4 upload, and custom thumbnail set).
+- 🚀 Uploaded `initial-format-v12.mp4` (`346.7 MB`, Private) to **Rifat Erdem Sahin | Master AI and Build The Future** (`https://youtu.be/0MnWa7aAZFs`) with `"I Passed the Claude Architect Exam — It’s Not Prompting"` and custom curiosity thumbnail applied; updated `/api/publish`, workflow, and Azure release snapshot.
+
 ## 0.7.23 · Generations ledger: complete asset catalog & type filters
 
 - ✨ Updated `public/data/generations.json` (`41` items, `$1.39` tracked spend) to include every completed generation across the project: **Voice Clone** (`voice-clone`: `vc_s1_bridge`, `vc_s7_lab`, `vc_s9_cta`), **TTS Voice-Over** (`tts`: ElevenLabs + Kokoro), **Images** (`image`: fal.ai, lettered comics, Canva still), **Video** (`video`: Canva H3 Max clip), **Thumbnails** (`thumbnail`: curiosity cover), **Music** (`music`), and **Sound Effects** (`sfx`).
