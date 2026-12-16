@@ -1,0 +1,42 @@
+# MASTER_SPEC §13 / §21 lesson L03: every merge to main deploys to Fly.io from GitHub,
+# so a deploy never depends on the creator's Mac being awake.
+# Needs the repository secret FLY_API_TOKEN (copied once from Azure Key Vault dp-kv-deliverypilot, secret FLY-API-TOKEN).
+name: Deploy to Fly.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: npm run check
+        run: npm run check
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: fly deploy
+        run: flyctl deploy --remote-only -a {{APP_NAME}}
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      - name: Health check
+        run: |
+          want=$(node -p "require('./package.json').version")
+          for i in 1 2 3 4 5 6; do
+            got=$(curl -fsS https://{{APP_NAME}}.fly.dev/healthz | node -pe "JSON.parse(require('fs').readFileSync(0)).version" || true)
+            echo "live: $got  want: $want"
+            [ "$got" = "$want" ] && exit 0
+            sleep 10
+          done
+          exit 1
