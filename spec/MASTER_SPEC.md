@@ -350,7 +350,8 @@ Every page's top bar has **📄 Export PDF** (`mountPdfExport()` in `nav.js`). I
 - **Review → render loop (v0.59–v0.62):** every note on `/review` for render *vN* becomes a numbered fix in *vN+1*; the CHANGELOG entry lists each fix by scene and timecode, and `/review` switches its current render to the new version. Stop when a full watch produces no new notes.
 - **Native 1080p (v0.60):** plates, slides and frames are extracted at 1920×1080 (`-q:v 2`), never upscaled from 960 px. `dim` takes `alpha` (0–1) so a diagram can be spotlit over a darker background; a new fx key goes in the four places listed in AGENTS.md.
 - **External AI critique (v0.61):** `/critic` keeps an **🤖 AI Critique Prompt & Versioned Answers** panel from `critique.json` `externalReviews: [{version, date, prompt, summary, missing, improvements}]` (one entry per render version): upload the render to an external model with the stored prompt, add its answer as a new entry, and turn it into fixes. The workflow task `critic-ingest` makes it a step of every render.
-- **Publish package (v0.59.1–v0.62.1):** `make-cards.py` also renders the 1280×720 **YouTube thumbnail** (high-curiosity headline + presenter + the frame-1 visual) shown at the top of `/review` with a download button. `/videos` (menu: `📺 YouTube Publish`) holds the copyable title, the chaptered description (chapters from scene start times), the thumbnail and the embed of the published video. Entering the `publish` stage pins it to ⭐ Favorites.
+- **Publish package (v0.59.1–v0.7.22):** `tools/render/build-thumbnail.mjs` renders the curiosity-first 1280×720 **YouTube thumbnail** (and `-full.jpg`, `-preview.jpg`, `-336.jpg` for search-size QA, preserving `public/video/assets/thumbnail/presenter-source.jpg`) from `spec/render/packaging.json`. `/videos` (`📺 YouTube Publish`, backed by `GET/POST /api/publish`) holds the editable curiosity title, chaptered description (auto-built from `renders/<render>.json`), thumbnail + 168×94 preview, and Review PDF gate. Entering the `publish` stage pins it to ⭐ Favorites.
+- **Curiosity packaging rule (§6.4, v0.7.22):** Every video's packaging (**thumbnail + title + first 2 description lines**) must create **one coherent curiosity loop** that opens an information gap rather than summarizing or spoiling the answer. **Thumbnail:** 2–4 punchy words + visual tension (`❌ CLEVER PROMPTS` vs `🔒 WHAT IT ACTUALLY TESTS`), solid contrast readable at `168×94`, text in front of the presenter's face, zero unverified `%` or `[CONFIRM]` claims. **Title:** ≤70 chars, unexpected contrast without giving away the answer. **Description:** lines 1–2 raise the stakes above the fold, followed immediately by the main community/action CTA matching the spoken outro, then curiosity-labeled chapters (`renders/<id>.json`), next-video teaser, and zero `[CONFIRM]` tags. Driven per project via `spec/render/packaging.json` + `/api/publish` (`g3-curiosity` on `/checkpoints`).
 - **Presenter face on a designed thumbnail (v0.4.0):** when the thumbnail is designed elsewhere (e.g. an AI image with a placeholder silhouette), `python3 tools/render/compose-thumbnail.py <base> <headshot> public/video/assets/cards/youtube-thumbnail.png` cuts the face out with rembg (`isnet-general-use`), removes profile-photo extras (green band pixels, letters outside the person, the photo background with any logo), covers the silhouette with the background gradient, rebuilds a shoulder the band hid by mirroring the other one (filled with the jacket colour), runs the body off the bottom edge (no mid-air fade), keeps the panels and headline in front of the person, adds a cyan rim glow and writes the 1280×720 PNG plus a `-full.jpg`. Keep the face clear of the headline panels; tune `scale` and the offset in the script. Sources live in `public/video/assets/thumbnail/`.
 - **Confirm destructive actions (v0.58.1):** any button that clears more than one item (`/review` 🗑️ Clear all) asks `confirm()` first.
 - **Sanity Gate (`/sanity`):** Verifies 100% of scenes have `200 OK` images, `200 OK` Kokoro MP3s, and balanced WPM pacing (`~140–160 wpm`).
@@ -410,6 +411,15 @@ When the ad's end date passes, the owner goes over the video: **how it performed
 - **After it:** score the actual column on `/why`, tick `retro` on `/workflow`, run `npm run spec:snapshot -- --label final`, and move ⭐ learnings into MASTER_SPEC.
 
 **To reuse:** keep as is; edit `RETRO_QUESTIONS` if the next video has different goals.
+
+### 6.4 Curiosity packaging (reusable pattern, v0.7.22)
+
+Every video's publish package (**thumbnail + title + top-2 description lines**) forms one open curiosity loop rather than giving away the payoff:
+- **Thumbnail (`tools/render/build-thumbnail.mjs`, `spec/render/packaging.json`):** 2–4 punchy words + clear tension (`❌ CLEVER PROMPTS` vs `🔒 WHAT IT ACTUALLY TESTS`), readable at `168×94` (`youtube-thumbnail-336.jpg`), text in front of the presenter (`presenter-source.jpg`), zero unverified `%` or `[CONFIRM]` stats.
+- **Title (`/videos`, `GET/POST /api/publish`):** ≤70 chars highlighting the unexpected contrast without spoiling the framework.
+- **Description:** first two lines raise the stakes above the fold, followed immediately by the primary action CTA, then curiosity-labeled chapters (`renders/<id>.json`), next-video teaser, and zero `[CONFIRM]` tags. Gated on G3 (`g3-curiosity` on `/checkpoints`).
+
+**To reuse:** edit `spec/render/packaging.json` per video and run `node tools/render/build-thumbnail.mjs`.
 
 ---
 
@@ -784,6 +794,13 @@ Repo: this folder (git pull main first). Read spec/MASTER_SPEC.md (§2, §6, §2
 ## 24. Spec coverage check (reusable pattern, v0.7.18)
 
 **Rule:** if the workspace ships it, the spec names it, so the next video can reuse it. `npm run check` runs `node tools/spec/coverage.mjs`, which fails when any of these exists but is named nowhere in `MASTER_SPEC.md`, `AGENTS.md` or `REUSABLE_PATTERNS.md`: a page in `CLEAN_PAGES`, an `/api/…` route in `server.mjs`, a file under `tools/`, a workflow under `.github/workflows/`, a file in `public/assets/`, a JSON file in `public/data/`, a doc in `spec/`. It also fails when `CHANGELOG.md` cites a `§N` that this file does not have. Fix a gap by writing the pattern (a section or a §0 row) or a row in `REUSABLE_PATTERNS.md`, never by deleting the check. First run (v0.7.18) found six unnamed files (`script.js`, the v5 composition, the keynote runtime and CSS, `recommendations.json`, `reference-script.json`); they are now in `REUSABLE_PATTERNS.md`. Lesson L26. **To reuse:** nothing to adapt.
+
+## 25. Checkpointed Review PDF Sign-off & Azure Release Storage (reusable pattern, v0.7.22)
+
+Every release candidate runs through `/checkpoints` (**G3**) before going online:
+1. Open the **🖨️ Review PDF** (`/api/frames.pdf?render=<id>`) directly from `/checkpoints` or `/frames` and inspect every slide and frame transition.
+2. Only the creator clicks **⏳ Confirm Review PDF** (`POST /api/review-signoff`), which clears the online gate, ticks `publish.review-pdf-ok` in `/api/workflow`, and ticks **`g3-pdf`** in `/api/lessons`.
+3. Click **☁️ Save Data to Azure Storage** (`POST /api/azure/backup`, or CLI `node tools/azure/save-release.mjs <render>`) to archive the portable release bundle (`release-manifest.json`, `store.json`, `packaging.json`, `lessons.json`, `generations.json`, `render.json`, `captions.json`, `frames.json`, `youtube-thumbnail.png`, and `frames-review-<render>.pdf`) into Azure Blob Storage (`dpprojects` container `states`, prefix `<app>/<render>/`) using `AZURE_SAS_URL`, `AZURE_STORAGE_CONNECTION_STRING`, or `az storage --auth-mode key`. Writes `public/data/azure-release.json` (URLs without tokens) and ticks **`g3-azure`** in `/api/lessons`. **To reuse:** set `packaging.json` per video; `save-release.mjs` infers `<app>` from `package.json`.
 
 ---
 

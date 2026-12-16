@@ -1,0 +1,61 @@
+{
+  "render": "initial-format-v12",
+  "account": "dpprojects",
+  "container": "states",
+  "prefix": "claude-architect-exam/initial-format-v12",
+  "savedAt": "2026-12-16T23:39:58.336Z",
+  "reviewSignedOff": false,
+  "count": 10,
+  "blobs": [
+    {
+      "name": "release-manifest.json",
+      "blobName": "claude-architect-exam/initial-format-v12/release-manifest.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/release-manifest.json"
+    },
+    {
+      "name": "store.json",
+      "blobName": "claude-architect-exam/initial-format-v12/store.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/store.json"
+    },
+    {
+      "name": "packaging.json",
+      "blobName": "claude-architect-exam/initial-format-v12/packaging.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/packaging.json"
+    },
+    {
+      "name": "lessons.json",
+      "blobName": "claude-architect-exam/initial-format-v12/lessons.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/lessons.json"
+    },
+    {
+      "name": "generations.json",
+      "blobName": "claude-architect-exam/initial-format-v12/generations.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/generations.json"
+    },
+    {
+      "name": "render.json",
+      "blobName": "claude-architect-exam/initial-format-v12/render.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/render.json"
+    },
+    {
+      "name": "captions.json",
+      "blobName": "claude-architect-exam/initial-format-v12/captions.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/captions.json"
+    },
+    {
+      "name": "frames.json",
+      "blobName": "claude-architect-exam/initial-format-v12/frames.json",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/frames.json"
+    },
+    {
+      "name": "youtube-thumbnail.png",
+      "blobName": "claude-architect-exam/initial-format-v12/youtube-thumbnail.png",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/youtube-thumbnail.png"
+    },
+    {
+      "name": "frames-review-initial-format-v12.pdf",
+      "blobName": "claude-architect-exam/initial-format-v12/frames-review-initial-format-v12.pdf",
+      "url": "https://dpprojects.blob.core.windows.net/states/claude-architect-exam/initial-format-v12/frames-review-initial-format-v12.pdf"
+    }
+  ]
+}

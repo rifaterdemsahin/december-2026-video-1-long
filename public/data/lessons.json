@@ -280,11 +280,28 @@
     {
       "id": "g3-pdf",
       "gate": "G3",
-      "text": "Review PDF confirmed by the creator",
+      "text": "Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off)",
       "lessons": [
         "L22"
       ],
-      "page": "/frames"
+      "page": "/checkpoints"
+    },
+    {
+      "id": "g3-curiosity",
+      "gate": "G3",
+      "text": "Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer",
+      "lessons": [
+        "L07",
+        "L08"
+      ],
+      "page": "/videos"
+    },
+    {
+      "id": "g3-azure",
+      "gate": "G3",
+      "text": "Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage",
+      "lessons": [],
+      "page": "/checkpoints"
     },
     {
       "id": "g3-live",

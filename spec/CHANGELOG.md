@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.22 · Curiosity Packaging, Checkpointed Sign-Off & Azure Release Backup
+
+- 🧲 **Curiosity Packaging Rule (§6.4):** Thumbnail, title (`≤70` chars), and top-2 description lines always open an information gap without spoiling the payoff or using unverified numbers (`spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `GET/POST /api/publish`, `public/videos.html`).
+- 🚦 **Checkpointed Review PDF Sign-off & ☁️ Azure Release Storage (§25):** `/checkpoints` now surfaces **Open Review PDF**, **Confirm Review PDF** (auto-ticking `g3-pdf` via `/api/review-signoff`), **Curiosity check (`g3-curiosity`)**, and **Save Data to Azure Storage** (`g3-azure` via `POST /api/azure/backup` + `tools/azure/save-release.mjs` → `dpprojects/states/<app>/<render>/`, tracked in `public/data/azure-release.json`).
+
 ## 0.7.21 · Render v12: voice-clone bridges & color-coded frame transitions
 
 - 🎬 New render `initial-format-v12` (`12:13`, `-14.7 LUFS`): tightened S1 opening (`vc_s1_bridge.mp3`), S7 Skool working-lab framing (`vc_s7_lab.mp3`), and clean S9 CTA (`vc_s9_cta.mp3`) generated with the creator's voice clone (`fal-ai/minimax/speech-2.8-hd`), plus fixed drifted captions (`Claude Architect`, `Dunning-Kruger`, `Delivery Pilot`, `Skool`).

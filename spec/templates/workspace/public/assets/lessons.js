@@ -97,6 +97,57 @@
       ...open.map((x) => `- ${x.at.slice(0, 10)} ${x.area} ${x.text}`)].join('\n'), e.target);
   });
 
+  if (document.getElementById('releaseCard')) {
+    let activeRender = '';
+    const renderRelease = async () => {
+      const [pub, signoff, az] = await Promise.all([
+        fetch('/api/publish').then((r) => r.json()).catch(() => ({})),
+        fetch('/api/review-signoff').then((r) => r.json()).catch(() => ({ items: {} })),
+        fetch('/api/azure/backup').then((r) => r.json()).catch(() => ({})),
+      ]);
+      activeRender = pub.render || '';
+      if (activeRender) $('cpOpenPdf').href = `/api/frames.pdf?render=${encodeURIComponent(activeRender)}`;
+      const item = activeRender && signoff.items ? signoff.items[activeRender] : signoff.latest;
+      const ok = !!(item && item.confirmed);
+      $('releaseMeta').innerHTML = activeRender
+        ? `Render <code>${esc(activeRender)}</code> · ${ok ? `✅ Signed off by ${esc(item.by || 'Erdem')} (${new Date(item.at).toLocaleString()})` : '🔒 Waiting for your Review PDF sign-off'}`
+        : 'No extracted render frames yet.';
+      const sb = $('cpSignoffBtn');
+      sb.textContent = ok ? `✅ Confirmed (${esc(activeRender)}) — click to withdraw` : '⏳ Confirm Review PDF (Sign off)';
+      sb.className = ok ? 'btn' : 'btn primary';
+
+      if (az && az.savedAt) {
+        $('cpAzureMeta').innerHTML = `☁️ Saved <b>${az.count}</b> release blobs to <code>${esc(az.account)}/${esc(az.container)}/${esc(az.prefix)}</code> at ${esc(new Date(az.savedAt).toLocaleString())} (signed off: ${az.reviewSignedOff ? 'yes' : 'no'}).`;
+      } else {
+        $('cpAzureMeta').textContent = '☁️ Not saved to Azure Storage for this release yet.';
+      }
+    };
+    $('cpSignoffBtn').onclick = async () => {
+      if (!activeRender) return;
+      const cur = await fetch('/api/review-signoff').then((r) => r.json()).catch(() => ({ items: {} }));
+      const ok = !!(cur.items && cur.items[activeRender] && cur.items[activeRender].confirmed);
+      if (!ok && !confirm(`Confirm that you reviewed the Review PDF for ${activeRender} and clear it to go online?`)) return;
+      const r = await fetch('/api/review-signoff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ render: activeRender, confirmed: !ok }) });
+      if (r.ok) {
+        state.checks['g3-pdf'] = !ok;
+        renderGates();
+        await renderRelease();
+      }
+    };
+    $('cpAzureBtn').onclick = async () => {
+      $('cpAzureMeta').textContent = '☁️ Uploading store, packaging, checkpoints, thumbnail & Review PDF to Azure Storage…';
+      const r = await fetch('/api/azure/backup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ render: activeRender }) }).then((x) => x.json()).catch((e) => ({ ok: false, error: e.message }));
+      if (r.ok) {
+        state.checks['g3-azure'] = true;
+        renderGates();
+        await renderRelease();
+      } else {
+        $('cpAzureMeta').textContent = `⚠️ ${r.error || 'Azure upload unavailable here (run node tools/azure/save-release.mjs on Mac).'}`;
+      }
+    };
+    renderRelease();
+  }
+
   Promise.all([
     fetch('/data/lessons.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch('/api/lessons').then((r) => r.ok ? r.json() : null).catch(() => null),

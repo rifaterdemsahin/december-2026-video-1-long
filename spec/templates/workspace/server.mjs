@@ -1660,11 +1660,126 @@ const server = createServer(async (req, res) => {
       store.reviewSignoff[render] = { render, confirmed: !!body.confirmed, by: String(body.by || 'Erdem').slice(0, 60), at };
       store.workflow = store.workflow || {}; store.workflow.done = store.workflow.done || {};
       store.workflow.done['publish.review-pdf-ok'] = !!body.confirmed;
+      store.lessons = store.lessons || { checks: {}, notes: {}, inbox: [] };
+      store.lessons.checks = store.lessons.checks || {};
+      store.lessons.checks['g3-pdf'] = !!body.confirmed;
       store.activity = store.activity || [];
       store.activity.push({ id: randomUUID(), at, action: 'review-signoff', detail: `${body.confirmed ? '✅ Review PDF confirmed' : '↩️ Review PDF sign-off withdrawn'} · ${render}` });
       store.activity = store.activity.slice(-300);
       await writeStore(store);
       return send(res, 200, { ok: true, item: store.reviewSignoff[render] });
+    }
+
+    // Curiosity packaging package (MASTER_SPEC §6.4): computes default title + chaptered description from
+    // spec/render/packaging.json + latest render JSON, overlaid with creator edits in store.publishPackage.
+    const defaultPublishPackage = async () => {
+      const idx = await readFile(join(PUBLIC, 'video/frames/index.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({ renders: [] }));
+      const render = (idx.renders && idx.renders[0] && idx.renders[0].id) || 'initial-format-v12';
+      const pkg = await readFile(join(SPEC, 'render/packaging.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({}));
+      const rj = await readFile(join(PUBLIC, `video/renders/${render}.json`), 'utf8').then((s) => JSON.parse(s)).catch(() => ({}));
+      const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+      const chMap = pkg.chapterCuriosity || {};
+      const chapters = (rj.scenes || []).map((s) => `${fmt(Number(s.start) || 0)} ${chMap[s.scene] || s.name}`).join('\n');
+      const description = [
+        pkg.hookTop || '',
+        '',
+        pkg.topCta || '',
+        '',
+        pkg.storyBridge || '',
+        chapters ? `\n⏱️ Chapters\n${chapters}` : '',
+        '',
+        pkg.nextVideoTeaser || '',
+        '',
+        pkg.connectLine || '',
+        '',
+        pkg.hashtags || '',
+      ].filter((x) => x !== undefined).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      return {
+        render,
+        title: pkg.title || rj.title || APP_VERSION,
+        description,
+        curiosityRule: pkg.curiosityRule || '',
+        youtubeUrl: '',
+        thumbnailUrl: `/video/assets/cards/youtube-thumbnail.png?v=${APP_VERSION}`,
+        previewUrl: `/video/assets/cards/youtube-thumbnail-preview.jpg?v=${APP_VERSION}`,
+        smallUrl: `/video/assets/cards/youtube-thumbnail-336.jpg?v=${APP_VERSION}`,
+        videoUrl: `/video/renders/${render}.mp4`,
+        duration: rj.total || 0,
+      };
+    };
+    if (path === '/api/publish' && req.method === 'GET') {
+      const base = await defaultPublishPackage();
+      const saved = (await readStore()).publishPackage || {};
+      return send(res, 200, { ...base, ...saved, thumbnailUrl: base.thumbnailUrl, previewUrl: base.previewUrl, smallUrl: base.smallUrl, render: base.render, videoUrl: base.videoUrl, duration: base.duration });
+    }
+    if (path === '/api/publish' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 32 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      if (body.reset) {
+        delete store.publishPackage;
+        store.activity = store.activity || [];
+        store.activity.push({ id: randomUUID(), at: new Date().toISOString(), action: 'publish', detail: '↺ Reset YouTube curiosity package to spec/render/packaging.json' });
+        await writeStore(store);
+        return send(res, 200, await defaultPublishPackage());
+      }
+      const ytRaw = String(body.youtubeUrl || '').trim().slice(0, 300);
+      const yt = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(ytRaw) ? ytRaw : '';
+      store.publishPackage = {
+        title: String(body.title || '').slice(0, 140),
+        description: String(body.description || '').slice(0, 5000),
+        youtubeUrl: yt,
+        updatedAt: new Date().toISOString(),
+      };
+      store.activity = store.activity || [];
+      store.activity.push({ id: randomUUID(), at: store.publishPackage.updatedAt, action: 'publish', detail: `📺 Saved curiosity title & description (${store.publishPackage.title.length} chars)` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      const base = await defaultPublishPackage();
+      return send(res, 200, { ...base, ...store.publishPackage });
+    }
+
+    // Azure Blob Storage release backup (MASTER_SPEC §25): saves store, packaging, checkpoints, Review PDF & thumbnail.
+    if (path === '/api/azure/backup' && req.method === 'GET') {
+      const store = await readStore();
+      const disk = await readFile(join(PUBLIC, 'data/azure-release.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => null);
+      return send(res, 200, store.azureBackup || disk || { ok: false, count: 0, blobs: [] });
+    }
+    if (path === '/api/azure/backup' && req.method === 'POST') {
+      let body = {};
+      try { const raw = await readBody(req, 8 * 1024); if (raw) body = JSON.parse(raw); } catch {}
+      const idx = await readFile(join(PUBLIC, 'video/frames/index.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({ renders: [] }));
+      const render = String(body.render || idx.renders?.[0]?.id || '').replace(/[^\w.-]/g, '').slice(0, 40);
+      if (!render) return send(res, 400, { error: 'no render found' });
+      const stageDir = join(DATA_DIR, 'azure-stage', render);
+      await mkdir(stageDir, { recursive: true });
+      const pdfPath = join(stageDir, `frames-review-${render}.pdf`);
+      const data = await xsheetData(render);
+      if (data) {
+        const fb = ((await readStore()).frameFeedback || {})[render] || {};
+        const { pdf } = await buildReviewPdf(data, fb);
+        await writeFile(pdfPath, pdf);
+      }
+      try {
+        const { promisify } = await import('node:util');
+        const execFileP = promisify(execFile);
+        const args = [join(ROOT, 'tools/azure/save-release.mjs'), '--render', render, '--stage', stageDir];
+        if (existsSync(pdfPath)) args.push('--pdf', pdfPath);
+        const { stdout } = await execFileP('node', args, { cwd: ROOT, env: { ...process.env, DATA_DIR }, timeout: 60000 });
+        const result = JSON.parse(stdout.trim().split('\n').pop());
+        const store = await readStore();
+        store.azureBackup = { ok: true, ...result };
+        store.lessons = store.lessons || { checks: {}, notes: {}, inbox: [] };
+        store.lessons.checks = store.lessons.checks || {};
+        store.lessons.checks['g3-azure'] = true;
+        store.activity = store.activity || [];
+        store.activity.push({ id: randomUUID(), at: result.savedAt, action: 'azure-backup', detail: `☁️ Saved ${result.count} release blobs to ${result.account}/${result.container}/${result.prefix}` });
+        store.activity = store.activity.slice(-300);
+        await writeStore(store);
+        return send(res, 200, store.azureBackup);
+      } catch (err) {
+        return send(res, 503, { ok: false, error: err.stderr || err.message || 'Azure upload requires az login on Mac or AZURE_SAS_URL' });
+      }
     }
 
     // Update progress: { current?: stageId, task?: { stage, id, done }, note? }

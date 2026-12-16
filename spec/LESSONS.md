@@ -78,7 +78,9 @@ _Before YouTube, Skool, the Short or an ad_
 
 - [ ] Thumbnail QA: text in front of the face, no hard edges or leftover outlines, rings or icons, solid text colours, readable at 168 × 94 (L07) · `/review`
 - [ ] No [CONFIRM] left on the thumbnail, title, description or screen (L08)
-- [ ] Review PDF confirmed by the creator (L22) · `/frames`
+- [ ] Review PDF opened, inspected and signed off by the creator (auto-ticks on /checkpoints or /frames sign-off) (L22) · `/checkpoints`
+- [ ] Curiosity packaging check: thumbnail, title (<=70 chars) and first 2 description lines open a curiosity gap without spoiling the answer (L07, L08) · `/videos`
+- [ ] Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage · `/checkpoints`
 - [ ] Footer shows the merged version and a fresh “deployed … ago” (L03)
 - [ ] Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json · `/lessons#inbox`
 
