@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-16T22:10:21.241Z",
+  "updatedAt": "2026-12-16T23:31:36.345Z",
   "entries": [
+    {
+      "version": "0.7.21",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:31:36.329Z",
+      "title": "Render v12: voice-clone bridges & color-coded frame transitions",
+      "items": [
+        "🎬 New render initial-format-v12 (12:13, -14.7 LUFS): tightened S1 opening (vc_s1_bridge.mp3), S7 Skool working-lab framing (vc_s7_lab.mp3), and clean S9 CTA (vc_s9_cta.mp3) generated with the creator's voice clone (f…",
+        "🧩 tools/render/aroll-render.mjs now supports per-cut audioFile overrides in cutlists (spec/render/aroll-v12-cutlist.json) and safely renders slide/hold frames without failing when a shot has no A-roll camera segments.",
+        "🎨 public/frames.html and tools/hyperframes/extract-frames.mjs color-code storyboard cards (shotKey, slide) with left accent borders and change pills (🎬 Scene, 🔄 Visual Change, ↪ Same) so every frame transition stan…",
+        "💰 public/data/generations.json updated with the 3 voice-clone clips and initial-format-v12 usage tracking; public/review.html defaults to format-v12."
+      ]
+    },
     {
       "version": "0.7.20",
       "date": "2026-12-16",

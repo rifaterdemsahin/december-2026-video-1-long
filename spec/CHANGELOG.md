@@ -2,6 +2,13 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.21 · Render v12: voice-clone bridges & color-coded frame transitions
+
+- 🎬 New render `initial-format-v12` (`12:13`, `-14.7 LUFS`): tightened S1 opening (`vc_s1_bridge.mp3`), S7 Skool working-lab framing (`vc_s7_lab.mp3`), and clean S9 CTA (`vc_s9_cta.mp3`) generated with the creator's voice clone (`fal-ai/minimax/speech-2.8-hd`), plus fixed drifted captions (`Claude Architect`, `Dunning-Kruger`, `Delivery Pilot`, `Skool`).
+- 🧩 `tools/render/aroll-render.mjs` now supports per-cut `audioFile` overrides in cutlists (`spec/render/aroll-v12-cutlist.json`) and safely renders slide/hold frames without failing when a shot has no A-roll camera segments.
+- 🎨 `public/frames.html` and `tools/hyperframes/extract-frames.mjs` color-code storyboard cards (`shotKey`, `slide`) with left accent borders and change pills (`🎬 Scene`, `🔄 Visual Change`, `↪ Same`) so every frame transition stands out cleanly.
+- 💰 `public/data/generations.json` updated with the 3 voice-clone clips and `initial-format-v12` usage tracking; `public/review.html` defaults to `format-v12`.
+
 ## 0.7.20 · A-roll render v10: clean key, no gaps, the creator's 13 notes
 
 - 🎬 New render `initial-format-v10` from the 13 review notes on v9: the marked cuts are out, the doubled line is gone, silences are trimmed, and slides come up on their own line.

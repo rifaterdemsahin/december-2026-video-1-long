@@ -29,11 +29,9 @@ export const scenes = [
     beats: [
       { at: 'I just passed', slide: 'aroll', tag: 'ANTHROPIC CLAUDE ARCHITECT EXAM', headline: '❌ Clever prompts\n❌ Few-shot templates', sub: '🎯 Why you are here: what the exam ACTUALLY tests' },
       { atPause: 0, slide: 'screen', img: 'linkedin-certifications.jpg', url: 'linkedin.com · Licenses & certifications', tag: 'PROOF', headline: '🏅 Claude Certified Architect – Professional', sub: 'Anthropic · issued Jul 2026', shot: 'cert-linkedin' },
-      { at: 'Look, I’m coming', slide: 'aroll', headline: '🦖 The dinosaur era of education' },
-      { at: 'Sitting in passive', slide: 'comicTrex' },
-      { at: 'I actually tried', slide: 'uniFails2', show: 2 },
-      { at: 'Honestly, trying to move', slide: 'cruiseCanoe', video: 's1-cruise-canoe-canva.mp4', shot: 'gen-cruise-canoe' },
-      { at: 'And you know what', slide: 'aroll', headline: '⏰ The best wake-up call' },
+      { at: 'I come from', slide: 'comicTrex' },
+      { at: 'I tried twice', slide: 'uniFails2', show: 2 },
+      { at: 'turning academia', slide: 'cruiseCanoe', video: 's1-cruise-canoe-canva.mp4', shot: 'gen-cruise-canoe' },
       { at: 'Today, the tutor', slide: 'highTechTouch' },
       { at: 'And unlike cramming', slide: 'memoryVsUse' },
       { at: 'That’s why getting', slide: 'aroll', framing: 'MCU', headline: '🎓 Certified at age 46', sub: '🎂 Never too late to build for the proactive era' },
@@ -181,12 +179,11 @@ export const scenes = [
       "This isn’t knowledge you throw away after test day; it’s the exact skill set you’ll rely on for the rest of your career.",
     ],
     beats: [
-      { at: 'Now, after failing', slide: 'aroll', headline: '📂 Not locked in a private folder' },
-      { at: 'Here is the main curriculum', slide: 'screen', img: 'skool-certification-courses.jpg', url: 'skool.com · Delivery Pilot · Classroom', tag: 'SKOOL', headline: '🗺️ Every exam, one classroom', sub: 'Associate · Developer · Architect · Exam Prep', shot: 'skool-cert-courses' },
-      { at: 'Down here, we have', slide: 'screen', img: 'skool-exam-scenario-q7.jpg', url: 'skool.com · Students-> Exam Prep', tag: 'SKOOL', headline: '✅ Scenario breakdowns & checklists', sub: 'Pause, name the constraint, rule out the wrong answers', shot: 'skool-exam-scenario', captured: '2026-12-16' },
+      { at: 'Here is how I practice', slide: 'screen', img: 'skool-certification-courses.jpg', url: 'skool.com · Delivery Pilot · Classroom', tag: 'WORKING LAB', headline: '🧪 Practice without burning tokens blindly', sub: 'Scenario checklists · Associate · Developer · Architect', shot: 'skool-cert-courses' },
+      { at: 'Inside the module 2', slide: 'screen', img: 'skool-exam-scenario-q7.jpg', url: 'skool.com · Students-> Exam Prep', tag: 'SCENARIO CHECKLIST', headline: '✅ Sketch fallbacks & MCP payloads first', sub: 'Map constraints and rule out traps before spending tokens', shot: 'skool-exam-scenario', captured: '2026-12-16' },
+      { at: 'Once you see', slide: 'screen', img: 'skool-cca-module-3.jpg', url: 'skool.com · Certified Architect Professional · Module 3', tag: 'SKOOL', headline: '📘 The pages they use', sub: 'Claude Code configuration · 20% of the exam', shot: 'skool-cca-module' },
       { at: 'And the best part', slide: 'members', headline: '🎉 Members pass', url: 'skool.com · Delivery Pilot · Wins', imgs: [['skool-win-certified-developer.jpg', 620], ['skool-community-feed.jpg', 900]] },
-      { at: 'using these pages', slide: 'screen', img: 'skool-cca-module-3.jpg', url: 'skool.com · Certified Architect Professional · Module 3', tag: 'SKOOL', headline: '📘 The pages they use', sub: 'Claude Code configuration · 20% of the exam', shot: 'skool-cca-module' },
-      { at: 'a knowledge throwaway after', slide: 'aroll', headline: '📈 A skill set for the rest of your career' },
+      { at: 'This isn’t a knowledge', slide: 'aroll', headline: '📈 A skill set for the rest of your career' },
     ],
   },
   {
@@ -223,8 +220,8 @@ export const scenes = [
     ],
     endHold: 12,
     beats: [
-      { at: 'If you want access', slide: 'endscreen', show: 1 },
-      { at: 'And if you want to go', slide: 'endscreen', show: 2 },
+      { at: 'To access the exact', slide: 'endscreen', show: 1 },
+      { at: 'Wait for the upcoming', slide: 'endscreen', show: 2 },
     ],
   },
 ];

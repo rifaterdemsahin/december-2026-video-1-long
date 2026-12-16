@@ -67,6 +67,7 @@ for (const s of scenes) {
       src_start: c.src_start,
       src_end: c.src_end,
       src_dur: c.src_dur || r3(c.src_end - c.src_start),
+      audioFile: c.audioFile || null,
       text: c.text,
       words: c.words,
     });
@@ -226,10 +227,12 @@ if (!BURN_ONLY) {
     if (it.type === 'cut') {
       const srcDur = it.src_dur || r3(it.src_end - it.src_start);
       const fadeOutSt = Math.max(0, it.dur - 0.025).toFixed(3);
-      const af = SPEED !== 1.0
-        ? `atempo=${SPEED},afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`
+      const inPath = it.audioFile ? join(ROOT, it.audioFile) : WAV_SYNCED;
+      const spd = it.audioFile ? 1.0 : SPEED;
+      const af = spd !== 1.0
+        ? `atempo=${spd},afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`
         : `afade=t=in:d=0.02,afade=t=out:st=${fadeOutSt}:d=0.025`;
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(srcDur + 0.05), '-i', WAV_SYNCED, '-af', `${af},aresample=48000,apad,atrim=end_sample=${fr(it.dur) * 1600}`, '-ar', '48000', '-ac', '2', f]);
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(it.src_start), '-t', String(srcDur + 0.05), '-i', inPath, '-af', `${af},aresample=48000,apad,atrim=end_sample=${fr(it.dur) * 1600}`, '-ar', '48000', '-ac', '2', f]);
     } else {
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(it.dur), f]);
     }
@@ -288,26 +291,34 @@ if (!BURN_ONLY) {
       for (const it of streamItems) {
         const f0 = Math.max(fr(shot.start), fr(it.out_start)), f1 = Math.min(fr(shot.end), fr(it.out_end));
         if (f1 <= f0) continue;
-        if (it.type !== 'cut') break; // a hold at the end of an A-roll shot shows the slide alone
+        if (it.type !== 'cut' || it.audioFile) break; // a hold or voice-clone segment shows the slide alone
         // A jump in the source is a jump cut on his body: alternate a small punch-in so it reads as an angle change
         if (prevSrcEnd !== null && it.src_start - prevSrcEnd > 1) z = z === 1 ? 1.08 : 1;
         prevSrcEnd = it.src_end;
         parts.push({ src: it.src_start + (f0 / FPS - it.out_start) * SPEED, frames: f1 - f0, crop: cropAt(z) });
         used += f1 - f0;
       }
-      const grade = shot.scene === 'S8'
-        ? 'unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.06:brightness=-0.01:saturation=1.04'
-        : 'unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06';
-      const talk = used < frames ? join(WORK, `talk-${si}.mp4`) : raw(si);
-      const job = join(WORK, `job-${si}.json`);
-      await writeFile(job, JSON.stringify({ bg: shot.png, out: talk, speed: SPEED, grade, parts, box: { x: Math.max(0, box.x - Math.round(padW / 2)), y: box.y, w: renderW, h: renderH } }));
-      await run(PY, ['-W', 'ignore', join(ROOT, 'tools/render/aroll-key.py'), 'shot', MOV_PATH, PLATE, job]);
-      if (used < frames) {
+      if (!parts.length) {
         const holdPng = shot.noFacePng || shot.png;
         const holdFilter = shot.noFacePng
-          ? `settb=1/30,scale='iw*(1+0.04*min(1,t/15))':'ih*(1+0.04*min(1,t/15))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p,trim=end_frame=${frames - used}`
-          : `settb=1/30,format=yuv420p,trim=end_frame=${frames - used}`;
-        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', talk, '-loop', '1', '-framerate', '30', '-i', holdPng, '-filter_complex', `[0:v]settb=1/30,format=yuv420p[a];[1:v]${holdFilter}[b];[a][b]concat=n=2:v=1[o]`, '-map', '[o]', ...enc]);
+          ? "scale='iw*(1+0.04*min(1,t/15))':'ih*(1+0.04*min(1,t/15))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p"
+          : 'format=yuv420p';
+        await run('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', holdPng, '-vf', holdFilter, ...enc]);
+      } else {
+        const grade = shot.scene === 'S8'
+          ? 'unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.06:brightness=-0.01:saturation=1.04'
+          : 'unsharp=5:5:0.85:5:5:0.0,eq=contrast=1.05:saturation=1.06';
+        const talk = used < frames ? join(WORK, `talk-${si}.mp4`) : raw(si);
+        const job = join(WORK, `job-${si}.json`);
+        await writeFile(job, JSON.stringify({ bg: shot.png, out: talk, speed: SPEED, grade, parts, box: { x: Math.max(0, box.x - Math.round(padW / 2)), y: box.y, w: renderW, h: renderH } }));
+        await run(PY, ['-W', 'ignore', join(ROOT, 'tools/render/aroll-key.py'), 'shot', MOV_PATH, PLATE, job]);
+        if (used < frames) {
+          const holdPng = shot.noFacePng || shot.png;
+          const holdFilter = shot.noFacePng
+            ? `settb=1/30,scale='iw*(1+0.04*min(1,t/15))':'ih*(1+0.04*min(1,t/15))':eval=frame,crop=1920:1080:'(iw-1920)/2':'(ih-1080)/2',format=yuv420p,trim=end_frame=${frames - used}`
+            : `settb=1/30,format=yuv420p,trim=end_frame=${frames - used}`;
+          await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', talk, '-loop', '1', '-framerate', '30', '-i', holdPng, '-filter_complex', `[0:v]settb=1/30,format=yuv420p[a];[1:v]${holdFilter}[b];[a][b]concat=n=2:v=1[o]`, '-map', '[o]', ...enc]);
+        }
       }
     }
     done++;

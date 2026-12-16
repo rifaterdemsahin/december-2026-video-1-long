@@ -1,0 +1,11931 @@
+{
+ "render": "initial-format-v12",
+ "cues": [
+  {
+   "scene": "S1",
+   "start": 0,
+   "end": 2.8,
+   "text": "I just passed the Anthropic's Claude Architect",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.27
+    },
+    {
+     "w": "just",
+     "start": 0.22,
+     "end": 0.57
+    },
+    {
+     "w": "passed",
+     "start": 0.52,
+     "end": 0.91
+    },
+    {
+     "w": "the",
+     "start": 0.86,
+     "end": 1.07
+    },
+    {
+     "w": "Anthropic's",
+     "start": 1.02,
+     "end": 1.81
+    },
+    {
+     "w": "Claude",
+     "start": 1.76,
+     "end": 2.35
+    },
+    {
+     "w": "Architect",
+     "start": 2.3,
+     "end": 2.77
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 2.72,
+   "end": 4.74,
+   "text": "exam and if you go to this",
+   "words": [
+    {
+     "w": "exam",
+     "start": 2.72,
+     "end": 3.25
+    },
+    {
+     "w": "and",
+     "start": 3.333333,
+     "end": 3.590333
+    },
+    {
+     "w": "if",
+     "start": 3.540333,
+     "end": 3.930333
+    },
+    {
+     "w": "you",
+     "start": 3.880333,
+     "end": 4.070333
+    },
+    {
+     "w": "go",
+     "start": 4.020333,
+     "end": 4.270333
+    },
+    {
+     "w": "to",
+     "start": 4.220333,
+     "end": 4.470333
+    },
+    {
+     "w": "this",
+     "start": 4.420333,
+     "end": 4.710333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 4.66,
+   "end": 7.54,
+   "text": "test thinking it is about writing clever",
+   "words": [
+    {
+     "w": "test",
+     "start": 4.660333,
+     "end": 4.990333
+    },
+    {
+     "w": "thinking",
+     "start": 4.940333,
+     "end": 5.390333
+    },
+    {
+     "w": "it",
+     "start": 5.340333,
+     "end": 5.810333
+    },
+    {
+     "w": "is",
+     "start": 5.760333,
+     "end": 5.970333
+    },
+    {
+     "w": "about",
+     "start": 5.920333,
+     "end": 6.330333
+    },
+    {
+     "w": "writing",
+     "start": 6.280333,
+     "end": 6.930333
+    },
+    {
+     "w": "clever",
+     "start": 7.133333,
+     "end": 7.510333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 7.46,
+   "end": 11.54,
+   "text": "prompts or memorizing few-shot templates you are",
+   "words": [
+    {
+     "w": "prompts",
+     "start": 7.460333,
+     "end": 8.110333
+    },
+    {
+     "w": "or",
+     "start": 8.060333,
+     "end": 8.510333
+    },
+    {
+     "w": "memorizing",
+     "start": 8.460333,
+     "end": 9.450333
+    },
+    {
+     "w": "few-shot",
+     "start": 9.566667,
+     "end": 10.269667
+    },
+    {
+     "w": "templates",
+     "start": 10.219667,
+     "end": 10.789667
+    },
+    {
+     "w": "you",
+     "start": 10.739667,
+     "end": 11.149667
+    },
+    {
+     "w": "are",
+     "start": 11.28,
+     "end": 11.51
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 11.46,
+   "end": 12.2,
+   "text": "going to fail.",
+   "words": [
+    {
+     "w": "going",
+     "start": 11.46,
+     "end": 11.73
+    },
+    {
+     "w": "to",
+     "start": 11.68,
+     "end": 11.93
+    },
+    {
+     "w": "fail.",
+     "start": 11.88,
+     "end": 12.17
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 14.43,
+   "end": 17.25,
+   "text": "I come from the dinosaur era of",
+   "words": [
+    {
+     "w": "I",
+     "start": 14.433333,
+     "end": 14.763333
+    },
+    {
+     "w": "come",
+     "start": 14.713333,
+     "end": 15.103333
+    },
+    {
+     "w": "from",
+     "start": 15.053333,
+     "end": 15.603333
+    },
+    {
+     "w": "the",
+     "start": 15.553333,
+     "end": 15.823333
+    },
+    {
+     "w": "dinosaur",
+     "start": 15.773333,
+     "end": 16.383333
+    },
+    {
+     "w": "era",
+     "start": 16.333333,
+     "end": 16.843333
+    },
+    {
+     "w": "of",
+     "start": 16.793333,
+     "end": 17.223333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 17.17,
+   "end": 21.97,
+   "text": "education, sitting in passive lecture halls memorizing",
+   "words": [
+    {
+     "w": "education,",
+     "start": 17.173333,
+     "end": 18.023333
+    },
+    {
+     "w": "sitting",
+     "start": 18.493333,
+     "end": 18.983333
+    },
+    {
+     "w": "in",
+     "start": 18.933333,
+     "end": 19.403333
+    },
+    {
+     "w": "passive",
+     "start": 19.353333,
+     "end": 19.863333
+    },
+    {
+     "w": "lecture",
+     "start": 19.813333,
+     "end": 20.323333
+    },
+    {
+     "w": "halls",
+     "start": 20.273333,
+     "end": 20.803333
+    },
+    {
+     "w": "memorizing",
+     "start": 20.753333,
+     "end": 21.943333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 21.89,
+   "end": 26.3,
+   "text": "static theory that was already outdated by graduation.",
+   "words": [
+    {
+     "w": "static",
+     "start": 21.893333,
+     "end": 22.663333
+    },
+    {
+     "w": "theory",
+     "start": 22.613333,
+     "end": 23.183333
+    },
+    {
+     "w": "that",
+     "start": 23.2,
+     "end": 23.81
+    },
+    {
+     "w": "was",
+     "start": 23.76,
+     "end": 23.99
+    },
+    {
+     "w": "already",
+     "start": 23.94,
+     "end": 24.63
+    },
+    {
+     "w": "outdated",
+     "start": 24.58,
+     "end": 25.31
+    },
+    {
+     "w": "by",
+     "start": 25.26,
+     "end": 25.71
+    },
+    {
+     "w": "graduation.",
+     "start": 25.66,
+     "end": 26.27
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 26.74,
+   "end": 31.24,
+   "text": "I tried twice to update university curriculums",
+   "words": [
+    {
+     "w": "I",
+     "start": 26.74,
+     "end": 27.03
+    },
+    {
+     "w": "tried",
+     "start": 26.98,
+     "end": 27.53
+    },
+    {
+     "w": "twice",
+     "start": 27.48,
+     "end": 28.07
+    },
+    {
+     "w": "to",
+     "start": 28.02,
+     "end": 28.93
+    },
+    {
+     "w": "update",
+     "start": 28.88,
+     "end": 29.57
+    },
+    {
+     "w": "university",
+     "start": 29.52,
+     "end": 30.23
+    },
+    {
+     "w": "curriculums",
+     "start": 30.18,
+     "end": 31.21
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 31.16,
+   "end": 34.84,
+   "text": "and turning academia felt like steering a",
+   "words": [
+    {
+     "w": "and",
+     "start": 31.16,
+     "end": 32.03
+    },
+    {
+     "w": "turning",
+     "start": 31.98,
+     "end": 32.53
+    },
+    {
+     "w": "academia",
+     "start": 32.566667,
+     "end": 33.055667
+    },
+    {
+     "w": "felt",
+     "start": 33.005667,
+     "end": 33.494667
+    },
+    {
+     "w": "like",
+     "start": 33.444667,
+     "end": 33.932667
+    },
+    {
+     "w": "steering",
+     "start": 33.882667,
+     "end": 34.371667
+    },
+    {
+     "w": "a",
+     "start": 34.321667,
+     "end": 34.810667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 34.76,
+   "end": 37.47,
+   "text": "cruise ship with a canoe paddle.",
+   "words": [
+    {
+     "w": "cruise",
+     "start": 34.760667,
+     "end": 35.249667
+    },
+    {
+     "w": "ship",
+     "start": 35.199667,
+     "end": 35.688667
+    },
+    {
+     "w": "with",
+     "start": 35.638667,
+     "end": 36.127667
+    },
+    {
+     "w": "a",
+     "start": 36.077667,
+     "end": 36.565667
+    },
+    {
+     "w": "canoe",
+     "start": 36.515667,
+     "end": 37.004667
+    },
+    {
+     "w": "paddle.",
+     "start": 36.954667,
+     "end": 37.443667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 37.39,
+   "end": 40.25,
+   "text": "That wake-up call pushed me to build",
+   "words": [
+    {
+     "w": "That",
+     "start": 37.393667,
+     "end": 37.882667
+    },
+    {
+     "w": "wake-up",
+     "start": 37.832667,
+     "end": 38.321667
+    },
+    {
+     "w": "call",
+     "start": 38.271667,
+     "end": 38.760667
+    },
+    {
+     "w": "pushed",
+     "start": 38.710667,
+     "end": 39.198667
+    },
+    {
+     "w": "me",
+     "start": 39.148667,
+     "end": 39.637667
+    },
+    {
+     "w": "to",
+     "start": 39.587667,
+     "end": 40.076667
+    },
+    {
+     "w": "build",
+     "start": 40.033333,
+     "end": 40.223333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 40.17,
+   "end": 42.73,
+   "text": "Delivery Pilot, where you learn by doing",
+   "words": [
+    {
+     "w": "Delivery",
+     "start": 40.173333,
+     "end": 40.643333
+    },
+    {
+     "w": "Pilot,",
+     "start": 40.593333,
+     "end": 41.043333
+    },
+    {
+     "w": "where",
+     "start": 41.313333,
+     "end": 41.623333
+    },
+    {
+     "w": "you",
+     "start": 41.573333,
+     "end": 41.823333
+    },
+    {
+     "w": "learn",
+     "start": 41.773333,
+     "end": 42.043333
+    },
+    {
+     "w": "by",
+     "start": 41.993333,
+     "end": 42.303333
+    },
+    {
+     "w": "doing",
+     "start": 42.253333,
+     "end": 42.703333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 42.65,
+   "end": 44.25,
+   "text": "instead of sitting through lectures.",
+   "words": [
+    {
+     "w": "instead",
+     "start": 42.653333,
+     "end": 43.183333
+    },
+    {
+     "w": "of",
+     "start": 43.133333,
+     "end": 43.363333
+    },
+    {
+     "w": "sitting",
+     "start": 43.313333,
+     "end": 43.583333
+    },
+    {
+     "w": "through",
+     "start": 43.533333,
+     "end": 43.883333
+    },
+    {
+     "w": "lectures.",
+     "start": 43.833333,
+     "end": 44.223333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 44.34,
+   "end": 46.22,
+   "text": "Today, the tutor is shifting from a",
+   "words": [
+    {
+     "w": "Today,",
+     "start": 44.339667,
+     "end": 44.609667
+    },
+    {
+     "w": "the",
+     "start": 44.720333,
+     "end": 44.810333
+    },
+    {
+     "w": "tutor",
+     "start": 44.760333,
+     "end": 45.030333
+    },
+    {
+     "w": "is",
+     "start": 44.980333,
+     "end": 45.250333
+    },
+    {
+     "w": "shifting",
+     "start": 45.200333,
+     "end": 45.630333
+    },
+    {
+     "w": "from",
+     "start": 45.580333,
+     "end": 45.970333
+    },
+    {
+     "w": "a",
+     "start": 45.920333,
+     "end": 46.190333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 46.14,
+   "end": 48.78,
+   "text": "lecture at a podium to an AI",
+   "words": [
+    {
+     "w": "lecture",
+     "start": 46.140333,
+     "end": 46.690333
+    },
+    {
+     "w": "at",
+     "start": 46.640333,
+     "end": 47.050333
+    },
+    {
+     "w": "a",
+     "start": 47.000333,
+     "end": 47.170333
+    },
+    {
+     "w": "podium",
+     "start": 47.120333,
+     "end": 47.610333
+    },
+    {
+     "w": "to",
+     "start": 47.560333,
+     "end": 47.990333
+    },
+    {
+     "w": "an",
+     "start": 47.940333,
+     "end": 48.250333
+    },
+    {
+     "w": "AI",
+     "start": 48.200333,
+     "end": 48.750333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 48.93,
+   "end": 50.74,
+   "text": "tutor sitting beside you.",
+   "words": [
+    {
+     "w": "tutor",
+     "start": 48.933333,
+     "end": 49.370333
+    },
+    {
+     "w": "sitting",
+     "start": 49.320333,
+     "end": 49.850333
+    },
+    {
+     "w": "beside",
+     "start": 49.800333,
+     "end": 50.370333
+    },
+    {
+     "w": "you.",
+     "start": 50.320333,
+     "end": 50.710333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 50.8,
+   "end": 53.82,
+   "text": "We created the Delivery Pilot partners, the",
+   "words": [
+    {
+     "w": "We",
+     "start": 50.799667,
+     "end": 50.969667
+    },
+    {
+     "w": "created",
+     "start": 50.919667,
+     "end": 51.469667
+    },
+    {
+     "w": "the",
+     "start": 51.419667,
+     "end": 51.716667
+    },
+    {
+     "w": "Delivery",
+     "start": 51.859667,
+     "end": 52.349667
+    },
+    {
+     "w": "Pilot",
+     "start": 52.299667,
+     "end": 52.789667
+    },
+    {
+     "w": "partners,",
+     "start": 52.739667,
+     "end": 53.389667
+    },
+    {
+     "w": "the",
+     "start": 53.519667,
+     "end": 53.789667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 53.74,
+   "end": 56.14,
+   "text": "pilots, where you can constantly ask, learn,",
+   "words": [
+    {
+     "w": "pilots,",
+     "start": 53.739667,
+     "end": 54.129667
+    },
+    {
+     "w": "where",
+     "start": 54.180333,
+     "end": 54.410333
+    },
+    {
+     "w": "you",
+     "start": 54.360333,
+     "end": 54.590333
+    },
+    {
+     "w": "can",
+     "start": 54.540333,
+     "end": 54.790333
+    },
+    {
+     "w": "constantly",
+     "start": 54.740333,
+     "end": 55.310333
+    },
+    {
+     "w": "ask,",
+     "start": 55.260333,
+     "end": 55.730333
+    },
+    {
+     "w": "learn,",
+     "start": 55.819667,
+     "end": 56.109667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 56.26,
+   "end": 58.1,
+   "text": "build and iterate with AI.",
+   "words": [
+    {
+     "w": "build",
+     "start": 56.259667,
+     "end": 56.549667
+    },
+    {
+     "w": "and",
+     "start": 56.759667,
+     "end": 56.889667
+    },
+    {
+     "w": "iterate",
+     "start": 56.839667,
+     "end": 57.309667
+    },
+    {
+     "w": "with",
+     "start": 57.259667,
+     "end": 57.649667
+    },
+    {
+     "w": "AI.",
+     "start": 57.599667,
+     "end": 58.069667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 58.7,
+   "end": 61.06,
+   "text": "High-tech is the AI, high-touch is the",
+   "words": [
+    {
+     "w": "High-tech",
+     "start": 58.7,
+     "end": 59.29
+    },
+    {
+     "w": "is",
+     "start": 59.24,
+     "end": 59.63
+    },
+    {
+     "w": "the",
+     "start": 59.58,
+     "end": 59.77
+    },
+    {
+     "w": "AI,",
+     "start": 59.72,
+     "end": 60.07
+    },
+    {
+     "w": "high-touch",
+     "start": 60.12,
+     "end": 60.55
+    },
+    {
+     "w": "is",
+     "start": 60.5,
+     "end": 60.85
+    },
+    {
+     "w": "the",
+     "start": 60.8,
+     "end": 61.03
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 60.98,
+   "end": 63.2,
+   "text": "pilots in our community that's going to",
+   "words": [
+    {
+     "w": "pilots",
+     "start": 60.98,
+     "end": 61.45
+    },
+    {
+     "w": "in",
+     "start": 61.4,
+     "end": 61.69
+    },
+    {
+     "w": "our",
+     "start": 61.64,
+     "end": 61.83
+    },
+    {
+     "w": "community",
+     "start": 61.78,
+     "end": 62.31
+    },
+    {
+     "w": "that's",
+     "start": 62.5,
+     "end": 62.85
+    },
+    {
+     "w": "going",
+     "start": 62.8,
+     "end": 62.99
+    },
+    {
+     "w": "to",
+     "start": 62.94,
+     "end": 63.17
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 63.12,
+   "end": 64.4,
+   "text": "help you in your journey.",
+   "words": [
+    {
+     "w": "help",
+     "start": 63.12,
+     "end": 63.43
+    },
+    {
+     "w": "you",
+     "start": 63.38,
+     "end": 63.61
+    },
+    {
+     "w": "in",
+     "start": 63.56,
+     "end": 63.83
+    },
+    {
+     "w": "your",
+     "start": 63.78,
+     "end": 64.03
+    },
+    {
+     "w": "journey.",
+     "start": 63.98,
+     "end": 64.37
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 64.4,
+   "end": 66.74,
+   "text": "And unlike cramming for an exam, just",
+   "words": [
+    {
+     "w": "And",
+     "start": 64.4,
+     "end": 64.71
+    },
+    {
+     "w": "unlike",
+     "start": 64.66,
+     "end": 65.21
+    },
+    {
+     "w": "cramming",
+     "start": 65.16,
+     "end": 65.73
+    },
+    {
+     "w": "for",
+     "start": 65.68,
+     "end": 65.89
+    },
+    {
+     "w": "an",
+     "start": 65.84,
+     "end": 66.07
+    },
+    {
+     "w": "exam,",
+     "start": 66.02,
+     "end": 66.37
+    },
+    {
+     "w": "just",
+     "start": 66.519667,
+     "end": 66.709667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 66.66,
+   "end": 68.84,
+   "text": "to forget the material a week later,",
+   "words": [
+    {
+     "w": "to",
+     "start": 66.659667,
+     "end": 66.909667
+    },
+    {
+     "w": "forget",
+     "start": 66.859667,
+     "end": 67.269667
+    },
+    {
+     "w": "the",
+     "start": 67.219667,
+     "end": 67.469667
+    },
+    {
+     "w": "material",
+     "start": 67.419667,
+     "end": 67.969667
+    },
+    {
+     "w": "a",
+     "start": 67.919667,
+     "end": 68.269667
+    },
+    {
+     "w": "week",
+     "start": 68.219667,
+     "end": 68.449667
+    },
+    {
+     "w": "later,",
+     "start": 68.399667,
+     "end": 68.809667
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 68.96,
+   "end": 71.26,
+   "text": "learning how to architect AI isn't a",
+   "words": [
+    {
+     "w": "learning",
+     "start": 68.96,
+     "end": 69.31
+    },
+    {
+     "w": "how",
+     "start": 69.26,
+     "end": 69.51
+    },
+    {
+     "w": "to",
+     "start": 69.46,
+     "end": 69.69
+    },
+    {
+     "w": "architect",
+     "start": 69.64,
+     "end": 70.15
+    },
+    {
+     "w": "AI",
+     "start": 70.1,
+     "end": 70.53
+    },
+    {
+     "w": "isn't",
+     "start": 70.48,
+     "end": 71.09
+    },
+    {
+     "w": "a",
+     "start": 71.04,
+     "end": 71.23
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 71.18,
+   "end": 73.96,
+   "text": "disposable skill that you can discard after",
+   "words": [
+    {
+     "w": "disposable",
+     "start": 71.18,
+     "end": 71.79
+    },
+    {
+     "w": "skill",
+     "start": 71.74,
+     "end": 72.29
+    },
+    {
+     "w": "that",
+     "start": 72.24,
+     "end": 72.483
+    },
+    {
+     "w": "you",
+     "start": 72.620333,
+     "end": 72.850333
+    },
+    {
+     "w": "can",
+     "start": 72.800333,
+     "end": 73.030333
+    },
+    {
+     "w": "discard",
+     "start": 72.980333,
+     "end": 73.570333
+    },
+    {
+     "w": "after",
+     "start": 73.520333,
+     "end": 73.930333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 73.88,
+   "end": 76.5,
+   "text": "the graduation. It is a strong compounding",
+   "words": [
+    {
+     "w": "the",
+     "start": 73.880333,
+     "end": 74.090333
+    },
+    {
+     "w": "graduation.",
+     "start": 74.040333,
+     "end": 74.550333
+    },
+    {
+     "w": "It",
+     "start": 74.64,
+     "end": 74.85
+    },
+    {
+     "w": "is",
+     "start": 74.8,
+     "end": 75.01
+    },
+    {
+     "w": "a",
+     "start": 74.96,
+     "end": 75.15
+    },
+    {
+     "w": "strong",
+     "start": 75.1,
+     "end": 75.61
+    },
+    {
+     "w": "compounding",
+     "start": 75.56,
+     "end": 76.47
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 76.42,
+   "end": 79.08,
+   "text": "capability you are going to use every",
+   "words": [
+    {
+     "w": "capability",
+     "start": 76.42,
+     "end": 77.17
+    },
+    {
+     "w": "you",
+     "start": 77.12,
+     "end": 77.69
+    },
+    {
+     "w": "are",
+     "start": 77.64,
+     "end": 77.81
+    },
+    {
+     "w": "going",
+     "start": 77.76,
+     "end": 78.07
+    },
+    {
+     "w": "to",
+     "start": 78.02,
+     "end": 78.27
+    },
+    {
+     "w": "use",
+     "start": 78.22,
+     "end": 78.55
+    },
+    {
+     "w": "every",
+     "start": 78.5,
+     "end": 79.05
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 79,
+   "end": 80.32,
+   "text": "single day in the future.",
+   "words": [
+    {
+     "w": "single",
+     "start": 79,
+     "end": 79.43
+    },
+    {
+     "w": "day",
+     "start": 79.38,
+     "end": 79.73
+    },
+    {
+     "w": "in",
+     "start": 79.68,
+     "end": 79.87
+    },
+    {
+     "w": "the",
+     "start": 79.82,
+     "end": 79.99
+    },
+    {
+     "w": "future.",
+     "start": 79.94,
+     "end": 80.29
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 80.38,
+   "end": 82.88,
+   "text": "That is why getting into certification at",
+   "words": [
+    {
+     "w": "That",
+     "start": 80.380333,
+     "end": 80.650333
+    },
+    {
+     "w": "is",
+     "start": 80.600333,
+     "end": 80.790333
+    },
+    {
+     "w": "why",
+     "start": 80.740333,
+     "end": 81.070333
+    },
+    {
+     "w": "getting",
+     "start": 81.020333,
+     "end": 81.450333
+    },
+    {
+     "w": "into",
+     "start": 81.400333,
+     "end": 81.770333
+    },
+    {
+     "w": "certification",
+     "start": 81.720333,
+     "end": 82.370333
+    },
+    {
+     "w": "at",
+     "start": 82.320333,
+     "end": 82.850333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 82.8,
+   "end": 85.4,
+   "text": "my age made complete sense to me.",
+   "words": [
+    {
+     "w": "my",
+     "start": 82.800333,
+     "end": 83.110333
+    },
+    {
+     "w": "age",
+     "start": 83.060333,
+     "end": 83.550333
+    },
+    {
+     "w": "made",
+     "start": 83.500333,
+     "end": 84.130333
+    },
+    {
+     "w": "complete",
+     "start": 84.080333,
+     "end": 84.610333
+    },
+    {
+     "w": "sense",
+     "start": 84.560333,
+     "end": 85.010333
+    },
+    {
+     "w": "to",
+     "start": 84.960333,
+     "end": 85.230333
+    },
+    {
+     "w": "me.",
+     "start": 85.180333,
+     "end": 85.370333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 85.44,
+   "end": 86.86,
+   "text": "and if you are looking for a",
+   "words": [
+    {
+     "w": "and",
+     "start": 85.440333,
+     "end": 85.690333
+    },
+    {
+     "w": "if",
+     "start": 85.640333,
+     "end": 85.970333
+    },
+    {
+     "w": "you",
+     "start": 85.920333,
+     "end": 86.090333
+    },
+    {
+     "w": "are",
+     "start": 86.040333,
+     "end": 86.190333
+    },
+    {
+     "w": "looking",
+     "start": 86.140333,
+     "end": 86.450333
+    },
+    {
+     "w": "for",
+     "start": 86.400333,
+     "end": 86.690333
+    },
+    {
+     "w": "a",
+     "start": 86.640333,
+     "end": 86.830333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 86.78,
+   "end": 88.4,
+   "text": "job right now, I know the market",
+   "words": [
+    {
+     "w": "job",
+     "start": 86.780333,
+     "end": 87.070333
+    },
+    {
+     "w": "right",
+     "start": 87.020333,
+     "end": 87.270333
+    },
+    {
+     "w": "now,",
+     "start": 87.220333,
+     "end": 87.490333
+    },
+    {
+     "w": "I",
+     "start": 87.520333,
+     "end": 87.710333
+    },
+    {
+     "w": "know",
+     "start": 87.660333,
+     "end": 87.890333
+    },
+    {
+     "w": "the",
+     "start": 87.840333,
+     "end": 88.070333
+    },
+    {
+     "w": "market",
+     "start": 88.020333,
+     "end": 88.370333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 88.32,
+   "end": 90.7,
+   "text": "is tight. Pay close attention because the",
+   "words": [
+    {
+     "w": "is",
+     "start": 88.320333,
+     "end": 88.650333
+    },
+    {
+     "w": "tight.",
+     "start": 88.600333,
+     "end": 88.870333
+    },
+    {
+     "w": "Pay",
+     "start": 88.9,
+     "end": 89.15
+    },
+    {
+     "w": "close",
+     "start": 89.1,
+     "end": 89.51
+    },
+    {
+     "w": "attention",
+     "start": 89.46,
+     "end": 89.97
+    },
+    {
+     "w": "because",
+     "start": 89.92,
+     "end": 90.41
+    },
+    {
+     "w": "the",
+     "start": 90.36,
+     "end": 90.67
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 90.62,
+   "end": 94.14,
+   "text": "architectural mindset is the exact foundation for",
+   "words": [
+    {
+     "w": "architectural",
+     "start": 90.62,
+     "end": 91.19
+    },
+    {
+     "w": "mindset",
+     "start": 91.14,
+     "end": 91.69
+    },
+    {
+     "w": "is",
+     "start": 91.64,
+     "end": 91.983
+    },
+    {
+     "w": "the",
+     "start": 92.140333,
+     "end": 92.350333
+    },
+    {
+     "w": "exact",
+     "start": 92.300333,
+     "end": 92.810333
+    },
+    {
+     "w": "foundation",
+     "start": 92.760333,
+     "end": 93.470333
+    },
+    {
+     "w": "for",
+     "start": 93.420333,
+     "end": 94.110333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 94.06,
+   "end": 96.58,
+   "text": "the jobs that are actually going to",
+   "words": [
+    {
+     "w": "the",
+     "start": 94.060333,
+     "end": 94.310333
+    },
+    {
+     "w": "jobs",
+     "start": 94.260333,
+     "end": 94.630333
+    },
+    {
+     "w": "that",
+     "start": 94.580333,
+     "end": 94.930333
+    },
+    {
+     "w": "are",
+     "start": 94.880333,
+     "end": 95.190333
+    },
+    {
+     "w": "actually",
+     "start": 95.140333,
+     "end": 95.750333
+    },
+    {
+     "w": "going",
+     "start": 95.700333,
+     "end": 96.330333
+    },
+    {
+     "w": "to",
+     "start": 96.280333,
+     "end": 96.550333
+    }
+   ]
+  },
+  {
+   "scene": "S1",
+   "start": 96.5,
+   "end": 98.14,
+   "text": "exist over the few years.",
+   "words": [
+    {
+     "w": "exist",
+     "start": 96.500333,
+     "end": 96.990333
+    },
+    {
+     "w": "over",
+     "start": 96.940333,
+     "end": 97.350333
+    },
+    {
+     "w": "the",
+     "start": 97.300333,
+     "end": 97.570333
+    },
+    {
+     "w": "few",
+     "start": 97.520333,
+     "end": 97.790333
+    },
+    {
+     "w": "years.",
+     "start": 97.740333,
+     "end": 98.110333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 98.22,
+   "end": 100.4,
+   "text": "Before we dive into the exam domains,",
+   "words": [
+    {
+     "w": "Before",
+     "start": 98.219667,
+     "end": 98.849667
+    },
+    {
+     "w": "we",
+     "start": 98.799667,
+     "end": 99.029667
+    },
+    {
+     "w": "dive",
+     "start": 98.979667,
+     "end": 99.329667
+    },
+    {
+     "w": "into",
+     "start": 99.279667,
+     "end": 99.589667
+    },
+    {
+     "w": "the",
+     "start": 99.539667,
+     "end": 99.709667
+    },
+    {
+     "w": "exam",
+     "start": 99.659667,
+     "end": 100.049667
+    },
+    {
+     "w": "domains,",
+     "start": 99.999667,
+     "end": 100.369667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 100.44,
+   "end": 102.3,
+   "text": "you need to understand the mental model",
+   "words": [
+    {
+     "w": "you",
+     "start": 100.44,
+     "end": 100.51
+    },
+    {
+     "w": "need",
+     "start": 100.46,
+     "end": 100.65
+    },
+    {
+     "w": "to",
+     "start": 100.6,
+     "end": 100.79
+    },
+    {
+     "w": "understand",
+     "start": 100.74,
+     "end": 101.31
+    },
+    {
+     "w": "the",
+     "start": 101.26,
+     "end": 101.51
+    },
+    {
+     "w": "mental",
+     "start": 101.46,
+     "end": 101.81
+    },
+    {
+     "w": "model",
+     "start": 101.76,
+     "end": 102.27
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 102.33,
+   "end": 104.8,
+   "text": "Anthropic is testing for because it is",
+   "words": [
+    {
+     "w": "Anthropic",
+     "start": 102.333333,
+     "end": 102.970333
+    },
+    {
+     "w": "is",
+     "start": 102.920333,
+     "end": 103.210333
+    },
+    {
+     "w": "testing",
+     "start": 103.160333,
+     "end": 103.550333
+    },
+    {
+     "w": "for",
+     "start": 103.500333,
+     "end": 103.810333
+    },
+    {
+     "w": "because",
+     "start": 103.760333,
+     "end": 104.170333
+    },
+    {
+     "w": "it",
+     "start": 104.120333,
+     "end": 104.45
+    },
+    {
+     "w": "is",
+     "start": 104.6,
+     "end": 104.77
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 104.72,
+   "end": 106.72,
+   "text": "the exact same shift I had to",
+   "words": [
+    {
+     "w": "the",
+     "start": 104.72,
+     "end": 104.89
+    },
+    {
+     "w": "exact",
+     "start": 104.84,
+     "end": 105.31
+    },
+    {
+     "w": "same",
+     "start": 105.26,
+     "end": 105.61
+    },
+    {
+     "w": "shift",
+     "start": 105.56,
+     "end": 105.99
+    },
+    {
+     "w": "I",
+     "start": 105.94,
+     "end": 106.31
+    },
+    {
+     "w": "had",
+     "start": 106.26,
+     "end": 106.53
+    },
+    {
+     "w": "to",
+     "start": 106.48,
+     "end": 106.69
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 106.64,
+   "end": 109.02,
+   "text": "figure out the hard way when building",
+   "words": [
+    {
+     "w": "figure",
+     "start": 106.64,
+     "end": 106.95
+    },
+    {
+     "w": "out",
+     "start": 106.9,
+     "end": 107.29
+    },
+    {
+     "w": "the",
+     "start": 107.366667,
+     "end": 107.589667
+    },
+    {
+     "w": "hard",
+     "start": 107.539667,
+     "end": 107.949667
+    },
+    {
+     "w": "way",
+     "start": 107.899667,
+     "end": 108.269667
+    },
+    {
+     "w": "when",
+     "start": 108.3,
+     "end": 108.59
+    },
+    {
+     "w": "building",
+     "start": 108.54,
+     "end": 108.99
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 108.94,
+   "end": 110.28,
+   "text": "my own production bots.",
+   "words": [
+    {
+     "w": "my",
+     "start": 108.94,
+     "end": 109.21
+    },
+    {
+     "w": "own",
+     "start": 109.16,
+     "end": 109.49
+    },
+    {
+     "w": "production",
+     "start": 109.44,
+     "end": 109.97
+    },
+    {
+     "w": "bots.",
+     "start": 109.92,
+     "end": 110.25
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 110.34,
+   "end": 112.16,
+   "text": "For the last few years, we lived",
+   "words": [
+    {
+     "w": "For",
+     "start": 110.34,
+     "end": 110.59
+    },
+    {
+     "w": "the",
+     "start": 110.54,
+     "end": 110.73
+    },
+    {
+     "w": "last",
+     "start": 110.68,
+     "end": 110.93
+    },
+    {
+     "w": "few",
+     "start": 110.88,
+     "end": 111.17
+    },
+    {
+     "w": "years,",
+     "start": 111.12,
+     "end": 111.53
+    },
+    {
+     "w": "we",
+     "start": 111.66,
+     "end": 111.85
+    },
+    {
+     "w": "lived",
+     "start": 111.8,
+     "end": 112.13
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 112.08,
+   "end": 113.84,
+   "text": "in a reactive computing era.",
+   "words": [
+    {
+     "w": "in",
+     "start": 112.08,
+     "end": 112.27
+    },
+    {
+     "w": "a",
+     "start": 112.22,
+     "end": 112.37
+    },
+    {
+     "w": "reactive",
+     "start": 112.32,
+     "end": 112.79
+    },
+    {
+     "w": "computing",
+     "start": 112.74,
+     "end": 113.37
+    },
+    {
+     "w": "era.",
+     "start": 113.32,
+     "end": 113.81
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 113.88,
+   "end": 116.02,
+   "text": "A user clicked a button, an API",
+   "words": [
+    {
+     "w": "A",
+     "start": 113.880333,
+     "end": 114.070333
+    },
+    {
+     "w": "user",
+     "start": 114.020333,
+     "end": 114.490333
+    },
+    {
+     "w": "clicked",
+     "start": 114.440333,
+     "end": 114.930333
+    },
+    {
+     "w": "a",
+     "start": 114.880333,
+     "end": 115.090333
+    },
+    {
+     "w": "button,",
+     "start": 115.040333,
+     "end": 115.390333
+    },
+    {
+     "w": "an",
+     "start": 115.42,
+     "end": 115.61
+    },
+    {
+     "w": "API",
+     "start": 115.56,
+     "end": 115.99
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 115.94,
+   "end": 118.8,
+   "text": "fired, a deterministic function ran and the",
+   "words": [
+    {
+     "w": "fired,",
+     "start": 115.94,
+     "end": 116.41
+    },
+    {
+     "w": "a",
+     "start": 116.500333,
+     "end": 116.670333
+    },
+    {
+     "w": "deterministic",
+     "start": 116.620333,
+     "end": 117.410333
+    },
+    {
+     "w": "function",
+     "start": 117.360333,
+     "end": 117.830333
+    },
+    {
+     "w": "ran",
+     "start": 117.780333,
+     "end": 118.150333
+    },
+    {
+     "w": "and",
+     "start": 118.340333,
+     "end": 118.570333
+    },
+    {
+     "w": "the",
+     "start": 118.520333,
+     "end": 118.770333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 118.72,
+   "end": 120.24,
+   "text": "system went back to sleep.",
+   "words": [
+    {
+     "w": "system",
+     "start": 118.720333,
+     "end": 119.150333
+    },
+    {
+     "w": "went",
+     "start": 119.100333,
+     "end": 119.550333
+    },
+    {
+     "w": "back",
+     "start": 119.500333,
+     "end": 119.770333
+    },
+    {
+     "w": "to",
+     "start": 119.720333,
+     "end": 119.990333
+    },
+    {
+     "w": "sleep.",
+     "start": 119.940333,
+     "end": 120.210333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 120.3,
+   "end": 122.6,
+   "text": "You paid for the compute once per",
+   "words": [
+    {
+     "w": "You",
+     "start": 120.300333,
+     "end": 120.490333
+    },
+    {
+     "w": "paid",
+     "start": 120.440333,
+     "end": 120.770333
+    },
+    {
+     "w": "for",
+     "start": 120.720333,
+     "end": 120.990333
+    },
+    {
+     "w": "the",
+     "start": 120.940333,
+     "end": 121.150333
+    },
+    {
+     "w": "compute",
+     "start": 121.100333,
+     "end": 121.710333
+    },
+    {
+     "w": "once",
+     "start": 121.9,
+     "end": 122.25
+    },
+    {
+     "w": "per",
+     "start": 122.2,
+     "end": 122.57
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 122.52,
+   "end": 126.02,
+   "text": "transaction and your software stayed frozen until",
+   "words": [
+    {
+     "w": "transaction",
+     "start": 122.52,
+     "end": 123.23
+    },
+    {
+     "w": "and",
+     "start": 123.4,
+     "end": 123.79
+    },
+    {
+     "w": "your",
+     "start": 123.74,
+     "end": 124.01
+    },
+    {
+     "w": "software",
+     "start": 123.96,
+     "end": 124.45
+    },
+    {
+     "w": "stayed",
+     "start": 124.4,
+     "end": 124.91
+    },
+    {
+     "w": "frozen",
+     "start": 124.86,
+     "end": 125.45
+    },
+    {
+     "w": "until",
+     "start": 125.533333,
+     "end": 125.990333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 125.94,
+   "end": 128.66,
+   "text": "a human developer pushed the new commit.",
+   "words": [
+    {
+     "w": "a",
+     "start": 125.940333,
+     "end": 126.230333
+    },
+    {
+     "w": "human",
+     "start": 126.180333,
+     "end": 126.610333
+    },
+    {
+     "w": "developer",
+     "start": 126.560333,
+     "end": 127.150333
+    },
+    {
+     "w": "pushed",
+     "start": 127.100333,
+     "end": 127.690333
+    },
+    {
+     "w": "the",
+     "start": 127.640333,
+     "end": 127.870333
+    },
+    {
+     "w": "new",
+     "start": 127.820333,
+     "end": 128.110333
+    },
+    {
+     "w": "commit.",
+     "start": 128.233333,
+     "end": 128.630333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 128.68,
+   "end": 130.4,
+   "text": "That era is over right now.",
+   "words": [
+    {
+     "w": "That",
+     "start": 128.680333,
+     "end": 129.010333
+    },
+    {
+     "w": "era",
+     "start": 128.960333,
+     "end": 129.250333
+    },
+    {
+     "w": "is",
+     "start": 129.200333,
+     "end": 129.470333
+    },
+    {
+     "w": "over",
+     "start": 129.420333,
+     "end": 129.870333
+    },
+    {
+     "w": "right",
+     "start": 129.820333,
+     "end": 130.110333
+    },
+    {
+     "w": "now.",
+     "start": 130.060333,
+     "end": 130.370333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 130.5,
+   "end": 133.06,
+   "text": "When you build agents with AI, we",
+   "words": [
+    {
+     "w": "When",
+     "start": 130.499667,
+     "end": 130.809667
+    },
+    {
+     "w": "you",
+     "start": 130.759667,
+     "end": 130.989667
+    },
+    {
+     "w": "build",
+     "start": 130.939667,
+     "end": 131.389667
+    },
+    {
+     "w": "agents",
+     "start": 131.5,
+     "end": 132.07
+    },
+    {
+     "w": "with",
+     "start": 132.02,
+     "end": 132.39
+    },
+    {
+     "w": "AI,",
+     "start": 132.34,
+     "end": 132.79
+    },
+    {
+     "w": "we",
+     "start": 132.9,
+     "end": 133.03
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 132.98,
+   "end": 136.02,
+   "text": "are operating in a proactive computing era.",
+   "words": [
+    {
+     "w": "are",
+     "start": 132.98,
+     "end": 133.15
+    },
+    {
+     "w": "operating",
+     "start": 133.1,
+     "end": 133.75
+    },
+    {
+     "w": "in",
+     "start": 133.7,
+     "end": 134.13
+    },
+    {
+     "w": "a",
+     "start": 134.08,
+     "end": 134.29
+    },
+    {
+     "w": "proactive",
+     "start": 134.24,
+     "end": 134.85
+    },
+    {
+     "w": "computing",
+     "start": 134.8,
+     "end": 135.57
+    },
+    {
+     "w": "era.",
+     "start": 135.52,
+     "end": 135.99
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 136.1,
+   "end": 138.82,
+   "text": "And here is the financial and architectural",
+   "words": [
+    {
+     "w": "And",
+     "start": 136.1,
+     "end": 136.49
+    },
+    {
+     "w": "here",
+     "start": 136.44,
+     "end": 136.89
+    },
+    {
+     "w": "is",
+     "start": 136.84,
+     "end": 137.09
+    },
+    {
+     "w": "the",
+     "start": 137.04,
+     "end": 137.27
+    },
+    {
+     "w": "financial",
+     "start": 137.22,
+     "end": 137.81
+    },
+    {
+     "w": "and",
+     "start": 137.76,
+     "end": 138.11
+    },
+    {
+     "w": "architectural",
+     "start": 138.06,
+     "end": 138.79
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 138.74,
+   "end": 142.64,
+   "text": "reality that dinosaur era lectures aren't preparing",
+   "words": [
+    {
+     "w": "reality",
+     "start": 138.74,
+     "end": 139.51
+    },
+    {
+     "w": "that",
+     "start": 139.46,
+     "end": 139.783
+    },
+    {
+     "w": "dinosaur",
+     "start": 139.980333,
+     "end": 140.510333
+    },
+    {
+     "w": "era",
+     "start": 140.460333,
+     "end": 141.130333
+    },
+    {
+     "w": "lectures",
+     "start": 141.080333,
+     "end": 141.590333
+    },
+    {
+     "w": "aren't",
+     "start": 141.540333,
+     "end": 142.170333
+    },
+    {
+     "w": "preparing",
+     "start": 142.120333,
+     "end": 142.610333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 142.56,
+   "end": 143.56,
+   "text": "the students for.",
+   "words": [
+    {
+     "w": "the",
+     "start": 142.560333,
+     "end": 142.830333
+    },
+    {
+     "w": "students",
+     "start": 142.780333,
+     "end": 143.210333
+    },
+    {
+     "w": "for.",
+     "start": 143.160333,
+     "end": 143.530333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 143.58,
+   "end": 145.74,
+   "text": "In a proactive era, You aren't paying",
+   "words": [
+    {
+     "w": "In",
+     "start": 143.579667,
+     "end": 143.829667
+    },
+    {
+     "w": "a",
+     "start": 143.779667,
+     "end": 143.949667
+    },
+    {
+     "w": "proactive",
+     "start": 143.899667,
+     "end": 144.449667
+    },
+    {
+     "w": "era,",
+     "start": 144.399667,
+     "end": 144.829667
+    },
+    {
+     "w": "You",
+     "start": 144.96,
+     "end": 145.15
+    },
+    {
+     "w": "aren't",
+     "start": 145.1,
+     "end": 145.47
+    },
+    {
+     "w": "paying",
+     "start": 145.42,
+     "end": 145.71
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 145.66,
+   "end": 148.02,
+   "text": "just one time development costs anymore.",
+   "words": [
+    {
+     "w": "just",
+     "start": 145.66,
+     "end": 146.07
+    },
+    {
+     "w": "one",
+     "start": 146.02,
+     "end": 146.31
+    },
+    {
+     "w": "time",
+     "start": 146.26,
+     "end": 146.59
+    },
+    {
+     "w": "development",
+     "start": 146.54,
+     "end": 147.13
+    },
+    {
+     "w": "costs",
+     "start": 147.08,
+     "end": 147.61
+    },
+    {
+     "w": "anymore.",
+     "start": 147.56,
+     "end": 147.99
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 147.97,
+   "end": 151.54,
+   "text": "You are continuously funding three engines running",
+   "words": [
+    {
+     "w": "You",
+     "start": 147.966667,
+     "end": 148.209667
+    },
+    {
+     "w": "are",
+     "start": 148.159667,
+     "end": 148.429667
+    },
+    {
+     "w": "continuously",
+     "start": 148.379667,
+     "end": 149.149667
+    },
+    {
+     "w": "funding",
+     "start": 149.099667,
+     "end": 149.889667
+    },
+    {
+     "w": "three",
+     "start": 149.839667,
+     "end": 150.549667
+    },
+    {
+     "w": "engines",
+     "start": 150.499667,
+     "end": 151.089667
+    },
+    {
+     "w": "running",
+     "start": 151.039667,
+     "end": 151.509667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 151.46,
+   "end": 152.2,
+   "text": "in the background.",
+   "words": [
+    {
+     "w": "in",
+     "start": 151.459667,
+     "end": 151.729667
+    },
+    {
+     "w": "the",
+     "start": 151.679667,
+     "end": 151.829667
+    },
+    {
+     "w": "background.",
+     "start": 151.779667,
+     "end": 152.169667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 152.2,
+   "end": 154.22,
+   "text": "First iterative learning loops.",
+   "words": [
+    {
+     "w": "First",
+     "start": 152.2,
+     "end": 152.59
+    },
+    {
+     "w": "iterative",
+     "start": 152.54,
+     "end": 153.47
+    },
+    {
+     "w": "learning",
+     "start": 153.42,
+     "end": 153.77
+    },
+    {
+     "w": "loops.",
+     "start": 153.72,
+     "end": 154.19
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 154.23,
+   "end": 156.14,
+   "text": "Your bots aren't static.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 154.233333,
+     "end": 154.630333
+    },
+    {
+     "w": "bots",
+     "start": 154.580333,
+     "end": 155.070333
+    },
+    {
+     "w": "aren't",
+     "start": 155.020333,
+     "end": 155.610333
+    },
+    {
+     "w": "static.",
+     "start": 155.560333,
+     "end": 156.110333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 156.2,
+   "end": 158.78,
+   "text": "Every failure mode, edge case and user",
+   "words": [
+    {
+     "w": "Every",
+     "start": 156.2,
+     "end": 156.61
+    },
+    {
+     "w": "failure",
+     "start": 156.56,
+     "end": 157.01
+    },
+    {
+     "w": "mode,",
+     "start": 156.96,
+     "end": 157.31
+    },
+    {
+     "w": "edge",
+     "start": 157.333333,
+     "end": 157.530333
+    },
+    {
+     "w": "case",
+     "start": 157.480333,
+     "end": 157.870333
+    },
+    {
+     "w": "and",
+     "start": 157.820333,
+     "end": 158.290333
+    },
+    {
+     "w": "user",
+     "start": 158.240333,
+     "end": 158.750333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 158.7,
+   "end": 162.14,
+   "text": "correction feeds back into evaluation data sets,",
+   "words": [
+    {
+     "w": "correction",
+     "start": 158.700333,
+     "end": 159.290333
+    },
+    {
+     "w": "feeds",
+     "start": 159.240333,
+     "end": 159.910333
+    },
+    {
+     "w": "back",
+     "start": 159.860333,
+     "end": 160.150333
+    },
+    {
+     "w": "into",
+     "start": 160.100333,
+     "end": 160.490333
+    },
+    {
+     "w": "evaluation",
+     "start": 160.440333,
+     "end": 161.170333
+    },
+    {
+     "w": "data",
+     "start": 161.4,
+     "end": 161.75
+    },
+    {
+     "w": "sets,",
+     "start": 161.7,
+     "end": 162.11
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 162.13,
+   "end": 166.38,
+   "text": "dynamic context retrieval and prompt or routing refinements.",
+   "words": [
+    {
+     "w": "dynamic",
+     "start": 162.133333,
+     "end": 162.410333
+    },
+    {
+     "w": "context",
+     "start": 162.360333,
+     "end": 162.970333
+    },
+    {
+     "w": "retrieval",
+     "start": 162.920333,
+     "end": 163.610333
+    },
+    {
+     "w": "and",
+     "start": 163.733333,
+     "end": 164.030333
+    },
+    {
+     "w": "prompt",
+     "start": 163.980333,
+     "end": 164.590333
+    },
+    {
+     "w": "or",
+     "start": 164.540333,
+     "end": 165.090333
+    },
+    {
+     "w": "routing",
+     "start": 165.040333,
+     "end": 165.590333
+    },
+    {
+     "w": "refinements.",
+     "start": 165.540333,
+     "end": 166.350333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 166.37,
+   "end": 168.2,
+   "text": "The reality is you are paying for",
+   "words": [
+    {
+     "w": "The",
+     "start": 166.366667,
+     "end": 166.589667
+    },
+    {
+     "w": "reality",
+     "start": 166.539667,
+     "end": 166.969667
+    },
+    {
+     "w": "is",
+     "start": 166.919667,
+     "end": 167.289667
+    },
+    {
+     "w": "you",
+     "start": 167.239667,
+     "end": 167.449667
+    },
+    {
+     "w": "are",
+     "start": 167.399667,
+     "end": 167.569667
+    },
+    {
+     "w": "paying",
+     "start": 167.519667,
+     "end": 167.869667
+    },
+    {
+     "w": "for",
+     "start": 167.819667,
+     "end": 168.169667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 168.12,
+   "end": 170.32,
+   "text": "tokens to evaluate tokens.",
+   "words": [
+    {
+     "w": "tokens",
+     "start": 168.119667,
+     "end": 168.609667
+    },
+    {
+     "w": "to",
+     "start": 168.559667,
+     "end": 168.909667
+    },
+    {
+     "w": "evaluate",
+     "start": 168.859667,
+     "end": 169.509667
+    },
+    {
+     "w": "tokens.",
+     "start": 169.733333,
+     "end": 170.290333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 170.33,
+   "end": 173.54,
+   "text": "Second security In a deterministic app, you",
+   "words": [
+    {
+     "w": "Second",
+     "start": 170.333333,
+     "end": 170.770333
+    },
+    {
+     "w": "security",
+     "start": 170.720333,
+     "end": 171.430333
+    },
+    {
+     "w": "In",
+     "start": 171.380333,
+     "end": 171.95
+    },
+    {
+     "w": "a",
+     "start": 172.02,
+     "end": 172.25
+    },
+    {
+     "w": "deterministic",
+     "start": 172.2,
+     "end": 172.97
+    },
+    {
+     "w": "app,",
+     "start": 172.92,
+     "end": 173.29
+    },
+    {
+     "w": "you",
+     "start": 173.333333,
+     "end": 173.510333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 173.46,
+   "end": 176.48,
+   "text": "patched a SQL injection vulnerability only once.",
+   "words": [
+    {
+     "w": "patched",
+     "start": 173.460333,
+     "end": 173.670333
+    },
+    {
+     "w": "a",
+     "start": 173.620333,
+     "end": 173.890333
+    },
+    {
+     "w": "SQL",
+     "start": 173.840333,
+     "end": 174.250333
+    },
+    {
+     "w": "injection",
+     "start": 174.200333,
+     "end": 174.690333
+    },
+    {
+     "w": "vulnerability",
+     "start": 174.640333,
+     "end": 175.430333
+    },
+    {
+     "w": "only",
+     "start": 175.380333,
+     "end": 176.070333
+    },
+    {
+     "w": "once.",
+     "start": 176.020333,
+     "end": 176.450333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 176.7,
+   "end": 179.38,
+   "text": "In an agentic systems connected to live",
+   "words": [
+    {
+     "w": "In",
+     "start": 176.700333,
+     "end": 176.890333
+    },
+    {
+     "w": "an",
+     "start": 176.840333,
+     "end": 177.050333
+    },
+    {
+     "w": "agentic",
+     "start": 177.000333,
+     "end": 177.630333
+    },
+    {
+     "w": "systems",
+     "start": 177.580333,
+     "end": 178.010333
+    },
+    {
+     "w": "connected",
+     "start": 177.960333,
+     "end": 178.630333
+    },
+    {
+     "w": "to",
+     "start": 178.580333,
+     "end": 178.85
+    },
+    {
+     "w": "live",
+     "start": 178.98,
+     "end": 179.35
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 179.3,
+   "end": 182.72,
+   "text": "tools and MCP servers, prompt injection and",
+   "words": [
+    {
+     "w": "tools",
+     "start": 179.3,
+     "end": 179.75
+    },
+    {
+     "w": "and",
+     "start": 179.7,
+     "end": 180.29
+    },
+    {
+     "w": "MCP",
+     "start": 180.24,
+     "end": 180.95
+    },
+    {
+     "w": "servers,",
+     "start": 180.9,
+     "end": 181.41
+    },
+    {
+     "w": "prompt",
+     "start": 181.466667,
+     "end": 181.729667
+    },
+    {
+     "w": "injection",
+     "start": 181.679667,
+     "end": 182.269667
+    },
+    {
+     "w": "and",
+     "start": 182.219667,
+     "end": 182.689667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 182.64,
+   "end": 186.26,
+   "text": "data exfiltration vectors evolve constantly.",
+   "words": [
+    {
+     "w": "data",
+     "start": 182.639667,
+     "end": 183.109667
+    },
+    {
+     "w": "exfiltration",
+     "start": 183.059667,
+     "end": 184.149667
+    },
+    {
+     "w": "vectors",
+     "start": 184.333333,
+     "end": 184.830333
+    },
+    {
+     "w": "evolve",
+     "start": 184.780333,
+     "end": 185.410333
+    },
+    {
+     "w": "constantly.",
+     "start": 185.360333,
+     "end": 186.230333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 186.4,
+   "end": 188.22,
+   "text": "Security isn't one time audit.",
+   "words": [
+    {
+     "w": "Security",
+     "start": 186.399667,
+     "end": 187.009667
+    },
+    {
+     "w": "isn't",
+     "start": 186.959667,
+     "end": 187.449667
+    },
+    {
+     "w": "one",
+     "start": 187.399667,
+     "end": 187.689667
+    },
+    {
+     "w": "time",
+     "start": 187.639667,
+     "end": 187.889667
+    },
+    {
+     "w": "audit.",
+     "start": 187.839667,
+     "end": 188.189667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 188.28,
+   "end": 191.54,
+   "text": "It is continuous runtime guardrail layer that",
+   "words": [
+    {
+     "w": "It",
+     "start": 188.28,
+     "end": 188.43
+    },
+    {
+     "w": "is",
+     "start": 188.38,
+     "end": 188.61
+    },
+    {
+     "w": "continuous",
+     "start": 188.56,
+     "end": 189.15
+    },
+    {
+     "w": "runtime",
+     "start": 189.433333,
+     "end": 189.870333
+    },
+    {
+     "w": "guardrail",
+     "start": 189.820333,
+     "end": 190.730333
+    },
+    {
+     "w": "layer",
+     "start": 190.680333,
+     "end": 191.150333
+    },
+    {
+     "w": "that",
+     "start": 191.233333,
+     "end": 191.510333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 191.46,
+   "end": 195.06,
+   "text": "inspects inputs and tool permissions on every",
+   "words": [
+    {
+     "w": "inspects",
+     "start": 191.460333,
+     "end": 192.190333
+    },
+    {
+     "w": "inputs",
+     "start": 192.140333,
+     "end": 192.690333
+    },
+    {
+     "w": "and",
+     "start": 192.640333,
+     "end": 193.050333
+    },
+    {
+     "w": "tool",
+     "start": 193.000333,
+     "end": 193.370333
+    },
+    {
+     "w": "permissions",
+     "start": 193.5,
+     "end": 194.11
+    },
+    {
+     "w": "on",
+     "start": 194.06,
+     "end": 194.57
+    },
+    {
+     "w": "every",
+     "start": 194.52,
+     "end": 195.03
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 194.98,
+   "end": 198.5,
+   "text": "single execution. the continuous training and upskilling.",
+   "words": [
+    {
+     "w": "single",
+     "start": 194.98,
+     "end": 195.41
+    },
+    {
+     "w": "execution.",
+     "start": 195.36,
+     "end": 196.03
+    },
+    {
+     "w": "the",
+     "start": 196,
+     "end": 196.33
+    },
+    {
+     "w": "continuous",
+     "start": 196.3,
+     "end": 197.01
+    },
+    {
+     "w": "training",
+     "start": 196.96,
+     "end": 197.71
+    },
+    {
+     "w": "and",
+     "start": 197.66,
+     "end": 197.97
+    },
+    {
+     "w": "upskilling.",
+     "start": 197.92,
+     "end": 198.47
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 198.6,
+   "end": 201.38,
+   "text": "Because the underlying models, tool schemas and",
+   "words": [
+    {
+     "w": "Because",
+     "start": 198.6,
+     "end": 198.99
+    },
+    {
+     "w": "the",
+     "start": 198.94,
+     "end": 199.21
+    },
+    {
+     "w": "underlying",
+     "start": 199.16,
+     "end": 199.71
+    },
+    {
+     "w": "models,",
+     "start": 199.66,
+     "end": 200.19
+    },
+    {
+     "w": "tool",
+     "start": 200.240333,
+     "end": 200.430333
+    },
+    {
+     "w": "schemas",
+     "start": 200.380333,
+     "end": 200.990333
+    },
+    {
+     "w": "and",
+     "start": 200.940333,
+     "end": 201.350333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 201.3,
+   "end": 204.8,
+   "text": "orchestration patterns shift every few months, neither",
+   "words": [
+    {
+     "w": "orchestration",
+     "start": 201.300333,
+     "end": 202.250333
+    },
+    {
+     "w": "patterns",
+     "start": 202.4,
+     "end": 202.83
+    },
+    {
+     "w": "shift",
+     "start": 202.78,
+     "end": 203.29
+    },
+    {
+     "w": "every",
+     "start": 203.24,
+     "end": 203.75
+    },
+    {
+     "w": "few",
+     "start": 203.7,
+     "end": 203.99
+    },
+    {
+     "w": "months,",
+     "start": 203.94,
+     "end": 204.35
+    },
+    {
+     "w": "neither",
+     "start": 204.433333,
+     "end": 204.770333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 204.72,
+   "end": 207.66,
+   "text": "your system or your team, your architecture",
+   "words": [
+    {
+     "w": "your",
+     "start": 204.720333,
+     "end": 205.110333
+    },
+    {
+     "w": "system",
+     "start": 205.060333,
+     "end": 205.590333
+    },
+    {
+     "w": "or",
+     "start": 205.7,
+     "end": 205.97
+    },
+    {
+     "w": "your",
+     "start": 205.92,
+     "end": 206.25
+    },
+    {
+     "w": "team,",
+     "start": 206.2,
+     "end": 206.63
+    },
+    {
+     "w": "your",
+     "start": 206.633333,
+     "end": 206.970333
+    },
+    {
+     "w": "architecture",
+     "start": 206.920333,
+     "end": 207.630333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 207.58,
+   "end": 208.76,
+   "text": "can stand still.",
+   "words": [
+    {
+     "w": "can",
+     "start": 207.580333,
+     "end": 208.010333
+    },
+    {
+     "w": "stand",
+     "start": 207.960333,
+     "end": 208.410333
+    },
+    {
+     "w": "still.",
+     "start": 208.360333,
+     "end": 208.730333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 208.76,
+   "end": 210.9,
+   "text": "Once I saw my own bots relied",
+   "words": [
+    {
+     "w": "Once",
+     "start": 208.76,
+     "end": 209.11
+    },
+    {
+     "w": "I",
+     "start": 209.06,
+     "end": 209.25
+    },
+    {
+     "w": "saw",
+     "start": 209.2,
+     "end": 209.47
+    },
+    {
+     "w": "my",
+     "start": 209.42,
+     "end": 209.71
+    },
+    {
+     "w": "own",
+     "start": 209.66,
+     "end": 209.97
+    },
+    {
+     "w": "bots",
+     "start": 209.92,
+     "end": 210.35
+    },
+    {
+     "w": "relied",
+     "start": 210.3,
+     "end": 210.87
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 210.82,
+   "end": 213.76,
+   "text": "on these three continuous loops, just to",
+   "words": [
+    {
+     "w": "on",
+     "start": 210.82,
+     "end": 211.13
+    },
+    {
+     "w": "these",
+     "start": 211.08,
+     "end": 211.45
+    },
+    {
+     "w": "three",
+     "start": 211.4,
+     "end": 211.73
+    },
+    {
+     "w": "continuous",
+     "start": 211.68,
+     "end": 212.39
+    },
+    {
+     "w": "loops,",
+     "start": 212.34,
+     "end": 212.75
+    },
+    {
+     "w": "just",
+     "start": 212.959667,
+     "end": 213.369667
+    },
+    {
+     "w": "to",
+     "start": 213.319667,
+     "end": 213.729667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 213.68,
+   "end": 216.42,
+   "text": "stay reliable in production, the Claude Architect",
+   "words": [
+    {
+     "w": "stay",
+     "start": 213.679667,
+     "end": 214.089667
+    },
+    {
+     "w": "reliable",
+     "start": 214.039667,
+     "end": 214.609667
+    },
+    {
+     "w": "in",
+     "start": 214.559667,
+     "end": 214.849667
+    },
+    {
+     "w": "production,",
+     "start": 214.799667,
+     "end": 215.269667
+    },
+    {
+     "w": "the",
+     "start": 215.360333,
+     "end": 215.510333
+    },
+    {
+     "w": "Claude",
+     "start": 215.460333,
+     "end": 215.890333
+    },
+    {
+     "w": "Architect",
+     "start": 215.840333,
+     "end": 216.390333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 216.34,
+   "end": 219.36,
+   "text": "exam suddenly made total sense to me",
+   "words": [
+    {
+     "w": "exam",
+     "start": 216.340333,
+     "end": 216.930333
+    },
+    {
+     "w": "suddenly",
+     "start": 216.880333,
+     "end": 217.750333
+    },
+    {
+     "w": "made",
+     "start": 217.700333,
+     "end": 218.070333
+    },
+    {
+     "w": "total",
+     "start": 218.020333,
+     "end": 218.550333
+    },
+    {
+     "w": "sense",
+     "start": 218.500333,
+     "end": 218.950333
+    },
+    {
+     "w": "to",
+     "start": 218.900333,
+     "end": 219.170333
+    },
+    {
+     "w": "me",
+     "start": 219.120333,
+     "end": 219.330333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 219.4,
+   "end": 221.11,
+   "text": "because I'm going to use this for",
+   "words": [
+    {
+     "w": "because",
+     "start": 219.4,
+     "end": 219.75
+    },
+    {
+     "w": "I'm",
+     "start": 219.7,
+     "end": 220.03
+    },
+    {
+     "w": "going",
+     "start": 219.98,
+     "end": 220.21
+    },
+    {
+     "w": "to",
+     "start": 220.16,
+     "end": 220.41
+    },
+    {
+     "w": "use",
+     "start": 220.36,
+     "end": 220.65
+    },
+    {
+     "w": "this",
+     "start": 220.6,
+     "end": 220.89
+    },
+    {
+     "w": "for",
+     "start": 220.84,
+     "end": 221.083
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 221.22,
+   "end": 222.36,
+   "text": "the foreseeable future.",
+   "words": [
+    {
+     "w": "the",
+     "start": 221.220333,
+     "end": 221.450333
+    },
+    {
+     "w": "foreseeable",
+     "start": 221.400333,
+     "end": 222.010333
+    },
+    {
+     "w": "future.",
+     "start": 221.960333,
+     "end": 222.330333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 222.37,
+   "end": 225.06,
+   "text": "Also, it isn't testing whether you can",
+   "words": [
+    {
+     "w": "Also,",
+     "start": 222.366667,
+     "end": 222.829667
+    },
+    {
+     "w": "it",
+     "start": 223.079667,
+     "end": 223.269667
+    },
+    {
+     "w": "isn't",
+     "start": 223.219667,
+     "end": 223.649667
+    },
+    {
+     "w": "testing",
+     "start": 223.599667,
+     "end": 224.069667
+    },
+    {
+     "w": "whether",
+     "start": 224.019667,
+     "end": 224.589667
+    },
+    {
+     "w": "you",
+     "start": 224.539667,
+     "end": 224.829667
+    },
+    {
+     "w": "can",
+     "start": 224.779667,
+     "end": 225.029667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 224.98,
+   "end": 226.18,
+   "text": "write a poetic prompt.",
+   "words": [
+    {
+     "w": "write",
+     "start": 224.979667,
+     "end": 225.269667
+    },
+    {
+     "w": "a",
+     "start": 225.219667,
+     "end": 225.489667
+    },
+    {
+     "w": "poetic",
+     "start": 225.439667,
+     "end": 225.829667
+    },
+    {
+     "w": "prompt.",
+     "start": 225.779667,
+     "end": 226.149667
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 226.28,
+   "end": 228.64,
+   "text": "It is testing whether you can architect",
+   "words": [
+    {
+     "w": "It",
+     "start": 226.280333,
+     "end": 226.430333
+    },
+    {
+     "w": "is",
+     "start": 226.380333,
+     "end": 226.590333
+    },
+    {
+     "w": "testing",
+     "start": 226.540333,
+     "end": 227.070333
+    },
+    {
+     "w": "whether",
+     "start": 227.233333,
+     "end": 227.570333
+    },
+    {
+     "w": "you",
+     "start": 227.520333,
+     "end": 227.830333
+    },
+    {
+     "w": "can",
+     "start": 227.780333,
+     "end": 228.110333
+    },
+    {
+     "w": "architect",
+     "start": 228.060333,
+     "end": 228.610333
+    }
+   ]
+  },
+  {
+   "scene": "S2",
+   "start": 228.73,
+   "end": 232,
+   "text": "a system that survives in the proactive era.",
+   "words": [
+    {
+     "w": "a",
+     "start": 228.733333,
+     "end": 229.030333
+    },
+    {
+     "w": "system",
+     "start": 228.980333,
+     "end": 229.450333
+    },
+    {
+     "w": "that",
+     "start": 229.6,
+     "end": 229.85
+    },
+    {
+     "w": "survives",
+     "start": 229.8,
+     "end": 230.59
+    },
+    {
+     "w": "in",
+     "start": 230.54,
+     "end": 230.93
+    },
+    {
+     "w": "the",
+     "start": 230.88,
+     "end": 231.11
+    },
+    {
+     "w": "proactive",
+     "start": 231.06,
+     "end": 231.57
+    },
+    {
+     "w": "era.",
+     "start": 231.52,
+     "end": 231.97
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 232.14,
+   "end": 234.16,
+   "text": "Now we get into the technical domains.",
+   "words": [
+    {
+     "w": "Now",
+     "start": 232.140333,
+     "end": 232.430333
+    },
+    {
+     "w": "we",
+     "start": 232.380333,
+     "end": 232.630333
+    },
+    {
+     "w": "get",
+     "start": 232.580333,
+     "end": 232.870333
+    },
+    {
+     "w": "into",
+     "start": 232.820333,
+     "end": 233.150333
+    },
+    {
+     "w": "the",
+     "start": 233.100333,
+     "end": 233.310333
+    },
+    {
+     "w": "technical",
+     "start": 233.260333,
+     "end": 233.710333
+    },
+    {
+     "w": "domains.",
+     "start": 233.660333,
+     "end": 234.130333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 234.28,
+   "end": 236.2,
+   "text": "Here is a massive tactical tip.",
+   "words": [
+    {
+     "w": "Here",
+     "start": 234.279667,
+     "end": 234.549667
+    },
+    {
+     "w": "is",
+     "start": 234.499667,
+     "end": 234.709667
+    },
+    {
+     "w": "a",
+     "start": 234.659667,
+     "end": 234.849667
+    },
+    {
+     "w": "massive",
+     "start": 234.799667,
+     "end": 235.249667
+    },
+    {
+     "w": "tactical",
+     "start": 235.199667,
+     "end": 235.789667
+    },
+    {
+     "w": "tip.",
+     "start": 235.739667,
+     "end": 236.169667
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 236.22,
+   "end": 237.32,
+   "text": "How to take this exam?",
+   "words": [
+    {
+     "w": "How",
+     "start": 236.22,
+     "end": 236.39
+    },
+    {
+     "w": "to",
+     "start": 236.34,
+     "end": 236.55
+    },
+    {
+     "w": "take",
+     "start": 236.5,
+     "end": 236.77
+    },
+    {
+     "w": "this",
+     "start": 236.72,
+     "end": 236.99
+    },
+    {
+     "w": "exam?",
+     "start": 236.94,
+     "end": 237.29
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 237.34,
+   "end": 239.24,
+   "text": "Do not take it online if you",
+   "words": [
+    {
+     "w": "Do",
+     "start": 237.340333,
+     "end": 237.530333
+    },
+    {
+     "w": "not",
+     "start": 237.480333,
+     "end": 237.810333
+    },
+    {
+     "w": "take",
+     "start": 237.760333,
+     "end": 238.110333
+    },
+    {
+     "w": "it",
+     "start": 238.060333,
+     "end": 238.250333
+    },
+    {
+     "w": "online",
+     "start": 238.200333,
+     "end": 238.630333
+    },
+    {
+     "w": "if",
+     "start": 238.733333,
+     "end": 239.030333
+    },
+    {
+     "w": "you",
+     "start": 238.980333,
+     "end": 239.210333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 239.16,
+   "end": 240.14,
+   "text": "can avoid it.",
+   "words": [
+    {
+     "w": "can",
+     "start": 239.160333,
+     "end": 239.430333
+    },
+    {
+     "w": "avoid",
+     "start": 239.380333,
+     "end": 239.850333
+    },
+    {
+     "w": "it.",
+     "start": 239.800333,
+     "end": 240.110333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 240.24,
+   "end": 242.54,
+   "text": "Book it in a Pearson VUE test center.",
+   "words": [
+    {
+     "w": "Book",
+     "start": 240.24,
+     "end": 240.57
+    },
+    {
+     "w": "it",
+     "start": 240.52,
+     "end": 240.79
+    },
+    {
+     "w": "in",
+     "start": 240.74,
+     "end": 241.01
+    },
+    {
+     "w": "a",
+     "start": 240.96,
+     "end": 241.13
+    },
+    {
+     "w": "Pearson",
+     "start": 241.08,
+     "end": 241.55
+    },
+    {
+     "w": "VUE",
+     "start": 241.5,
+     "end": 241.91
+    },
+    {
+     "w": "test",
+     "start": 241.86,
+     "end": 242.17
+    },
+    {
+     "w": "center.",
+     "start": 242.12,
+     "end": 242.51
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 242.58,
+   "end": 244.8,
+   "text": "When you take a proctored exam online",
+   "words": [
+    {
+     "w": "When",
+     "start": 242.580333,
+     "end": 242.830333
+    },
+    {
+     "w": "you",
+     "start": 242.780333,
+     "end": 242.970333
+    },
+    {
+     "w": "take",
+     "start": 242.920333,
+     "end": 243.190333
+    },
+    {
+     "w": "a",
+     "start": 243.140333,
+     "end": 243.390333
+    },
+    {
+     "w": "proctored",
+     "start": 243.340333,
+     "end": 243.790333
+    },
+    {
+     "w": "exam",
+     "start": 243.740333,
+     "end": 244.190333
+    },
+    {
+     "w": "online",
+     "start": 244.140333,
+     "end": 244.770333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 244.72,
+   "end": 247.56,
+   "text": "from home, you are locked into staring",
+   "words": [
+    {
+     "w": "from",
+     "start": 244.720333,
+     "end": 245.230333
+    },
+    {
+     "w": "home,",
+     "start": 245.180333,
+     "end": 245.550333
+    },
+    {
+     "w": "you",
+     "start": 245.619667,
+     "end": 245.829667
+    },
+    {
+     "w": "are",
+     "start": 245.779667,
+     "end": 246.009667
+    },
+    {
+     "w": "locked",
+     "start": 245.959667,
+     "end": 246.409667
+    },
+    {
+     "w": "into",
+     "start": 246.359667,
+     "end": 246.849667
+    },
+    {
+     "w": "staring",
+     "start": 246.799667,
+     "end": 247.529667
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 247.48,
+   "end": 249.64,
+   "text": "at your screen, not much space to",
+   "words": [
+    {
+     "w": "at",
+     "start": 247.479667,
+     "end": 247.809667
+    },
+    {
+     "w": "your",
+     "start": 247.759667,
+     "end": 248.009667
+    },
+    {
+     "w": "screen,",
+     "start": 247.959667,
+     "end": 248.429667
+    },
+    {
+     "w": "not",
+     "start": 248.433333,
+     "end": 248.750333
+    },
+    {
+     "w": "much",
+     "start": 248.700333,
+     "end": 249.010333
+    },
+    {
+     "w": "space",
+     "start": 248.960333,
+     "end": 249.350333
+    },
+    {
+     "w": "to",
+     "start": 249.300333,
+     "end": 249.610333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 249.56,
+   "end": 251.74,
+   "text": "move, no scratch pad, no looking away,",
+   "words": [
+    {
+     "w": "move,",
+     "start": 249.560333,
+     "end": 249.810333
+    },
+    {
+     "w": "no",
+     "start": 249.880333,
+     "end": 250.030333
+    },
+    {
+     "w": "scratch",
+     "start": 249.980333,
+     "end": 250.450333
+    },
+    {
+     "w": "pad,",
+     "start": 250.400333,
+     "end": 250.750333
+    },
+    {
+     "w": "no",
+     "start": 250.839667,
+     "end": 251.029667
+    },
+    {
+     "w": "looking",
+     "start": 250.979667,
+     "end": 251.389667
+    },
+    {
+     "w": "away,",
+     "start": 251.339667,
+     "end": 251.709667
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 251.84,
+   "end": 253.32,
+   "text": "no sketching things out.",
+   "words": [
+    {
+     "w": "no",
+     "start": 251.840333,
+     "end": 252.050333
+    },
+    {
+     "w": "sketching",
+     "start": 252.000333,
+     "end": 252.790333
+    },
+    {
+     "w": "things",
+     "start": 252.740333,
+     "end": 253.010333
+    },
+    {
+     "w": "out.",
+     "start": 252.960333,
+     "end": 253.290333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 253.36,
+   "end": 255.26,
+   "text": "At Pearson VUE center, they hand you",
+   "words": [
+    {
+     "w": "At",
+     "start": 253.36,
+     "end": 253.61
+    },
+    {
+     "w": "Pearson",
+     "start": 253.56,
+     "end": 254.03
+    },
+    {
+     "w": "VUE",
+     "start": 253.98,
+     "end": 254.33
+    },
+    {
+     "w": "center,",
+     "start": 254.28,
+     "end": 254.63
+    },
+    {
+     "w": "they",
+     "start": 254.680333,
+     "end": 254.830333
+    },
+    {
+     "w": "hand",
+     "start": 254.780333,
+     "end": 255.010333
+    },
+    {
+     "w": "you",
+     "start": 254.960333,
+     "end": 255.230333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 255.18,
+   "end": 258.44,
+   "text": "an actual pen and paper before you",
+   "words": [
+    {
+     "w": "an",
+     "start": 255.180333,
+     "end": 255.706333
+    },
+    {
+     "w": "actual",
+     "start": 255.656333,
+     "end": 256.182333
+    },
+    {
+     "w": "pen",
+     "start": 256.132333,
+     "end": 256.658333
+    },
+    {
+     "w": "and",
+     "start": 256.608333,
+     "end": 257.134333
+    },
+    {
+     "w": "paper",
+     "start": 257.084333,
+     "end": 257.610333
+    },
+    {
+     "w": "before",
+     "start": 257.560333,
+     "end": 258.150333
+    },
+    {
+     "w": "you",
+     "start": 258.100333,
+     "end": 258.410333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 258.36,
+   "end": 260.76,
+   "text": "sit down. For an architect exam, being",
+   "words": [
+    {
+     "w": "sit",
+     "start": 258.360333,
+     "end": 258.670333
+    },
+    {
+     "w": "down.",
+     "start": 258.620333,
+     "end": 258.870333
+    },
+    {
+     "w": "For",
+     "start": 259.06,
+     "end": 259.29
+    },
+    {
+     "w": "an",
+     "start": 259.24,
+     "end": 259.45
+    },
+    {
+     "w": "architect",
+     "start": 259.4,
+     "end": 259.83
+    },
+    {
+     "w": "exam,",
+     "start": 259.78,
+     "end": 260.37
+    },
+    {
+     "w": "being",
+     "start": 260.5,
+     "end": 260.73
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 260.68,
+   "end": 263.4,
+   "text": "able to physically abstract and draw out",
+   "words": [
+    {
+     "w": "able",
+     "start": 260.68,
+     "end": 261.03
+    },
+    {
+     "w": "to",
+     "start": 260.98,
+     "end": 261.27
+    },
+    {
+     "w": "physically",
+     "start": 261.22,
+     "end": 261.77
+    },
+    {
+     "w": "abstract",
+     "start": 261.72,
+     "end": 262.35
+    },
+    {
+     "w": "and",
+     "start": 262.3,
+     "end": 262.75
+    },
+    {
+     "w": "draw",
+     "start": 262.7,
+     "end": 263.11
+    },
+    {
+     "w": "out",
+     "start": 263.06,
+     "end": 263.37
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 263.32,
+   "end": 265,
+   "text": "the questions saved me.",
+   "words": [
+    {
+     "w": "the",
+     "start": 263.32,
+     "end": 263.51
+    },
+    {
+     "w": "questions",
+     "start": 263.46,
+     "end": 264.01
+    },
+    {
+     "w": "saved",
+     "start": 264.2,
+     "end": 264.71
+    },
+    {
+     "w": "me.",
+     "start": 264.66,
+     "end": 264.97
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 265.13,
+   "end": 267.08,
+   "text": "You are going to be hit with",
+   "words": [
+    {
+     "w": "You",
+     "start": 265.133333,
+     "end": 265.390333
+    },
+    {
+     "w": "are",
+     "start": 265.340333,
+     "end": 265.510333
+    },
+    {
+     "w": "going",
+     "start": 265.460333,
+     "end": 265.730333
+    },
+    {
+     "w": "to",
+     "start": 265.680333,
+     "end": 265.970333
+    },
+    {
+     "w": "be",
+     "start": 265.920333,
+     "end": 266.190333
+    },
+    {
+     "w": "hit",
+     "start": 266.140333,
+     "end": 266.690333
+    },
+    {
+     "w": "with",
+     "start": 266.640333,
+     "end": 267.050333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 267,
+   "end": 271.28,
+   "text": "dense multi-layered system scenarios, multiple sub-agents, MCP",
+   "words": [
+    {
+     "w": "dense",
+     "start": 267.000333,
+     "end": 267.590333
+    },
+    {
+     "w": "multi-layered",
+     "start": 267.840333,
+     "end": 268.570333
+    },
+    {
+     "w": "system",
+     "start": 268.520333,
+     "end": 268.930333
+    },
+    {
+     "w": "scenarios,",
+     "start": 268.880333,
+     "end": 269.450333
+    },
+    {
+     "w": "multiple",
+     "start": 269.580333,
+     "end": 269.950333
+    },
+    {
+     "w": "sub-agents,",
+     "start": 269.900333,
+     "end": 270.710333
+    },
+    {
+     "w": "MCP",
+     "start": 270.7,
+     "end": 271.25
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 271.2,
+   "end": 274.51,
+   "text": "servers, context boundaries and fallback paths with",
+   "words": [
+    {
+     "w": "servers,",
+     "start": 271.2,
+     "end": 271.63
+    },
+    {
+     "w": "context",
+     "start": 271.699667,
+     "end": 272.109667
+    },
+    {
+     "w": "boundaries",
+     "start": 272.059667,
+     "end": 272.649667
+    },
+    {
+     "w": "and",
+     "start": 273.06,
+     "end": 273.23
+    },
+    {
+     "w": "fallback",
+     "start": 273.18,
+     "end": 273.85
+    },
+    {
+     "w": "paths",
+     "start": 273.8,
+     "end": 274.27
+    },
+    {
+     "w": "with",
+     "start": 274.22,
+     "end": 274.483
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 274.64,
+   "end": 276.64,
+   "text": "all interacting all at once.",
+   "words": [
+    {
+     "w": "all",
+     "start": 274.640333,
+     "end": 275.090333
+    },
+    {
+     "w": "interacting",
+     "start": 275.040333,
+     "end": 275.790333
+    },
+    {
+     "w": "all",
+     "start": 275.740333,
+     "end": 276.170333
+    },
+    {
+     "w": "at",
+     "start": 276.120333,
+     "end": 276.430333
+    },
+    {
+     "w": "once.",
+     "start": 276.380333,
+     "end": 276.610333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 276.63,
+   "end": 279.52,
+   "text": "Try to hold that entire topology in",
+   "words": [
+    {
+     "w": "Try",
+     "start": 276.633333,
+     "end": 277.030333
+    },
+    {
+     "w": "to",
+     "start": 276.980333,
+     "end": 277.250333
+    },
+    {
+     "w": "hold",
+     "start": 277.200333,
+     "end": 277.570333
+    },
+    {
+     "w": "that",
+     "start": 277.520333,
+     "end": 277.890333
+    },
+    {
+     "w": "entire",
+     "start": 277.840333,
+     "end": 278.430333
+    },
+    {
+     "w": "topology",
+     "start": 278.380333,
+     "end": 279.090333
+    },
+    {
+     "w": "in",
+     "start": 279.233333,
+     "end": 279.490333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 279.44,
+   "end": 283.04,
+   "text": "your mind while reading four subtly different",
+   "words": [
+    {
+     "w": "your",
+     "start": 279.440333,
+     "end": 279.690333
+    },
+    {
+     "w": "mind",
+     "start": 279.640333,
+     "end": 280.030333
+    },
+    {
+     "w": "while",
+     "start": 279.980333,
+     "end": 280.550333
+    },
+    {
+     "w": "reading",
+     "start": 280.500333,
+     "end": 281.030333
+    },
+    {
+     "w": "four",
+     "start": 281.166667,
+     "end": 281.449667
+    },
+    {
+     "w": "subtly",
+     "start": 281.399667,
+     "end": 282.409667
+    },
+    {
+     "w": "different",
+     "start": 282.533333,
+     "end": 283.010333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 282.96,
+   "end": 285.06,
+   "text": "architectural answers is exhausting.",
+   "words": [
+    {
+     "w": "architectural",
+     "start": 282.960333,
+     "end": 283.750333
+    },
+    {
+     "w": "answers",
+     "start": 283.700333,
+     "end": 284.250333
+    },
+    {
+     "w": "is",
+     "start": 284.200333,
+     "end": 284.530333
+    },
+    {
+     "w": "exhausting.",
+     "start": 284.480333,
+     "end": 285.030333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 285.12,
+   "end": 288.22,
+   "text": "Trying to hold the entire topology is exhausting.",
+   "words": [
+    {
+     "w": "Trying",
+     "start": 285.120333,
+     "end": 285.410333
+    },
+    {
+     "w": "to",
+     "start": 285.360333,
+     "end": 285.630333
+    },
+    {
+     "w": "hold",
+     "start": 285.580333,
+     "end": 285.910333
+    },
+    {
+     "w": "the",
+     "start": 285.860333,
+     "end": 286.130333
+    },
+    {
+     "w": "entire",
+     "start": 286.080333,
+     "end": 286.550333
+    },
+    {
+     "w": "topology",
+     "start": 286.500333,
+     "end": 287.270333
+    },
+    {
+     "w": "is",
+     "start": 287.220333,
+     "end": 287.550333
+    },
+    {
+     "w": "exhausting.",
+     "start": 287.500333,
+     "end": 288.190333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 288.26,
+   "end": 289.66,
+   "text": "I try to use pen and paper",
+   "words": [
+    {
+     "w": "I",
+     "start": 288.26,
+     "end": 288.35
+    },
+    {
+     "w": "try",
+     "start": 288.3,
+     "end": 288.51
+    },
+    {
+     "w": "to",
+     "start": 288.46,
+     "end": 288.75
+    },
+    {
+     "w": "use",
+     "start": 288.7,
+     "end": 288.95
+    },
+    {
+     "w": "pen",
+     "start": 288.9,
+     "end": 289.15
+    },
+    {
+     "w": "and",
+     "start": 289.1,
+     "end": 289.33
+    },
+    {
+     "w": "paper",
+     "start": 289.28,
+     "end": 289.63
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 289.58,
+   "end": 290.7,
+   "text": "as much as possible.",
+   "words": [
+    {
+     "w": "as",
+     "start": 289.58,
+     "end": 289.93
+    },
+    {
+     "w": "much",
+     "start": 289.88,
+     "end": 290.09
+    },
+    {
+     "w": "as",
+     "start": 290.04,
+     "end": 290.31
+    },
+    {
+     "w": "possible.",
+     "start": 290.26,
+     "end": 290.67
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 290.82,
+   "end": 293.12,
+   "text": "Being able to quickly sketch the boxes,",
+   "words": [
+    {
+     "w": "Being",
+     "start": 290.82,
+     "end": 291.11
+    },
+    {
+     "w": "able",
+     "start": 291.06,
+     "end": 291.47
+    },
+    {
+     "w": "to",
+     "start": 291.42,
+     "end": 291.69
+    },
+    {
+     "w": "quickly",
+     "start": 291.64,
+     "end": 292.05
+    },
+    {
+     "w": "sketch",
+     "start": 292,
+     "end": 292.51
+    },
+    {
+     "w": "the",
+     "start": 292.46,
+     "end": 292.73
+    },
+    {
+     "w": "boxes,",
+     "start": 292.68,
+     "end": 293.09
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 293.16,
+   "end": 295.3,
+   "text": "draw the arrows for a state flow",
+   "words": [
+    {
+     "w": "draw",
+     "start": 293.160333,
+     "end": 293.450333
+    },
+    {
+     "w": "the",
+     "start": 293.400333,
+     "end": 293.630333
+    },
+    {
+     "w": "arrows",
+     "start": 293.580333,
+     "end": 294.050333
+    },
+    {
+     "w": "for",
+     "start": 294.000333,
+     "end": 294.490333
+    },
+    {
+     "w": "a",
+     "start": 294.440333,
+     "end": 294.670333
+    },
+    {
+     "w": "state",
+     "start": 294.620333,
+     "end": 294.950333
+    },
+    {
+     "w": "flow",
+     "start": 294.900333,
+     "end": 295.270333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 295.46,
+   "end": 297.72,
+   "text": "and map out the bottleneck or security",
+   "words": [
+    {
+     "w": "and",
+     "start": 295.460333,
+     "end": 295.610333
+    },
+    {
+     "w": "map",
+     "start": 295.560333,
+     "end": 295.930333
+    },
+    {
+     "w": "out",
+     "start": 295.880333,
+     "end": 296.150333
+    },
+    {
+     "w": "the",
+     "start": 296.100333,
+     "end": 296.330333
+    },
+    {
+     "w": "bottleneck",
+     "start": 296.280333,
+     "end": 296.910333
+    },
+    {
+     "w": "or",
+     "start": 296.933333,
+     "end": 297.190333
+    },
+    {
+     "w": "security",
+     "start": 297.140333,
+     "end": 297.690333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 297.64,
+   "end": 301.04,
+   "text": "vulnerabilities still made me the right answer",
+   "words": [
+    {
+     "w": "vulnerabilities",
+     "start": 297.640333,
+     "end": 298.430333
+    },
+    {
+     "w": "still",
+     "start": 298.380333,
+     "end": 299.230333
+    },
+    {
+     "w": "made",
+     "start": 299.180333,
+     "end": 299.710333
+    },
+    {
+     "w": "me",
+     "start": 299.660333,
+     "end": 299.970333
+    },
+    {
+     "w": "the",
+     "start": 299.920333,
+     "end": 300.210333
+    },
+    {
+     "w": "right",
+     "start": 300.160333,
+     "end": 300.470333
+    },
+    {
+     "w": "answer",
+     "start": 300.420333,
+     "end": 301.010333
+    }
+   ]
+  },
+  {
+   "scene": "S3",
+   "start": 300.96,
+   "end": 302.48,
+   "text": "jump off the page.",
+   "words": [
+    {
+     "w": "jump",
+     "start": 300.960333,
+     "end": 301.750333
+    },
+    {
+     "w": "off",
+     "start": 301.700333,
+     "end": 302.030333
+    },
+    {
+     "w": "the",
+     "start": 301.980333,
+     "end": 302.170333
+    },
+    {
+     "w": "page.",
+     "start": 302.120333,
+     "end": 302.450333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 302.47,
+   "end": 304.6,
+   "text": "With that strategy in mind, let's look",
+   "words": [
+    {
+     "w": "With",
+     "start": 302.466667,
+     "end": 302.729667
+    },
+    {
+     "w": "that",
+     "start": 302.679667,
+     "end": 302.909667
+    },
+    {
+     "w": "strategy",
+     "start": 302.859667,
+     "end": 303.469667
+    },
+    {
+     "w": "in",
+     "start": 303.419667,
+     "end": 303.729667
+    },
+    {
+     "w": "mind,",
+     "start": 303.679667,
+     "end": 303.909667
+    },
+    {
+     "w": "let's",
+     "start": 304.019667,
+     "end": 304.369667
+    },
+    {
+     "w": "look",
+     "start": 304.319667,
+     "end": 304.569667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 304.52,
+   "end": 306.68,
+   "text": "at the major pillar with the exam",
+   "words": [
+    {
+     "w": "at",
+     "start": 304.519667,
+     "end": 304.709667
+    },
+    {
+     "w": "the",
+     "start": 304.659667,
+     "end": 304.849667
+    },
+    {
+     "w": "major",
+     "start": 304.799667,
+     "end": 305.189667
+    },
+    {
+     "w": "pillar",
+     "start": 305.139667,
+     "end": 305.629667
+    },
+    {
+     "w": "with",
+     "start": 305.579667,
+     "end": 305.849667
+    },
+    {
+     "w": "the",
+     "start": 306.02,
+     "end": 306.23
+    },
+    {
+     "w": "exam",
+     "start": 306.18,
+     "end": 306.65
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 306.6,
+   "end": 310.08,
+   "text": "hammers on agent design specifically, knowing when",
+   "words": [
+    {
+     "w": "hammers",
+     "start": 306.6,
+     "end": 307.15
+    },
+    {
+     "w": "on",
+     "start": 307.1,
+     "end": 307.47
+    },
+    {
+     "w": "agent",
+     "start": 307.42,
+     "end": 307.91
+    },
+    {
+     "w": "design",
+     "start": 307.86,
+     "end": 308.41
+    },
+    {
+     "w": "specifically,",
+     "start": 308.36,
+     "end": 308.95
+    },
+    {
+     "w": "knowing",
+     "start": 309.179667,
+     "end": 309.549667
+    },
+    {
+     "w": "when",
+     "start": 309.733333,
+     "end": 310.050333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 310,
+   "end": 312.24,
+   "text": "not to build a fully autonomous agent.",
+   "words": [
+    {
+     "w": "not",
+     "start": 310.000333,
+     "end": 310.410333
+    },
+    {
+     "w": "to",
+     "start": 310.360333,
+     "end": 310.550333
+    },
+    {
+     "w": "build",
+     "start": 310.500333,
+     "end": 310.790333
+    },
+    {
+     "w": "a",
+     "start": 310.740333,
+     "end": 311.010333
+    },
+    {
+     "w": "fully",
+     "start": 310.960333,
+     "end": 311.330333
+    },
+    {
+     "w": "autonomous",
+     "start": 311.280333,
+     "end": 311.810333
+    },
+    {
+     "w": "agent.",
+     "start": 311.760333,
+     "end": 312.210333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 312.28,
+   "end": 314.2,
+   "text": "When I started building my own bots,",
+   "words": [
+    {
+     "w": "When",
+     "start": 312.279667,
+     "end": 312.529667
+    },
+    {
+     "w": "I",
+     "start": 312.479667,
+     "end": 312.649667
+    },
+    {
+     "w": "started",
+     "start": 312.599667,
+     "end": 313.109667
+    },
+    {
+     "w": "building",
+     "start": 313.059667,
+     "end": 313.489667
+    },
+    {
+     "w": "my",
+     "start": 313.439667,
+     "end": 313.729667
+    },
+    {
+     "w": "own",
+     "start": 313.679667,
+     "end": 313.969667
+    },
+    {
+     "w": "bots,",
+     "start": 313.919667,
+     "end": 314.169667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 314.24,
+   "end": 315.58,
+   "text": "I made the classical mistake.",
+   "words": [
+    {
+     "w": "I",
+     "start": 314.24,
+     "end": 314.39
+    },
+    {
+     "w": "made",
+     "start": 314.34,
+     "end": 314.57
+    },
+    {
+     "w": "the",
+     "start": 314.52,
+     "end": 314.73
+    },
+    {
+     "w": "classical",
+     "start": 314.68,
+     "end": 315.13
+    },
+    {
+     "w": "mistake.",
+     "start": 315.08,
+     "end": 315.55
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 315.64,
+   "end": 318.02,
+   "text": "I gave a massive prompt access to",
+   "words": [
+    {
+     "w": "I",
+     "start": 315.639667,
+     "end": 315.829667
+    },
+    {
+     "w": "gave",
+     "start": 315.779667,
+     "end": 316.089667
+    },
+    {
+     "w": "a",
+     "start": 316.039667,
+     "end": 316.209667
+    },
+    {
+     "w": "massive",
+     "start": 316.159667,
+     "end": 316.569667
+    },
+    {
+     "w": "prompt",
+     "start": 316.519667,
+     "end": 317.029667
+    },
+    {
+     "w": "access",
+     "start": 316.979667,
+     "end": 317.569667
+    },
+    {
+     "w": "to",
+     "start": 317.519667,
+     "end": 317.989667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 317.94,
+   "end": 320.38,
+   "text": "15 tools and told it to figure",
+   "words": [
+    {
+     "w": "15",
+     "start": 317.939667,
+     "end": 318.389667
+    },
+    {
+     "w": "tools",
+     "start": 318.339667,
+     "end": 318.869667
+    },
+    {
+     "w": "and",
+     "start": 318.819667,
+     "end": 319.209667
+    },
+    {
+     "w": "told",
+     "start": 319.159667,
+     "end": 319.549667
+    },
+    {
+     "w": "it",
+     "start": 319.499667,
+     "end": 319.749667
+    },
+    {
+     "w": "to",
+     "start": 319.833333,
+     "end": 320.070333
+    },
+    {
+     "w": "figure",
+     "start": 320.020333,
+     "end": 320.350333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 320.3,
+   "end": 323.94,
+   "text": "out everything. It's like the Dunning-Kruger effect",
+   "words": [
+    {
+     "w": "out",
+     "start": 320.300333,
+     "end": 320.810333
+    },
+    {
+     "w": "everything.",
+     "start": 320.760333,
+     "end": 321.450333
+    },
+    {
+     "w": "It's",
+     "start": 321.560333,
+     "end": 321.850333
+    },
+    {
+     "w": "like",
+     "start": 321.800333,
+     "end": 322.090333
+    },
+    {
+     "w": "the",
+     "start": 322.040333,
+     "end": 322.55
+    },
+    {
+     "w": "Dunning-Kruger",
+     "start": 322.7,
+     "end": 323.41
+    },
+    {
+     "w": "effect",
+     "start": 323.36,
+     "end": 323.91
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 323.86,
+   "end": 326.24,
+   "text": "in action. You try to do everything",
+   "words": [
+    {
+     "w": "in",
+     "start": 323.86,
+     "end": 324.21
+    },
+    {
+     "w": "action.",
+     "start": 324.16,
+     "end": 324.49
+    },
+    {
+     "w": "You",
+     "start": 324.64,
+     "end": 324.79
+    },
+    {
+     "w": "try",
+     "start": 324.74,
+     "end": 325.39
+    },
+    {
+     "w": "to",
+     "start": 325.34,
+     "end": 325.57
+    },
+    {
+     "w": "do",
+     "start": 325.52,
+     "end": 325.71
+    },
+    {
+     "w": "everything",
+     "start": 325.66,
+     "end": 326.21
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 326.16,
+   "end": 328.06,
+   "text": "all in one go with not that",
+   "words": [
+    {
+     "w": "all",
+     "start": 326.16,
+     "end": 326.67
+    },
+    {
+     "w": "in",
+     "start": 326.62,
+     "end": 326.81
+    },
+    {
+     "w": "one",
+     "start": 326.76,
+     "end": 327.01
+    },
+    {
+     "w": "go",
+     "start": 326.96,
+     "end": 327.25
+    },
+    {
+     "w": "with",
+     "start": 327.2,
+     "end": 327.55
+    },
+    {
+     "w": "not",
+     "start": 327.5,
+     "end": 327.77
+    },
+    {
+     "w": "that",
+     "start": 327.72,
+     "end": 328.03
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 327.98,
+   "end": 328.92,
+   "text": "much of information.",
+   "words": [
+    {
+     "w": "much",
+     "start": 327.98,
+     "end": 328.25
+    },
+    {
+     "w": "of",
+     "start": 328.2,
+     "end": 328.43
+    },
+    {
+     "w": "information.",
+     "start": 328.38,
+     "end": 328.89
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 328.93,
+   "end": 330.6,
+   "text": "In demos, it looked like magic.",
+   "words": [
+    {
+     "w": "In",
+     "start": 328.933333,
+     "end": 329.270333
+    },
+    {
+     "w": "demos,",
+     "start": 329.220333,
+     "end": 329.650333
+    },
+    {
+     "w": "it",
+     "start": 329.699667,
+     "end": 329.809667
+    },
+    {
+     "w": "looked",
+     "start": 329.759667,
+     "end": 329.969667
+    },
+    {
+     "w": "like",
+     "start": 329.919667,
+     "end": 330.209667
+    },
+    {
+     "w": "magic.",
+     "start": 330.159667,
+     "end": 330.569667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 330.66,
+   "end": 332.68,
+   "text": "But in production, it got stuck in",
+   "words": [
+    {
+     "w": "But",
+     "start": 330.66,
+     "end": 330.87
+    },
+    {
+     "w": "in",
+     "start": 330.82,
+     "end": 331.03
+    },
+    {
+     "w": "production,",
+     "start": 330.98,
+     "end": 331.47
+    },
+    {
+     "w": "it",
+     "start": 331.72,
+     "end": 331.83
+    },
+    {
+     "w": "got",
+     "start": 331.78,
+     "end": 332.05
+    },
+    {
+     "w": "stuck",
+     "start": 332,
+     "end": 332.45
+    },
+    {
+     "w": "in",
+     "start": 332.4,
+     "end": 332.65
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 332.6,
+   "end": 335.18,
+   "text": "the infinite loops, burned through API credits",
+   "words": [
+    {
+     "w": "the",
+     "start": 332.6,
+     "end": 332.79
+    },
+    {
+     "w": "infinite",
+     "start": 332.74,
+     "end": 333.19
+    },
+    {
+     "w": "loops,",
+     "start": 333.14,
+     "end": 333.53
+    },
+    {
+     "w": "burned",
+     "start": 333.566667,
+     "end": 333.809667
+    },
+    {
+     "w": "through",
+     "start": 333.759667,
+     "end": 334.029667
+    },
+    {
+     "w": "API",
+     "start": 333.979667,
+     "end": 334.489667
+    },
+    {
+     "w": "credits",
+     "start": 334.439667,
+     "end": 335.149667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 335.4,
+   "end": 336.4,
+   "text": "and failed silently.",
+   "words": [
+    {
+     "w": "and",
+     "start": 335.399667,
+     "end": 335.529667
+    },
+    {
+     "w": "failed",
+     "start": 335.479667,
+     "end": 335.909667
+    },
+    {
+     "w": "silently.",
+     "start": 335.859667,
+     "end": 336.369667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 336.56,
+   "end": 339.68,
+   "text": "This exam tests your discipline and control",
+   "words": [
+    {
+     "w": "This",
+     "start": 336.560333,
+     "end": 336.870333
+    },
+    {
+     "w": "exam",
+     "start": 336.820333,
+     "end": 337.410333
+    },
+    {
+     "w": "tests",
+     "start": 337.360333,
+     "end": 337.750333
+    },
+    {
+     "w": "your",
+     "start": 337.700333,
+     "end": 338.030333
+    },
+    {
+     "w": "discipline",
+     "start": 337.980333,
+     "end": 338.590333
+    },
+    {
+     "w": "and",
+     "start": 338.540333,
+     "end": 338.816333
+    },
+    {
+     "w": "control",
+     "start": 338.979667,
+     "end": 339.649667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 339.6,
+   "end": 340.6,
+   "text": "around the flow.",
+   "words": [
+    {
+     "w": "around",
+     "start": 339.599667,
+     "end": 340.049667
+    },
+    {
+     "w": "the",
+     "start": 339.999667,
+     "end": 340.309667
+    },
+    {
+     "w": "flow.",
+     "start": 340.259667,
+     "end": 340.569667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 340.78,
+   "end": 344.38,
+   "text": "Workflows versus autonomous agents, knowing when to",
+   "words": [
+    {
+     "w": "Workflows",
+     "start": 340.78,
+     "end": 341.43
+    },
+    {
+     "w": "versus",
+     "start": 341.38,
+     "end": 341.93
+    },
+    {
+     "w": "autonomous",
+     "start": 342.233333,
+     "end": 342.690333
+    },
+    {
+     "w": "agents,",
+     "start": 342.640333,
+     "end": 343.270333
+    },
+    {
+     "w": "knowing",
+     "start": 343.380333,
+     "end": 343.830333
+    },
+    {
+     "w": "when",
+     "start": 343.780333,
+     "end": 344.150333
+    },
+    {
+     "w": "to",
+     "start": 344.100333,
+     "end": 344.350333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 344.3,
+   "end": 347.46,
+   "text": "use the deterministic routing in code versus",
+   "words": [
+    {
+     "w": "use",
+     "start": 344.300333,
+     "end": 344.570333
+    },
+    {
+     "w": "the",
+     "start": 344.520333,
+     "end": 344.750333
+    },
+    {
+     "w": "deterministic",
+     "start": 344.700333,
+     "end": 345.530333
+    },
+    {
+     "w": "routing",
+     "start": 345.480333,
+     "end": 345.950333
+    },
+    {
+     "w": "in",
+     "start": 345.900333,
+     "end": 346.25
+    },
+    {
+     "w": "code",
+     "start": 346.46,
+     "end": 346.87
+    },
+    {
+     "w": "versus",
+     "start": 346.933333,
+     "end": 347.430333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 347.38,
+   "end": 350.62,
+   "text": "letting Claude dynamically decide the next step",
+   "words": [
+    {
+     "w": "letting",
+     "start": 347.380333,
+     "end": 348.030333
+    },
+    {
+     "w": "Claude",
+     "start": 347.980333,
+     "end": 348.570333
+    },
+    {
+     "w": "dynamically",
+     "start": 348.666667,
+     "end": 349.209667
+    },
+    {
+     "w": "decide",
+     "start": 349.159667,
+     "end": 349.789667
+    },
+    {
+     "w": "the",
+     "start": 349.739667,
+     "end": 349.989667
+    },
+    {
+     "w": "next",
+     "start": 349.939667,
+     "end": 350.249667
+    },
+    {
+     "w": "step",
+     "start": 350.199667,
+     "end": 350.589667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 350.54,
+   "end": 351.4,
+   "text": "is the key.",
+   "words": [
+    {
+     "w": "is",
+     "start": 350.539667,
+     "end": 350.989667
+    },
+    {
+     "w": "the",
+     "start": 350.939667,
+     "end": 351.149667
+    },
+    {
+     "w": "key.",
+     "start": 351.099667,
+     "end": 351.369667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 351.64,
+   "end": 354.68,
+   "text": "State and memory management passing context between",
+   "words": [
+    {
+     "w": "State",
+     "start": 351.64,
+     "end": 351.93
+    },
+    {
+     "w": "and",
+     "start": 351.88,
+     "end": 352.13
+    },
+    {
+     "w": "memory",
+     "start": 352.08,
+     "end": 352.47
+    },
+    {
+     "w": "management",
+     "start": 352.42,
+     "end": 353.01
+    },
+    {
+     "w": "passing",
+     "start": 353.266667,
+     "end": 353.709667
+    },
+    {
+     "w": "context",
+     "start": 353.659667,
+     "end": 354.229667
+    },
+    {
+     "w": "between",
+     "start": 354.179667,
+     "end": 354.649667
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 354.6,
+   "end": 358.88,
+   "text": "sub agents via summarization checkpoints and external",
+   "words": [
+    {
+     "w": "sub",
+     "start": 354.599667,
+     "end": 355.149667
+    },
+    {
+     "w": "agents",
+     "start": 355.099667,
+     "end": 355.569667
+    },
+    {
+     "w": "via",
+     "start": 355.7,
+     "end": 356.03
+    },
+    {
+     "w": "summarization",
+     "start": 355.98,
+     "end": 356.89
+    },
+    {
+     "w": "checkpoints",
+     "start": 356.84,
+     "end": 357.55
+    },
+    {
+     "w": "and",
+     "start": 357.5,
+     "end": 358.01
+    },
+    {
+     "w": "external",
+     "start": 358.2,
+     "end": 358.85
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 358.8,
+   "end": 361.96,
+   "text": "state stores without bloating the context window",
+   "words": [
+    {
+     "w": "state",
+     "start": 358.8,
+     "end": 359.39
+    },
+    {
+     "w": "stores",
+     "start": 359.34,
+     "end": 359.87
+    },
+    {
+     "w": "without",
+     "start": 360.033333,
+     "end": 360.330333
+    },
+    {
+     "w": "bloating",
+     "start": 360.280333,
+     "end": 360.890333
+    },
+    {
+     "w": "the",
+     "start": 360.840333,
+     "end": 361.090333
+    },
+    {
+     "w": "context",
+     "start": 361.040333,
+     "end": 361.490333
+    },
+    {
+     "w": "window",
+     "start": 361.440333,
+     "end": 361.930333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 362.1,
+   "end": 363.86,
+   "text": "is the concept that you need to",
+   "words": [
+    {
+     "w": "is",
+     "start": 362.1,
+     "end": 362.43
+    },
+    {
+     "w": "the",
+     "start": 362.38,
+     "end": 362.67
+    },
+    {
+     "w": "concept",
+     "start": 362.62,
+     "end": 363.13
+    },
+    {
+     "w": "that",
+     "start": 363.08,
+     "end": 363.39
+    },
+    {
+     "w": "you",
+     "start": 363.34,
+     "end": 363.57
+    },
+    {
+     "w": "need",
+     "start": 363.52,
+     "end": 363.71
+    },
+    {
+     "w": "to",
+     "start": 363.66,
+     "end": 363.83
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 363.78,
+   "end": 364.92,
+   "text": "get your head around.",
+   "words": [
+    {
+     "w": "get",
+     "start": 363.78,
+     "end": 364.01
+    },
+    {
+     "w": "your",
+     "start": 363.96,
+     "end": 364.21
+    },
+    {
+     "w": "head",
+     "start": 364.16,
+     "end": 364.69
+    },
+    {
+     "w": "around.",
+     "start": 364.64,
+     "end": 364.89
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 365.06,
+   "end": 368.56,
+   "text": "Termination conditions, guaranteeing an agent stops cleanly",
+   "words": [
+    {
+     "w": "Termination",
+     "start": 365.06,
+     "end": 365.69
+    },
+    {
+     "w": "conditions,",
+     "start": 365.64,
+     "end": 366.25
+    },
+    {
+     "w": "guaranteeing",
+     "start": 366.400333,
+     "end": 367.030333
+    },
+    {
+     "w": "an",
+     "start": 366.980333,
+     "end": 367.190333
+    },
+    {
+     "w": "agent",
+     "start": 367.140333,
+     "end": 367.430333
+    },
+    {
+     "w": "stops",
+     "start": 367.380333,
+     "end": 367.890333
+    },
+    {
+     "w": "cleanly",
+     "start": 367.840333,
+     "end": 368.530333
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 368.6,
+   "end": 370.48,
+   "text": "when a tool fails three times in",
+   "words": [
+    {
+     "w": "when",
+     "start": 368.6,
+     "end": 368.83
+    },
+    {
+     "w": "a",
+     "start": 368.78,
+     "end": 368.97
+    },
+    {
+     "w": "tool",
+     "start": 368.92,
+     "end": 369.21
+    },
+    {
+     "w": "fails",
+     "start": 369.16,
+     "end": 369.67
+    },
+    {
+     "w": "three",
+     "start": 369.62,
+     "end": 369.95
+    },
+    {
+     "w": "times",
+     "start": 369.9,
+     "end": 370.25
+    },
+    {
+     "w": "in",
+     "start": 370.2,
+     "end": 370.45
+    }
+   ]
+  },
+  {
+   "scene": "S4",
+   "start": 370.4,
+   "end": 372.66,
+   "text": "a row rather than hallucinating a workaround.",
+   "words": [
+    {
+     "w": "a",
+     "start": 370.4,
+     "end": 370.55
+    },
+    {
+     "w": "row",
+     "start": 370.5,
+     "end": 370.75
+    },
+    {
+     "w": "rather",
+     "start": 370.8,
+     "end": 371.19
+    },
+    {
+     "w": "than",
+     "start": 371.14,
+     "end": 371.47
+    },
+    {
+     "w": "hallucinating",
+     "start": 371.42,
+     "end": 372.15
+    },
+    {
+     "w": "a",
+     "start": 372.1,
+     "end": 372.37
+    },
+    {
+     "w": "workaround.",
+     "start": 372.32,
+     "end": 372.63
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 372.74,
+   "end": 375.04,
+   "text": "The second domain and honestly the most",
+   "words": [
+    {
+     "w": "The",
+     "start": 372.74,
+     "end": 372.93
+    },
+    {
+     "w": "second",
+     "start": 372.88,
+     "end": 373.21
+    },
+    {
+     "w": "domain",
+     "start": 373.16,
+     "end": 373.61
+    },
+    {
+     "w": "and",
+     "start": 373.56,
+     "end": 373.95
+    },
+    {
+     "w": "honestly",
+     "start": 373.9,
+     "end": 374.47
+    },
+    {
+     "w": "the",
+     "start": 374.42,
+     "end": 374.75
+    },
+    {
+     "w": "most",
+     "start": 374.7,
+     "end": 375.01
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 374.96,
+   "end": 377.12,
+   "text": "practical part of the exam is the",
+   "words": [
+    {
+     "w": "practical",
+     "start": 374.96,
+     "end": 375.47
+    },
+    {
+     "w": "part",
+     "start": 375.42,
+     "end": 375.77
+    },
+    {
+     "w": "of",
+     "start": 375.72,
+     "end": 375.95
+    },
+    {
+     "w": "the",
+     "start": 375.9,
+     "end": 376.09
+    },
+    {
+     "w": "exam",
+     "start": 376.04,
+     "end": 376.47
+    },
+    {
+     "w": "is",
+     "start": 376.6,
+     "end": 376.87
+    },
+    {
+     "w": "the",
+     "start": 376.82,
+     "end": 377.09
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 377.04,
+   "end": 379.84,
+   "text": "tool use and the model context protocol",
+   "words": [
+    {
+     "w": "tool",
+     "start": 377.04,
+     "end": 377.35
+    },
+    {
+     "w": "use",
+     "start": 377.3,
+     "end": 377.75
+    },
+    {
+     "w": "and",
+     "start": 377.7,
+     "end": 378.25
+    },
+    {
+     "w": "the",
+     "start": 378.2,
+     "end": 378.47
+    },
+    {
+     "w": "model",
+     "start": 378.42,
+     "end": 378.77
+    },
+    {
+     "w": "context",
+     "start": 378.72,
+     "end": 379.23
+    },
+    {
+     "w": "protocol",
+     "start": 379.18,
+     "end": 379.81
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 379.76,
+   "end": 381.54,
+   "text": "or MCP in short.",
+   "words": [
+    {
+     "w": "or",
+     "start": 379.76,
+     "end": 380.15
+    },
+    {
+     "w": "MCP",
+     "start": 380.1,
+     "end": 381.09
+    },
+    {
+     "w": "in",
+     "start": 381.04,
+     "end": 381.25
+    },
+    {
+     "w": "short.",
+     "start": 381.2,
+     "end": 381.51
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 381.53,
+   "end": 385.2,
+   "text": "integration this is another area where traditional",
+   "words": [
+    {
+     "w": "integration",
+     "start": 381.533333,
+     "end": 382.450333
+    },
+    {
+     "w": "this",
+     "start": 382.5,
+     "end": 382.81
+    },
+    {
+     "w": "is",
+     "start": 382.76,
+     "end": 383.01
+    },
+    {
+     "w": "another",
+     "start": 382.96,
+     "end": 383.53
+    },
+    {
+     "w": "area",
+     "start": 383.48,
+     "end": 384.17
+    },
+    {
+     "w": "where",
+     "start": 384.12,
+     "end": 384.53
+    },
+    {
+     "w": "traditional",
+     "start": 384.48,
+     "end": 385.17
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 385.12,
+   "end": 388.96,
+   "text": "university courses fail flat because academic exercises",
+   "words": [
+    {
+     "w": "university",
+     "start": 385.12,
+     "end": 385.73
+    },
+    {
+     "w": "courses",
+     "start": 385.68,
+     "end": 386.29
+    },
+    {
+     "w": "fail",
+     "start": 386.433333,
+     "end": 386.790333
+    },
+    {
+     "w": "flat",
+     "start": 386.740333,
+     "end": 387.170333
+    },
+    {
+     "w": "because",
+     "start": 387.22,
+     "end": 387.59
+    },
+    {
+     "w": "academic",
+     "start": 387.54,
+     "end": 388.11
+    },
+    {
+     "w": "exercises",
+     "start": 388.06,
+     "end": 388.93
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 388.88,
+   "end": 392.1,
+   "text": "rarely deal with messy third party APIs",
+   "words": [
+    {
+     "w": "rarely",
+     "start": 388.88,
+     "end": 389.55
+    },
+    {
+     "w": "deal",
+     "start": 389.5,
+     "end": 389.89
+    },
+    {
+     "w": "with",
+     "start": 389.84,
+     "end": 390.19
+    },
+    {
+     "w": "messy",
+     "start": 390.2,
+     "end": 390.79
+    },
+    {
+     "w": "third",
+     "start": 390.74,
+     "end": 391.15
+    },
+    {
+     "w": "party",
+     "start": 391.1,
+     "end": 391.57
+    },
+    {
+     "w": "APIs",
+     "start": 391.52,
+     "end": 392.07
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 392.24,
+   "end": 394.68,
+   "text": "which are written by humans or not",
+   "words": [
+    {
+     "w": "which",
+     "start": 392.24,
+     "end": 392.67
+    },
+    {
+     "w": "are",
+     "start": 392.62,
+     "end": 392.85
+    },
+    {
+     "w": "written",
+     "start": 392.8,
+     "end": 393.13
+    },
+    {
+     "w": "by",
+     "start": 393.08,
+     "end": 393.35
+    },
+    {
+     "w": "humans",
+     "start": 393.3,
+     "end": 393.87
+    },
+    {
+     "w": "or",
+     "start": 393.82,
+     "end": 394.27
+    },
+    {
+     "w": "not",
+     "start": 394.22,
+     "end": 394.65
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 394.77,
+   "end": 395.98,
+   "text": "paid the technical debt.",
+   "words": [
+    {
+     "w": "paid",
+     "start": 394.766667,
+     "end": 395.069667
+    },
+    {
+     "w": "the",
+     "start": 395.019667,
+     "end": 395.229667
+    },
+    {
+     "w": "technical",
+     "start": 395.179667,
+     "end": 395.649667
+    },
+    {
+     "w": "debt.",
+     "start": 395.599667,
+     "end": 395.949667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 396.06,
+   "end": 398.12,
+   "text": "When your bot interacts with the real",
+   "words": [
+    {
+     "w": "When",
+     "start": 396.059667,
+     "end": 396.309667
+    },
+    {
+     "w": "your",
+     "start": 396.259667,
+     "end": 396.509667
+    },
+    {
+     "w": "bot",
+     "start": 396.459667,
+     "end": 396.789667
+    },
+    {
+     "w": "interacts",
+     "start": 396.739667,
+     "end": 397.389667
+    },
+    {
+     "w": "with",
+     "start": 397.339667,
+     "end": 397.669667
+    },
+    {
+     "w": "the",
+     "start": 397.619667,
+     "end": 397.829667
+    },
+    {
+     "w": "real",
+     "start": 397.779667,
+     "end": 398.089667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 398.04,
+   "end": 400.08,
+   "text": "world through the MCP servers, the tool",
+   "words": [
+    {
+     "w": "world",
+     "start": 398.039667,
+     "end": 398.409667
+    },
+    {
+     "w": "through",
+     "start": 398.359667,
+     "end": 398.689667
+    },
+    {
+     "w": "the",
+     "start": 398.639667,
+     "end": 398.849667
+    },
+    {
+     "w": "MCP",
+     "start": 398.799667,
+     "end": 399.329667
+    },
+    {
+     "w": "servers,",
+     "start": 399.279667,
+     "end": 399.709667
+    },
+    {
+     "w": "the",
+     "start": 399.800333,
+     "end": 399.890333
+    },
+    {
+     "w": "tool",
+     "start": 399.840333,
+     "end": 400.050333
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 400,
+   "end": 403.04,
+   "text": "schemas is your user interface for the model.",
+   "words": [
+    {
+     "w": "schemas",
+     "start": 400.000333,
+     "end": 400.650333
+    },
+    {
+     "w": "is",
+     "start": 400.600333,
+     "end": 400.990333
+    },
+    {
+     "w": "your",
+     "start": 400.940333,
+     "end": 401.210333
+    },
+    {
+     "w": "user",
+     "start": 401.160333,
+     "end": 401.570333
+    },
+    {
+     "w": "interface",
+     "start": 401.520333,
+     "end": 402.230333
+    },
+    {
+     "w": "for",
+     "start": 402.180333,
+     "end": 402.45
+    },
+    {
+     "w": "the",
+     "start": 402.56,
+     "end": 402.79
+    },
+    {
+     "w": "model.",
+     "start": 402.74,
+     "end": 403.01
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 403.2,
+   "end": 405.48,
+   "text": "Here is what the exam expects you",
+   "words": [
+    {
+     "w": "Here",
+     "start": 403.2,
+     "end": 403.55
+    },
+    {
+     "w": "is",
+     "start": 403.5,
+     "end": 403.77
+    },
+    {
+     "w": "what",
+     "start": 403.72,
+     "end": 404.01
+    },
+    {
+     "w": "the",
+     "start": 403.96,
+     "end": 404.17
+    },
+    {
+     "w": "exam",
+     "start": 404.12,
+     "end": 404.57
+    },
+    {
+     "w": "expects",
+     "start": 404.52,
+     "end": 405.17
+    },
+    {
+     "w": "you",
+     "start": 405.12,
+     "end": 405.45
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 405.4,
+   "end": 406.44,
+   "text": "to know cold.",
+   "words": [
+    {
+     "w": "to",
+     "start": 405.4,
+     "end": 405.63
+    },
+    {
+     "w": "know",
+     "start": 405.58,
+     "end": 405.89
+    },
+    {
+     "w": "cold.",
+     "start": 405.84,
+     "end": 406.41
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 406.47,
+   "end": 410.68,
+   "text": "Schema precision, refactoring overlapping tool descriptions so",
+   "words": [
+    {
+     "w": "Schema",
+     "start": 406.466667,
+     "end": 406.949667
+    },
+    {
+     "w": "precision,",
+     "start": 406.899667,
+     "end": 407.629667
+    },
+    {
+     "w": "refactoring",
+     "start": 407.666667,
+     "end": 408.409667
+    },
+    {
+     "w": "overlapping",
+     "start": 408.359667,
+     "end": 409.129667
+    },
+    {
+     "w": "tool",
+     "start": 409.079667,
+     "end": 409.589667
+    },
+    {
+     "w": "descriptions",
+     "start": 409.539667,
+     "end": 410.269667
+    },
+    {
+     "w": "so",
+     "start": 410.219667,
+     "end": 410.649667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 410.6,
+   "end": 412.44,
+   "text": "Claude never picks the wrong tool.",
+   "words": [
+    {
+     "w": "Claude",
+     "start": 410.599667,
+     "end": 410.989667
+    },
+    {
+     "w": "never",
+     "start": 410.939667,
+     "end": 411.409667
+    },
+    {
+     "w": "picks",
+     "start": 411.359667,
+     "end": 411.789667
+    },
+    {
+     "w": "the",
+     "start": 411.739667,
+     "end": 411.949667
+    },
+    {
+     "w": "wrong",
+     "start": 411.899667,
+     "end": 412.149667
+    },
+    {
+     "w": "tool.",
+     "start": 412.099667,
+     "end": 412.409667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 412.67,
+   "end": 416.16,
+   "text": "Actionable error payloads never dumping a 500",
+   "words": [
+    {
+     "w": "Actionable",
+     "start": 412.666667,
+     "end": 413.269667
+    },
+    {
+     "w": "error",
+     "start": 413.219667,
+     "end": 413.769667
+    },
+    {
+     "w": "payloads",
+     "start": 413.719667,
+     "end": 414.489667
+    },
+    {
+     "w": "never",
+     "start": 414.439667,
+     "end": 414.889667
+    },
+    {
+     "w": "dumping",
+     "start": 414.839667,
+     "end": 415.369667
+    },
+    {
+     "w": "a",
+     "start": 415.319667,
+     "end": 415.609667
+    },
+    {
+     "w": "500",
+     "start": 415.559667,
+     "end": 416.129667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 416.08,
+   "end": 419.4,
+   "text": "internal server error stack trace into the context.",
+   "words": [
+    {
+     "w": "internal",
+     "start": 416.079667,
+     "end": 416.549667
+    },
+    {
+     "w": "server",
+     "start": 416.499667,
+     "end": 417.129667
+    },
+    {
+     "w": "error",
+     "start": 417.079667,
+     "end": 417.569667
+    },
+    {
+     "w": "stack",
+     "start": 417.519667,
+     "end": 417.869667
+    },
+    {
+     "w": "trace",
+     "start": 417.819667,
+     "end": 418.209667
+    },
+    {
+     "w": "into",
+     "start": 418.366667,
+     "end": 418.729667
+    },
+    {
+     "w": "the",
+     "start": 418.679667,
+     "end": 418.909667
+    },
+    {
+     "w": "context.",
+     "start": 418.859667,
+     "end": 419.369667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 419.5,
+   "end": 422.72,
+   "text": "Instead returning a structured errors that tell",
+   "words": [
+    {
+     "w": "Instead",
+     "start": 419.5,
+     "end": 420.11
+    },
+    {
+     "w": "returning",
+     "start": 420.06,
+     "end": 420.87
+    },
+    {
+     "w": "a",
+     "start": 420.82,
+     "end": 421.09
+    },
+    {
+     "w": "structured",
+     "start": 421.04,
+     "end": 421.53
+    },
+    {
+     "w": "errors",
+     "start": 421.48,
+     "end": 422.01
+    },
+    {
+     "w": "that",
+     "start": 421.96,
+     "end": 422.43
+    },
+    {
+     "w": "tell",
+     "start": 422.38,
+     "end": 422.69
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 422.64,
+   "end": 425.22,
+   "text": "Claude why it fails and what to",
+   "words": [
+    {
+     "w": "Claude",
+     "start": 422.64,
+     "end": 423.09
+    },
+    {
+     "w": "why",
+     "start": 423.233333,
+     "end": 423.550333
+    },
+    {
+     "w": "it",
+     "start": 423.500333,
+     "end": 423.770333
+    },
+    {
+     "w": "fails",
+     "start": 423.720333,
+     "end": 424.210333
+    },
+    {
+     "w": "and",
+     "start": 424.160333,
+     "end": 424.690333
+    },
+    {
+     "w": "what",
+     "start": 424.640333,
+     "end": 425.010333
+    },
+    {
+     "w": "to",
+     "start": 424.960333,
+     "end": 425.190333
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 425.14,
+   "end": 427.12,
+   "text": "do next. So you are giving hints",
+   "words": [
+    {
+     "w": "do",
+     "start": 425.140333,
+     "end": 425.330333
+    },
+    {
+     "w": "next.",
+     "start": 425.280333,
+     "end": 425.670333
+    },
+    {
+     "w": "So",
+     "start": 425.666667,
+     "end": 425.989667
+    },
+    {
+     "w": "you",
+     "start": 425.939667,
+     "end": 426.189667
+    },
+    {
+     "w": "are",
+     "start": 426.139667,
+     "end": 426.329667
+    },
+    {
+     "w": "giving",
+     "start": 426.279667,
+     "end": 426.589667
+    },
+    {
+     "w": "hints",
+     "start": 426.539667,
+     "end": 427.089667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 427.04,
+   "end": 429.08,
+   "text": "to the AI to sort the problems",
+   "words": [
+    {
+     "w": "to",
+     "start": 427.039667,
+     "end": 427.283334
+    },
+    {
+     "w": "the",
+     "start": 427.400333,
+     "end": 427.650333
+    },
+    {
+     "w": "AI",
+     "start": 427.600333,
+     "end": 427.930333
+    },
+    {
+     "w": "to",
+     "start": 427.880333,
+     "end": 428.230333
+    },
+    {
+     "w": "sort",
+     "start": 428.180333,
+     "end": 428.470333
+    },
+    {
+     "w": "the",
+     "start": 428.420333,
+     "end": 428.650333
+    },
+    {
+     "w": "problems",
+     "start": 428.600333,
+     "end": 429.050333
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 429,
+   "end": 430.4,
+   "text": "out in the first place.",
+   "words": [
+    {
+     "w": "out",
+     "start": 429.000333,
+     "end": 429.350333
+    },
+    {
+     "w": "in",
+     "start": 429.4,
+     "end": 429.65
+    },
+    {
+     "w": "the",
+     "start": 429.6,
+     "end": 429.79
+    },
+    {
+     "w": "first",
+     "start": 429.74,
+     "end": 430.01
+    },
+    {
+     "w": "place.",
+     "start": 429.96,
+     "end": 430.37
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 430.4,
+   "end": 434.14,
+   "text": "Context budgeting, dynamically loading MCP tools per",
+   "words": [
+    {
+     "w": "Context",
+     "start": 430.4,
+     "end": 430.99
+    },
+    {
+     "w": "budgeting,",
+     "start": 430.94,
+     "end": 431.43
+    },
+    {
+     "w": "dynamically",
+     "start": 431.52,
+     "end": 432.15
+    },
+    {
+     "w": "loading",
+     "start": 432.1,
+     "end": 432.77
+    },
+    {
+     "w": "MCP",
+     "start": 432.72,
+     "end": 433.47
+    },
+    {
+     "w": "tools",
+     "start": 433.42,
+     "end": 433.81
+    },
+    {
+     "w": "per",
+     "start": 433.76,
+     "end": 434.11
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 434.06,
+   "end": 437.32,
+   "text": "task instead of stuffing 50 schemas into",
+   "words": [
+    {
+     "w": "task",
+     "start": 434.06,
+     "end": 434.57
+    },
+    {
+     "w": "instead",
+     "start": 434.6,
+     "end": 435.05
+    },
+    {
+     "w": "of",
+     "start": 435,
+     "end": 435.35
+    },
+    {
+     "w": "stuffing",
+     "start": 435.3,
+     "end": 435.79
+    },
+    {
+     "w": "50",
+     "start": 435.966667,
+     "end": 436.409667
+    },
+    {
+     "w": "schemas",
+     "start": 436.359667,
+     "end": 436.949667
+    },
+    {
+     "w": "into",
+     "start": 436.899667,
+     "end": 437.289667
+    }
+   ]
+  },
+  {
+   "scene": "S5",
+   "start": 437.24,
+   "end": 438.8,
+   "text": "every single API call.",
+   "words": [
+    {
+     "w": "every",
+     "start": 437.239667,
+     "end": 437.649667
+    },
+    {
+     "w": "single",
+     "start": 437.599667,
+     "end": 438.009667
+    },
+    {
+     "w": "API",
+     "start": 437.959667,
+     "end": 438.409667
+    },
+    {
+     "w": "call.",
+     "start": 438.359667,
+     "end": 438.769667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 438.86,
+   "end": 441.02,
+   "text": "the third pillar brings us back into",
+   "words": [
+    {
+     "w": "the",
+     "start": 438.859667,
+     "end": 439.009667
+    },
+    {
+     "w": "third",
+     "start": 438.959667,
+     "end": 439.249667
+    },
+    {
+     "w": "pillar",
+     "start": 439.199667,
+     "end": 439.629667
+    },
+    {
+     "w": "brings",
+     "start": 439.579667,
+     "end": 440.009667
+    },
+    {
+     "w": "us",
+     "start": 439.959667,
+     "end": 440.269667
+    },
+    {
+     "w": "back",
+     "start": 440.219667,
+     "end": 440.629667
+    },
+    {
+     "w": "into",
+     "start": 440.579667,
+     "end": 440.989667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 440.94,
+   "end": 443.24,
+   "text": "the continuous spending loops that I mentioned",
+   "words": [
+    {
+     "w": "the",
+     "start": 440.939667,
+     "end": 441.169667
+    },
+    {
+     "w": "continuous",
+     "start": 441.119667,
+     "end": 441.669667
+    },
+    {
+     "w": "spending",
+     "start": 441.619667,
+     "end": 442.049667
+    },
+    {
+     "w": "loops",
+     "start": 441.999667,
+     "end": 442.469667
+    },
+    {
+     "w": "that",
+     "start": 442.419667,
+     "end": 442.649667
+    },
+    {
+     "w": "I",
+     "start": 442.599667,
+     "end": 442.809667
+    },
+    {
+     "w": "mentioned",
+     "start": 442.759667,
+     "end": 443.209667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 443.16,
+   "end": 445.18,
+   "text": "earlier, the reliability in production.",
+   "words": [
+    {
+     "w": "earlier,",
+     "start": 443.159667,
+     "end": 443.589667
+    },
+    {
+     "w": "the",
+     "start": 443.633333,
+     "end": 443.790333
+    },
+    {
+     "w": "reliability",
+     "start": 443.740333,
+     "end": 444.350333
+    },
+    {
+     "w": "in",
+     "start": 444.300333,
+     "end": 444.690333
+    },
+    {
+     "w": "production.",
+     "start": 444.640333,
+     "end": 445.150333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 445.48,
+   "end": 448.02,
+   "text": "An architecture isn't finished when it works",
+   "words": [
+    {
+     "w": "An",
+     "start": 445.480333,
+     "end": 445.670333
+    },
+    {
+     "w": "architecture",
+     "start": 445.620333,
+     "end": 446.290333
+    },
+    {
+     "w": "isn't",
+     "start": 446.240333,
+     "end": 446.790333
+    },
+    {
+     "w": "finished",
+     "start": 446.740333,
+     "end": 447.150333
+    },
+    {
+     "w": "when",
+     "start": 447.266667,
+     "end": 447.489667
+    },
+    {
+     "w": "it",
+     "start": 447.439667,
+     "end": 447.669667
+    },
+    {
+     "w": "works",
+     "start": 447.619667,
+     "end": 447.989667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 447.94,
+   "end": 449.06,
+   "text": "once on your laptop.",
+   "words": [
+    {
+     "w": "once",
+     "start": 447.939667,
+     "end": 448.329667
+    },
+    {
+     "w": "on",
+     "start": 448.279667,
+     "end": 448.569667
+    },
+    {
+     "w": "your",
+     "start": 448.519667,
+     "end": 448.709667
+    },
+    {
+     "w": "laptop.",
+     "start": 448.659667,
+     "end": 449.029667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 449.2,
+   "end": 451.9,
+   "text": "The exam tests how you prove it",
+   "words": [
+    {
+     "w": "The",
+     "start": 449.199667,
+     "end": 449.389667
+    },
+    {
+     "w": "exam",
+     "start": 449.339667,
+     "end": 449.889667
+    },
+    {
+     "w": "tests",
+     "start": 449.839667,
+     "end": 450.489667
+    },
+    {
+     "w": "how",
+     "start": 450.633333,
+     "end": 450.930333
+    },
+    {
+     "w": "you",
+     "start": 450.880333,
+     "end": 451.250333
+    },
+    {
+     "w": "prove",
+     "start": 451.200333,
+     "end": 451.650333
+    },
+    {
+     "w": "it",
+     "start": 451.600333,
+     "end": 451.870333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 451.97,
+   "end": 453.86,
+   "text": "with 10,000 times in a row.",
+   "words": [
+    {
+     "w": "with",
+     "start": 451.966667,
+     "end": 452.249667
+    },
+    {
+     "w": "10,000",
+     "start": 452.199667,
+     "end": 452.949667
+    },
+    {
+     "w": "times",
+     "start": 452.899667,
+     "end": 453.269667
+    },
+    {
+     "w": "in",
+     "start": 453.219667,
+     "end": 453.589667
+    },
+    {
+     "w": "a",
+     "start": 453.539667,
+     "end": 453.709667
+    },
+    {
+     "w": "row.",
+     "start": 453.659667,
+     "end": 453.829667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 453.93,
+   "end": 457,
+   "text": "Evals over vibes the deterministic grading scripts,",
+   "words": [
+    {
+     "w": "Evals",
+     "start": 453.933333,
+     "end": 454.510333
+    },
+    {
+     "w": "over",
+     "start": 454.460333,
+     "end": 454.790333
+    },
+    {
+     "w": "vibes",
+     "start": 454.740333,
+     "end": 455.190333
+    },
+    {
+     "w": "the",
+     "start": 455.160333,
+     "end": 455.310333
+    },
+    {
+     "w": "deterministic",
+     "start": 455.260333,
+     "end": 456.090333
+    },
+    {
+     "w": "grading",
+     "start": 456.040333,
+     "end": 456.450333
+    },
+    {
+     "w": "scripts,",
+     "start": 456.400333,
+     "end": 456.970333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 457.07,
+   "end": 460.22,
+   "text": "large language model judge pipelines and automated",
+   "words": [
+    {
+     "w": "large",
+     "start": 457.066667,
+     "end": 457.349667
+    },
+    {
+     "w": "language",
+     "start": 457.299667,
+     "end": 457.729667
+    },
+    {
+     "w": "model",
+     "start": 457.679667,
+     "end": 458.169667
+    },
+    {
+     "w": "judge",
+     "start": 458.119667,
+     "end": 458.529667
+    },
+    {
+     "w": "pipelines",
+     "start": 458.479667,
+     "end": 459.069667
+    },
+    {
+     "w": "and",
+     "start": 459.339667,
+     "end": 459.469667
+    },
+    {
+     "w": "automated",
+     "start": 459.419667,
+     "end": 460.189667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 460.14,
+   "end": 463.12,
+   "text": "regression suites are the key pieces that",
+   "words": [
+    {
+     "w": "regression",
+     "start": 460.139667,
+     "end": 460.869667
+    },
+    {
+     "w": "suites",
+     "start": 460.819667,
+     "end": 461.669667
+    },
+    {
+     "w": "are",
+     "start": 461.619667,
+     "end": 462.049667
+    },
+    {
+     "w": "the",
+     "start": 461.999667,
+     "end": 462.289667
+    },
+    {
+     "w": "key",
+     "start": 462.239667,
+     "end": 462.449667
+    },
+    {
+     "w": "pieces",
+     "start": 462.399667,
+     "end": 462.869667
+    },
+    {
+     "w": "that",
+     "start": 462.819667,
+     "end": 463.089667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 463.04,
+   "end": 463.94,
+   "text": "you need to work on.",
+   "words": [
+    {
+     "w": "you",
+     "start": 463.039667,
+     "end": 463.249667
+    },
+    {
+     "w": "need",
+     "start": 463.199667,
+     "end": 463.389667
+    },
+    {
+     "w": "to",
+     "start": 463.339667,
+     "end": 463.529667
+    },
+    {
+     "w": "work",
+     "start": 463.479667,
+     "end": 463.749667
+    },
+    {
+     "w": "on.",
+     "start": 463.699667,
+     "end": 463.909667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 464,
+   "end": 467.48,
+   "text": "Model tier routing, routing simple classification steps",
+   "words": [
+    {
+     "w": "Model",
+     "start": 463.999667,
+     "end": 464.329667
+    },
+    {
+     "w": "tier",
+     "start": 464.279667,
+     "end": 464.629667
+    },
+    {
+     "w": "routing,",
+     "start": 464.579667,
+     "end": 465.089667
+    },
+    {
+     "w": "routing",
+     "start": 465.199667,
+     "end": 465.609667
+    },
+    {
+     "w": "simple",
+     "start": 465.559667,
+     "end": 466.109667
+    },
+    {
+     "w": "classification",
+     "start": 466.059667,
+     "end": 466.929667
+    },
+    {
+     "w": "steps",
+     "start": 466.879667,
+     "end": 467.449667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 467.4,
+   "end": 470.72,
+   "text": "to fast and cheap tiers while preserving",
+   "words": [
+    {
+     "w": "to",
+     "start": 467.399667,
+     "end": 467.849667
+    },
+    {
+     "w": "fast",
+     "start": 467.799667,
+     "end": 468.229667
+    },
+    {
+     "w": "and",
+     "start": 468.179667,
+     "end": 468.483334
+    },
+    {
+     "w": "cheap",
+     "start": 468.660333,
+     "end": 469.050333
+    },
+    {
+     "w": "tiers",
+     "start": 469.000333,
+     "end": 469.470333
+    },
+    {
+     "w": "while",
+     "start": 469.420333,
+     "end": 469.75
+    },
+    {
+     "w": "preserving",
+     "start": 469.96,
+     "end": 470.69
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 470.64,
+   "end": 474.21,
+   "text": "heavy reasoning models for complex synthesis is",
+   "words": [
+    {
+     "w": "heavy",
+     "start": 470.64,
+     "end": 471.19
+    },
+    {
+     "w": "reasoning",
+     "start": 471.366667,
+     "end": 472.009667
+    },
+    {
+     "w": "models",
+     "start": 471.959667,
+     "end": 472.529667
+    },
+    {
+     "w": "for",
+     "start": 472.479667,
+     "end": 472.849667
+    },
+    {
+     "w": "complex",
+     "start": 472.799667,
+     "end": 473.409667
+    },
+    {
+     "w": "synthesis",
+     "start": 473.359667,
+     "end": 473.869667
+    },
+    {
+     "w": "is",
+     "start": 473.819667,
+     "end": 474.183334
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 474.36,
+   "end": 476.48,
+   "text": "very important. I do that also in",
+   "words": [
+    {
+     "w": "very",
+     "start": 474.360333,
+     "end": 474.690333
+    },
+    {
+     "w": "important.",
+     "start": 474.640333,
+     "end": 475.170333
+    },
+    {
+     "w": "I",
+     "start": 475.300333,
+     "end": 475.470333
+    },
+    {
+     "w": "do",
+     "start": 475.420333,
+     "end": 475.650333
+    },
+    {
+     "w": "that",
+     "start": 475.600333,
+     "end": 475.890333
+    },
+    {
+     "w": "also",
+     "start": 475.840333,
+     "end": 476.190333
+    },
+    {
+     "w": "in",
+     "start": 476.140333,
+     "end": 476.450333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 476.4,
+   "end": 478.34,
+   "text": "my daily life because I have to",
+   "words": [
+    {
+     "w": "my",
+     "start": 476.400333,
+     "end": 476.630333
+    },
+    {
+     "w": "daily",
+     "start": 476.580333,
+     "end": 476.930333
+    },
+    {
+     "w": "life",
+     "start": 476.880333,
+     "end": 477.270333
+    },
+    {
+     "w": "because",
+     "start": 477.333333,
+     "end": 477.670333
+    },
+    {
+     "w": "I",
+     "start": 477.620333,
+     "end": 477.990333
+    },
+    {
+     "w": "have",
+     "start": 477.940333,
+     "end": 478.150333
+    },
+    {
+     "w": "to",
+     "start": 478.100333,
+     "end": 478.310333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 478.26,
+   "end": 479.1,
+   "text": "pay the models.",
+   "words": [
+    {
+     "w": "pay",
+     "start": 478.260333,
+     "end": 478.510333
+    },
+    {
+     "w": "the",
+     "start": 478.460333,
+     "end": 478.690333
+    },
+    {
+     "w": "models.",
+     "start": 478.640333,
+     "end": 479.070333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 479.24,
+   "end": 482.94,
+   "text": "The runtime guardrails preventing prompt injection coming",
+   "words": [
+    {
+     "w": "The",
+     "start": 479.240333,
+     "end": 479.390333
+    },
+    {
+     "w": "runtime",
+     "start": 479.340333,
+     "end": 479.690333
+    },
+    {
+     "w": "guardrails",
+     "start": 479.640333,
+     "end": 480.690333
+    },
+    {
+     "w": "preventing",
+     "start": 480.960333,
+     "end": 481.470333
+    },
+    {
+     "w": "prompt",
+     "start": 481.420333,
+     "end": 481.850333
+    },
+    {
+     "w": "injection",
+     "start": 481.800333,
+     "end": 482.330333
+    },
+    {
+     "w": "coming",
+     "start": 482.566667,
+     "end": 482.909667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 482.86,
+   "end": 486.68,
+   "text": "from the external tools enforcing least-privilege MCP",
+   "words": [
+    {
+     "w": "from",
+     "start": 482.859667,
+     "end": 483.169667
+    },
+    {
+     "w": "the",
+     "start": 483.119667,
+     "end": 483.329667
+    },
+    {
+     "w": "external",
+     "start": 483.279667,
+     "end": 483.789667
+    },
+    {
+     "w": "tools",
+     "start": 483.739667,
+     "end": 484.249667
+    },
+    {
+     "w": "enforcing",
+     "start": 484.399667,
+     "end": 485.189667
+    },
+    {
+     "w": "least-privilege",
+     "start": 485.139667,
+     "end": 485.929667
+    },
+    {
+     "w": "MCP",
+     "start": 485.879667,
+     "end": 486.649667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 486.6,
+   "end": 489.46,
+   "text": "permissions and placing human in the loop",
+   "words": [
+    {
+     "w": "permissions",
+     "start": 486.599667,
+     "end": 487.289667
+    },
+    {
+     "w": "and",
+     "start": 487.533333,
+     "end": 487.850333
+    },
+    {
+     "w": "placing",
+     "start": 487.800333,
+     "end": 488.330333
+    },
+    {
+     "w": "human",
+     "start": 488.280333,
+     "end": 488.910333
+    },
+    {
+     "w": "in",
+     "start": 488.860333,
+     "end": 489.070333
+    },
+    {
+     "w": "the",
+     "start": 489.020333,
+     "end": 489.190333
+    },
+    {
+     "w": "loop",
+     "start": 489.140333,
+     "end": 489.430333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 489.38,
+   "end": 492.92,
+   "text": "gates before irreversible actions is very important.",
+   "words": [
+    {
+     "w": "gates",
+     "start": 489.380333,
+     "end": 489.750333
+    },
+    {
+     "w": "before",
+     "start": 489.700333,
+     "end": 490.270333
+    },
+    {
+     "w": "irreversible",
+     "start": 490.220333,
+     "end": 491.230333
+    },
+    {
+     "w": "actions",
+     "start": 491.180333,
+     "end": 491.650333
+    },
+    {
+     "w": "is",
+     "start": 491.600333,
+     "end": 491.916333
+    },
+    {
+     "w": "very",
+     "start": 492.079667,
+     "end": 492.409667
+    },
+    {
+     "w": "important.",
+     "start": 492.359667,
+     "end": 492.889667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 493.12,
+   "end": 495.5,
+   "text": "I have built more than 600 plus",
+   "words": [
+    {
+     "w": "I",
+     "start": 493.119667,
+     "end": 493.229667
+    },
+    {
+     "w": "have",
+     "start": 493.179667,
+     "end": 493.409667
+    },
+    {
+     "w": "built",
+     "start": 493.359667,
+     "end": 493.689667
+    },
+    {
+     "w": "more",
+     "start": 493.639667,
+     "end": 493.929667
+    },
+    {
+     "w": "than",
+     "start": 493.879667,
+     "end": 494.109667
+    },
+    {
+     "w": "600",
+     "start": 494.059667,
+     "end": 494.869667
+    },
+    {
+     "w": "plus",
+     "start": 494.819667,
+     "end": 495.469667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 495.42,
+   "end": 497.24,
+   "text": "GitHub repos. I need to make sure",
+   "words": [
+    {
+     "w": "GitHub",
+     "start": 495.419667,
+     "end": 495.809667
+    },
+    {
+     "w": "repos.",
+     "start": 495.759667,
+     "end": 496.269667
+    },
+    {
+     "w": "I",
+     "start": 496.319667,
+     "end": 496.429667
+    },
+    {
+     "w": "need",
+     "start": 496.379667,
+     "end": 496.589667
+    },
+    {
+     "w": "to",
+     "start": 496.539667,
+     "end": 496.729667
+    },
+    {
+     "w": "make",
+     "start": 496.679667,
+     "end": 496.929667
+    },
+    {
+     "w": "sure",
+     "start": 496.879667,
+     "end": 497.209667
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 497.33,
+   "end": 499.24,
+   "text": "when I am needed is very, very",
+   "words": [
+    {
+     "w": "when",
+     "start": 497.333333,
+     "end": 497.650333
+    },
+    {
+     "w": "I",
+     "start": 497.600333,
+     "end": 497.950333
+    },
+    {
+     "w": "am",
+     "start": 497.900333,
+     "end": 498.130333
+    },
+    {
+     "w": "needed",
+     "start": 498.080333,
+     "end": 498.430333
+    },
+    {
+     "w": "is",
+     "start": 498.380333,
+     "end": 498.750333
+    },
+    {
+     "w": "very,",
+     "start": 498.700333,
+     "end": 499.030333
+    },
+    {
+     "w": "very",
+     "start": 498.980333,
+     "end": 499.210333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 499.16,
+   "end": 501.14,
+   "text": "critical to be able to secure it",
+   "words": [
+    {
+     "w": "critical",
+     "start": 499.160333,
+     "end": 499.710333
+    },
+    {
+     "w": "to",
+     "start": 499.920333,
+     "end": 500.050333
+    },
+    {
+     "w": "be",
+     "start": 500.000333,
+     "end": 500.150333
+    },
+    {
+     "w": "able",
+     "start": 500.100333,
+     "end": 500.330333
+    },
+    {
+     "w": "to",
+     "start": 500.280333,
+     "end": 500.510333
+    },
+    {
+     "w": "secure",
+     "start": 500.460333,
+     "end": 500.910333
+    },
+    {
+     "w": "it",
+     "start": 500.860333,
+     "end": 501.110333
+    }
+   ]
+  },
+  {
+   "scene": "S6",
+   "start": 501.06,
+   "end": 502.18,
+   "text": "is very critical.",
+   "words": [
+    {
+     "w": "is",
+     "start": 501.060333,
+     "end": 501.390333
+    },
+    {
+     "w": "very",
+     "start": 501.340333,
+     "end": 501.690333
+    },
+    {
+     "w": "critical.",
+     "start": 501.640333,
+     "end": 502.150333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 502.26,
+   "end": 505.68,
+   "text": "Now after facing twice with my journey",
+   "words": [
+    {
+     "w": "Now",
+     "start": 502.259667,
+     "end": 502.529667
+    },
+    {
+     "w": "after",
+     "start": 502.679667,
+     "end": 503.009667
+    },
+    {
+     "w": "facing",
+     "start": 502.959667,
+     "end": 503.409667
+    },
+    {
+     "w": "twice",
+     "start": 503.359667,
+     "end": 503.829667
+    },
+    {
+     "w": "with",
+     "start": 503.779667,
+     "end": 504.289667
+    },
+    {
+     "w": "my",
+     "start": 504.5,
+     "end": 504.85
+    },
+    {
+     "w": "journey",
+     "start": 505.1,
+     "end": 505.65
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 505.6,
+   "end": 507.64,
+   "text": "in the academic world, I learned to",
+   "words": [
+    {
+     "w": "in",
+     "start": 505.6,
+     "end": 506.01
+    },
+    {
+     "w": "the",
+     "start": 505.96,
+     "end": 506.13
+    },
+    {
+     "w": "academic",
+     "start": 506.08,
+     "end": 506.49
+    },
+    {
+     "w": "world,",
+     "start": 506.44,
+     "end": 506.87
+    },
+    {
+     "w": "I",
+     "start": 506.979667,
+     "end": 507.209667
+    },
+    {
+     "w": "learned",
+     "start": 507.159667,
+     "end": 507.469667
+    },
+    {
+     "w": "to",
+     "start": 507.419667,
+     "end": 507.609667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 507.56,
+   "end": 509.36,
+   "text": "adapt this. I didn't just pass this",
+   "words": [
+    {
+     "w": "adapt",
+     "start": 507.559667,
+     "end": 507.889667
+    },
+    {
+     "w": "this.",
+     "start": 507.839667,
+     "end": 508.109667
+    },
+    {
+     "w": "I",
+     "start": 508.059667,
+     "end": 508.216667
+    },
+    {
+     "w": "didn't",
+     "start": 508.259667,
+     "end": 508.589667
+    },
+    {
+     "w": "just",
+     "start": 508.539667,
+     "end": 508.829667
+    },
+    {
+     "w": "pass",
+     "start": 508.779667,
+     "end": 509.109667
+    },
+    {
+     "w": "this",
+     "start": 509.059667,
+     "end": 509.329667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 509.28,
+   "end": 511.7,
+   "text": "exam and keep my notes locked away",
+   "words": [
+    {
+     "w": "exam",
+     "start": 509.279667,
+     "end": 509.789667
+    },
+    {
+     "w": "and",
+     "start": 509.739667,
+     "end": 510.069667
+    },
+    {
+     "w": "keep",
+     "start": 510.019667,
+     "end": 510.369667
+    },
+    {
+     "w": "my",
+     "start": 510.319667,
+     "end": 510.609667
+    },
+    {
+     "w": "notes",
+     "start": 510.559667,
+     "end": 510.929667
+    },
+    {
+     "w": "locked",
+     "start": 511.033333,
+     "end": 511.430333
+    },
+    {
+     "w": "away",
+     "start": 511.380333,
+     "end": 511.670333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 511.62,
+   "end": 512.72,
+   "text": "in a private folder.",
+   "words": [
+    {
+     "w": "in",
+     "start": 511.620333,
+     "end": 511.870333
+    },
+    {
+     "w": "a",
+     "start": 511.820333,
+     "end": 511.990333
+    },
+    {
+     "w": "private",
+     "start": 511.940333,
+     "end": 512.310333
+    },
+    {
+     "w": "folder.",
+     "start": 512.260333,
+     "end": 512.690333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 512.86,
+   "end": 514.66,
+   "text": "I learned that the peer to peer",
+   "words": [
+    {
+     "w": "I",
+     "start": 512.859667,
+     "end": 513.009667
+    },
+    {
+     "w": "learned",
+     "start": 512.959667,
+     "end": 513.269667
+    },
+    {
+     "w": "that",
+     "start": 513.219667,
+     "end": 513.549667
+    },
+    {
+     "w": "the",
+     "start": 513.499667,
+     "end": 513.729667
+    },
+    {
+     "w": "peer",
+     "start": 513.679667,
+     "end": 514.089667
+    },
+    {
+     "w": "to",
+     "start": 514.039667,
+     "end": 514.269667
+    },
+    {
+     "w": "peer",
+     "start": 514.219667,
+     "end": 514.629667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 514.58,
+   "end": 516.82,
+   "text": "learning is the key and being able",
+   "words": [
+    {
+     "w": "learning",
+     "start": 514.579667,
+     "end": 514.989667
+    },
+    {
+     "w": "is",
+     "start": 514.939667,
+     "end": 515.349667
+    },
+    {
+     "w": "the",
+     "start": 515.299667,
+     "end": 515.549667
+    },
+    {
+     "w": "key",
+     "start": 515.499667,
+     "end": 515.769667
+    },
+    {
+     "w": "and",
+     "start": 515.719667,
+     "end": 515.983334
+    },
+    {
+     "w": "being",
+     "start": 516.140333,
+     "end": 516.450333
+    },
+    {
+     "w": "able",
+     "start": 516.400333,
+     "end": 516.790333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 516.74,
+   "end": 518.68,
+   "text": "to leverage the AI at the same",
+   "words": [
+    {
+     "w": "to",
+     "start": 516.740333,
+     "end": 516.990333
+    },
+    {
+     "w": "leverage",
+     "start": 516.940333,
+     "end": 517.410333
+    },
+    {
+     "w": "the",
+     "start": 517.360333,
+     "end": 517.670333
+    },
+    {
+     "w": "AI",
+     "start": 517.620333,
+     "end": 517.930333
+    },
+    {
+     "w": "at",
+     "start": 517.880333,
+     "end": 518.270333
+    },
+    {
+     "w": "the",
+     "start": 518.220333,
+     "end": 518.410333
+    },
+    {
+     "w": "same",
+     "start": 518.360333,
+     "end": 518.650333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 518.6,
+   "end": 519.9,
+   "text": "time is the new world.",
+   "words": [
+    {
+     "w": "time",
+     "start": 518.600333,
+     "end": 518.950333
+    },
+    {
+     "w": "is",
+     "start": 518.900333,
+     "end": 519.250333
+    },
+    {
+     "w": "the",
+     "start": 519.200333,
+     "end": 519.390333
+    },
+    {
+     "w": "new",
+     "start": 519.340333,
+     "end": 519.570333
+    },
+    {
+     "w": "world.",
+     "start": 519.520333,
+     "end": 519.870333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 519.98,
+   "end": 522.14,
+   "text": "I build out the exact study pages,",
+   "words": [
+    {
+     "w": "I",
+     "start": 519.980333,
+     "end": 520.170333
+    },
+    {
+     "w": "build",
+     "start": 520.120333,
+     "end": 520.450333
+    },
+    {
+     "w": "out",
+     "start": 520.400333,
+     "end": 520.690333
+    },
+    {
+     "w": "the",
+     "start": 520.640333,
+     "end": 520.890333
+    },
+    {
+     "w": "exact",
+     "start": 520.840333,
+     "end": 521.290333
+    },
+    {
+     "w": "study",
+     "start": 521.240333,
+     "end": 521.630333
+    },
+    {
+     "w": "pages,",
+     "start": 521.580333,
+     "end": 522.110333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 522.26,
+   "end": 525.78,
+   "text": "the architectural breakdowns and interactive AI assistant",
+   "words": [
+    {
+     "w": "the",
+     "start": 522.260333,
+     "end": 522.390333
+    },
+    {
+     "w": "architectural",
+     "start": 522.340333,
+     "end": 523.010333
+    },
+    {
+     "w": "breakdowns",
+     "start": 522.960333,
+     "end": 523.770333
+    },
+    {
+     "w": "and",
+     "start": 523.720333,
+     "end": 524.050333
+    },
+    {
+     "w": "interactive",
+     "start": 524.000333,
+     "end": 524.750333
+    },
+    {
+     "w": "AI",
+     "start": 524.700333,
+     "end": 525.190333
+    },
+    {
+     "w": "assistant",
+     "start": 525.140333,
+     "end": 525.750333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 525.7,
+   "end": 528.14,
+   "text": "labs in our Skool community so you",
+   "words": [
+    {
+     "w": "labs",
+     "start": 525.700333,
+     "end": 526.230333
+    },
+    {
+     "w": "in",
+     "start": 526.366667,
+     "end": 526.609667
+    },
+    {
+     "w": "our",
+     "start": 526.559667,
+     "end": 526.769667
+    },
+    {
+     "w": "Skool",
+     "start": 526.719667,
+     "end": 527.109667
+    },
+    {
+     "w": "community",
+     "start": 527.059667,
+     "end": 527.609667
+    },
+    {
+     "w": "so",
+     "start": 527.559667,
+     "end": 527.889667
+    },
+    {
+     "w": "you",
+     "start": 527.839667,
+     "end": 528.109667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 528.06,
+   "end": 530.88,
+   "text": "can learn to build and iterate alongside",
+   "words": [
+    {
+     "w": "can",
+     "start": 528.059667,
+     "end": 528.329667
+    },
+    {
+     "w": "learn",
+     "start": 528.279667,
+     "end": 528.649667
+    },
+    {
+     "w": "to",
+     "start": 528.599667,
+     "end": 528.849667
+    },
+    {
+     "w": "build",
+     "start": 528.98,
+     "end": 529.35
+    },
+    {
+     "w": "and",
+     "start": 529.3,
+     "end": 529.69
+    },
+    {
+     "w": "iterate",
+     "start": 529.64,
+     "end": 530.19
+    },
+    {
+     "w": "alongside",
+     "start": 530.14,
+     "end": 530.85
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 530.8,
+   "end": 533.46,
+   "text": "of our AI tutor and with our",
+   "words": [
+    {
+     "w": "of",
+     "start": 530.8,
+     "end": 531.49
+    },
+    {
+     "w": "our",
+     "start": 531.44,
+     "end": 531.73
+    },
+    {
+     "w": "AI",
+     "start": 531.68,
+     "end": 532.05
+    },
+    {
+     "w": "tutor",
+     "start": 532,
+     "end": 532.47
+    },
+    {
+     "w": "and",
+     "start": 532.42,
+     "end": 532.75
+    },
+    {
+     "w": "with",
+     "start": 532.94,
+     "end": 533.25
+    },
+    {
+     "w": "our",
+     "start": 533.2,
+     "end": 533.43
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 533.38,
+   "end": 535.91,
+   "text": "delivery pilots. Here is how I practice",
+   "words": [
+    {
+     "w": "delivery",
+     "start": 533.38,
+     "end": 533.79
+    },
+    {
+     "w": "pilots.",
+     "start": 533.74,
+     "end": 534.29
+    },
+    {
+     "w": "Here",
+     "start": 534.333333,
+     "end": 534.703333
+    },
+    {
+     "w": "is",
+     "start": 534.653333,
+     "end": 534.883333
+    },
+    {
+     "w": "how",
+     "start": 534.833333,
+     "end": 535.123333
+    },
+    {
+     "w": "I",
+     "start": 535.073333,
+     "end": 535.403333
+    },
+    {
+     "w": "practice",
+     "start": 535.353333,
+     "end": 535.883333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 535.83,
+   "end": 539.33,
+   "text": "these three domains without burning tokens blindly.",
+   "words": [
+    {
+     "w": "these",
+     "start": 535.833333,
+     "end": 536.483333
+    },
+    {
+     "w": "three",
+     "start": 536.433333,
+     "end": 536.843333
+    },
+    {
+     "w": "domains",
+     "start": 536.793333,
+     "end": 537.263333
+    },
+    {
+     "w": "without",
+     "start": 537.213333,
+     "end": 537.783333
+    },
+    {
+     "w": "burning",
+     "start": 537.733333,
+     "end": 538.263333
+    },
+    {
+     "w": "tokens",
+     "start": 538.213333,
+     "end": 538.743333
+    },
+    {
+     "w": "blindly.",
+     "start": 538.693333,
+     "end": 539.303333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 539.33,
+   "end": 542.57,
+   "text": "Inside the module 2 scenario checklist, you",
+   "words": [
+    {
+     "w": "Inside",
+     "start": 539.333333,
+     "end": 539.834333
+    },
+    {
+     "w": "the",
+     "start": 539.784333,
+     "end": 540.285333
+    },
+    {
+     "w": "module",
+     "start": 540.235333,
+     "end": 540.735333
+    },
+    {
+     "w": "2",
+     "start": 540.685333,
+     "end": 541.186333
+    },
+    {
+     "w": "scenario",
+     "start": 541.136333,
+     "end": 541.637333
+    },
+    {
+     "w": "checklist,",
+     "start": 541.587333,
+     "end": 542.088333
+    },
+    {
+     "w": "you",
+     "start": 542.038333,
+     "end": 542.538333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 542.49,
+   "end": 545.86,
+   "text": "sketch out a multi-agent fallback path and",
+   "words": [
+    {
+     "w": "sketch",
+     "start": 542.488333,
+     "end": 542.989333
+    },
+    {
+     "w": "out",
+     "start": 542.939333,
+     "end": 543.440333
+    },
+    {
+     "w": "a",
+     "start": 543.390333,
+     "end": 543.891333
+    },
+    {
+     "w": "multi-agent",
+     "start": 543.841333,
+     "end": 544.341333
+    },
+    {
+     "w": "fallback",
+     "start": 544.291333,
+     "end": 544.792333
+    },
+    {
+     "w": "path",
+     "start": 544.742333,
+     "end": 545.243333
+    },
+    {
+     "w": "and",
+     "start": 545.2,
+     "end": 545.83
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 545.78,
+   "end": 549.34,
+   "text": "an actionable MCP error payload on paper first.",
+   "words": [
+    {
+     "w": "an",
+     "start": 545.78,
+     "end": 545.97
+    },
+    {
+     "w": "actionable",
+     "start": 545.92,
+     "end": 546.67
+    },
+    {
+     "w": "MCP",
+     "start": 546.62,
+     "end": 547.19
+    },
+    {
+     "w": "error",
+     "start": 547.14,
+     "end": 547.67
+    },
+    {
+     "w": "payload",
+     "start": 547.62,
+     "end": 548.17
+    },
+    {
+     "w": "on",
+     "start": 548.12,
+     "end": 548.53
+    },
+    {
+     "w": "paper",
+     "start": 548.48,
+     "end": 548.85
+    },
+    {
+     "w": "first.",
+     "start": 548.8,
+     "end": 549.31
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 549.33,
+   "end": 552.05,
+   "text": "Once you see the constraint clearly, you",
+   "words": [
+    {
+     "w": "Once",
+     "start": 549.333333,
+     "end": 549.563333
+    },
+    {
+     "w": "you",
+     "start": 549.513333,
+     "end": 549.763333
+    },
+    {
+     "w": "see",
+     "start": 549.713333,
+     "end": 549.943333
+    },
+    {
+     "w": "the",
+     "start": 549.893333,
+     "end": 550.083333
+    },
+    {
+     "w": "constraint",
+     "start": 550.033333,
+     "end": 550.603333
+    },
+    {
+     "w": "clearly,",
+     "start": 550.553333,
+     "end": 551.263333
+    },
+    {
+     "w": "you",
+     "start": 551.633333,
+     "end": 552.023333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 551.97,
+   "end": 554.61,
+   "text": "test the exact schema and eval loop",
+   "words": [
+    {
+     "w": "test",
+     "start": 551.973333,
+     "end": 552.283333
+    },
+    {
+     "w": "the",
+     "start": 552.233333,
+     "end": 552.543333
+    },
+    {
+     "w": "exact",
+     "start": 552.493333,
+     "end": 553.023333
+    },
+    {
+     "w": "schema",
+     "start": 552.973333,
+     "end": 553.463333
+    },
+    {
+     "w": "and",
+     "start": 553.413333,
+     "end": 553.843333
+    },
+    {
+     "w": "eval",
+     "start": 553.793333,
+     "end": 554.263333
+    },
+    {
+     "w": "loop",
+     "start": 554.213333,
+     "end": 554.583333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 554.6,
+   "end": 556.92,
+   "text": "before spending a single live token.",
+   "words": [
+    {
+     "w": "before",
+     "start": 554.6,
+     "end": 555.05
+    },
+    {
+     "w": "spending",
+     "start": 555,
+     "end": 555.49
+    },
+    {
+     "w": "a",
+     "start": 555.44,
+     "end": 555.79
+    },
+    {
+     "w": "single",
+     "start": 555.74,
+     "end": 556.11
+    },
+    {
+     "w": "live",
+     "start": 556.06,
+     "end": 556.49
+    },
+    {
+     "w": "token.",
+     "start": 556.44,
+     "end": 556.89
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 556.93,
+   "end": 559.24,
+   "text": "And the best part isn't just the pages.",
+   "words": [
+    {
+     "w": "And",
+     "start": 556.933333,
+     "end": 557.230333
+    },
+    {
+     "w": "the",
+     "start": 557.180333,
+     "end": 557.430333
+    },
+    {
+     "w": "best",
+     "start": 557.380333,
+     "end": 557.670333
+    },
+    {
+     "w": "part",
+     "start": 557.620333,
+     "end": 557.990333
+    },
+    {
+     "w": "isn't",
+     "start": 557.940333,
+     "end": 558.490333
+    },
+    {
+     "w": "just",
+     "start": 558.440333,
+     "end": 558.770333
+    },
+    {
+     "w": "the",
+     "start": 558.720333,
+     "end": 558.930333
+    },
+    {
+     "w": "pages.",
+     "start": 558.880333,
+     "end": 559.210333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 559.36,
+   "end": 561.92,
+   "text": "It's seeing members actually put this into",
+   "words": [
+    {
+     "w": "It's",
+     "start": 559.360333,
+     "end": 559.590333
+    },
+    {
+     "w": "seeing",
+     "start": 559.540333,
+     "end": 559.910333
+    },
+    {
+     "w": "members",
+     "start": 559.860333,
+     "end": 560.410333
+    },
+    {
+     "w": "actually",
+     "start": 560.360333,
+     "end": 560.950333
+    },
+    {
+     "w": "put",
+     "start": 560.900333,
+     "end": 561.270333
+    },
+    {
+     "w": "this",
+     "start": 561.220333,
+     "end": 561.550333
+    },
+    {
+     "w": "into",
+     "start": 561.500333,
+     "end": 561.890333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 561.84,
+   "end": 562.96,
+   "text": "practice and pass.",
+   "words": [
+    {
+     "w": "practice",
+     "start": 561.840333,
+     "end": 562.330333
+    },
+    {
+     "w": "and",
+     "start": 562.280333,
+     "end": 562.670333
+    },
+    {
+     "w": "pass.",
+     "start": 562.620333,
+     "end": 562.930333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 563.08,
+   "end": 564.72,
+   "text": "Look at the post from the community",
+   "words": [
+    {
+     "w": "Look",
+     "start": 563.08,
+     "end": 563.33
+    },
+    {
+     "w": "at",
+     "start": 563.28,
+     "end": 563.45
+    },
+    {
+     "w": "the",
+     "start": 563.4,
+     "end": 563.61
+    },
+    {
+     "w": "post",
+     "start": 563.56,
+     "end": 563.89
+    },
+    {
+     "w": "from",
+     "start": 563.84,
+     "end": 564.13
+    },
+    {
+     "w": "the",
+     "start": 564.08,
+     "end": 564.33
+    },
+    {
+     "w": "community",
+     "start": 564.28,
+     "end": 564.69
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 564.64,
+   "end": 567,
+   "text": "feed just over the last few weeks.",
+   "words": [
+    {
+     "w": "feed",
+     "start": 564.64,
+     "end": 565.17
+    },
+    {
+     "w": "just",
+     "start": 565.2,
+     "end": 565.59
+    },
+    {
+     "w": "over",
+     "start": 565.54,
+     "end": 565.99
+    },
+    {
+     "w": "the",
+     "start": 565.94,
+     "end": 566.19
+    },
+    {
+     "w": "last",
+     "start": 566.14,
+     "end": 566.41
+    },
+    {
+     "w": "few",
+     "start": 566.36,
+     "end": 566.63
+    },
+    {
+     "w": "weeks.",
+     "start": 566.58,
+     "end": 566.97
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 567.04,
+   "end": 569.26,
+   "text": "You've got the members coming from traditional",
+   "words": [
+    {
+     "w": "You've",
+     "start": 567.04,
+     "end": 567.32
+    },
+    {
+     "w": "got",
+     "start": 567.27,
+     "end": 567.55
+    },
+    {
+     "w": "the",
+     "start": 567.5,
+     "end": 567.71
+    },
+    {
+     "w": "members",
+     "start": 567.66,
+     "end": 568.07
+    },
+    {
+     "w": "coming",
+     "start": 568.02,
+     "end": 568.39
+    },
+    {
+     "w": "from",
+     "start": 568.34,
+     "end": 568.65
+    },
+    {
+     "w": "traditional",
+     "start": 568.6,
+     "end": 569.23
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 569.18,
+   "end": 572.48,
+   "text": "software backgrounds and folks from every stage",
+   "words": [
+    {
+     "w": "software",
+     "start": 569.18,
+     "end": 569.71
+    },
+    {
+     "w": "backgrounds",
+     "start": 569.66,
+     "end": 570.37
+    },
+    {
+     "w": "and",
+     "start": 570.32,
+     "end": 570.65
+    },
+    {
+     "w": "folks",
+     "start": 570.84,
+     "end": 571.25
+    },
+    {
+     "w": "from",
+     "start": 571.2,
+     "end": 571.55
+    },
+    {
+     "w": "every",
+     "start": 571.5,
+     "end": 572.09
+    },
+    {
+     "w": "stage",
+     "start": 572.04,
+     "end": 572.45
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 572.4,
+   "end": 574.72,
+   "text": "of their career who are tired of",
+   "words": [
+    {
+     "w": "of",
+     "start": 572.4,
+     "end": 572.69
+    },
+    {
+     "w": "their",
+     "start": 572.64,
+     "end": 572.93
+    },
+    {
+     "w": "career",
+     "start": 572.88,
+     "end": 573.41
+    },
+    {
+     "w": "who",
+     "start": 573.36,
+     "end": 573.65
+    },
+    {
+     "w": "are",
+     "start": 573.76,
+     "end": 574.01
+    },
+    {
+     "w": "tired",
+     "start": 573.96,
+     "end": 574.37
+    },
+    {
+     "w": "of",
+     "start": 574.32,
+     "end": 574.69
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 574.64,
+   "end": 577.72,
+   "text": "passive tutorials using these pages to build",
+   "words": [
+    {
+     "w": "passive",
+     "start": 574.64,
+     "end": 575.09
+    },
+    {
+     "w": "tutorials",
+     "start": 575.04,
+     "end": 575.77
+    },
+    {
+     "w": "using",
+     "start": 575.966667,
+     "end": 576.369667
+    },
+    {
+     "w": "these",
+     "start": 576.319667,
+     "end": 576.669667
+    },
+    {
+     "w": "pages",
+     "start": 576.619667,
+     "end": 577.129667
+    },
+    {
+     "w": "to",
+     "start": 577.079667,
+     "end": 577.369667
+    },
+    {
+     "w": "build",
+     "start": 577.319667,
+     "end": 577.689667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 577.84,
+   "end": 580.38,
+   "text": "iterate with AI and walk out with",
+   "words": [
+    {
+     "w": "iterate",
+     "start": 577.84,
+     "end": 578.33
+    },
+    {
+     "w": "with",
+     "start": 578.28,
+     "end": 578.73
+    },
+    {
+     "w": "AI",
+     "start": 578.68,
+     "end": 579.11
+    },
+    {
+     "w": "and",
+     "start": 579.4,
+     "end": 579.55
+    },
+    {
+     "w": "walk",
+     "start": 579.5,
+     "end": 579.93
+    },
+    {
+     "w": "out",
+     "start": 579.88,
+     "end": 580.17
+    },
+    {
+     "w": "with",
+     "start": 580.12,
+     "end": 580.35
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 580.3,
+   "end": 582.74,
+   "text": "their certification from frontier labs.",
+   "words": [
+    {
+     "w": "their",
+     "start": 580.3,
+     "end": 580.61
+    },
+    {
+     "w": "certification",
+     "start": 580.56,
+     "end": 581.33
+    },
+    {
+     "w": "from",
+     "start": 581.533333,
+     "end": 581.870333
+    },
+    {
+     "w": "frontier",
+     "start": 581.820333,
+     "end": 582.470333
+    },
+    {
+     "w": "labs.",
+     "start": 582.420333,
+     "end": 582.710333
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 582.78,
+   "end": 585.24,
+   "text": "This isn't a knowledge throwaway after the",
+   "words": [
+    {
+     "w": "This",
+     "start": 582.779667,
+     "end": 583.089667
+    },
+    {
+     "w": "isn't",
+     "start": 583.039667,
+     "end": 583.429667
+    },
+    {
+     "w": "a",
+     "start": 583.379667,
+     "end": 583.569667
+    },
+    {
+     "w": "knowledge",
+     "start": 583.519667,
+     "end": 583.949667
+    },
+    {
+     "w": "throwaway",
+     "start": 583.899667,
+     "end": 584.609667
+    },
+    {
+     "w": "after",
+     "start": 584.559667,
+     "end": 584.989667
+    },
+    {
+     "w": "the",
+     "start": 584.939667,
+     "end": 585.209667
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 585.16,
+   "end": 586.96,
+   "text": "test day. It is the exact skill",
+   "words": [
+    {
+     "w": "test",
+     "start": 585.159667,
+     "end": 585.489667
+    },
+    {
+     "w": "day.",
+     "start": 585.439667,
+     "end": 585.669667
+    },
+    {
+     "w": "It",
+     "start": 585.7,
+     "end": 585.93
+    },
+    {
+     "w": "is",
+     "start": 585.88,
+     "end": 586.07
+    },
+    {
+     "w": "the",
+     "start": 586.02,
+     "end": 586.19
+    },
+    {
+     "w": "exact",
+     "start": 586.14,
+     "end": 586.59
+    },
+    {
+     "w": "skill",
+     "start": 586.54,
+     "end": 586.93
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 586.88,
+   "end": 588.82,
+   "text": "set you will rely on for the",
+   "words": [
+    {
+     "w": "set",
+     "start": 586.88,
+     "end": 587.21
+    },
+    {
+     "w": "you",
+     "start": 587.16,
+     "end": 587.39
+    },
+    {
+     "w": "will",
+     "start": 587.34,
+     "end": 587.59
+    },
+    {
+     "w": "rely",
+     "start": 587.54,
+     "end": 587.99
+    },
+    {
+     "w": "on",
+     "start": 587.94,
+     "end": 588.23
+    },
+    {
+     "w": "for",
+     "start": 588.18,
+     "end": 588.65
+    },
+    {
+     "w": "the",
+     "start": 588.6,
+     "end": 588.79
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 588.74,
+   "end": 590.72,
+   "text": "rest of your career either as a",
+   "words": [
+    {
+     "w": "rest",
+     "start": 588.74,
+     "end": 589.05
+    },
+    {
+     "w": "of",
+     "start": 589,
+     "end": 589.21
+    },
+    {
+     "w": "your",
+     "start": 589.16,
+     "end": 589.41
+    },
+    {
+     "w": "career",
+     "start": 589.36,
+     "end": 589.81
+    },
+    {
+     "w": "either",
+     "start": 589.92,
+     "end": 590.31
+    },
+    {
+     "w": "as",
+     "start": 590.26,
+     "end": 590.59
+    },
+    {
+     "w": "a",
+     "start": 590.54,
+     "end": 590.69
+    }
+   ]
+  },
+  {
+   "scene": "S7",
+   "start": 590.64,
+   "end": 592.34,
+   "text": "professional or as a business.",
+   "words": [
+    {
+     "w": "professional",
+     "start": 590.64,
+     "end": 591.29
+    },
+    {
+     "w": "or",
+     "start": 591.24,
+     "end": 591.69
+    },
+    {
+     "w": "as",
+     "start": 591.64,
+     "end": 591.97
+    },
+    {
+     "w": "a",
+     "start": 591.92,
+     "end": 592.05
+    },
+    {
+     "w": "business.",
+     "start": 592,
+     "end": 592.31
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 592.48,
+   "end": 594.26,
+   "text": "And if you are watching this because",
+   "words": [
+    {
+     "w": "And",
+     "start": 592.48,
+     "end": 592.75
+    },
+    {
+     "w": "if",
+     "start": 592.7,
+     "end": 593.03
+    },
+    {
+     "w": "you",
+     "start": 592.98,
+     "end": 593.19
+    },
+    {
+     "w": "are",
+     "start": 593.14,
+     "end": 593.27
+    },
+    {
+     "w": "watching",
+     "start": 593.22,
+     "end": 593.63
+    },
+    {
+     "w": "this",
+     "start": 593.58,
+     "end": 593.87
+    },
+    {
+     "w": "because",
+     "start": 593.82,
+     "end": 594.23
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 594.18,
+   "end": 595.9,
+   "text": "you are looking for a job or",
+   "words": [
+    {
+     "w": "you",
+     "start": 594.18,
+     "end": 594.49
+    },
+    {
+     "w": "are",
+     "start": 594.44,
+     "end": 594.59
+    },
+    {
+     "w": "looking",
+     "start": 594.54,
+     "end": 594.85
+    },
+    {
+     "w": "for",
+     "start": 594.8,
+     "end": 595.11
+    },
+    {
+     "w": "a",
+     "start": 595.06,
+     "end": 595.27
+    },
+    {
+     "w": "job",
+     "start": 595.22,
+     "end": 595.51
+    },
+    {
+     "w": "or",
+     "start": 595.46,
+     "end": 595.87
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 595.82,
+   "end": 598.02,
+   "text": "trying to figure out whether your career",
+   "words": [
+    {
+     "w": "trying",
+     "start": 595.82,
+     "end": 596.25
+    },
+    {
+     "w": "to",
+     "start": 596.2,
+     "end": 596.43
+    },
+    {
+     "w": "figure",
+     "start": 596.38,
+     "end": 596.65
+    },
+    {
+     "w": "out",
+     "start": 596.6,
+     "end": 596.93
+    },
+    {
+     "w": "whether",
+     "start": 596.933333,
+     "end": 597.250333
+    },
+    {
+     "w": "your",
+     "start": 597.200333,
+     "end": 597.590333
+    },
+    {
+     "w": "career",
+     "start": 597.540333,
+     "end": 597.990333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 597.94,
+   "end": 600.98,
+   "text": "fits as an AI reshapes the tech",
+   "words": [
+    {
+     "w": "fits",
+     "start": 597.940333,
+     "end": 598.530333
+    },
+    {
+     "w": "as",
+     "start": 598.480333,
+     "end": 599.010333
+    },
+    {
+     "w": "an",
+     "start": 598.960333,
+     "end": 599.210333
+    },
+    {
+     "w": "AI",
+     "start": 599.160333,
+     "end": 599.590333
+    },
+    {
+     "w": "reshapes",
+     "start": 599.766667,
+     "end": 600.589667
+    },
+    {
+     "w": "the",
+     "start": 600.539667,
+     "end": 600.749667
+    },
+    {
+     "w": "tech",
+     "start": 600.699667,
+     "end": 600.949667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 601.08,
+   "end": 603.78,
+   "text": "this certification sits right at the heart",
+   "words": [
+    {
+     "w": "this",
+     "start": 601.079667,
+     "end": 601.269667
+    },
+    {
+     "w": "certification",
+     "start": 601.219667,
+     "end": 601.909667
+    },
+    {
+     "w": "sits",
+     "start": 601.859667,
+     "end": 602.469667
+    },
+    {
+     "w": "right",
+     "start": 602.419667,
+     "end": 603.069667
+    },
+    {
+     "w": "at",
+     "start": 603.019667,
+     "end": 603.289667
+    },
+    {
+     "w": "the",
+     "start": 603.239667,
+     "end": 603.429667
+    },
+    {
+     "w": "heart",
+     "start": 603.379667,
+     "end": 603.749667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 603.7,
+   "end": 606.28,
+   "text": "of the roles that are emerging right now.",
+   "words": [
+    {
+     "w": "of",
+     "start": 603.699667,
+     "end": 604.049667
+    },
+    {
+     "w": "the",
+     "start": 603.999667,
+     "end": 604.209667
+    },
+    {
+     "w": "roles",
+     "start": 604.159667,
+     "end": 604.549667
+    },
+    {
+     "w": "that",
+     "start": 604.7,
+     "end": 604.97
+    },
+    {
+     "w": "are",
+     "start": 604.92,
+     "end": 605.19
+    },
+    {
+     "w": "emerging",
+     "start": 605.14,
+     "end": 605.71
+    },
+    {
+     "w": "right",
+     "start": 605.66,
+     "end": 605.99
+    },
+    {
+     "w": "now.",
+     "start": 605.94,
+     "end": 606.25
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 606.36,
+   "end": 608.56,
+   "text": "In our community we mapped out clear",
+   "words": [
+    {
+     "w": "In",
+     "start": 606.360333,
+     "end": 606.570333
+    },
+    {
+     "w": "our",
+     "start": 606.520333,
+     "end": 606.750333
+    },
+    {
+     "w": "community",
+     "start": 606.700333,
+     "end": 607.210333
+    },
+    {
+     "w": "we",
+     "start": 607.160333,
+     "end": 607.450333
+    },
+    {
+     "w": "mapped",
+     "start": 607.400333,
+     "end": 607.730333
+    },
+    {
+     "w": "out",
+     "start": 607.680333,
+     "end": 608.030333
+    },
+    {
+     "w": "clear",
+     "start": 607.980333,
+     "end": 608.530333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 608.48,
+   "end": 611.18,
+   "text": "two step progression for this exact feature.",
+   "words": [
+    {
+     "w": "two",
+     "start": 608.480333,
+     "end": 608.810333
+    },
+    {
+     "w": "step",
+     "start": 608.760333,
+     "end": 609.090333
+    },
+    {
+     "w": "progression",
+     "start": 609.040333,
+     "end": 609.650333
+    },
+    {
+     "w": "for",
+     "start": 609.600333,
+     "end": 609.916333
+    },
+    {
+     "w": "this",
+     "start": 610.039667,
+     "end": 610.349667
+    },
+    {
+     "w": "exact",
+     "start": 610.299667,
+     "end": 610.789667
+    },
+    {
+     "w": "feature.",
+     "start": 610.739667,
+     "end": 611.149667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 611.28,
+   "end": 612.36,
+   "text": "First, Delivery Pilot.",
+   "words": [
+    {
+     "w": "First,",
+     "start": 611.28,
+     "end": 611.55
+    },
+    {
+     "w": "Delivery",
+     "start": 611.580333,
+     "end": 611.980333
+    },
+    {
+     "w": "Pilot.",
+     "start": 611.930333,
+     "end": 612.330333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 612.48,
+   "end": 615.22,
+   "text": "Getting certified is a core milestone here.",
+   "words": [
+    {
+     "w": "Getting",
+     "start": 612.48,
+     "end": 612.79
+    },
+    {
+     "w": "certified",
+     "start": 612.74,
+     "end": 613.31
+    },
+    {
+     "w": "is",
+     "start": 613.26,
+     "end": 613.73
+    },
+    {
+     "w": "a",
+     "start": 613.68,
+     "end": 613.91
+    },
+    {
+     "w": "core",
+     "start": 613.86,
+     "end": 614.19
+    },
+    {
+     "w": "milestone",
+     "start": 614.14,
+     "end": 614.75
+    },
+    {
+     "w": "here.",
+     "start": 614.7,
+     "end": 615.19
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 615.27,
+   "end": 617.46,
+   "text": "As Delivery Pilot your job is to",
+   "words": [
+    {
+     "w": "As",
+     "start": 615.266667,
+     "end": 615.609667
+    },
+    {
+     "w": "Delivery",
+     "start": 615.559667,
+     "end": 615.969667
+    },
+    {
+     "w": "Pilot",
+     "start": 615.919667,
+     "end": 616.409667
+    },
+    {
+     "w": "your",
+     "start": 616.579667,
+     "end": 616.809667
+    },
+    {
+     "w": "job",
+     "start": 616.759667,
+     "end": 617.069667
+    },
+    {
+     "w": "is",
+     "start": 617.019667,
+     "end": 617.249667
+    },
+    {
+     "w": "to",
+     "start": 617.199667,
+     "end": 617.429667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 617.38,
+   "end": 620.08,
+   "text": "take an AI system from concept to",
+   "words": [
+    {
+     "w": "take",
+     "start": 617.379667,
+     "end": 617.689667
+    },
+    {
+     "w": "an",
+     "start": 617.639667,
+     "end": 617.869667
+    },
+    {
+     "w": "AI",
+     "start": 617.819667,
+     "end": 618.149667
+    },
+    {
+     "w": "system",
+     "start": 618.099667,
+     "end": 618.669667
+    },
+    {
+     "w": "from",
+     "start": 618.766667,
+     "end": 619.109667
+    },
+    {
+     "w": "concept",
+     "start": 619.059667,
+     "end": 619.789667
+    },
+    {
+     "w": "to",
+     "start": 619.739667,
+     "end": 620.049667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 620,
+   "end": 622.82,
+   "text": "working delivery, sorting out the architecture, getting",
+   "words": [
+    {
+     "w": "working",
+     "start": 619.999667,
+     "end": 620.389667
+    },
+    {
+     "w": "delivery,",
+     "start": 620.339667,
+     "end": 620.829667
+    },
+    {
+     "w": "sorting",
+     "start": 621.06,
+     "end": 621.47
+    },
+    {
+     "w": "out",
+     "start": 621.42,
+     "end": 621.79
+    },
+    {
+     "w": "the",
+     "start": 621.74,
+     "end": 621.93
+    },
+    {
+     "w": "architecture,",
+     "start": 621.88,
+     "end": 622.43
+    },
+    {
+     "w": "getting",
+     "start": 622.520333,
+     "end": 622.790333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 622.74,
+   "end": 626.2,
+   "text": "the initial workflows and MCP tools functioning",
+   "words": [
+    {
+     "w": "the",
+     "start": 622.740333,
+     "end": 623.030333
+    },
+    {
+     "w": "initial",
+     "start": 622.980333,
+     "end": 623.470333
+    },
+    {
+     "w": "workflows",
+     "start": 623.420333,
+     "end": 624.010333
+    },
+    {
+     "w": "and",
+     "start": 623.960333,
+     "end": 624.430333
+    },
+    {
+     "w": "MCP",
+     "start": 624.380333,
+     "end": 625.110333
+    },
+    {
+     "w": "tools",
+     "start": 625.060333,
+     "end": 625.450333
+    },
+    {
+     "w": "functioning",
+     "start": 625.6,
+     "end": 626.17
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 626.44,
+   "end": 628.98,
+   "text": "and proving the use cases works in",
+   "words": [
+    {
+     "w": "and",
+     "start": 626.44,
+     "end": 626.55
+    },
+    {
+     "w": "proving",
+     "start": 626.5,
+     "end": 627.07
+    },
+    {
+     "w": "the",
+     "start": 627.02,
+     "end": 627.316667
+    },
+    {
+     "w": "use",
+     "start": 627.439667,
+     "end": 627.849667
+    },
+    {
+     "w": "cases",
+     "start": 627.799667,
+     "end": 628.289667
+    },
+    {
+     "w": "works",
+     "start": 628.239667,
+     "end": 628.629667
+    },
+    {
+     "w": "in",
+     "start": 628.579667,
+     "end": 628.949667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 628.9,
+   "end": 629.68,
+   "text": "the real world.",
+   "words": [
+    {
+     "w": "the",
+     "start": 628.899667,
+     "end": 629.109667
+    },
+    {
+     "w": "real",
+     "start": 629.059667,
+     "end": 629.369667
+    },
+    {
+     "w": "world.",
+     "start": 629.319667,
+     "end": 629.649667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 629.8,
+   "end": 631.94,
+   "text": "Second is the Forward Deployed engineer which",
+   "words": [
+    {
+     "w": "Second",
+     "start": 629.799667,
+     "end": 630.129667
+    },
+    {
+     "w": "is",
+     "start": 630.079667,
+     "end": 630.389667
+    },
+    {
+     "w": "the",
+     "start": 630.339667,
+     "end": 630.509667
+    },
+    {
+     "w": "Forward",
+     "start": 630.459667,
+     "end": 630.789667
+    },
+    {
+     "w": "Deployed",
+     "start": 630.739667,
+     "end": 631.209667
+    },
+    {
+     "w": "engineer",
+     "start": 631.159667,
+     "end": 631.629667
+    },
+    {
+     "w": "which",
+     "start": 631.699667,
+     "end": 631.909667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 631.86,
+   "end": 633.94,
+   "text": "was spun out from Palantir.",
+   "words": [
+    {
+     "w": "was",
+     "start": 631.859667,
+     "end": 632.149667
+    },
+    {
+     "w": "spun",
+     "start": 632.099667,
+     "end": 632.729667
+    },
+    {
+     "w": "out",
+     "start": 632.679667,
+     "end": 633.029667
+    },
+    {
+     "w": "from",
+     "start": 632.979667,
+     "end": 633.289667
+    },
+    {
+     "w": "Palantir.",
+     "start": 633.239667,
+     "end": 633.909667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 633.98,
+   "end": 636.18,
+   "text": "Once you master delivery this is the",
+   "words": [
+    {
+     "w": "Once",
+     "start": 633.980333,
+     "end": 634.370333
+    },
+    {
+     "w": "you",
+     "start": 634.320333,
+     "end": 634.570333
+    },
+    {
+     "w": "master",
+     "start": 634.520333,
+     "end": 634.990333
+    },
+    {
+     "w": "delivery",
+     "start": 634.940333,
+     "end": 635.410333
+    },
+    {
+     "w": "this",
+     "start": 635.680333,
+     "end": 635.890333
+    },
+    {
+     "w": "is",
+     "start": 635.840333,
+     "end": 636.010333
+    },
+    {
+     "w": "the",
+     "start": 635.960333,
+     "end": 636.150333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 636.1,
+   "end": 637.56,
+   "text": "next step in evolution.",
+   "words": [
+    {
+     "w": "next",
+     "start": 636.100333,
+     "end": 636.390333
+    },
+    {
+     "w": "step",
+     "start": 636.340333,
+     "end": 636.730333
+    },
+    {
+     "w": "in",
+     "start": 636.680333,
+     "end": 637.050333
+    },
+    {
+     "w": "evolution.",
+     "start": 637.000333,
+     "end": 637.530333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 637.62,
+   "end": 640.02,
+   "text": "We start with integration, go to delivery",
+   "words": [
+    {
+     "w": "We",
+     "start": 637.620333,
+     "end": 637.790333
+    },
+    {
+     "w": "start",
+     "start": 637.740333,
+     "end": 638.130333
+    },
+    {
+     "w": "with",
+     "start": 638.080333,
+     "end": 638.350333
+    },
+    {
+     "w": "integration,",
+     "start": 638.300333,
+     "end": 639.030333
+    },
+    {
+     "w": "go",
+     "start": 639.240333,
+     "end": 639.430333
+    },
+    {
+     "w": "to",
+     "start": 639.380333,
+     "end": 639.610333
+    },
+    {
+     "w": "delivery",
+     "start": 639.560333,
+     "end": 639.990333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 640.18,
+   "end": 641.12,
+   "text": "then to deployment.",
+   "words": [
+    {
+     "w": "then",
+     "start": 640.180333,
+     "end": 640.410333
+    },
+    {
+     "w": "to",
+     "start": 640.360333,
+     "end": 640.730333
+    },
+    {
+     "w": "deployment.",
+     "start": 640.680333,
+     "end": 641.090333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 641.07,
+   "end": 643.48,
+   "text": "In the new AI era, AI sorts",
+   "words": [
+    {
+     "w": "In",
+     "start": 641.066667,
+     "end": 641.349667
+    },
+    {
+     "w": "the",
+     "start": 641.299667,
+     "end": 641.529667
+    },
+    {
+     "w": "new",
+     "start": 641.479667,
+     "end": 641.769667
+    },
+    {
+     "w": "AI",
+     "start": 641.719667,
+     "end": 642.129667
+    },
+    {
+     "w": "era,",
+     "start": 642.079667,
+     "end": 642.469667
+    },
+    {
+     "w": "AI",
+     "start": 642.599667,
+     "end": 643.009667
+    },
+    {
+     "w": "sorts",
+     "start": 642.959667,
+     "end": 643.449667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 643.4,
+   "end": 646.3,
+   "text": "out much of the boilerplate integration code,",
+   "words": [
+    {
+     "w": "out",
+     "start": 643.399667,
+     "end": 643.749667
+    },
+    {
+     "w": "much",
+     "start": 643.699667,
+     "end": 644.149667
+    },
+    {
+     "w": "of",
+     "start": 644.099667,
+     "end": 644.349667
+    },
+    {
+     "w": "the",
+     "start": 644.299667,
+     "end": 644.489667
+    },
+    {
+     "w": "boilerplate",
+     "start": 644.439667,
+     "end": 645.249667
+    },
+    {
+     "w": "integration",
+     "start": 645.199667,
+     "end": 645.789667
+    },
+    {
+     "w": "code,",
+     "start": 645.739667,
+     "end": 646.269667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 646.36,
+   "end": 648.68,
+   "text": "writing the glue code and connecting the",
+   "words": [
+    {
+     "w": "writing",
+     "start": 646.36,
+     "end": 646.75
+    },
+    {
+     "w": "the",
+     "start": 646.7,
+     "end": 646.95
+    },
+    {
+     "w": "glue",
+     "start": 646.9,
+     "end": 647.17
+    },
+    {
+     "w": "code",
+     "start": 647.12,
+     "end": 647.51
+    },
+    {
+     "w": "and",
+     "start": 647.46,
+     "end": 647.83
+    },
+    {
+     "w": "connecting",
+     "start": 647.78,
+     "end": 648.41
+    },
+    {
+     "w": "the",
+     "start": 648.36,
+     "end": 648.65
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 648.6,
+   "end": 649.82,
+   "text": "pieces and the endpoints.",
+   "words": [
+    {
+     "w": "pieces",
+     "start": 648.6,
+     "end": 649.05
+    },
+    {
+     "w": "and",
+     "start": 649,
+     "end": 649.35
+    },
+    {
+     "w": "the",
+     "start": 649.3,
+     "end": 649.51
+    },
+    {
+     "w": "endpoints.",
+     "start": 649.46,
+     "end": 649.79
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 649.98,
+   "end": 653.48,
+   "text": "What companies desperately need are engineers embedded",
+   "words": [
+    {
+     "w": "What",
+     "start": 649.979667,
+     "end": 650.249667
+    },
+    {
+     "w": "companies",
+     "start": 650.199667,
+     "end": 650.789667
+    },
+    {
+     "w": "desperately",
+     "start": 650.739667,
+     "end": 651.429667
+    },
+    {
+     "w": "need",
+     "start": 651.379667,
+     "end": 651.869667
+    },
+    {
+     "w": "are",
+     "start": 651.819667,
+     "end": 652.069667
+    },
+    {
+     "w": "engineers",
+     "start": 652.019667,
+     "end": 652.709667
+    },
+    {
+     "w": "embedded",
+     "start": 652.659667,
+     "end": 653.449667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 653.4,
+   "end": 655.78,
+   "text": "on the front lines, who focus on",
+   "words": [
+    {
+     "w": "on",
+     "start": 653.399667,
+     "end": 653.809667
+    },
+    {
+     "w": "the",
+     "start": 653.759667,
+     "end": 653.949667
+    },
+    {
+     "w": "front",
+     "start": 653.899667,
+     "end": 654.229667
+    },
+    {
+     "w": "lines,",
+     "start": 654.179667,
+     "end": 654.609667
+    },
+    {
+     "w": "who",
+     "start": 654.8,
+     "end": 655.03
+    },
+    {
+     "w": "focus",
+     "start": 654.98,
+     "end": 655.49
+    },
+    {
+     "w": "on",
+     "start": 655.44,
+     "end": 655.75
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 655.7,
+   "end": 658.56,
+   "text": "the deployment, turning those into iterative loops,",
+   "words": [
+    {
+     "w": "the",
+     "start": 655.7,
+     "end": 655.89
+    },
+    {
+     "w": "deployment,",
+     "start": 655.84,
+     "end": 656.41
+    },
+    {
+     "w": "turning",
+     "start": 656.48,
+     "end": 656.81
+    },
+    {
+     "w": "those",
+     "start": 656.76,
+     "end": 657.11
+    },
+    {
+     "w": "into",
+     "start": 657.06,
+     "end": 657.47
+    },
+    {
+     "w": "iterative",
+     "start": 657.42,
+     "end": 658.23
+    },
+    {
+     "w": "loops,",
+     "start": 658.18,
+     "end": 658.53
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 658.6,
+   "end": 662.38,
+   "text": "adapting runtime security and keeping production systems",
+   "words": [
+    {
+     "w": "adapting",
+     "start": 658.600333,
+     "end": 659.050333
+    },
+    {
+     "w": "runtime",
+     "start": 659.000333,
+     "end": 659.490333
+    },
+    {
+     "w": "security",
+     "start": 659.440333,
+     "end": 660.190333
+    },
+    {
+     "w": "and",
+     "start": 660.140333,
+     "end": 660.530333
+    },
+    {
+     "w": "keeping",
+     "start": 660.480333,
+     "end": 660.970333
+    },
+    {
+     "w": "production",
+     "start": 661.2,
+     "end": 661.77
+    },
+    {
+     "w": "systems",
+     "start": 661.72,
+     "end": 662.35
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 662.3,
+   "end": 665.48,
+   "text": "reliable week after week as business evolves.",
+   "words": [
+    {
+     "w": "reliable",
+     "start": 662.3,
+     "end": 662.99
+    },
+    {
+     "w": "week",
+     "start": 663.2,
+     "end": 663.55
+    },
+    {
+     "w": "after",
+     "start": 663.5,
+     "end": 663.85
+    },
+    {
+     "w": "week",
+     "start": 663.8,
+     "end": 664.19
+    },
+    {
+     "w": "as",
+     "start": 664.14,
+     "end": 664.57
+    },
+    {
+     "w": "business",
+     "start": 664.52,
+     "end": 665.03
+    },
+    {
+     "w": "evolves.",
+     "start": 664.98,
+     "end": 665.45
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 665.43,
+   "end": 668.08,
+   "text": "We believe the Delivery Pilot stage is",
+   "words": [
+    {
+     "w": "We",
+     "start": 665.433333,
+     "end": 665.770333
+    },
+    {
+     "w": "believe",
+     "start": 665.720333,
+     "end": 666.130333
+    },
+    {
+     "w": "the",
+     "start": 666.080333,
+     "end": 666.330333
+    },
+    {
+     "w": "Delivery",
+     "start": 666.280333,
+     "end": 666.690333
+    },
+    {
+     "w": "Pilot",
+     "start": 666.640333,
+     "end": 667.130333
+    },
+    {
+     "w": "stage",
+     "start": 667.080333,
+     "end": 667.570333
+    },
+    {
+     "w": "is",
+     "start": 667.520333,
+     "end": 668.050333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 668,
+   "end": 670.08,
+   "text": "very critical to be able to reach",
+   "words": [
+    {
+     "w": "very",
+     "start": 668.000333,
+     "end": 668.370333
+    },
+    {
+     "w": "critical",
+     "start": 668.320333,
+     "end": 668.910333
+    },
+    {
+     "w": "to",
+     "start": 668.860333,
+     "end": 669.150333
+    },
+    {
+     "w": "be",
+     "start": 669.100333,
+     "end": 669.290333
+    },
+    {
+     "w": "able",
+     "start": 669.240333,
+     "end": 669.510333
+    },
+    {
+     "w": "to",
+     "start": 669.460333,
+     "end": 669.730333
+    },
+    {
+     "w": "reach",
+     "start": 669.680333,
+     "end": 670.050333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 670,
+   "end": 671.74,
+   "text": "the Forward Deployed engineers.",
+   "words": [
+    {
+     "w": "the",
+     "start": 670.000333,
+     "end": 670.25
+    },
+    {
+     "w": "Forward",
+     "start": 670.38,
+     "end": 670.75
+    },
+    {
+     "w": "Deployed",
+     "start": 670.7,
+     "end": 671.23
+    },
+    {
+     "w": "engineers.",
+     "start": 671.18,
+     "end": 671.71
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 671.86,
+   "end": 674.02,
+   "text": "It is the gap that is going",
+   "words": [
+    {
+     "w": "It",
+     "start": 671.859667,
+     "end": 672.049667
+    },
+    {
+     "w": "is",
+     "start": 671.999667,
+     "end": 672.269667
+    },
+    {
+     "w": "the",
+     "start": 672.219667,
+     "end": 672.569667
+    },
+    {
+     "w": "gap",
+     "start": 672.519667,
+     "end": 673.349667
+    },
+    {
+     "w": "that",
+     "start": 673.299667,
+     "end": 673.589667
+    },
+    {
+     "w": "is",
+     "start": 673.539667,
+     "end": 673.769667
+    },
+    {
+     "w": "going",
+     "start": 673.719667,
+     "end": 673.989667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 673.94,
+   "end": 676.78,
+   "text": "to fill the skills and make sure",
+   "words": [
+    {
+     "w": "to",
+     "start": 673.939667,
+     "end": 674.289667
+    },
+    {
+     "w": "fill",
+     "start": 674.239667,
+     "end": 674.909667
+    },
+    {
+     "w": "the",
+     "start": 674.859667,
+     "end": 675.169667
+    },
+    {
+     "w": "skills",
+     "start": 675.119667,
+     "end": 675.749667
+    },
+    {
+     "w": "and",
+     "start": 675.699667,
+     "end": 676.049667
+    },
+    {
+     "w": "make",
+     "start": 676.18,
+     "end": 676.49
+    },
+    {
+     "w": "sure",
+     "start": 676.44,
+     "end": 676.75
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 676.7,
+   "end": 679.34,
+   "text": "the enterprises and the people are able",
+   "words": [
+    {
+     "w": "the",
+     "start": 676.7,
+     "end": 677.07
+    },
+    {
+     "w": "enterprises",
+     "start": 677.02,
+     "end": 677.89
+    },
+    {
+     "w": "and",
+     "start": 677.84,
+     "end": 678.25
+    },
+    {
+     "w": "the",
+     "start": 678.2,
+     "end": 678.41
+    },
+    {
+     "w": "people",
+     "start": 678.36,
+     "end": 678.67
+    },
+    {
+     "w": "are",
+     "start": 678.62,
+     "end": 678.95
+    },
+    {
+     "w": "able",
+     "start": 678.9,
+     "end": 679.31
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 679.26,
+   "end": 681.44,
+   "text": "to deliver. In our opinion, pilots sort",
+   "words": [
+    {
+     "w": "to",
+     "start": 679.26,
+     "end": 679.51
+    },
+    {
+     "w": "deliver.",
+     "start": 679.46,
+     "end": 679.77
+    },
+    {
+     "w": "In",
+     "start": 679.84,
+     "end": 680.05
+    },
+    {
+     "w": "our",
+     "start": 680,
+     "end": 680.23
+    },
+    {
+     "w": "opinion,",
+     "start": 680.18,
+     "end": 680.61
+    },
+    {
+     "w": "pilots",
+     "start": 680.76,
+     "end": 681.15
+    },
+    {
+     "w": "sort",
+     "start": 681.1,
+     "end": 681.41
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 681.36,
+   "end": 684.22,
+   "text": "out delivery and Forward Deployed engineers deploy",
+   "words": [
+    {
+     "w": "out",
+     "start": 681.36,
+     "end": 681.61
+    },
+    {
+     "w": "delivery",
+     "start": 681.56,
+     "end": 681.93
+    },
+    {
+     "w": "and",
+     "start": 681.88,
+     "end": 682.35
+    },
+    {
+     "w": "Forward",
+     "start": 682.3,
+     "end": 682.75
+    },
+    {
+     "w": "Deployed",
+     "start": 682.7,
+     "end": 683.17
+    },
+    {
+     "w": "engineers",
+     "start": 683.12,
+     "end": 683.73
+    },
+    {
+     "w": "deploy",
+     "start": 683.68,
+     "end": 684.19
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 684.14,
+   "end": 686.94,
+   "text": "and evolve those systems on an ongoing basis.",
+   "words": [
+    {
+     "w": "and",
+     "start": 684.14,
+     "end": 684.53
+    },
+    {
+     "w": "evolve",
+     "start": 684.48,
+     "end": 684.87
+    },
+    {
+     "w": "those",
+     "start": 684.82,
+     "end": 685.17
+    },
+    {
+     "w": "systems",
+     "start": 685.12,
+     "end": 685.61
+    },
+    {
+     "w": "on",
+     "start": 685.56,
+     "end": 685.89
+    },
+    {
+     "w": "an",
+     "start": 685.84,
+     "end": 686.07
+    },
+    {
+     "w": "ongoing",
+     "start": 686.02,
+     "end": 686.49
+    },
+    {
+     "w": "basis.",
+     "start": 686.44,
+     "end": 686.91
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 687.04,
+   "end": 689.66,
+   "text": "Currently, universities aren't training people for either",
+   "words": [
+    {
+     "w": "Currently,",
+     "start": 687.040333,
+     "end": 687.450333
+    },
+    {
+     "w": "universities",
+     "start": 687.466667,
+     "end": 687.829667
+    },
+    {
+     "w": "aren't",
+     "start": 687.779667,
+     "end": 688.209667
+    },
+    {
+     "w": "training",
+     "start": 688.159667,
+     "end": 688.589667
+    },
+    {
+     "w": "people",
+     "start": 688.539667,
+     "end": 688.929667
+    },
+    {
+     "w": "for",
+     "start": 688.879667,
+     "end": 689.229667
+    },
+    {
+     "w": "either",
+     "start": 689.179667,
+     "end": 689.629667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 689.58,
+   "end": 691.42,
+   "text": "one of those roles yet, which means",
+   "words": [
+    {
+     "w": "one",
+     "start": 689.579667,
+     "end": 689.809667
+    },
+    {
+     "w": "of",
+     "start": 689.759667,
+     "end": 689.929667
+    },
+    {
+     "w": "those",
+     "start": 689.879667,
+     "end": 690.189667
+    },
+    {
+     "w": "roles",
+     "start": 690.139667,
+     "end": 690.469667
+    },
+    {
+     "w": "yet,",
+     "start": 690.419667,
+     "end": 690.709667
+    },
+    {
+     "w": "which",
+     "start": 690.733333,
+     "end": 691.090333
+    },
+    {
+     "w": "means",
+     "start": 691.040333,
+     "end": 691.390333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 691.34,
+   "end": 693.3,
+   "text": "if you build these skills right now,",
+   "words": [
+    {
+     "w": "if",
+     "start": 691.340333,
+     "end": 691.670333
+    },
+    {
+     "w": "you",
+     "start": 691.620333,
+     "end": 691.830333
+    },
+    {
+     "w": "build",
+     "start": 691.780333,
+     "end": 692.110333
+    },
+    {
+     "w": "these",
+     "start": 692.060333,
+     "end": 692.350333
+    },
+    {
+     "w": "skills",
+     "start": 692.300333,
+     "end": 692.690333
+    },
+    {
+     "w": "right",
+     "start": 692.640333,
+     "end": 692.990333
+    },
+    {
+     "w": "now,",
+     "start": 692.940333,
+     "end": 693.270333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 693.48,
+   "end": 695.32,
+   "text": "you are stepping into a market with",
+   "words": [
+    {
+     "w": "you",
+     "start": 693.479667,
+     "end": 693.589667
+    },
+    {
+     "w": "are",
+     "start": 693.539667,
+     "end": 693.729667
+    },
+    {
+     "w": "stepping",
+     "start": 693.679667,
+     "end": 694.089667
+    },
+    {
+     "w": "into",
+     "start": 694.039667,
+     "end": 694.429667
+    },
+    {
+     "w": "a",
+     "start": 694.379667,
+     "end": 694.609667
+    },
+    {
+     "w": "market",
+     "start": 694.559667,
+     "end": 694.989667
+    },
+    {
+     "w": "with",
+     "start": 694.939667,
+     "end": 695.289667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 695.24,
+   "end": 698.02,
+   "text": "massive demand and very little competition.",
+   "words": [
+    {
+     "w": "massive",
+     "start": 695.239667,
+     "end": 695.789667
+    },
+    {
+     "w": "demand",
+     "start": 695.739667,
+     "end": 696.189667
+    },
+    {
+     "w": "and",
+     "start": 696.3,
+     "end": 696.63
+    },
+    {
+     "w": "very",
+     "start": 696.766667,
+     "end": 697.109667
+    },
+    {
+     "w": "little",
+     "start": 697.059667,
+     "end": 697.449667
+    },
+    {
+     "w": "competition.",
+     "start": 697.399667,
+     "end": 697.989667
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 698.04,
+   "end": 700.06,
+   "text": "There is lots of upside with a",
+   "words": [
+    {
+     "w": "There",
+     "start": 698.04,
+     "end": 698.19
+    },
+    {
+     "w": "is",
+     "start": 698.14,
+     "end": 698.31
+    },
+    {
+     "w": "lots",
+     "start": 698.26,
+     "end": 698.55
+    },
+    {
+     "w": "of",
+     "start": 698.5,
+     "end": 698.77
+    },
+    {
+     "w": "upside",
+     "start": 698.72,
+     "end": 699.25
+    },
+    {
+     "w": "with",
+     "start": 699.2,
+     "end": 699.483
+    },
+    {
+     "w": "a",
+     "start": 699.660333,
+     "end": 700.030333
+    }
+   ]
+  },
+  {
+   "scene": "S8",
+   "start": 699.98,
+   "end": 700.76,
+   "text": "little downside.",
+   "words": [
+    {
+     "w": "little",
+     "start": 699.980333,
+     "end": 700.270333
+    },
+    {
+     "w": "downside.",
+     "start": 700.220333,
+     "end": 700.730333
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 700.77,
+   "end": 703.91,
+   "text": "To access the exact study pages, checklists,",
+   "words": [
+    {
+     "w": "To",
+     "start": 700.766667,
+     "end": 701.056667
+    },
+    {
+     "w": "access",
+     "start": 701.006667,
+     "end": 701.476667
+    },
+    {
+     "w": "the",
+     "start": 701.426667,
+     "end": 701.716667
+    },
+    {
+     "w": "exact",
+     "start": 701.666667,
+     "end": 702.056667
+    },
+    {
+     "w": "study",
+     "start": 702.006667,
+     "end": 702.456667
+    },
+    {
+     "w": "pages,",
+     "start": 702.406667,
+     "end": 702.996667
+    },
+    {
+     "w": "checklists,",
+     "start": 703.366667,
+     "end": 703.876667
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 704.33,
+   "end": 707.05,
+   "text": "and builders passing this exam, use the",
+   "words": [
+    {
+     "w": "and",
+     "start": 704.326667,
+     "end": 704.476667
+    },
+    {
+     "w": "builders",
+     "start": 704.426667,
+     "end": 704.836667
+    },
+    {
+     "w": "passing",
+     "start": 704.786667,
+     "end": 705.256667
+    },
+    {
+     "w": "this",
+     "start": 705.206667,
+     "end": 705.576667
+    },
+    {
+     "w": "exam,",
+     "start": 705.526667,
+     "end": 706.016667
+    },
+    {
+     "w": "use",
+     "start": 706.406667,
+     "end": 706.776667
+    },
+    {
+     "w": "the",
+     "start": 706.726667,
+     "end": 707.016667
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 706.97,
+   "end": 708.94,
+   "text": "Skool link right at the top of",
+   "words": [
+    {
+     "w": "Skool",
+     "start": 706.966667,
+     "end": 707.376667
+    },
+    {
+     "w": "link",
+     "start": 707.326667,
+     "end": 707.676667
+    },
+    {
+     "w": "right",
+     "start": 707.7,
+     "end": 708.31
+    },
+    {
+     "w": "at",
+     "start": 708.26,
+     "end": 708.47
+    },
+    {
+     "w": "the",
+     "start": 708.42,
+     "end": 708.59
+    },
+    {
+     "w": "top",
+     "start": 708.54,
+     "end": 708.77
+    },
+    {
+     "w": "of",
+     "start": 708.72,
+     "end": 708.91
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 708.86,
+   "end": 711.76,
+   "text": "the description. Wait for the upcoming Forward",
+   "words": [
+    {
+     "w": "the",
+     "start": 708.86,
+     "end": 708.99
+    },
+    {
+     "w": "description.",
+     "start": 708.94,
+     "end": 709.43
+    },
+    {
+     "w": "Wait",
+     "start": 709.76,
+     "end": 710.11
+    },
+    {
+     "w": "for",
+     "start": 710.06,
+     "end": 710.45
+    },
+    {
+     "w": "the",
+     "start": 710.4,
+     "end": 710.65
+    },
+    {
+     "w": "upcoming",
+     "start": 710.6,
+     "end": 711.05
+    },
+    {
+     "w": "Forward",
+     "start": 711,
+     "end": 711.73
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 711.68,
+   "end": 714.83,
+   "text": "Deployed Engineer video next, and comment below",
+   "words": [
+    {
+     "w": "Deployed",
+     "start": 711.68,
+     "end": 712.35
+    },
+    {
+     "w": "Engineer",
+     "start": 712.3,
+     "end": 712.57
+    },
+    {
+     "w": "video",
+     "start": 712.52,
+     "end": 713.05
+    },
+    {
+     "w": "next,",
+     "start": 713,
+     "end": 713.61
+    },
+    {
+     "w": "and",
+     "start": 713.633333,
+     "end": 714.003333
+    },
+    {
+     "w": "comment",
+     "start": 713.953333,
+     "end": 714.363333
+    },
+    {
+     "w": "below",
+     "start": 714.313333,
+     "end": 714.803333
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 714.75,
+   "end": 716.67,
+   "text": "on what you want to see me cover.",
+   "words": [
+    {
+     "w": "on",
+     "start": 714.753333,
+     "end": 715.203333
+    },
+    {
+     "w": "what",
+     "start": 715.153333,
+     "end": 715.423333
+    },
+    {
+     "w": "you",
+     "start": 715.373333,
+     "end": 715.623333
+    },
+    {
+     "w": "want",
+     "start": 715.573333,
+     "end": 715.803333
+    },
+    {
+     "w": "to",
+     "start": 715.753333,
+     "end": 715.983333
+    },
+    {
+     "w": "see",
+     "start": 715.933333,
+     "end": 716.183333
+    },
+    {
+     "w": "me",
+     "start": 716.133333,
+     "end": 716.343333
+    },
+    {
+     "w": "cover.",
+     "start": 716.293333,
+     "end": 716.643333
+    }
+   ]
+  },
+  {
+   "scene": "S9",
+   "start": 716.99,
+   "end": 717.95,
+   "text": "See you in the next one.",
+   "words": [
+    {
+     "w": "See",
+     "start": 716.993333,
+     "end": 717.243333
+    },
+    {
+     "w": "you",
+     "start": 717.193333,
+     "end": 717.323333
+    },
+    {
+     "w": "in",
+     "start": 717.273333,
+     "end": 717.443333
+    },
+    {
+     "w": "the",
+     "start": 717.393333,
+     "end": 717.543333
+    },
+    {
+     "w": "next",
+     "start": 717.493333,
+     "end": 717.723333
+    },
+    {
+     "w": "one.",
+     "start": 717.673333,
+     "end": 717.923333
+    }
+   ]
+  }
+ ]
+}

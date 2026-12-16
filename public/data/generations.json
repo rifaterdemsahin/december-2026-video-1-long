@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-16T17:41:56.755Z",
-  "totalCostUsd": 0.335,
-  "count": 14,
+  "totalCostUsd": 0.38,
+  "count": 17,
   "items": [
     {
       "id": "gen-music-bed",
@@ -18,7 +18,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -36,7 +37,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -54,7 +56,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -121,7 +124,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -137,7 +141,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -175,7 +180,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -191,7 +197,8 @@
         "initial-format-v7",
         "initial-format-v8",
         "initial-format-v9",
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
       ]
     },
     {
@@ -205,9 +212,49 @@
       "rationale": "v9 review item 5: requirements (ship) grow while the ability to adapt (paddle) shrinks",
       "file": "/video/assets/generated/s1-cruise-canoe-canva.mp4",
       "usedIn": [
-        "initial-format-v10"
+        "initial-format-v10",
+        "initial-format-v12"
+      ]
+    },
+    {
+      "id": "gen-vc-s1-bridge",
+      "kind": "voice",
+      "scene": "S1",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "costUsd": 0.015,
+      "prompt": "Tighter S1 opening bridge weaving dinosaur-era passive education and two university attempts into 3 crisp sentences",
+      "rationale": "v12 user feedback: tighter S1 opening momentum using creator voice clone",
+      "file": "/video/assets/audio/voice-clone/vc_s1_bridge.mp3",
+      "usedIn": [
+        "initial-format-v12"
+      ]
+    },
+    {
+      "id": "gen-vc-s7-lab",
+      "kind": "voice",
+      "scene": "S7",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "costUsd": 0.015,
+      "prompt": "S7 Skool working lab framing: practice the three domains without burning tokens blindly with scenario checklists",
+      "rationale": "v12 user feedback: frame Skool walkthrough as a working lab with concrete scenario checklist",
+      "file": "/video/assets/audio/voice-clone/vc_s7_lab.mp3",
+      "usedIn": [
+        "initial-format-v12"
+      ]
+    },
+    {
+      "id": "gen-vc-s9-cta",
+      "kind": "voice",
+      "scene": "S9",
+      "model": "fal-ai/minimax/speech-2.8-hd",
+      "costUsd": 0.015,
+      "prompt": "S9 clean ending CTA: Skool link at top of description, upcoming Forward Deployed Engineer video, ask viewers to comment",
+      "rationale": "v12 user feedback: remove dead air/stumbling at end and deliver crisp CTA with voice clone",
+      "file": "/video/assets/audio/voice-clone/vc_s9_cta.mp3",
+      "usedIn": [
+        "initial-format-v12"
       ]
     }
   ],
-  "usedCount": 9
+  "usedCount": 12
 }

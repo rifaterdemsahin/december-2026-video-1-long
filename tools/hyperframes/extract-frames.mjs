@@ -127,7 +127,9 @@ if (isDraft) {
       s.vo = lines.flat().map((w) => w.w).join(' ');
       lines.forEach((ws, i) => {
         const a = ws[0].start, b = ws[ws.length - 1].end;
-        frames.push({ kind: 'sentence', first: i === 0, keyBase: `${s.id}-${i + 1}`, t: r2((a + b) / 2), line: ws.map((w) => w.w).join(' '), lineStart: r2(a), lineEnd: r2(b), si, grab: true });
+        const tMid = r2((a + b) / 2);
+        const sh = (rj.shots || []).find((x) => tMid >= x.start && tMid < x.end) || (rj.shots || [])[(rj.shots || []).length - 1];
+        frames.push({ kind: 'sentence', first: i === 0, keyBase: `${s.id}-${i + 1}`, t: tMid, line: ws.map((w) => w.w).join(' '), lineStart: r2(a), lineEnd: r2(b), si, grab: true, shotKey: sh?.key || '', slide: sh?.slide || '' });
       });
       timed++;
       continue;
@@ -164,7 +166,7 @@ if (isDraft) {
   console.log(`sentence timing: ${timed}/${scenes.length} scenes from ${spokenCues ? 'the spoken A-roll' : 'Kokoro'} word timings`);
   // the end cell starts where the outro card starts (initial-format-render.py appends OUTRO_S seconds), else at the very end
   const outroAt = r2(Math.max(0, totalDuration - (Number(rj.outro_s) || 0)));
-  frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: outroAt, lineEnd: totalDuration });
+  frames.push({ kind: 'end', keyBase: 'end', imgKey: 'end', t: r2(Math.max(0, totalDuration - 0.1)), si: scenes.length - 1, line: '', lineStart: outroAt, lineEnd: totalDuration, shotKey: 'end', slide: 'outro' });
   scenes = scenes.map(({ audioStart, audioDur, ...s }) => s);
 } else {
   const scenesFile = JSON.parse(await readFile(join(VIDEO, 'scenes.json'), 'utf8'));
@@ -208,6 +210,8 @@ for (const f of frames) {
     ...(f.first ? { first: true } : {}),
     sceneId: s.id, sceneLabel: s.label, sceneTitle: s.title || s.label, sceneStart: s.start, sceneEnd: r2(s.start + s.duration) || s.end,
     line: f.line, lineStart: f.lineStart, lineEnd: f.lineEnd,
+    ...(f.shotKey ? { shotKey: f.shotKey } : {}),
+    ...(f.slide ? { slide: f.slide } : {}),
     ...(s.shot ? { shot: s.shot } : {}),
   });
 }
