@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T11:15:06.336Z",
+  "updatedAt": "2026-12-16T12:41:35.801Z",
   "entries": [
+    {
+      "version": "0.7.13",
+      "date": "2026-12-16",
+      "at": "2026-12-16T12:41:35.754Z",
+      "title": "Your studio layout saved",
+      "items": [
+        "🟩 Studio: Your Layout is now the real room as exported on 16 Dec (desk behind the camera side, TV on the left wall, pegboard on the right wall, boom bar over the talent); the export is kept in spec/studio/layout-2026…"
+      ]
+    },
     {
       "version": "0.7.12",
       "date": "2026-12-16",

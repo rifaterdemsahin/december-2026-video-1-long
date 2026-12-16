@@ -403,6 +403,7 @@
 
     // User's exact layout from feedback (room measured at 2.10m × 3.30m)
     const USER_LAYOUT = [
+      // Saved from Erdem's Export Feedback, 2026-12-16 12:40 (his real room)
       { id: 'gs-1', type: 'greenScreen', name: '2m Green Screen', x: 1.05, y: 0.50, angle: 180, locked: false },
       { id: 'sl-r', type: 'screenLight', name: 'Back Screen Light R', x: 0.90, y: 0.85, angle: 0, locked: false },
       { id: 'talent-1', type: 'talent', name: 'Talent (You)', x: 1.10, y: 1.05, angle: 180, locked: false },
@@ -411,8 +412,11 @@
       { id: 'mic-1', type: 'mic', name: 'Boom Mic Stand', x: 1.10, y: 1.35, angle: 270, locked: false },
       { id: 'cam-1', type: 'camera', name: 'Sony ZV-1', x: 1.05, y: 3.10, angle: 179, locked: false },
       { id: 'door-1', type: 'door', name: 'Entry Door (0.8m)', x: 1.70, y: 0.0, angle: 0, hinge: 'right', swing: 'inward', locked: false },
-      { id: 'cs-1', type: 'cStand', name: 'C-Stand + Arm', x: 0.35, y: 2.70, angle: 145, locked: false },
-      ...NEW_GEAR
+      { id: 'cs-1', type: 'cStand', name: 'C-Stand + Arm', x: 0.35, y: 2.75, angle: 145, locked: false },
+      { id: 'desk-1', type: 'desk', name: 'Desk', x: 1.50, y: 2.85, angle: 0, widthM: 1.20, depthM: 0.60, locked: false },
+      { id: 'tv-1', type: 'tv', name: 'TV', x: 0.08, y: 1.15, angle: 270, widthM: 1.00, locked: false },
+      { id: 'peg-1', type: 'pegboard', name: 'Pegboard', x: 2.06, y: 2.30, angle: 270, widthM: 0.80, locked: false },
+      { id: 'boom-1', type: 'boomBar', name: 'Boom Bar', x: 1.05, y: 1.30, angle: 90, widthM: 1.50, locked: false }
     ];
 
     // Recommended geometry preserving user's top-to-bottom shooting direction, door opening flat to the right wall
