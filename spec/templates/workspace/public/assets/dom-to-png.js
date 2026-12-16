@@ -8,6 +8,10 @@
     let css = '';
     for (let i = 0; i < cs.length; i++) { const p = cs[i]; css += `${p}:${cs.getPropertyValue(p)};`; }
     dst.setAttribute('style', css);
+    // form state lives in properties, not attributes: copy it so inputs, sliders and selects show what you see
+    if (src.tagName === 'INPUT') { if (src.type === 'checkbox' || src.type === 'radio') { if (src.checked) dst.setAttribute('checked', ''); else dst.removeAttribute('checked'); } else dst.setAttribute('value', src.value); }
+    else if (src.tagName === 'TEXTAREA') dst.textContent = src.value;
+    else if (src.tagName === 'SELECT') [...dst.options].forEach((o, i) => { if (src.options[i] && src.options[i].selected) o.setAttribute('selected', ''); else o.removeAttribute('selected'); });
     const a = src.children, b = dst.children;
     for (let i = 0; i < a.length; i++) if (b[i]) inline(a[i], b[i]);
   }

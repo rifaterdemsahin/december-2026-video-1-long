@@ -1,6 +1,6 @@
 {
   "name": "{{APP_NAME}}",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "description": "Workspace for the \"I Passed the Claude Architect Exam. Here\u2019s What It Actually Tests\" video. Created from the reusable video kit (kit v0.6.0).",
   "type": "module",
   "main": "server.mjs",

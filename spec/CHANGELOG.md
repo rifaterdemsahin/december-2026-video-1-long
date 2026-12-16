@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.8 · Studio image shows form values
+
+- 🖼️ Export to image now keeps typed text, sliders and selections (the Selected item name and rotation were blank). `dom-to-png.js` copies form state. Spec §5.5.
+
 ## 0.7.7 · Shoot-day checklist, Studio export to image
 
 - 🎬 Production: the checklist is now your shoot-day routine, in your order (power up, prompter & monitors, lights, set & camera, wrap up, pages to open) with links to the Prompter, Frames and Studio pages, a done count and ↺ New shoot day. Spec §5.6.

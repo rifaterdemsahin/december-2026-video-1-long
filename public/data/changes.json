@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T09:51:56.566Z",
+  "updatedAt": "2026-12-16T09:54:33.256Z",
   "entries": [
+    {
+      "version": "0.7.8",
+      "date": "2026-12-16",
+      "at": "2026-12-16T09:54:33.216Z",
+      "title": "Studio image shows form values",
+      "items": [
+        "🖼️ Export to image now keeps typed text, sliders and selections (the Selected item name and rotation were blank)."
+      ]
+    },
     {
       "version": "0.7.7",
       "date": "2026-12-16",
