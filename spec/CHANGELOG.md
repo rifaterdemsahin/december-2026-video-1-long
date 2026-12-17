@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.28 · YouTube Ads minimum-spend plan configured for 0MnWa7aAZFs (§6.2)
+
+- 📣 Updated `defaultAds()` in `server.mjs`, `spec/ads/RUNBOOK.md`, and created `public/data/ads-launch.json` for `https://www.youtube.com/watch?v=0MnWa7aAZFs` (`claude-architect-exam · min-spend`, `£3.90 GBP` / `≤ $5 USD` hard cap, `£0.65/day` over `6` days, cold-audience exclusion + curiosity headline/copy + `/api/ads/guard.js`).
+
 ## 0.7.27 · Post-upload YouTube Claims & Daily Release Cadence Gate (§25.1)
 
 - ⚖️ Added `tools/youtube/claims-gate.mjs` and documented **§25.1 Post-upload Claims & Daily Release Cadence Gate** in `spec/MASTER_SPEC.md`, `spec/REUSABLE_PATTERNS.md`, and `G3` (`g3-claims-release` in `public/data/lessons.json` / `spec/LESSONS.md`): after uploading as `private`, verify `/claims` (`https://studio.youtube.com/video/<id>/claims`), check whether any video on the channel already released today, and prompt the creator to either publish online (`--publish-now`) or schedule (`--schedule <ISO8601>`).

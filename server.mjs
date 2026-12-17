@@ -245,7 +245,7 @@ function whyTotal(criteria, key) {
 function defaultAds() {
   return {
     route: 'ads', // 'ads' = Google Ads video campaign + spend guard (can exclude your own audience); 'promote' = YouTube Studio → Promote
-    video: 'https://www.youtube.com/watch?v=VIDEO_ID', // [CONFIRM] the published video link,
+    video: 'https://www.youtube.com/watch?v=0MnWa7aAZFs',
     campaignName: 'claude-architect-exam · min-spend',
     currency: 'GBP', // the owner's Google Ads account bills in GBP (lesson from the first launch)
     totalCap: 3.9, // ≤ $5 at GBP/USD 1.25–1.35
@@ -259,11 +259,11 @@ function defaultAds() {
     countries: ['GB', 'US', 'IE', 'CA', 'AU'],
     languages: ['en'],
     ages: '25-54',
-    keywords: ['future of jobs AI', 'AI career change', 'jobs in the AI age', 'reskilling for AI', 'career after AI', 'AI proof career'],
+    keywords: ['claude architect exam', 'anthropic certification', 'claude certified architect', 'ai agent architecture', 'mcp server', 'production ai agents'],
     excludeKids: true,
-    headline: 'What will you do for work in the AI age? Ask the AI.',
-    line1: 'Your skills + traits, mapped,',
-    line2: 'then five ways to beat the odds.',
+    headline: 'I Passed the Claude Architect Exam — It’s Not Prompting',
+    line1: 'Clever prompts fail this exam —',
+    line2: 'see what it actually tests next.',
     alertEmail: '',
     results: { spend: null, views: null, subscribers: null, clicks: null, avgViewPct: null, likes: null },
     updatedAt: null,

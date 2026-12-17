@@ -1,0 +1,41 @@
+{
+  "launches": [
+    {
+      "id": "launch-2026-12-17",
+      "title": "I Passed the Claude Architect Exam — It’s Not Prompting (Cold-Audience Test)",
+      "video": "https://www.youtube.com/watch?v=0MnWa7aAZFs",
+      "campaignName": "claude-architect-exam · min-spend",
+      "cap": "£3.90 GBP total (≤ $5 USD) · £0.65/day",
+      "dates": "6 days (pending owner go-ahead)",
+      "estimate": "97–390 views at £0.01–£0.04 CPV (target max £0.03)",
+      "route": "Google Ads UI (ads.google.com) + hourly /api/ads/guard.js",
+      "account": "Owner GBP Google Ads account (Expert mode)",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Video published Public & embeddable",
+          "status": "done",
+          "detail": "https://youtu.be/0MnWa7aAZFs is Public, processed, custom thumbnail applied."
+        },
+        {
+          "n": 2,
+          "title": "Ads plan configured on /ads",
+          "status": "done",
+          "detail": "Cap £3.90 GBP (≤$5), £0.65/day, in-feed only, strangers only, 6 tight keywords."
+        },
+        {
+          "n": 3,
+          "title": "Link channel & build own-audience exclusions",
+          "status": "waiting",
+          "detail": "In Google Ads UI: link channel directly and add YouTube subscriber + viewer segments."
+        },
+        {
+          "n": 4,
+          "title": "Create campaign + attach hourly spend guard",
+          "status": "todo",
+          "detail": "Click Create campaign only after owner yes on cap & dates, then paste GET /api/ads/guard.js (hourly)."
+        }
+      ]
+    }
+  ]
+}

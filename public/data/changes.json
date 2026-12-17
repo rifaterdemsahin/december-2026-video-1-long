@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:56:50.626Z",
+  "updatedAt": "2026-12-16T23:59:55.616Z",
   "entries": [
+    {
+      "version": "0.7.28",
+      "date": "2026-12-16",
+      "at": "2026-12-16T23:59:55.586Z",
+      "title": "YouTube Ads minimum-spend plan configured for 0MnWa7aAZFs (§6.2)",
+      "items": [
+        "📣 Updated defaultAds() in server.mjs, spec/ads/RUNBOOK.md, and created public/data/ads-launch.json for https://www.youtube.com/watch?v=0MnWa7aAZFs (claude-architect-exam · min-spend, £3.90 GBP / ≤ $5 USD hard cap, £0…"
+      ]
+    },
     {
       "version": "0.7.27",
       "date": "2026-12-16",

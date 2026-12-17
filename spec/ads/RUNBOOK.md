@@ -1,4 +1,4 @@
-# YouTube ad runbook · Future Jobs in the AI Age (MASTER_SPEC §6.2)
+# YouTube ad runbook · Claude Architect Exam (MASTER_SPEC §6.2)
 
 How the finished video goes from **published** to a **capped cold-audience YouTube ad** and then to the **🔁 Retro**. Ported from the claude-duet kit (v0.67–v0.69.2), where the first real launch ran on 14 Dec 2026. Its lessons are folded in below and marked 📚.
 
@@ -10,7 +10,7 @@ How the finished video goes from **published** to a **capped cold-audience YouTu
 
 ## Why we advertise at all
 
-The `/why` page says the bet is **50× the usual visitors**, and a small channel can only learn whether *strangers* care by paying a little to reach them. The ad is a **test, not growth**: about $5 (**£3.90** in the GBP account), 6 days, own audience excluded. The question it answers: *do people who have never heard of me watch a video about fixing their career with AI, and for how long?*
+The `/why` page says the bet is **50× the usual visitors**, and a small channel can only learn whether *strangers* care by paying a little to reach them. The ad is a **test, not growth**: about $5 (**£3.90** in the GBP account), 6 days, own audience excluded. The question it answers: *do developers who have never heard of me click and watch a practitioner breakdown of what the Claude Certified Architect exam actually tests?*
 
 ## Who does what
 
@@ -30,13 +30,13 @@ No API means **no secrets**: nothing goes to Key Vault, nothing to `.env`. If th
 
 1. **Pick the asset.** Default: the **full video** as an in-feed ad (the viewer chooses to click, so views are real intent). Option: the **vertical Short** from `/short` as a second ad in the same campaign *only* if the Short exists; never a new edit made just for the ad.
 2. **Thumbnail = the ad image.** In-feed ads show the YouTube thumbnail. Use the one from `/videos`; check it reads at phone size (one face or one object + ≤ 4 words).
-3. **Headline and two lines** on `/ads` (in-feed copy): headline ≤ 100 chars, each line ≤ 35. Current seed:
-   - *What will you do for work in the AI age? Ask the AI.*
-   - *Your skills + traits, mapped,* / *then five ways to beat the odds.*
+3. **Headline and two lines** on `/ads` (in-feed copy): headline ≤ 100 chars, each line ≤ 35. Current curiosity seed:
+   - *I Passed the Claude Architect Exam — It’s Not Prompting*
+   - *Clever prompts fail this exam —* / *see what it actually tests next.*
    Re-read them against the script's hook (S1) so the ad promises what the first 15 s deliver.
-4. **AI label.** The video uses AI voice (Kokoro / final TTS) and AI-generated art, so tick *Label this asset as created or edited with AI*.
-5. **Honesty.** The ad copy makes no claim the video doesn't make, and no number that isn't SOURCED in `/research`. No "guaranteed job", no salary promise.
-6. **Keywords** (3–6, tight): `future of jobs AI`, `AI career change`, `jobs in the AI age`, `reskilling for AI`, `career after AI`, `AI proof career`. Edit on `/ads`.
+4. **AI label.** The video uses AI-generated art and voice-clone bridges (`S1`/`S7`/`S9`), so tick *Label this asset as created or edited with AI*.
+5. **Honesty.** The ad copy makes no claim the video doesn't make, and no unverified percentage (`[CONFIRM]`).
+6. **Keywords** (3–6, tight): `claude architect exam`, `anthropic certification`, `claude certified architect`, `ai agent architecture`, `mcp server`, `production ai agents`. Edit on `/ads`.
 
 ## Phase 1 · Before you start (✋ = the owner)
 
@@ -53,7 +53,7 @@ No API means **no secrets**: nothing goes to Key Vault, nothing to `.env`. If th
    📚 If the channel isn't listed, search suggestions can show an *unrelated* channel with a similar name: never pick one without matching its subscriber and video count. Link from the channel side instead: YouTube Studio → Settings → Channel → Advanced settings → **Link account** → name + customer ID → Save, then Google Ads → Data manager → YouTube → **Received** → Approve.
 3. 📚 **Create the own-audience segments now** (they need hours to populate): Tools → Shared library → Audience manager → + → YouTube users → channel → *Subscribe to the channel* (540 days, keep the 30-day pre-fill), and a second one: *View any video*.
 4. **New campaign:** objective **YouTube reach, views and engagements** → goal **Video views** → type **Video** [CONFIRM names in today's UI].
-5. **Campaign name:** exactly `future-jobs-ai-age · min-spend` (the spend guard finds it by this name).
+5. **Campaign name:** exactly `claude-architect-exam · min-spend` (the spend guard finds it by this name).
 6. **Ad formats:** in-feed only (untick skippable in-stream and Shorts).
 7. **Locations:** GB, US, IE, CA, AU. **Languages:** English.
 8. **Budget and dates:** **Campaign total** £3.90, end date = start + 5 (6 days, ≈ £0.65/day).
