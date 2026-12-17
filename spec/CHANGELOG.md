@@ -2,6 +2,11 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.30 · Include previous Claude Duet ad campaign & YouTube Analytics results
+
+- 📉 Added the previous advertised video (`BWLZbg5IXcU`, `claude-duet · min-spend`, `14–19 Dec 2026`, `£3.90` cap) setup & observed YouTube Analytics results (`57` Data API / `42` Analytics views, `31.2%` avg view pct, `0` `ADVERTISING` views, `0` subs) into `public/data/ads-launch.json`, `public/ads.html`, and `/why`.
+- ✅ Marked the Delivery Pilot GBP account (`account`, `billing`, `link`) readiness ticks verified from `claude-duet.fly.dev` (`14 Dec 2026`) while holding `campaign`, `exclusion`, `budget`, `guard`, and `hourly` for the `0MnWa7aAZFs` test.
+
 ## 0.7.29 · Ad launch decision & YouTube Analytics rationale recorded (§6.2)
 
 - 📊 Pulled 28-day YouTube Analytics (`728` subs, `57` median baseline views, `28.7%–31.2%` Claude avg view percentage) + inspected Google Ads (`accounts.google.com` auth required, all 8 manual setup steps pending), recorded the analytical decision & rationale in `public/data/ads-launch.json` (rendered on `/ads`), `/why`, `/retro`, and remembered the `info@deliverypilot.net` GBP Expert-mode account in `AGENTS.md`.

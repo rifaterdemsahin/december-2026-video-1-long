@@ -263,13 +263,19 @@
     async function loadLaunch() {
       try {
         const d = await (await fetch('/data/ads-launch.json', { cache: 'no-store' })).json();
-        const L = (d.launches || [])[0];
-        if (!L) throw new Error('none');
+        const launches = d.launches || [];
+        if (!launches.length) throw new Error('none');
         const ICON = { done: '✅', waiting: '⏳', todo: '⬜' };
-        const done = L.steps.filter((x) => x.status === 'done').length;
-        $('launchMeta').textContent = `· ${done}/${L.steps.length} steps done`;
-        $('launch').innerHTML = `<p><b>${esc(L.title)}</b> · <a href="${esc(L.video)}" target="_blank" rel="noopener">video ↗</a><br>
+        const L0 = launches[0];
+        const done = L0.steps.filter((x) => x.status === 'done').length;
+        $('launchMeta').textContent = `· ${done}/${L0.steps.length} steps done (${launches.length} campaign records)`;
+        $('launch').innerHTML = launches.map((L, li) => `<div style="${li ? 'margin-top:18px;padding-top:16px;border-top:1px solid var(--line)' : ''}">
+          <p><b>${esc(L.title)}</b> · <a href="${esc(L.video)}" target="_blank" rel="noopener">video ↗</a><br>
           <span class="stat">🏷️ <code>${esc(L.campaignName)}</code> · 💵 ${esc(L.cap)} · 📅 ${esc(L.dates)} · 👀 ${esc(L.estimate)}<br>🛣️ ${esc(L.route)} · 🧾 ${esc(L.account)}</span></p>` +
+          (L.previousCampaign ? `<div class="card" style="margin:0 0 12px;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.06)">
+            <div style="font-weight:800;margin-bottom:4px">📉 Previous Campaign Result · <code>${esc(L.previousCampaign.campaignName)}</code> (<a href="${esc(L.previousCampaign.video)}" target="_blank" rel="noopener">BWLZbg5IXcU ↗</a>)</div>
+            <div class="stat" style="line-height:1.5">${esc(L.previousCampaign.dates)} · ${esc(L.previousCampaign.cap)}<br>${esc(L.previousCampaign.googleAdsStatus)}<br><b>YouTube Analytics:</b> ${esc(L.previousCampaign.youtubeAnalytics)}</div>
+          </div>` : '') +
           (L.decision ? `<div class="card" style="margin:0 0 12px;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)">
             <div style="font-weight:800;margin-bottom:6px">🧠 Decision: ${esc(L.decision.verdict)}</div>
             <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.5">${(L.decision.rationale || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
@@ -277,8 +283,8 @@
           L.steps.map((x, i) => `<div class="launch-step"><div class="n">${ICON[x.status] || '⬜'}</div><div>
             <b>${x.n}. ${esc(x.title)}</b> <span class="stat">${esc(x.status)}</span><div class="stat">${esc(x.detail)}</div>
             ${x.shot ? `<a href="${esc(x.shot)}" target="_blank"><img src="${esc(x.shot)}" alt="${esc(x.title)}" loading="lazy"></a>` : ''}
-            ${x.code ? `<pre class="code card" id="lc${i}">${esc(x.code)}</pre><button class="btn" data-lcopy="lc${i}">📋 Copy</button>` : ''}
-          </div></div>`).join('');
+            ${x.code ? `<pre class="code card" id="lc${li}_${i}">${esc(x.code)}</pre><button class="btn" data-lcopy="lc${li}_${i}">📋 Copy</button>` : ''}
+          </div></div>`).join('') + `</div>`).join('');
         $('launch').querySelectorAll('[data-lcopy]').forEach((b) => { b.onclick = async () => {
           try { await navigator.clipboard.writeText($(b.dataset.lcopy).textContent); b.textContent = '✅ Copied'; } catch { b.textContent = '⚠️ Blocked'; }
           setTimeout(() => { b.textContent = '📋 Copy'; }, 1500); }; });

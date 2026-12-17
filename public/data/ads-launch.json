@@ -7,17 +7,25 @@
       "campaignName": "claude-architect-exam · min-spend",
       "cap": "£3.90 GBP total (≤ $5 USD) · £0.65/day",
       "dates": "6 days (pending owner go-ahead & oEmbed 200)",
-      "estimate": "97–390 views at £0.01–£0.04 CPV (target max £0.03)",
+      "estimate": "97–390 views at £0.01–£0.04 CPV (target max £0.03; raise to £0.04 if 0 impressions after 24h)",
       "route": "Google Ads UI (ads.google.com) + hourly /api/ads/guard.js",
-      "account": "Delivery Pilot GBP Google Ads account (Expert mode)",
+      "account": "Delivery Pilot GBP Google Ads account (Expert mode · already configured 14 Dec 2026)",
+      "previousCampaign": {
+        "video": "https://www.youtube.com/watch?v=BWLZbg5IXcU",
+        "campaignName": "claude-duet · min-spend",
+        "dates": "14 Dec 2026 → 19 Dec 2026 (mid-window as of 17 Dec)",
+        "cap": "£3.90 GBP total · max CPV £0.03",
+        "googleAdsStatus": "account + billing (Mettle) + channel link + segment creation completed 14 Dec; campaign created Enabled/Eligible; exclusion segment hit populating error; spend guard & hourly script were todo; ad-dashboard results=null",
+        "youtubeAnalytics": "57 Data API views (42 views in Analytics window, 39 watch min, 77s avg duration, 31.2% avg view pct, 0 likes/comments/subs). Traffic sources: SUBSCRIBER 16, EXT_URL 7, NO_LINK_OTHER 5, YT_SEARCH 4, NOTIFICATION 4, YT_CHANNEL 3, RELATED_VIDEO 3, ADVERTISING 0 views across both BWLZbg5IXcU and whole channel (1 Nov–17 Dec 2026). Companion Short -s1xcN9CWQ4: 33 views, 42.02% avg view pct."
+      },
       "decision": {
-        "verdict": "HOLD CREATE CAMPAIGN → COMPLETE 8 SETUP STEPS & VERIFY oEmbed 200, THEN LAUNCH AT £3.90 (≤ $5)",
-        "decidedAt": "2026-12-17T00:03:00Z",
+        "verdict": "REUSE GBP ACCOUNT + PRE-POPULATED SEGMENTS; CHECK claude-duet IMPRESSIONS IN ADS UI & oEmbed 200, THEN LAUNCH AT £3.90 (≤ $5)",
+        "decidedAt": "2026-12-17T00:06:00Z",
         "rationale": [
-          "Channel baseline (2026-12-17 API): 728 subscribers, 9,265 total views across 53 videos. Recent long-form median is 57 views (BWLZbg5IXcU: 57 views / 31.2% avg view pct; MTEB_pzcwBI: 402 views / 28.68%; gKR2rT5F-oM: 219 views / 17.77%; _tYzckEn6O8: 602 views / 16.45%).",
-          "Strong niche fit: Claude videos consistently earn ~28–31% retention (nearly double general tech commentary at 16–18%), while career-framing drives top reach (_tYzckEn6O8: 602 views, +1 sub). 0MnWa7aAZFs combines both.",
-          "Minimum-spend test rationale: At 57 median organic views, a £3.90 (~$5) cold-audience test (97–390 views at £0.01–£0.04 CPV over 6 days, subscribers & viewers excluded) measures cold retention vs the 31.2% baseline without risking budget.",
-          "Current blockers: (1) YouTube oEmbed on 0MnWa7aAZFs returned HTTP 401 right after switching to Public; confirm Public + Allow embedding in Studio. (2) Google Ads UI redirected to accounts.google.com (blocked for automated login) and all 8 manual setup/billing/script prerequisites remain open."
+          "Previous advertised video (Claude Duet, BWLZbg5IXcU, 14–19 Dec 2026, £3.90 cap): campaign was created Enabled/Eligible in the Delivery Pilot GBP account, but YouTube Analytics through 17 Dec shows 0 ADVERTISING views across both BWLZbg5IXcU and the whole channel (57 Data API / 42 Analytics organic views at 31.2% avg view pct, 0 subs; exclusion segments were still populating and hourly spend guard wasn't attached).",
+          "Operational win from Claude Duet: account (UK · GBP · Expert mode), billing (Mettle card), YouTube channel link, and the 540-day \"Own audience - subscribers\" & \"Own audience - viewers\" segments are ALREADY live from 14 Dec — skipping initial warm-up delays.",
+          "Channel baseline (17 Dec API): 728 subscribers, 9,265 total views, 57 median views on recent long-form. Claude videos hold 28.7%–31.2% retention (MTEB_pzcwBI 402 views @ 28.68%, BWLZbg5IXcU 42 views @ 31.2%) vs 16.5%–17.8% general tech (_tYzckEn6O8 602 views @ 16.45%).",
+          "Recommendation for 0MnWa7aAZFs: (1) verify 0MnWa7aAZFs oEmbed returns HTTP 200 (currently 401); (2) sign into ads.google.com and check if claude-duet · min-spend had 0 impressions at £0.03 CPV (Google suggested £0.04); (3) apply the now-populated own-audience exclusions + hourly /api/ads/guard.js, and start at £0.03 (bump to £0.04 within the strict £3.90 cap only if 0 impressions after 24h)."
         ]
       },
       "steps": [
@@ -29,27 +37,64 @@
         },
         {
           "n": 2,
+          "title": "GBP Expert account, Mettle billing & channel link",
+          "status": "done",
+          "detail": "Already completed 14 Dec 2026 during claude-duet · min-spend on the Delivery Pilot GBP account."
+        },
+        {
+          "n": 3,
           "title": "Ads plan configured on /ads",
           "status": "done",
           "detail": "Cap £3.90 GBP (≤$5), £0.65/day, in-feed only, strangers only, 6 tight keywords."
         },
         {
-          "n": 3,
-          "title": "Create Expert-mode GBP account & add payment method",
-          "status": "todo",
-          "detail": "Sign in on Chrome (Delivery Pilot GBP account), ensure Expert mode (not Smart campaign), and add billing."
-        },
-        {
           "n": 4,
-          "title": "Link YouTube channel & build own-audience exclusions",
+          "title": "Create campaign + attach pre-populated own-audience exclusions",
           "status": "todo",
-          "detail": "Tools → Data manager → YouTube (direct link), then Audience manager: Subscribers + Channel viewers."
+          "detail": "Check claude-duet · min-spend impressions in Google Ads UI, then create claude-architect-exam · min-spend (£3.90 cap, 6 days) and exclude \"Own audience - subscribers\" & \"Own audience - viewers\"."
         },
         {
           "n": 5,
-          "title": "Create campaign + set £3.90 cap / end date + attach hourly spend guard",
+          "title": "Paste, authorize & schedule hourly spend guard",
           "status": "todo",
-          "detail": "Campaign name: claude-architect-exam · min-spend, cap £3.90 (£0.65/day, 6 days), exclude segments, paste GET /api/ads/guard.js (Hourly)."
+          "detail": "Tools → Bulk actions → Scripts → paste GET /api/ads/guard.js → Authorize → Frequency: Hourly."
+        }
+      ]
+    },
+    {
+      "id": "claude-duet-2026-12-gbp",
+      "title": "Previous Test · Claude Duet Explained in 3 Minutes (BWLZbg5IXcU)",
+      "video": "https://www.youtube.com/watch?v=BWLZbg5IXcU",
+      "campaignName": "claude-duet · min-spend",
+      "cap": "£3.90 GBP total (≤ $5 USD)",
+      "dates": "14 Dec 2026 → 19 Dec 2026 (6 days)",
+      "estimate": "Google estimate: 220–720 views, avg CPV £0.01–£0.03 · Observed YT Analytics (17 Dec): 57 Data API views (42 Analytics), 31.2% avg view pct, 0 ADVERTISING views",
+      "route": "Google Ads UI (UK · GBP · Expert mode)",
+      "account": "Delivery Pilot GBP Google Ads account",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Account, Mettle card & YouTube channel link",
+          "status": "done",
+          "detail": "Verified GBP Expert-mode account and linked Rifat Erdem Sahin channel via YouTube Studio → Google Ads."
+        },
+        {
+          "n": 2,
+          "title": "Campaign created at £3.90 cap (in-feed, 6 keywords, CPV £0.03)",
+          "status": "done",
+          "detail": "Created 14 Dec 2026 as Enabled · Eligible (Google suggested £0.04 CPV; kept £0.03)."
+        },
+        {
+          "n": 3,
+          "title": "Exclusions & hourly spend guard",
+          "status": "waiting",
+          "detail": "Own-audience segments were created (still populating on day 1); hourly guard script remained pending."
+        },
+        {
+          "n": 4,
+          "title": "Observed YouTube Analytics results (as of 17 Dec 2026)",
+          "status": "done",
+          "detail": "57 Data API views (42 Analytics views: 16 SUBSCRIBER, 7 EXT_URL, 5 NO_LINK_OTHER, 4 YT_SEARCH, 4 NOTIFICATION, 3 YT_CHANNEL, 3 RELATED_VIDEO; 0 ADVERTISING views, 31.2% avg view pct, 77s avg duration, 0 subs). Companion Short (-s1xcN9CWQ4): 33 views, 42.02% avg view pct."
         }
       ]
     }
