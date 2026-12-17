@@ -1,101 +1,103 @@
 {
-  "updatedAt": "2026-12-17T00:05:42.798Z",
+  "updatedAt": "2026-12-17T00:09:46.039Z",
   "entries": [
     {
       "version": "0.7.30",
       "date": "2026-12-17",
-      "at": "2026-12-17T00:05:42.780Z",
-      "title": "Include previous Claude Duet ad campaign & YouTube Analytics results",
+      "at": "2026-12-17T00:06:00.000Z",
+      "title": "YouTube Ads minimum-spend plan, Claude Duet results & analytics rationale",
       "items": [
-        "📉 Added the previous advertised video (BWLZbg5IXcU, claude-duet · min-spend, 14–19 Dec 2026, £3.90 cap) setup & observed YouTube Analytics results (57 Data API / 42 Analytics views, 31.2% avg view pct, 0 ADVERTISING …",
-        "✅ Marked the Delivery Pilot GBP account (account, billing, link) readiness ticks verified from claude-duet.fly.dev (14 Dec 2026) while holding campaign, exclusion, budget, guard, and hourly for the 0MnWa7aAZFs test."
+        "📊 Pulled 28-day YouTube Analytics (728 subs, 57 median baseline views, 28.7%–31.2% Claude avg view pct) and included the previous advertised claude-duet (BWLZbg5IXcU) setup & results (57 Data API / 42 Analytics views…",
+        "📣 Configured /api/ads, spec/ads/RUNBOOK.md, and AGENTS.md for https://www.youtube.com/watch?v=0MnWa7aAZFs (claude-architect-exam · min-spend, £3.90 / ≤ $5 cap, info@deliverypilot.net GBP Expert account) with GBP prer…"
       ]
     },
     {
       "version": "0.7.29",
       "date": "2026-12-17",
-      "at": "2026-12-17T00:03:13.778Z",
-      "title": "Ad launch decision & YouTube Analytics rationale recorded (§6.2)",
+      "at": "2026-12-17T00:03:27.000Z",
+      "title": "YouTube upload & §28.1 Post-upload Claims and Daily Release Cadence Gate",
       "items": [
-        "📊 Pulled 28-day YouTube Analytics (728 subs, 57 median baseline views, 28.7%–31.2% Claude avg view percentage) + inspected Google Ads (accounts.google.com auth required, all 8 manual setup steps pending), recorded th…"
+        "📺 Added tools/youtube/upload.mjs (Chrome loopback OAuth refresh into Key Vault + 8 MiB chunked upload + custom thumbnail) and published initial-format-v12.mp4 (https://youtu.be/0MnWa7aAZFs).",
+        "⚖️ Added tools/youtube/claims-gate.mjs and documented §28.1 Post-upload Claims & Daily Release Cadence Gate (g3-claims-release in /checkpoints), checking /claims and releasedToday before prompting Public vs Schedule."
       ]
     },
     {
       "version": "0.7.28",
-      "date": "2026-12-16",
-      "at": "2026-12-16T23:59:55.586Z",
-      "title": "YouTube Ads minimum-spend plan configured for 0MnWa7aAZFs (§6.2)",
+      "date": "2026-12-17",
+      "at": "2026-12-17T00:00:13.000Z",
+      "title": "Generations ledger type filters (§6.5) & Checkpoints emojis",
       "items": [
-        "📣 Updated defaultAds() in server.mjs, spec/ads/RUNBOOK.md, and created public/data/ads-launch.json for https://www.youtube.com/watch?v=0MnWa7aAZFs (claude-architect-exam · min-spend, £3.90 GBP / ≤ $5 USD hard cap, £0…"
+        "✨ Cataloged all 41 completed workspace generations (voice-clone, tts, image, video, thumbnail, music, sfx) in public/data/generations.json and added clickable #typeChips, inline players, and type-filtered /api/generat…",
+        "🎯 Prefixed all 34 gate checks (G0–G3) in public/data/lessons.json (spec/LESSONS.md) and /checkpoints controls with topic emojis."
       ]
     },
     {
       "version": "0.7.27",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:56:50.556Z",
-      "title": "Post-upload YouTube Claims & Daily Release Cadence Gate (§25.1)",
+      "at": "2026-12-16T23:56:58.000Z",
+      "title": "Render v12, color-coded frames, Curiosity packaging (§6.4) & Azure Release Storage (§28)",
       "items": [
-        "⚖️ Added tools/youtube/claims-gate.mjs and documented §25.1 Post-upload Claims & Daily Release Cadence Gate in spec/MASTER_SPEC.md, spec/REUSABLE_PATTERNS.md, and G3 (g3-claims-release in public/data/lessons.json / sp…"
+        "🎬 Rendered initial-format-v12 (12:13, -14.7 LUFS) using voice-clone bridges (vc_s1_bridge.mp3, vc_s7_lab.mp3, vc_s9_cta.mp3) and color-coded /frames visual transitions (shotKey, slide).",
+        "🧲 Added §6.4 Curiosity packaging (spec/render/packaging.json, tools/render/build-thumbnail.mjs, GET/POST /api/publish, public/videos.html) and §28 Checkpointed Review PDF Sign-off & Azure Release Storage (tools/azure…"
       ]
     },
     {
       "version": "0.7.26",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:55:23.156Z",
-      "title": "MASTER_SPEC sync: §6.5 Generations ledger & latest reusable patterns",
+      "at": "2026-12-16T23:55:39.000Z",
+      "title": "Kanban kept in sync with the finished work",
       "items": [
-        "📐 Added §6.5 Generations ledger & type filters and updated §0, §2, and §4 in spec/MASTER_SPEC.md so the complete /generations taxonomy (voice-clone, tts, image, video, thumbnail, music, sfx), #typeChips, inline playe…"
+        "🗂️ /kanban now shows the real state of the project: public/data/kanban.json holds the project's cards (the kit's seed cards plus everything shipped in PRs 1–45 and what is still left), and GET /api/kanban merges it i…",
+        "📌 New What's left panel on /kanban: open cards grouped by who can do them (only you / Claude prepares, you confirm / Claude can do) with a done bar; repo cards show a 🔗 repo pill, the owner and their PR links.",
+        "📐 Spec §27 and a new §10 step: every change updates the kanban file in the same PR, so the board completes in the background as work lands."
       ]
     },
     {
       "version": "0.7.25",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:54:34.353Z",
-      "title": "Checkpoints: visual emojis across every gate check & control",
+      "at": "2026-12-16T23:18:10.484Z",
+      "title": "Voice clone is for fixes only, local and on Fly",
       "items": [
-        "✨ Prefixed all 33 gate checks across G0–G3 in public/data/lessons.json (spec/LESSONS.md) with clear topic emojis (🎯, 📋, 🪰, 🔐, 💻, 🧹, 🛡️, ✅, 🏷️, 🎨, ❄️, 🎥, 🟩, 📐, 🎙️, 🎬, 🗣️, 🔁, 🧽, ⏱️, ⏪, 🔀, ✂️, 🖼️, 💬, …"
+        "🗣️ Spec §23 and /tools#voice-clone now describe the creator's own voice-clone app: MiniMax through fal.ai, run on the Mac at http://localhost:30089/ or from its Fly.io deploy."
       ]
     },
     {
       "version": "0.7.24",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:53:17.663Z",
-      "title": "Private YouTube upload & reusable Data API uploader",
+      "at": "2026-12-16T23:11:05.903Z",
+      "title": "A-roll render v10 and the §25 review playbook reach main",
       "items": [
-        "📺 Added tools/youtube/upload.mjs (reusable YouTube Data API v3 resumable uploader with Chrome loopback OAuth refresh into Key Vault youtube-token-rifaterdemsahin, online gate verification, chunked MP4 upload, and cus…",
-        "🚀 Uploaded initial-format-v12.mp4 (346.7 MB, Private) to Rifat Erdem Sahin | Master AI and Build The Future (https://youtu.be/0MnWa7aAZFs) with \"I Passed the Claude Architect Exam — It’s Not Prompting\" and custom cur…"
+        "🔀 The A-roll branch (renders v4–v10, clean-plate key, waveform cuts, generated clips, real Skool captures, spec §23 defaults and §25) is merged with main v0.7.23: main's production-order menus and flow bar are kept, …"
       ]
     },
     {
       "version": "0.7.23",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:46:49.099Z",
-      "title": "Generations ledger: complete asset catalog & type filters",
+      "at": "2026-12-16T23:08:44.602Z",
+      "title": "Menus by usage, two-way page links, voice clone",
       "items": [
-        "✨ Updated public/data/generations.json (41 items, $1.39 tracked spend) to include every completed generation across the project: Voice Clone (voice-clone: vc_s1_bridge, vc_s7_lab, vc_s9_cta), TTS Voice-Over (tts: Elev…",
-        "🔍 Updated public/generations.html with synced #kind dropdown + clickable type-count chips (including 🗣️ Voice Clone), inline video/audio/image players, and ZIP bulk download filtered by type (/api/generations.zip?ki…"
+        "🧭 Menu layout 2: the groups follow the production order (🔎 Research & topic → ✍️ Plan & Script → 🎥 Shoot & Previs → ▶️ Video & Review → 🚀 Publish → 📐 Spec & Ops), and pages are ranked by how often they were used …",
+        "🔗 A flow bar under the menu on every production page: ← previous step · next step → and related pages, always linked both ways (mountFlowBar in nav.js).",
+        "🗣️ /tools gets the creator's voice clone (<https://github.com/rifaterdemsahin/voice-clone>) for audio gaps that were never recorded, with the steps."
       ]
     },
     {
       "version": "0.7.22",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:41:01.843Z",
-      "title": "Curiosity Packaging, Checkpointed Sign-Off & Azure Release Backup",
+      "at": "2026-12-16T22:31:38.302Z",
+      "title": "Spec updates page with the rationale",
       "items": [
-        "🧲 Curiosity Packaging Rule (§6.4): Thumbnail, title (≤70 chars), and top-2 description lines always open an information gap without spoiling the payoff or using unverified numbers (spec/render/packaging.json, tools/r…",
-        "🚦 Checkpointed Review PDF Sign-off & ☁️ Azure Release Storage (§25): /checkpoints now surfaces Open Review PDF, Confirm Review PDF (auto-ticking g3-pdf via /api/review-signoff), Curiosity check (g3-curiosity), and Sa…"
+        "📜 New /spec-updates page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, why, what prompted it, the sections and the PR.",
+        "✅ npm run check fails when a CHANGELOG version has no entry with its reason (tools/spec/coverage.mjs)."
       ]
     },
     {
       "version": "0.7.21",
       "date": "2026-12-16",
-      "at": "2026-12-16T23:31:36.329Z",
-      "title": "Render v12: voice-clone bridges & color-coded frame transitions",
+      "at": "2026-12-16T22:27:00.000Z",
+      "title": "Spec: how one review round becomes the next render",
       "items": [
-        "🎬 New render initial-format-v12 (12:13, -14.7 LUFS): tightened S1 opening (vc_s1_bridge.mp3), S7 Skool working-lab framing (vc_s7_lab.mp3), and clean S9 CTA (vc_s9_cta.mp3) generated with the creator's voice clone (f…",
-        "🧩 tools/render/aroll-render.mjs now supports per-cut audioFile overrides in cutlists (spec/render/aroll-v12-cutlist.json) and safely renders slide/hold frames without failing when a shot has no A-roll camera segments.",
-        "🎨 public/frames.html and tools/hyperframes/extract-frames.mjs color-code storyboard cards (shotKey, slide) with left accent borders and change pills (🎬 Scene, 🔄 Visual Change, ↪ Same) so every frame transition stan…",
-        "💰 public/data/generations.json updated with the 3 voice-clone clips and initial-format-v12 usage tracking; public/review.html defaults to format-v12."
+        "📐 New spec §25 one review round → the next render: which technique answers which kind of review note, the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example."
       ]
     },
     {

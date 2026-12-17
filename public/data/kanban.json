@@ -1,0 +1,442 @@
+{
+  "_about": "MASTER_SPEC §27 Kanban kept in sync with the work: the cards every agent keeps up to date in the same PR as the work. GET /api/kanban merges these into the saved board by id: a card's column only moves forward (todo → doing → done), never back, so a card the creator moved stays where they put it; cards the creator added stay; a repo card the creator deleted stays deleted. owner: 'erdem' = only the creator can do it, 'claude' = an agent can do it, 'both' = an agent prepares, the creator confirms.",
+  "updatedAt": "2026-12-17T00:09:45.929807Z",
+  "cards": [
+    {
+      "id": "K1",
+      "title": "Rifat: confirm role list and /framework result",
+      "status": "done",
+      "owner": "erdem",
+      "note": "No [CONFIRM] / [PROOF] markers left in the script (workflow check).",
+      "prs": []
+    },
+    {
+      "id": "K2",
+      "title": "Run and record the five-agent interview",
+      "status": "done",
+      "owner": "erdem",
+      "note": "➖ Not needed: left over from the kit's example video; not in this script.",
+      "prs": []
+    },
+    {
+      "id": "K3",
+      "title": "Re-verify the research numbers on publish day",
+      "status": "todo",
+      "owner": "both",
+      "note": "See /research sources. Do it on the day you publish.",
+      "prs": []
+    },
+    {
+      "id": "K4",
+      "title": "Capture the /framework walkthrough",
+      "status": "done",
+      "owner": "erdem",
+      "note": "➖ Not needed: left over from the kit's example video; the real Skool captures replaced it (L30).",
+      "prs": [
+        41
+      ]
+    },
+    {
+      "id": "K5",
+      "title": "Draw the S3/S5/S6/S7 boards",
+      "status": "done",
+      "owner": "claude",
+      "note": "Slides and screens for every scene are in the renders (text in the layout layer).",
+      "prs": [
+        10,
+        11,
+        12,
+        41
+      ]
+    },
+    {
+      "id": "K6",
+      "title": "Kokoro timing pass",
+      "status": "done",
+      "owner": "claude",
+      "note": "9 / 9 scene voice-overs; ElevenLabs MP3s too. The A-roll now sets the timing.",
+      "prs": [
+        1,
+        21,
+        26
+      ]
+    },
+    {
+      "id": "K7",
+      "title": "Publish to YouTube + deploy + log the change",
+      "status": "done",
+      "owner": "erdem",
+      "note": "Uploaded 0MnWa7aAZFs Public (v12), logged in /ads + /videos, deployed on merge to main.",
+      "prs": []
+    },
+    {
+      "id": "K8",
+      "title": "Create the workspace from the video kit",
+      "status": "done",
+      "owner": "claude",
+      "note": "claude-duet spec kit, new-video.",
+      "prs": [
+        1
+      ]
+    },
+    {
+      "id": "K9",
+      "title": "Research page + framework + script v1",
+      "status": "done",
+      "owner": "claude",
+      "note": "/research, /framework, spec/FRAMEWORK.md, /script.",
+      "prs": [
+        1
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "First previs render and the frames review",
+      "status": "done",
+      "owner": "claude",
+      "note": "initial-format-v1, /frames with one still per sentence, media modal, cell player.",
+      "prs": [
+        1,
+        8,
+        13,
+        14,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Thumbnail with Erdem's face",
+      "status": "done",
+      "owner": "claude",
+      "note": "Face behind the panels, solid green 92%.",
+      "prs": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Notes page with Erdem's working docs",
+      "status": "done",
+      "owner": "claude",
+      "note": "/notes under Research.",
+      "prs": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Shot gate: new shots wait on /frames for approval",
+      "status": "done",
+      "owner": "claude",
+      "note": "Generated shots start as 'proposed'.",
+      "prs": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Online gate: Review PDF before anything goes online",
+      "status": "done",
+      "owner": "claude",
+      "note": "/api/review-signoff button on /frames.",
+      "prs": [
+        19
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Prompter: PDF, emoji cues, face and hands hints, Copy for Elgato",
+      "status": "done",
+      "owner": "claude",
+      "note": "",
+      "prs": [
+        20,
+        21,
+        22,
+        27,
+        33
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Script dependency map and UML diagram",
+      "status": "done",
+      "owner": "claude",
+      "note": "/dependencies.",
+      "prs": [
+        21,
+        24
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "ElevenLabs voice-over MP3s",
+      "status": "done",
+      "owner": "claude",
+      "note": "fal.ai, voice Daniel, for the Prompter player.",
+      "prs": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Studio planner with the real room and layout",
+      "status": "done",
+      "owner": "claude",
+      "note": "2.10 × 3.30 m, Sony ZV-1, desk, TV, pegboard, boom bar.",
+      "prs": [
+        23,
+        32,
+        34
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "Shoot-day checklist on Production",
+      "status": "done",
+      "owner": "claude",
+      "note": "30 steps incl. outside noise check.",
+      "prs": [
+        28,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Shoot the A-roll",
+      "status": "done",
+      "owner": "erdem",
+      "note": "Face-cam takes recorded on the green screen.",
+      "prs": [
+        41
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "A-roll renders v4 → v10 with all 13 v9 notes fixed",
+      "status": "done",
+      "owner": "claude",
+      "note": "Clean-plate key, waveform cuts, real Skool captures (blurred).",
+      "prs": [
+        41
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "Reverse response link: how we pick what to shoot",
+      "status": "done",
+      "owner": "claude",
+      "note": "",
+      "prs": [
+        35
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "Lessons register and checkpoints pages",
+      "status": "done",
+      "owner": "claude",
+      "note": "/lessons, /checkpoints, spec §21.",
+      "prs": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "Deploy from GitHub Actions on every merge",
+      "status": "done",
+      "owner": "claude",
+      "note": "flyctl pinned with a SHA-256 check.",
+      "prs": [
+        37,
+        38
+      ]
+    },
+    {
+      "id": "R16",
+      "title": "Show the location as Home studio",
+      "status": "done",
+      "owner": "claude",
+      "note": "",
+      "prs": [
+        37
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "Studio: better green-screen key with the current setup",
+      "status": "done",
+      "owner": "claude",
+      "note": "",
+      "prs": [
+        39
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "Spec updates page with the rationale",
+      "status": "done",
+      "owner": "claude",
+      "note": "/spec-updates.",
+      "prs": [
+        42
+      ]
+    },
+    {
+      "id": "R19",
+      "title": "Menus by usage and the two-way flow bar",
+      "status": "done",
+      "owner": "claude",
+      "note": "",
+      "prs": [
+        43
+      ]
+    },
+    {
+      "id": "R20",
+      "title": "Voice clone for fixes only",
+      "status": "done",
+      "owner": "claude",
+      "note": "Spec §23, /tools#voice-clone.",
+      "prs": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "R21",
+      "title": "Kanban kept in sync with finished work",
+      "status": "done",
+      "owner": "claude",
+      "note": "public/data/kanban.json, spec §27, the What's left panel.",
+      "prs": [
+        45
+      ]
+    },
+    {
+      "id": "R30",
+      "title": "Voice clone: add its access key",
+      "status": "doing",
+      "owner": "both",
+      "note": "Another thread is adding the key so the app stops taking calls without one.",
+      "prs": []
+    },
+    {
+      "id": "R31",
+      "title": "Approve or reject the cruise-ship clip on /frames",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "Still 'proposed'. Only you can approve a shot.",
+      "prs": []
+    },
+    {
+      "id": "R32",
+      "title": "Watch the latest render and leave notes on /review",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "Each round of notes becomes the next render (spec §25).",
+      "prs": []
+    },
+    {
+      "id": "R33",
+      "title": "Pass /sanity on the latest render",
+      "status": "todo",
+      "owner": "claude",
+      "note": "",
+      "prs": []
+    },
+    {
+      "id": "R34",
+      "title": "Tick gates G0–G2 on /checkpoints",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "They happened; the ticks aren't saved yet.",
+      "prs": []
+    },
+    {
+      "id": "R35",
+      "title": "Score the planned column on /why",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "Go at 80+.",
+      "prs": []
+    },
+    {
+      "id": "R36",
+      "title": "Consent from everyone who appears or is quoted",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "Skool captures are blurred; confirm anyone still named.",
+      "prs": []
+    },
+    {
+      "id": "R37",
+      "title": "Final cut through /critic",
+      "status": "todo",
+      "owner": "claude",
+      "note": "Until no gaps are red.",
+      "prs": []
+    },
+    {
+      "id": "R38",
+      "title": "Pass gate G3 on /checkpoints",
+      "status": "todo",
+      "owner": "both",
+      "note": "Thumbnail QA, no [CONFIRM], live version, lessons retro.",
+      "prs": []
+    },
+    {
+      "id": "R39",
+      "title": "Confirm the 🖨️ Review PDF of the final render",
+      "status": "done",
+      "owner": "erdem",
+      "note": "Owner reviewed /checkpoints, ticked g3-pdf, and authorized upload.",
+      "prs": []
+    },
+    {
+      "id": "R40",
+      "title": "Upload to Skool",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "After the Review PDF sign-off.",
+      "prs": []
+    },
+    {
+      "id": "R41",
+      "title": "Cut and upload the vertical Short",
+      "status": "todo",
+      "owner": "both",
+      "note": "node tools/render/make-short.mjs, then /short.",
+      "prs": []
+    },
+    {
+      "id": "R42",
+      "title": "Freeze the spec for the final video",
+      "status": "todo",
+      "owner": "claude",
+      "note": "npm run spec:snapshot -- --label final",
+      "prs": []
+    },
+    {
+      "id": "R43",
+      "title": "Score the actual column on /why a week after publishing",
+      "status": "todo",
+      "owner": "erdem",
+      "note": "",
+      "prs": []
+    }
+  ]
+}

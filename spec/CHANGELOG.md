@@ -2,52 +2,56 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
-## 0.7.30 · Include previous Claude Duet ad campaign & YouTube Analytics results
+All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
-- 📉 Added the previous advertised video (`BWLZbg5IXcU`, `claude-duet · min-spend`, `14–19 Dec 2026`, `£3.90` cap) setup & observed YouTube Analytics results (`57` Data API / `42` Analytics views, `31.2%` avg view pct, `0` `ADVERTISING` views, `0` subs) into `public/data/ads-launch.json`, `public/ads.html`, and `/why`.
-- ✅ Marked the Delivery Pilot GBP account (`account`, `billing`, `link`) readiness ticks verified from `claude-duet.fly.dev` (`14 Dec 2026`) while holding `campaign`, `exclusion`, `budget`, `guard`, and `hourly` for the `0MnWa7aAZFs` test.
+## 0.7.30 · YouTube Ads minimum-spend plan, Claude Duet results & analytics rationale
 
-## 0.7.29 · Ad launch decision & YouTube Analytics rationale recorded (§6.2)
+- 📊 Pulled 28-day YouTube Analytics (`728` subs, `57` median baseline views, `28.7%–31.2%` Claude avg view pct) and included the previous advertised `claude-duet` (`BWLZbg5IXcU`) setup & results (`57` Data API / `42` Analytics views, `31.2%` avg view pct, `0` `ADVERTISING` views) in `public/data/ads-launch.json`, `public/ads.html`, `/why`, and `/retro`.
+- 📣 Configured `/api/ads`, `spec/ads/RUNBOOK.md`, and `AGENTS.md` for `https://www.youtube.com/watch?v=0MnWa7aAZFs` (`claude-architect-exam · min-spend`, `£3.90` / `≤ $5` cap, `info@deliverypilot.net` GBP Expert account) with GBP prerequisites verified from `14 Dec 2026`.
 
-- 📊 Pulled 28-day YouTube Analytics (`728` subs, `57` median baseline views, `28.7%–31.2%` Claude avg view percentage) + inspected Google Ads (`accounts.google.com` auth required, all 8 manual setup steps pending), recorded the analytical decision & rationale in `public/data/ads-launch.json` (rendered on `/ads`), `/why`, `/retro`, and remembered the `info@deliverypilot.net` GBP Expert-mode account in `AGENTS.md`.
+## 0.7.29 · YouTube upload & §28.1 Post-upload Claims and Daily Release Cadence Gate
 
-## 0.7.28 · YouTube Ads minimum-spend plan configured for 0MnWa7aAZFs (§6.2)
+- 📺 Added `tools/youtube/upload.mjs` (Chrome loopback OAuth refresh into Key Vault + 8 MiB chunked upload + custom thumbnail) and published `initial-format-v12.mp4` (`https://youtu.be/0MnWa7aAZFs`).
+- ⚖️ Added `tools/youtube/claims-gate.mjs` and documented **§28.1 Post-upload Claims & Daily Release Cadence Gate** (`g3-claims-release` in `/checkpoints`), checking `/claims` and `releasedToday` before prompting Public vs Schedule.
 
-- 📣 Updated `defaultAds()` in `server.mjs`, `spec/ads/RUNBOOK.md`, and created `public/data/ads-launch.json` for `https://www.youtube.com/watch?v=0MnWa7aAZFs` (`claude-architect-exam · min-spend`, `£3.90 GBP` / `≤ $5 USD` hard cap, `£0.65/day` over `6` days, cold-audience exclusion + curiosity headline/copy + `/api/ads/guard.js`).
+## 0.7.28 · Generations ledger type filters (§6.5) & Checkpoints emojis
 
-## 0.7.27 · Post-upload YouTube Claims & Daily Release Cadence Gate (§25.1)
+- ✨ Cataloged all `41` completed workspace generations (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`) in `public/data/generations.json` and added clickable `#typeChips`, inline players, and type-filtered `/api/generations.zip` on `/generations` (Spec §6.5).
+- 🎯 Prefixed all `34` gate checks (`G0`–`G3`) in `public/data/lessons.json` (`spec/LESSONS.md`) and `/checkpoints` controls with topic emojis.
 
-- ⚖️ Added `tools/youtube/claims-gate.mjs` and documented **§25.1 Post-upload Claims & Daily Release Cadence Gate** in `spec/MASTER_SPEC.md`, `spec/REUSABLE_PATTERNS.md`, and `G3` (`g3-claims-release` in `public/data/lessons.json` / `spec/LESSONS.md`): after uploading as `private`, verify `/claims` (`https://studio.youtube.com/video/<id>/claims`), check whether any video on the channel already released today, and prompt the creator to either publish online (`--publish-now`) or schedule (`--schedule <ISO8601>`).
+## 0.7.27 · Render v12, color-coded frames, Curiosity packaging (§6.4) & Azure Release Storage (§28)
 
-## 0.7.26 · MASTER_SPEC sync: §6.5 Generations ledger & latest reusable patterns
+- 🎬 Rendered `initial-format-v12` (`12:13`, `-14.7 LUFS`) using voice-clone bridges (`vc_s1_bridge.mp3`, `vc_s7_lab.mp3`, `vc_s9_cta.mp3`) and color-coded `/frames` visual transitions (`shotKey`, `slide`).
+- 🧲 Added **§6.4 Curiosity packaging** (`spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `GET/POST /api/publish`, `public/videos.html`) and **§28 Checkpointed Review PDF Sign-off & Azure Release Storage** (`tools/azure/save-release.mjs`, `GET/POST /api/azure/backup`, `public/data/azure-release.json`, `/checkpoints`).
 
-- 📐 Added **§6.5 Generations ledger & type filters** and updated §0, §2, and §4 in `spec/MASTER_SPEC.md` so the complete `/generations` taxonomy (`voice-clone`, `tts`, `image`, `video`, `thumbnail`, `music`, `sfx`), `#typeChips`, inline players, copyable IDs, filtered `/api/generations.zip`, `§6.4`, and `§25` live in the portable specification and templates.
+## 0.7.26 · Kanban kept in sync with the finished work
 
-## 0.7.25 · Checkpoints: visual emojis across every gate check & control
+- 🗂️ `/kanban` now shows the real state of the project: `public/data/kanban.json` holds the project's cards (the kit's seed cards plus everything shipped in PRs 1–45 and what is still left), and `GET /api/kanban` merges it into the saved board by id (`mergeKanban`). A card's column only moves forward and only when the repo changed it, so a move you made stays; your wording wins once you edit a card; a repo card you deleted stays deleted.
+- 📌 New **What's left** panel on `/kanban`: open cards grouped by who can do them (only you / Claude prepares, you confirm / Claude can do) with a done bar; repo cards show a 🔗 repo pill, the owner and their PR links.
+- 📐 Spec §27 and a new §10 step: every change updates the kanban file in the same PR, so the board completes in the background as work lands. AGENTS.md and the workflow's after-every-change list say the same.
 
-- ✨ Prefixed all `33` gate checks across `G0`–`G3` in `public/data/lessons.json` (`spec/LESSONS.md`) with clear topic emojis (`🎯`, `📋`, `🪰`, `🔐`, `💻`, `🧹`, `🛡️`, `✅`, `🏷️`, `🎨`, `❄️`, `🎥`, `🟩`, `📐`, `🎙️`, `🎬`, `🗣️`, `🔁`, `🧽`, `⏱️`, `⏪`, `🔀`, `✂️`, `🖼️`, `💬`, `🚫`, `🔍`, `✨`, `🖨️`, `🧲`, `☁️`, `🌐`, `🧠`), plus visual emojis across `public/checkpoints.html` and `public/assets/lessons.js` (`🕒`, `🔗`, `📚`, `📝`, `📊`, `🔄`, `🛟`).
+## 0.7.25 · Voice clone is for fixes only, local and on Fly
 
-## 0.7.24 · Private YouTube upload & reusable Data API uploader
+- 🗣️ Spec §23 and `/tools#voice-clone` now describe the creator's own voice-clone app: MiniMax through fal.ai, run on the Mac at `http://localhost:30089/` or from its Fly.io deploy. It is **for fixes only**: never a whole video, script, ad or Short. The MP3 it returns is converted to the master's 48 kHz WAV before splicing. Its live address and voice ID stay out of this public repo while its endpoints take calls without a key.
 
-- 📺 Added `tools/youtube/upload.mjs` (reusable YouTube Data API v3 resumable uploader with Chrome loopback OAuth refresh into Key Vault `youtube-token-rifaterdemsahin`, online gate verification, chunked MP4 upload, and custom thumbnail set).
-- 🚀 Uploaded `initial-format-v12.mp4` (`346.7 MB`, Private) to **Rifat Erdem Sahin | Master AI and Build The Future** (`https://youtu.be/0MnWa7aAZFs`) with `"I Passed the Claude Architect Exam — It’s Not Prompting"` and custom curiosity thumbnail applied; updated `/api/publish`, workflow, and Azure release snapshot.
+## 0.7.24 · A-roll render v10 and the §25 review playbook reach main
 
-## 0.7.23 · Generations ledger: complete asset catalog & type filters
+- 🔀 The A-roll branch (renders v4–v10, clean-plate key, waveform cuts, generated clips, real Skool captures, spec §23 defaults and §25) is merged with main v0.7.23: main's production-order menus and flow bar are kept, ✨ Generations sits after 📝 Review and is linked both ways with /review and /frames; lessons L27–L31 all kept.
 
-- ✨ Updated `public/data/generations.json` (`41` items, `$1.39` tracked spend) to include every completed generation across the project: **Voice Clone** (`voice-clone`: `vc_s1_bridge`, `vc_s7_lab`, `vc_s9_cta`), **TTS Voice-Over** (`tts`: ElevenLabs + Kokoro), **Images** (`image`: fal.ai, lettered comics, Canva still), **Video** (`video`: Canva H3 Max clip), **Thumbnails** (`thumbnail`: curiosity cover), **Music** (`music`), and **Sound Effects** (`sfx`).
-- 🔍 Updated `public/generations.html` with synced `#kind` dropdown + clickable type-count chips (including `🗣️ Voice Clone`), inline video/audio/image players, and ZIP bulk download filtered by type (`/api/generations.zip?kind=…`).
+## 0.7.23 · Menus by usage, two-way page links, voice clone
 
-## 0.7.22 · Curiosity Packaging, Checkpointed Sign-Off & Azure Release Backup
+- 🧭 Menu layout 2: the groups follow the production order (🔎 Research & topic → ✍️ Plan & Script → 🎥 Shoot & Previs → ▶️ Video & Review → 🚀 Publish → 📐 Spec & Ops), and pages are ranked by how often they were used on this video. Feedback hub, Changes, Kanban and Menu manager moved to 📐 Spec & Ops. An order saved for the old layout is dropped once. Spec §5.7.
+- 🔗 A flow bar under the menu on every production page: ← previous step · next step → and related pages, always linked both ways (`mountFlowBar` in `nav.js`). Spec §5.7.
+- 🗣️ `/tools` gets the creator's voice clone (<https://github.com/rifaterdemsahin/voice-clone>) for audio gaps that were never recorded, with the steps. Spec §23 and §22, checkpoint G2, lesson L31.
 
-- 🧲 **Curiosity Packaging Rule (§6.4):** Thumbnail, title (`≤70` chars), and top-2 description lines always open an information gap without spoiling the payoff or using unverified numbers (`spec/render/packaging.json`, `tools/render/build-thumbnail.mjs`, `GET/POST /api/publish`, `public/videos.html`).
-- 🚦 **Checkpointed Review PDF Sign-off & ☁️ Azure Release Storage (§25):** `/checkpoints` now surfaces **Open Review PDF**, **Confirm Review PDF** (auto-ticking `g3-pdf` via `/api/review-signoff`), **Curiosity check (`g3-curiosity`)**, and **Save Data to Azure Storage** (`g3-azure` via `POST /api/azure/backup` + `tools/azure/save-release.mjs` → `dpprojects/states/<app>/<render>/`, tracked in `public/data/azure-release.json`).
+## 0.7.22 · Spec updates page with the rationale
 
-## 0.7.21 · Render v12: voice-clone bridges & color-coded frame transitions
+- 📜 New `/spec-updates` page (📐 Spec & Ops): every spec version from 0.1.0 to 0.7.22, with what changed, **why**, what prompted it, the sections and the PR. Updates still waiting on the A-roll branch (0.7.15, 0.7.16, 0.7.20, 0.7.21 with the review-round section) are marked ⏳. `public/data/spec-updates.json`. Spec §26, §11.
+- ✅ `npm run check` fails when a CHANGELOG version has no entry with its reason (`tools/spec/coverage.mjs`).
+- Version note: 0.7.20–0.7.21 are used by the A-roll branch (PRs 40, 41).
+## 0.7.21 · Spec: how one review round becomes the next render
 
-- 🎬 New render `initial-format-v12` (`12:13`, `-14.7 LUFS`): tightened S1 opening (`vc_s1_bridge.mp3`), S7 Skool working-lab framing (`vc_s7_lab.mp3`), and clean S9 CTA (`vc_s9_cta.mp3`) generated with the creator's voice clone (`fal-ai/minimax/speech-2.8-hd`), plus fixed drifted captions (`Claude Architect`, `Dunning-Kruger`, `Delivery Pilot`, `Skool`).
-- 🧩 `tools/render/aroll-render.mjs` now supports per-cut `audioFile` overrides in cutlists (`spec/render/aroll-v12-cutlist.json`) and safely renders slide/hold frames without failing when a shot has no A-roll camera segments.
-- 🎨 `public/frames.html` and `tools/hyperframes/extract-frames.mjs` color-code storyboard cards (`shotKey`, `slide`) with left accent borders and change pills (`🎬 Scene`, `🔄 Visual Change`, `↪ Same`) so every frame transition stands out cleanly.
-- 💰 `public/data/generations.json` updated with the 3 voice-clone clips and `initial-format-v12` usage tracking; `public/review.html` defaults to `format-v12`.
+- 📐 New spec §25 **one review round → the next render**: which technique answers which kind of review note (cut out, repeated line, audio gap, key and hair, silent talent, slide text, generated clip, real community page, slide on the wrong line), the order of work, and a delegation prompt for the next round, with the v9 → v10 round as the worked example.
 
 ## 0.7.20 · A-roll render v10: clean key, no gaps, the creator's 13 notes
 

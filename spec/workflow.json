@@ -242,6 +242,7 @@
     "If the change fixed something a default, gate or rule could have prevented: add a lesson on /checkpoints (spec §21)",
     "Capture the templates: npm run templates:update (npm run check fails if they're stale)",
     "Update the workflow (current stage, ticked tasks, note) on /workflow",
+    "Move the cards this change finishes or starts in public/data/kanban.json and add any leftover (spec §27)",
     "If the video is final: npm run spec:snapshot -- --label final (spec §18)",
     "git commit → git push → fly deploy → check /healthz"
   ]

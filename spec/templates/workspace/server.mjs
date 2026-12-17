@@ -49,7 +49,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations', 'lessons', 'checkpoints']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations', 'lessons', 'checkpoints', 'spec-updates']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
@@ -589,6 +589,39 @@ function defaultKanban() {
   ], updatedAt: now };
 }
 
+// MASTER_SPEC §27: public/data/kanban.json is the board every agent keeps in sync with the work.
+// Merged by id into the saved board: columns only move forward, creator cards stay, deleted repo cards stay deleted.
+const KANBAN_RANK = { todo: 0, doing: 1, done: 2 };
+const KANBAN_OWNERS = ['erdem', 'claude', 'both'];
+async function repoKanban() {
+  try { return JSON.parse(await readFile(join(PUBLIC, 'data', 'kanban.json'), 'utf8')); } catch { return { cards: [] }; }
+}
+async function mergeKanban(saved) {
+  const board = saved || defaultKanban();
+  const repo = await repoKanban();
+  const removed = new Set(board.removed || []);
+  const cards = (board.cards || []).map((c) => ({ ...c }));
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  let synced = 0;
+  (repo.cards || []).forEach((r, i) => {
+    if (!r || !r.id || removed.has(r.id)) return;
+    const st = KANBAN_RANK[r.status] !== undefined ? r.status : 'todo';
+    const meta = { source: 'repo', owner: KANBAN_OWNERS.includes(r.owner) ? r.owner : '', prs: (Array.isArray(r.prs) ? r.prs : []).map(Number).filter(Number.isFinite).slice(0, 20) };
+    const have = byId.get(r.id);
+    if (!have) {
+      const c = { id: r.id, title: String(r.title || ''), note: String(r.note || ''), status: st, repoStatus: st, order: 1000 + i, ...meta, updatedAt: repo.updatedAt || null };
+      cards.push(c); byId.set(c.id, c); synced++;
+      return;
+    }
+    // apply the repo's column only when the repo changed it since the last sync, and only forward: a move you made stays
+    if (have.repoStatus !== st && KANBAN_RANK[st] > (KANBAN_RANK[have.status] ?? 0)) { have.status = st; have.order = 1000 + i; synced++; }
+    have.repoStatus = st;
+    if (!have.edited) { have.title = String(r.title || have.title); have.note = String(r.note ?? have.note); }
+    Object.assign(have, meta);
+  });
+  return { cards, removed: [...removed], updatedAt: board.updatedAt || null, repoUpdatedAt: repo.updatedAt || null, synced };
+}
+
 function defaultCanva() {
   return { file: null, notes: '', directions: {}, updatedAt: null };
 }
@@ -917,7 +950,7 @@ async function stageDeckData(store) {
     const { width, height } = jpegSize(data);
     images.push({ sceneId: f.kind === 'end' ? 'end' : String(f.sceneId).toLowerCase(), data, width, height });
   }
-  return { wf, latest, frames, render, kanban: store.kanban || defaultKanban(), direction: store.canva || defaultCanva(), images };
+  return { wf, latest, frames, render, kanban: await mergeKanban(store.kanban), direction: store.canva || defaultCanva(), images };
 }
 
 
@@ -1246,6 +1279,8 @@ async function readStore() {
     existing.workflow = existing.workflow || defaultWorkflow();
     existing.menu = existing.menu || { order: {}, updatedAt: null };
     existing.menu.favorites = Array.isArray(existing.menu.favorites) ? existing.menu.favorites : ['frames'];
+    // Menu layout 2 (v0.7.23, MASTER_SPEC §5): groups were rebuilt by usage, so an order saved for the old groups is dropped once (favorites and hidden pages stay).
+    if (existing.menu.layout !== 2) { existing.menu.order = {}; existing.menu.layout = 2; }
     existing.okrHidden = existing.okrHidden || [];
     existing.pageFeedback = existing.pageFeedback || [];
     existing.manualFrames = existing.manualFrames || {};
@@ -1949,7 +1984,7 @@ const server = createServer(async (req, res) => {
     // ---------- kanban board (/kanban) ----------
     if (path === '/api/kanban' && req.method === 'GET') {
       const store = await readStore();
-      return send(res, 200, store.kanban || defaultKanban());
+      return send(res, 200, await mergeKanban(store.kanban));
     }
     if (path === '/api/kanban' && req.method === 'POST') {
       let body;
@@ -1961,15 +1996,21 @@ const server = createServer(async (req, res) => {
         note: String((c && c.note) || '').slice(0, 600),
         status: statuses.includes(c && c.status) ? c.status : 'todo',
         order: Number.isFinite(Number(c && c.order)) ? Number(c.order) : i,
+        ...(c && c.source === 'repo' ? { source: 'repo', edited: !!c.edited, ...(statuses.includes(c.repoStatus) ? { repoStatus: c.repoStatus } : {}) } : {}),
         updatedAt: new Date().toISOString(),
       })).filter((c) => c.title.trim());
       const store = await readStore();
-      store.kanban = { cards, updatedAt: new Date().toISOString() };
+      // a repo card (§27) missing from the posted board was deleted by the creator: remember it so the sync doesn't bring it back
+      const repoIds = new Set(((await repoKanban()).cards || []).map((c) => c && c.id).filter(Boolean));
+      const posted = new Set(cards.map((c) => c.id));
+      const removed = new Set(((store.kanban && store.kanban.removed) || []).filter((id) => !posted.has(id)));
+      (Array.isArray(body.deleted) ? body.deleted : []).map(String).forEach((id) => { if (repoIds.has(id) && !posted.has(id)) removed.add(id); });
+      store.kanban = { cards, removed: [...removed].slice(0, 500), updatedAt: new Date().toISOString() };
       const count = (s) => cards.filter((c) => c.status === s).length;
       store.activity.push({ id: randomUUID(), at: store.kanban.updatedAt, action: 'kanban', detail: `${count('todo')} todo · ${count('doing')} doing · ${count('done')} done` });
       store.activity = store.activity.slice(-300);
       await writeStore(store);
-      return send(res, 200, store.kanban);
+      return send(res, 200, await mergeKanban(store.kanban));
     }
 
     // ---------- Canva direction board (/canva) ----------
@@ -2418,7 +2459,7 @@ const server = createServer(async (req, res) => {
       if (Array.isArray(body && body.hidden)) {
         hidden = [...new Set(body.hidden.map((k) => String(k).replace(/[^\w-]/g, '').slice(0, 40)).filter((k) => k && k !== 'menu'))].slice(0, 120);
       }
-      store.menu = { order: hasOrder ? order : (prev.order || {}), favorites, hidden, updatedAt: new Date().toISOString() };
+      store.menu = { layout: 2, order: hasOrder ? order : (prev.order || {}), favorites, hidden, updatedAt: new Date().toISOString() };
       const groupsN = Object.keys(store.menu.order).length;
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       const favText = `${favorites.length} favorite${favorites.length === 1 ? '' : 's'}`;

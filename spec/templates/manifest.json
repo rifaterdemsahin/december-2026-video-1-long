@@ -68,6 +68,7 @@
     "public/short.html",
     "public/shotlist.html",
     "public/skills.html",
+    "public/spec-updates.html",
     "public/spec.html",
     "public/storyboard.html",
     "public/strategy.html",
@@ -487,7 +488,7 @@
     },
     {
       "file": "server.mjs",
-      "line": 2089,
+      "line": 2130,
       "words": [
         "pre-production"
       ],
@@ -495,7 +496,7 @@
     },
     {
       "file": "server.mjs",
-      "line": 2279,
+      "line": 2320,
       "words": [
         "pre-production"
       ],
