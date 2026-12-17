@@ -270,6 +270,10 @@
         $('launchMeta').textContent = `· ${done}/${L.steps.length} steps done`;
         $('launch').innerHTML = `<p><b>${esc(L.title)}</b> · <a href="${esc(L.video)}" target="_blank" rel="noopener">video ↗</a><br>
           <span class="stat">🏷️ <code>${esc(L.campaignName)}</code> · 💵 ${esc(L.cap)} · 📅 ${esc(L.dates)} · 👀 ${esc(L.estimate)}<br>🛣️ ${esc(L.route)} · 🧾 ${esc(L.account)}</span></p>` +
+          (L.decision ? `<div class="card" style="margin:0 0 12px;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)">
+            <div style="font-weight:800;margin-bottom:6px">🧠 Decision: ${esc(L.decision.verdict)}</div>
+            <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.5">${(L.decision.rationale || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+          </div>` : '') +
           L.steps.map((x, i) => `<div class="launch-step"><div class="n">${ICON[x.status] || '⬜'}</div><div>
             <b>${x.n}. ${esc(x.title)}</b> <span class="stat">${esc(x.status)}</span><div class="stat">${esc(x.detail)}</div>
             ${x.shot ? `<a href="${esc(x.shot)}" target="_blank"><img src="${esc(x.shot)}" alt="${esc(x.title)}" loading="lazy"></a>` : ''}

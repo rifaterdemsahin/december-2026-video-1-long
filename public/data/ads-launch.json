@@ -6,16 +6,26 @@
       "video": "https://www.youtube.com/watch?v=0MnWa7aAZFs",
       "campaignName": "claude-architect-exam · min-spend",
       "cap": "£3.90 GBP total (≤ $5 USD) · £0.65/day",
-      "dates": "6 days (pending owner go-ahead)",
+      "dates": "6 days (pending owner go-ahead & oEmbed 200)",
       "estimate": "97–390 views at £0.01–£0.04 CPV (target max £0.03)",
       "route": "Google Ads UI (ads.google.com) + hourly /api/ads/guard.js",
-      "account": "Owner GBP Google Ads account (Expert mode)",
+      "account": "Delivery Pilot GBP Google Ads account (Expert mode)",
+      "decision": {
+        "verdict": "HOLD CREATE CAMPAIGN → COMPLETE 8 SETUP STEPS & VERIFY oEmbed 200, THEN LAUNCH AT £3.90 (≤ $5)",
+        "decidedAt": "2026-12-17T00:03:00Z",
+        "rationale": [
+          "Channel baseline (2026-12-17 API): 728 subscribers, 9,265 total views across 53 videos. Recent long-form median is 57 views (BWLZbg5IXcU: 57 views / 31.2% avg view pct; MTEB_pzcwBI: 402 views / 28.68%; gKR2rT5F-oM: 219 views / 17.77%; _tYzckEn6O8: 602 views / 16.45%).",
+          "Strong niche fit: Claude videos consistently earn ~28–31% retention (nearly double general tech commentary at 16–18%), while career-framing drives top reach (_tYzckEn6O8: 602 views, +1 sub). 0MnWa7aAZFs combines both.",
+          "Minimum-spend test rationale: At 57 median organic views, a £3.90 (~$5) cold-audience test (97–390 views at £0.01–£0.04 CPV over 6 days, subscribers & viewers excluded) measures cold retention vs the 31.2% baseline without risking budget.",
+          "Current blockers: (1) YouTube oEmbed on 0MnWa7aAZFs returned HTTP 401 right after switching to Public; confirm Public + Allow embedding in Studio. (2) Google Ads UI redirected to accounts.google.com (blocked for automated login) and all 8 manual setup/billing/script prerequisites remain open."
+        ]
+      },
       "steps": [
         {
           "n": 1,
           "title": "Video published Public & embeddable",
           "status": "done",
-          "detail": "https://youtu.be/0MnWa7aAZFs is Public, processed, custom thumbnail applied."
+          "detail": "https://youtu.be/0MnWa7aAZFs is Public & processed; re-check oEmbed HTTP 200 before campaign launch."
         },
         {
           "n": 2,
@@ -25,15 +35,21 @@
         },
         {
           "n": 3,
-          "title": "Link channel & build own-audience exclusions",
-          "status": "waiting",
-          "detail": "In Google Ads UI: link channel directly and add YouTube subscriber + viewer segments."
+          "title": "Create Expert-mode GBP account & add payment method",
+          "status": "todo",
+          "detail": "Sign in on Chrome (Delivery Pilot GBP account), ensure Expert mode (not Smart campaign), and add billing."
         },
         {
           "n": 4,
-          "title": "Create campaign + attach hourly spend guard",
+          "title": "Link YouTube channel & build own-audience exclusions",
           "status": "todo",
-          "detail": "Click Create campaign only after owner yes on cap & dates, then paste GET /api/ads/guard.js (hourly)."
+          "detail": "Tools → Data manager → YouTube (direct link), then Audience manager: Subscribers + Channel viewers."
+        },
+        {
+          "n": 5,
+          "title": "Create campaign + set £3.90 cap / end date + attach hourly spend guard",
+          "status": "todo",
+          "detail": "Campaign name: claude-architect-exam · min-spend, cap £3.90 (£0.65/day, 6 days), exclude segments, paste GET /api/ads/guard.js (Hourly)."
         }
       ]
     }

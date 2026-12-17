@@ -13,6 +13,7 @@ The source of truth for production rules is [`spec/MASTER_SPEC.md`](spec/MASTER_
 | Fact | This video |
 |---|---|
 | Deploy target | Fly.io app `{{APP_NAME}}` (region `fra`, volume `dp_data`). Never Azure App Service. |
+| Google Ads account | `info@deliverypilot.net` (Delivery Pilot GBP Expert-mode account; store raw email only in runtime `alertEmail`, never in `public/`). |
 | Tokens | Azure Key Vault `dp-kv-deliverypilot` (`FLY-API-TOKEN`, `FAL-API-KEY`), read with the `az` login on the creator's MacBook Pro. Never ask for a key in chat. |
 | Repo on the Mac | `~/projects/december-2026-video-1-long` |
 | Deploys | **Every merge to `main` deploys** through GitHub Actions (`.github/workflows/fly-deploy.yml`, repo secret `FLY_API_TOKEN`). Don't run `fly deploy` by hand unless Actions is down; then `caffeinate -i fly deploy -a {{APP_NAME}}` on the Mac (L03). |

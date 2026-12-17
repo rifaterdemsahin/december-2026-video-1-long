@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-16T23:59:55.616Z",
+  "updatedAt": "2026-12-17T00:03:13.795Z",
   "entries": [
+    {
+      "version": "0.7.29",
+      "date": "2026-12-17",
+      "at": "2026-12-17T00:03:13.778Z",
+      "title": "Ad launch decision & YouTube Analytics rationale recorded (§6.2)",
+      "items": [
+        "📊 Pulled 28-day YouTube Analytics (728 subs, 57 median baseline views, 28.7%–31.2% Claude avg view percentage) + inspected Google Ads (accounts.google.com auth required, all 8 manual setup steps pending), recorded th…"
+      ]
+    },
     {
       "version": "0.7.28",
       "date": "2026-12-16",

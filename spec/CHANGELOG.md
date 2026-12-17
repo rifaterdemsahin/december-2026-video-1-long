@@ -2,6 +2,10 @@
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.29 · Ad launch decision & YouTube Analytics rationale recorded (§6.2)
+
+- 📊 Pulled 28-day YouTube Analytics (`728` subs, `57` median baseline views, `28.7%–31.2%` Claude avg view percentage) + inspected Google Ads (`accounts.google.com` auth required, all 8 manual setup steps pending), recorded the analytical decision & rationale in `public/data/ads-launch.json` (rendered on `/ads`), `/why`, `/retro`, and remembered the `info@deliverypilot.net` GBP Expert-mode account in `AGENTS.md`.
+
 ## 0.7.28 · YouTube Ads minimum-spend plan configured for 0MnWa7aAZFs (§6.2)
 
 - 📣 Updated `defaultAds()` in `server.mjs`, `spec/ads/RUNBOOK.md`, and created `public/data/ads-launch.json` for `https://www.youtube.com/watch?v=0MnWa7aAZFs` (`claude-architect-exam · min-spend`, `£3.90 GBP` / `≤ $5 USD` hard cap, `£0.65/day` over `6` days, cold-audience exclusion + curiosity headline/copy + `/api/ads/guard.js`).
