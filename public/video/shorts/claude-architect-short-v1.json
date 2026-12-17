@@ -1,0 +1,126 @@
+{
+  "id": "claude-architect-short-v1",
+  "render": "initial-format-v12",
+  "plan": "spec/shorts/claude-architect-short-v1.json",
+  "builtAt": "2026-12-17T00:29:25.124Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 45.13,
+  "bytes": 3055790,
+  "video": "/video/shorts/claude-architect-short-v1.mp4",
+  "poster": "/video/shorts/claude-architect-short-v1.jpg",
+  "thumbnail": "/video/shorts/claude-architect-short-v1-thumb.png",
+  "layout": "cards",
+  "title": "Why clever prompts fail the Claude Architect Exam ❌ #shorts",
+  "description": "Most developers walk into Anthropic's Claude Architect exam memorizing clever prompts and few-shot templates — and fail. The reactive era is over; this exam tests discipline around control flow in production.\n\nFull 12-minute breakdown: https://youtu.be/0MnWa7aAZFs\n\n#ClaudeArchitect #Anthropic #AIAgents #MCP #shorts",
+  "fullVideo": "https://youtu.be/0MnWa7aAZFs",
+  "hook": "Clever prompts and few-shot templates fail this exam.",
+  "cta": "What the exam ACTUALLY tests",
+  "segments": [
+    {
+      "why": "Hook: prompts & templates fail",
+      "from": 0.03,
+      "to": 12.42,
+      "items": [
+        {
+          "at": 0,
+          "emoji": "🎓",
+          "text": "Passed Claude Architect"
+        },
+        {
+          "at": 4.66,
+          "emoji": "❌",
+          "text": "Clever prompts"
+        },
+        {
+          "at": 7.46,
+          "emoji": "❌",
+          "text": "Few-shot templates"
+        },
+        {
+          "at": 11.46,
+          "emoji": "💥",
+          "text": "You are going to fail"
+        }
+      ],
+      "text": "I just passed the Anthropic's Claude Architect exam and if you go to this test thinking it is about writing clever prompts or memorizing few-shot templates you are going to fail.",
+      "dur": 12.39
+    },
+    {
+      "why": "Yesterday: reactive era",
+      "from": 110.28,
+      "to": 120.27,
+      "title": "⏳ Reactive computing",
+      "items": [
+        {
+          "at": 113.88,
+          "emoji": "🖱️",
+          "text": "Click a button"
+        },
+        {
+          "at": 115.2,
+          "emoji": "⚡",
+          "text": "Deterministic API fires"
+        },
+        {
+          "at": 118.72,
+          "emoji": "😴",
+          "text": "Goes back to sleep"
+        }
+      ],
+      "text": "For the last few years, we lived in a reactive computing era. A user clicked a button, an API fired, a deterministic function ran and the system went back to sleep.",
+      "dur": 9.99
+    },
+    {
+      "why": "Now: proactive computing era",
+      "from": 128.66,
+      "to": 136.07,
+      "title": "🚀 That era is over",
+      "items": [
+        {
+          "at": 128.68,
+          "emoji": "🚫",
+          "text": "Old model is finished"
+        },
+        {
+          "at": 132.98,
+          "emoji": "🤖",
+          "text": "Proactive computing era"
+        }
+      ],
+      "text": "That era is over right now. When you build agents with AI, we are operating in a proactive computing era.",
+      "dur": 7.41
+    },
+    {
+      "why": "Demo magic vs production failure & control flow",
+      "from": 328.92,
+      "to": 340.75,
+      "title": "🧪 Demo vs Production",
+      "items": [
+        {
+          "at": 328.93,
+          "emoji": "✨",
+          "text": "Demos look like magic"
+        },
+        {
+          "at": 330.66,
+          "emoji": "🔁",
+          "text": "Infinite loops in prod"
+        },
+        {
+          "at": 333.5,
+          "emoji": "💸",
+          "text": "Burns API credits"
+        },
+        {
+          "at": 336.56,
+          "emoji": "🎯",
+          "text": "Tests control & flow"
+        }
+      ],
+      "text": "In demos, it looked like magic. But in production, it got stuck in the infinite loops, burned through API credits and failed silently. This exam tests your discipline and control around the flow.",
+      "dur": 11.83
+    }
+  ]
+}

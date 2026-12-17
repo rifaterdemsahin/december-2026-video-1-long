@@ -4,6 +4,11 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.31 · Vertical Short v1 rendered from initial-format-v12 (§6.1)
+
+- 📱 Created `spec/shorts/claude-architect-short-v1.json` and rendered `public/video/shorts/claude-architect-short-v1.mp4` (`45.13 s`, `1080×1920`, `3.1 MB`, `-14 LUFS`) plus its `1080×1920` curiosity cover (`claude-architect-short-v1-thumb.png`) for `/short`.
+- 🛠️ Updated `tools/render/make-short.mjs` to accept both `start`/`end` and `s`/`e` word-timing caption schemas cleanly across A-roll renders (`initial-format-v12.captions.json`).
+
 ## 0.7.30 · YouTube Ads minimum-spend plan, Claude Duet results & analytics rationale
 
 - 📊 Pulled 28-day YouTube Analytics (`728` subs, `57` median baseline views, `28.7%–31.2%` Claude avg view pct) and included the previous advertised `claude-duet` (`BWLZbg5IXcU`) setup & results (`57` Data API / `42` Analytics views, `31.2%` avg view pct, `0` `ADVERTISING` views) in `public/data/ads-launch.json`, `public/ads.html`, `/why`, and `/retro`.

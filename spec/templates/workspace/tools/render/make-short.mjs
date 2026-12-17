@@ -31,7 +31,7 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt
 let words = [];
 try {
   const cap = JSON.parse(await readFile(join(ROOT, `public/video/renders/${plan.render}.captions.json`), 'utf8'));
-  words = cap.cues.flatMap((c) => c.words || []).sort((a, b) => a.s - b.s);
+  words = cap.cues.flatMap((c) => c.words || []).map((w) => ({ w: w.w, s: w.s ?? w.start, e: w.e ?? w.end })).sort((a, b) => a.s - b.s);
 } catch { console.warn('make-short: no captions.json; using the plan times as given'); }
 const CARDS = plan.layout === 'cards';
 const segs = (CARDS ? plan.beats : plan.segments).map((g) => {

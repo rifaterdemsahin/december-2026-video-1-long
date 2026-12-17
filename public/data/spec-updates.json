@@ -9,6 +9,20 @@
   },
   "updates": [
     {
+      "version": "0.7.31",
+      "date": "2026-12-17",
+      "title": "Vertical Short v1 built from initial-format-v12",
+      "kind": "content",
+      "sections": [
+        "§6.1"
+      ],
+      "change": "Normalized start/end vs s/e word timings in tools/render/make-short.mjs, added spec/shorts/claude-architect-short-v1.json, and rendered claude-architect-short-v1.mp4 (45.13s cards layout) + 1080x1920 cover for /short.",
+      "why": "Every finished video ships a <=60s vertical Short pointing back to the full breakdown; A-roll renders write start/end word timings whereas legacy renders wrote s/e, so supporting both makes make-short.mjs portable across every project.",
+      "trigger": "Erdem asked to create a Short now on the /short page.",
+      "pr": null,
+      "where": "main"
+    },
+    {
       "version": "0.7.30",
       "date": "2026-12-17",
       "title": "YouTube Ads min-spend plan, Claude Duet results & analytics rationale",

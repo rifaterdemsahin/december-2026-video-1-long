@@ -1,6 +1,6 @@
 {
   "_about": "MASTER_SPEC §27 Kanban kept in sync with the work: the cards every agent keeps up to date in the same PR as the work. GET /api/kanban merges these into the saved board by id: a card's column only moves forward (todo → doing → done), never back, so a card the creator moved stays where they put it; cards the creator added stay; a repo card the creator deleted stays deleted. owner: 'erdem' = only the creator can do it, 'claude' = an agent can do it, 'both' = an agent prepares, the creator confirms.",
-  "updatedAt": "2026-12-17T00:09:45.929807Z",
+  "updatedAt": "2026-12-17T00:29:45.008864Z",
   "cards": [
     {
       "id": "K1",
@@ -417,9 +417,9 @@
     {
       "id": "R41",
       "title": "Cut and upload the vertical Short",
-      "status": "todo",
+      "status": "doing",
       "owner": "both",
-      "note": "node tools/render/make-short.mjs, then /short.",
+      "note": "Built 45.13s vertical Short claude-architect-short-v1.mp4 (3.1 MB) + 1080x1920 cover from initial-format-v12; ready on /short for YouTube Shorts upload.",
       "prs": []
     },
     {
