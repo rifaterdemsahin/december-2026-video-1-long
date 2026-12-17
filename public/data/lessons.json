@@ -328,6 +328,24 @@
       "page": "/videos"
     },
     {
+      "id": "g3-short-packaging",
+      "gate": "G3",
+      "text": "📱 YouTube Short uploaded with custom 1080×1920 vertical thumbnail, curiosity description, full-video link and Skool Delivery Pilot link",
+      "lessons": [
+        "L32"
+      ],
+      "page": "/short"
+    },
+    {
+      "id": "g3-pinned-comment",
+      "gate": "G3",
+      "text": "📌 Pinned comment posted and pinned on both the main video and the Short pointing to the Skool Delivery Pilot community",
+      "lessons": [
+        "L32"
+      ],
+      "page": "/pinned-comment"
+    },
+    {
       "id": "g3-lessons",
       "gate": "G3",
       "text": "🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json",
@@ -757,6 +775,21 @@
       ],
       "since": "v0.7.23",
       "status": "prevented"
+    },
+    {
+      "id": "L32",
+      "area": "🚀 Publish",
+      "title": "Short uploaded without thumbnail, description or Skool pinned comment",
+      "symptom": "The Short reached YouTube as an auto-titled private upload with an empty description, auto-frame thumbnail and no pinned comment pointing to Skool.",
+      "cause": "Pinned comments and Short packaging lacked a dedicated Publish page, API checker and G3 gate checks.",
+      "prevention": "Prepare and track community pinned comments on /pinned-comment, verify Short thumbnail + description via tools/youtube/pinned-comment.mjs and YouTube Data API (videos.update + thumbnails.set), and pass G3 checks g3-short-packaging + g3-pinned-comment before going public.",
+      "enforcedIn": [
+        "public/pinned-comment.html",
+        "public/data/lessons.json",
+        "tools/youtube/pinned-comment.mjs"
+      ],
+      "since": "v0.7.32",
+      "status": "partly"
     }
   ]
 }

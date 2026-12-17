@@ -2,6 +2,16 @@
   "updatedAt": "2026-12-17T00:29:58.179Z",
   "entries": [
     {
+      "version": "0.7.32",
+      "date": "2026-12-17",
+      "at": "2026-12-17T10:00:00.000Z",
+      "title": "Pinned comment page (/pinned-comment), Short tdOr_fLd_84 packaging & G3 checkpoints (§6.6)",
+      "items": [
+        "📌 Added /pinned-comment in the 🚀 Publish menu (public/pinned-comment.html, GET/POST /api/pinned-comment, tools/youtube/pinned-comment.mjs) to prepare, post, and track Skool Delivery Pilot pinned comments across main videos and Shorts.",
+        "📱 Applied 1080×1920 custom thumbnail, curiosity title, and Skool-linked description to https://youtube.com/shorts/tdOr_fLd_84, and added G3 checkpoints g3-short-packaging + g3-pinned-comment + lesson L32."
+      ]
+    },
+    {
       "version": "0.7.31",
       "date": "2026-12-17",
       "at": "2026-12-17T00:29:58.160Z",

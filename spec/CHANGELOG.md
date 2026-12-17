@@ -4,6 +4,12 @@ All notable changes to the I Passed the Claude Architect Exam. Here’s What It 
 
 All notable changes to the I Passed the Claude Architect Exam. Here’s What It Actually Tests workspace. The app version is in `package.json` and reported by `/healthz`.
 
+## 0.7.32 · Pinned comment page (/pinned-comment), Short packaging & G3 checkpoints (§6.6)
+
+- 📌 Added `/pinned-comment` (`public/pinned-comment.html`, `GET/POST /api/pinned-comment`) in the **🚀 Publish** menu to draft, copy, post, and track community pinned comments pointing to Skool Delivery Pilot for both the main video (`0MnWa7aAZFs`) and uploaded Shorts (`tdOr_fLd_84`).
+- 📱 Applied the custom `1080×1920` cover (`claude-architect-short-v1-thumb.png`, `shortsAspectRatio`), curiosity title, and Skool-linked description to `https://youtube.com/shorts/tdOr_fLd_84` via YouTube Data API (`videos.update` + `thumbnails.set`), and updated `spec/shorts/claude-architect-short-v1.json` + `/short`.
+- 🛠️ Added `tools/youtube/pinned-comment.mjs` (plus `youtube.force-ssl` OAuth scope in `tools/youtube/upload.mjs`) and added G3 checkpoints **`g3-short-packaging`** and **`g3-pinned-comment`** + lesson **`L32`** in `public/data/lessons.json` (`spec/LESSONS.md`) and `spec/workflow.json`.
+
 ## 0.7.31 · Vertical Short v1 rendered from initial-format-v12 (§6.1)
 
 - 📱 Created `spec/shorts/claude-architect-short-v1.json` and rendered `public/video/shorts/claude-architect-short-v1.mp4` (`45.13 s`, `1080×1920`, `3.1 MB`, `-14 LUFS`) plus its `1080×1920` curiosity cover (`claude-architect-short-v1-thumb.png`) for `/short`.

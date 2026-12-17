@@ -9,6 +9,21 @@
   },
   "updates": [
     {
+      "version": "0.7.32",
+      "date": "2026-12-17",
+      "title": "Pinned comment page in Publish menu & Short packaging checkpoints (§6.6)",
+      "kind": "pattern",
+      "sections": [
+        "§6.6",
+        "§21"
+      ],
+      "change": "Added /pinned-comment in the Publish menu (public/pinned-comment.html, GET/POST /api/pinned-comment, tools/youtube/pinned-comment.mjs, youtube.force-ssl OAuth scope in upload.mjs), added G3 checks g3-short-packaging + g3-pinned-comment + lesson L32, and applied custom 1080x1920 thumbnail + Skool-linked description to Short tdOr_fLd_84.",
+      "why": "Uploading a Short bare leaves it with an auto thumbnail, empty description, and no pinned community comment; a dedicated Publish page and G3 checkpoints enforce community links, thumbnail/description QA, and clear API vs Studio-Pin boundaries on every future release.",
+      "trigger": "Erdem uploaded https://youtube.com/shorts/tdOr_fLd_84 and asked to ensure it has its thumbnail, description, and Skool Delivery Pilot pinned comment, add this to checkpoints, give pinned comment its own page in the Publish menu, and update the spec.",
+      "pr": null,
+      "where": "main"
+    },
+    {
       "version": "0.7.31",
       "date": "2026-12-17",
       "title": "Vertical Short v1 built from initial-format-v12",

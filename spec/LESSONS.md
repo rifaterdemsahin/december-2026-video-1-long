@@ -84,6 +84,8 @@ _Before YouTube, Skool, the Short or an ad_
 - [ ] ☁️ Release bundle (store, curiosity packaging, checkpoints, Review PDF and thumbnail) saved to Azure Storage · `/checkpoints`
 - [ ] 🌐 Footer shows the merged version and a fresh “deployed … ago” (L03)
 - [ ] ⚖️ YouTube Studio /claims check passed; check if a video already released today before going Public or scheduling · `/videos`
+- [ ] 📱 YouTube Short uploaded with custom 1080×1920 vertical thumbnail, curiosity description, full-video link and Skool Delivery Pilot link (L32) · `/short`
+- [ ] 📌 Pinned comment posted and pinned on both the main video and the Short pointing to the Skool Delivery Pilot community (L32) · `/pinned-comment`
 - [ ] 🧠 Lessons retro: every inbox issue from this video becomes a lesson in public/data/lessons.json · `/lessons#inbox`
 
 ### Lessons register
@@ -121,5 +123,6 @@ _Before YouTube, Skool, the Short or an ad_
 | L29 | 🎞️ A-roll | Slides came up on the wrong line (v0.7.20) | The cruise ship slide was on screen for 0.5 s, while the slide before it stayed for 30 s; the two-eras slide came up half-way into its line. | A beat was placed on the first piece with two loosely matching words. | Beats match their phrase in order against the words actually spoken; a weak match stops the render, and --plan prints every slide's start and length before rendering. | `tools/render/aroll-render.mjs` | 🟢 prevented |
 | L30 | 🎞️ A-roll | Placeholder cards reached a review render (v0.7.20) | The wins slide showed '[PROOF] screenshot goes here' cards and an unrelated page. | Real captures were left for later and nothing blocked the render. | Capture the community pages (names and faces blurred) before the render that uses them; check the contact sheet for placeholders at G2. | `public/data/lessons.json` | 🟡 partly |
 | L31 | 🎙️ Delivery | Lines missing from the recording (v0.7.23) | Some lines were never recorded or were unusable, leaving holes in the A-roll audio. | There was no step for patching audio once the shoot was over. | G2: re-record if possible, otherwise clone the line in the creator's own voice (voice-clone), match it to the master, splice it, log it in the edit log and cover it with a slide. | `public/tools.html`, `spec/MASTER_SPEC.md` | 🟢 prevented |
+| L32 | 🚀 Publish | Short uploaded without thumbnail, description or Skool pinned comment (v0.7.32) | The Short reached YouTube as an auto-titled private upload with an empty description, auto-frame thumbnail and no pinned comment pointing to Skool. | Pinned comments and Short packaging lacked a dedicated Publish page, API checker and G3 gate checks. | Prepare and track community pinned comments on /pinned-comment, verify Short thumbnail + description via tools/youtube/pinned-comment.mjs and YouTube Data API (videos.update + thumbnails.set), and pass G3 checks g3-short-packaging + g3-pinned-comment before going public. | `public/pinned-comment.html`, `public/data/lessons.json`, `tools/youtube/pinned-comment.mjs` | 🟡 partly |
 
 <!-- lessons:generated:end -->

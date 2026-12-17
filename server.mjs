@@ -49,21 +49,26 @@ const MIME = {
   '.jpeg': 'image/jpeg',
 };
 
-const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations', 'lessons', 'checkpoints', 'spec-updates']);
+const CLEAN_PAGES = new Set(['index', 'script', 'storyboard', 'videos', 'spec', 'skills', 'prerequisites', 'okr', 'competitor', 'format', 'previs', 'tools', 'workflow', 'sanity', 'review', 'ai-studio-feedback', 'cost', 'broll', 'critic', 'design', 'recommendations', 'frames', 'shotlist', 'avatar', 'inspiration', 'kokoro', 'changes', 'menu', 'strategy', 'research', 'kanban', 'canva', 'feedback', 'animatic-render', 'render', 'why', 'short', 'pinned-comment', 'framework', 'ads', 'ads-runbook', 'retro', 'questions', 'emojis', 'notes', 'prompter', 'dependencies', 'studio', 'production', 'generations', 'lessons', 'checkpoints', 'spec-updates']);
 
 
 // ---------- Auto-favorite: a render starting pins /render in ⭐ Favorites (spec §6) ----------
-async function autoFavorite(key, reason) {
-  const store = await readStore();
+function addMenuFavorite(store, key, reason) {
   const prev = store.menu || defaultMenu();
   const favorites = Array.isArray(prev.favorites) ? prev.favorites : ['frames'];
   if (favorites.includes(key)) return { added: false, favorites };
   const at = new Date().toISOString();
   store.menu = { ...prev, order: prev.order || {}, favorites: [...favorites, key], updatedAt: at };
+  store.activity = store.activity || [];
   store.activity.push({ id: randomUUID(), at, action: 'menu', detail: `⭐ ${key} auto-favorited: ${reason}` });
   store.activity = store.activity.slice(-300);
-  await writeStore(store);
   return { added: true, favorites: store.menu.favorites };
+}
+async function autoFavorite(key, reason) {
+  const store = await readStore();
+  const res = addMenuFavorite(store, key, reason);
+  if (res.added) await writeStore(store);
+  return res;
 }
 // Any server that serves this repo notices a render that has just started (a fresh *.progress.json from
 // initial-format-render.py or capture-animatic.mjs) and favorites /render once per run. No-op on Fly.
@@ -1772,6 +1777,135 @@ const server = createServer(async (req, res) => {
       await writeStore(store);
       const base = await defaultPublishPackage();
       return send(res, 200, { ...base, ...store.publishPackage });
+    }
+
+    // Pinned comments plan & checklist (MASTER_SPEC §6.6): prepares pinned comments pointing to the community URL
+    // for both the main YouTube video and built Shorts, tracks posted/pinned status, and syncs G3 checkpoint g3-pinned-comment.
+    const ytIdFromUrl = (u) => {
+      const m = String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{6,20})/);
+      return m ? m[1] : '';
+    };
+    const defaultPinnedComment = async (store) => {
+      const pkg = await readFile(join(SPEC, 'render/packaging.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({}));
+      const topLink = String(pkg.topCta || '').match(/https:\/\/\S+/);
+      const communityUrl = (topLink && topLink[0]) || 'https://www.skool.com/delivery-pilot';
+      const mainUrl = store?.publishPackage?.youtubeUrl || store?.ads?.video || defaultAds().video || '';
+      const mainId = ytIdFromUrl(mainUrl);
+      const items = [];
+      if (mainId || mainUrl) {
+        items.push({
+          id: 'main',
+          kind: 'video',
+          label: '📺 Main YouTube Video',
+          videoId: mainId,
+          url: mainUrl || (mainId ? `https://youtu.be/${mainId}` : ''),
+          studioCommentsUrl: mainId ? `https://studio.youtube.com/video/${mainId}/comments` : '',
+          text: `🎓 Practice the exact scenario checklists, paper-first architecture blueprints & working lab in Delivery Pilot on Skool:\n${communityUrl}\n\n💬 Drop the architecture scenario you want broken down next below!`,
+          posted: false,
+          pinned: false,
+          commentId: '',
+          note: '',
+        });
+      }
+      const sIdx = await readFile(join(PUBLIC, 'video/shorts/index.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => ({ shorts: [] }));
+      for (const s of (sIdx.shorts || []).slice(0, 5)) {
+        const meta = await readFile(join(PUBLIC, String(s.json || '').replace(/^\/+/, '')), 'utf8').then((x) => JSON.parse(x)).catch(() => ({}));
+        const sid = meta.youtubeId || ytIdFromUrl(meta.youtubeUrl);
+        const sUrl = meta.youtubeUrl || (sid ? `https://youtube.com/shorts/${sid}` : '');
+        const fullRef = meta.fullVideo || mainUrl;
+        items.push({
+          id: s.id || 'short',
+          kind: 'short',
+          label: `📱 Short · ${s.id || 'v1'}`,
+          videoId: sid,
+          url: sUrl,
+          studioCommentsUrl: sid ? `https://studio.youtube.com/video/${sid}/comments` : '',
+          text: `🎓 Want the checklists & working lab? Join the Delivery Pilot community on Skool:\n${communityUrl}${fullRef ? `\n\n▶ Full breakdown: ${fullRef}` : ''}`,
+          posted: false,
+          pinned: false,
+          commentId: '',
+          note: '',
+        });
+      }
+      return {
+        communityName: 'Delivery Pilot (Skool)',
+        communityUrl,
+        items,
+        updatedAt: null,
+      };
+    };
+    const sanitizePinnedComment = (body, base) => {
+      const b = body && typeof body === 'object' ? body : {};
+      const str = (v, max, d = '') => String(v ?? d).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, max);
+      const urlOk = (u, d = '') => (/^https:\/\/[\w.-]+\/\S*$/.test(String(u || '').trim()) ? String(u).trim().slice(0, 300) : d);
+      const communityUrl = urlOk(b.communityUrl, base.communityUrl);
+      const rawItems = Array.isArray(b.items) ? b.items : base.items;
+      const items = rawItems.slice(0, 20).map((it, idx) => {
+        const def = base.items.find((x) => x.id === it?.id) || {};
+        const url = urlOk(it?.url, def.url || '');
+        const vid = str(it?.videoId, 32, '').replace(/[^\w-]/g, '') || ytIdFromUrl(url) || def.videoId || '';
+        return {
+          id: str(it?.id, 40, `item-${idx + 1}`).replace(/[^\w.-]/g, '') || `item-${idx + 1}`,
+          kind: it?.kind === 'short' ? 'short' : 'video',
+          label: str(it?.label, 80, def.label || 'YouTube Upload'),
+          videoId: vid,
+          url: url || (vid ? (it?.kind === 'short' ? `https://youtube.com/shorts/${vid}` : `https://youtu.be/${vid}`) : ''),
+          studioCommentsUrl: vid ? `https://studio.youtube.com/video/${vid}/comments` : urlOk(it?.studioCommentsUrl, ''),
+          text: String(it?.text ?? def.text ?? '').replace(/\r\n/g, '\n').slice(0, 2000),
+          posted: !!(it?.posted || it?.pinned),
+          pinned: !!it?.pinned,
+          commentId: str(it?.commentId, 80, ''),
+          note: str(it?.note, 300, ''),
+        };
+      });
+      return {
+        communityName: str(b.communityName, 80, base.communityName),
+        communityUrl,
+        items,
+        updatedAt: new Date().toISOString(),
+      };
+    };
+    if (path === '/api/pinned-comment' && req.method === 'GET') {
+      const store = await readStore();
+      const base = await defaultPinnedComment(store);
+      const saved = store.pinnedComments;
+      if (!saved) return send(res, 200, base);
+      const mergedItems = [...(saved.items || [])];
+      for (const d of base.items) {
+        const hit = mergedItems.find((x) => x.id === d.id);
+        if (!hit) mergedItems.push(d);
+        else {
+          if (!hit.videoId && d.videoId) hit.videoId = d.videoId;
+          if (!hit.url && d.url) hit.url = d.url;
+          if (!hit.studioCommentsUrl && d.studioCommentsUrl) hit.studioCommentsUrl = d.studioCommentsUrl;
+        }
+      }
+      return send(res, 200, { ...base, ...saved, items: mergedItems });
+    }
+    if (path === '/api/pinned-comment' && req.method === 'POST') {
+      let body;
+      try { body = JSON.parse(await readBody(req, 32 * 1024)); } catch (err) { return send(res, 400, { error: err.message }); }
+      const store = await readStore();
+      const base = await defaultPinnedComment(store);
+      if (body.reset) {
+        delete store.pinnedComments;
+        store.activity = store.activity || [];
+        store.activity.push({ id: randomUUID(), at: new Date().toISOString(), action: 'pinned-comment', detail: '↺ Reset pinned comments to community defaults' });
+        store.activity = store.activity.slice(-300);
+        await writeStore(store);
+        return send(res, 200, base);
+      }
+      const next = sanitizePinnedComment(body, base);
+      store.pinnedComments = next;
+      const allPinned = next.items.length > 0 && next.items.every((x) => x.pinned && (!next.communityUrl || x.text.includes(next.communityUrl.replace(/^https?:\/\/(www\.)?/, ''))));
+      store.lessons = store.lessons || { checks: {}, notes: {}, inbox: [] };
+      store.lessons.checks = store.lessons.checks || {};
+      if (allPinned) store.lessons.checks['g3-pinned-comment'] = true;
+      store.activity = store.activity || [];
+      store.activity.push({ id: randomUUID(), at: next.updatedAt, action: 'pinned-comment', detail: `📌 Saved pinned comments (${next.items.filter((x) => x.pinned).length}/${next.items.length} pinned)` });
+      store.activity = store.activity.slice(-300);
+      await writeStore(store);
+      return send(res, 200, next);
     }
 
     // Azure Blob Storage release backup (MASTER_SPEC §25): saves store, packaging, checkpoints, Review PDF & thumbnail.

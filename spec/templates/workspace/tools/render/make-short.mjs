@@ -225,7 +225,9 @@ await rm(tmp, { recursive: true, force: true });
 // ---- record ----
 const meta = { id: plan.id, render: plan.render, plan: planPath, builtAt: new Date().toISOString(), width: W, height: H, fps: 30,
   duration: +(+probe.duration).toFixed(2), bytes: +probe.size, video: `/video/shorts/${plan.id}.mp4`, poster: `/video/shorts/${plan.id}.jpg`, thumbnail: hasThumb ? `/video/shorts/${plan.id}-thumb.png` : null,
-  layout: CARDS ? 'cards' : 'framed', title: plan.title, description: plan.description, fullVideo: plan.fullVideo, hook: plan.hook, cta: plan.cta || (plan.endCard && plan.endCard.cta), segments: segs };
+  layout: CARDS ? 'cards' : 'framed', title: plan.title, description: plan.description, fullVideo: plan.fullVideo,
+  ...(plan.youtubeId ? { youtubeId: plan.youtubeId } : {}), ...(plan.youtubeUrl ? { youtubeUrl: plan.youtubeUrl } : {}),
+  hook: plan.hook, cta: plan.cta || (plan.endCard && plan.endCard.cta), segments: segs };
 await writeFile(join(outDir, `${plan.id}.json`), JSON.stringify(meta, null, 2) + '\n');
 const idxPath = join(outDir, 'index.json');
 let idx = { shorts: [] };

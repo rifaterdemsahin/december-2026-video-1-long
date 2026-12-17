@@ -67,6 +67,7 @@
       items: [
         { href: '/videos', label: '📺 YouTube Publish', key: 'videos' },
         { href: '/short', label: '📱 Short', key: 'short' },
+        { href: '/pinned-comment', label: '📌 Pinned comment', key: 'pinned-comment' },
         { href: '/ads', label: '📣 YouTube Ads', key: 'ads' },
         { href: '/ads-runbook', label: '📘 Ad runbook', key: 'ads-runbook' },
         { href: '/retro', label: '🔁 Retro', key: 'retro' },
@@ -133,7 +134,7 @@
   // FLOW is one ordered chain and RELATED is a list of pairs; both are made two-way here, so a link
   // from A to B always has a link back from B to A. Change the chain or the pairs, never one page.
   (function mountFlowBar() {
-    const FLOW = ['research', 'why', 'script', 'dependencies', 'prompter', 'shotlist', 'checkpoints', 'studio', 'production', 'frames', 'review', 'videos', 'short', 'retro', 'lessons'];
+    const FLOW = ['research', 'why', 'script', 'dependencies', 'prompter', 'shotlist', 'checkpoints', 'studio', 'production', 'frames', 'review', 'videos', 'short', 'pinned-comment', 'retro', 'lessons'];
     const RELATED = [
       ['research', 'notes'], ['research', 'inspiration'], ['research', 'questions'], ['research', 'competitor'],
       ['why', 'strategy'], ['why', 'checkpoints'], ['why', 'okr'],
@@ -141,10 +142,10 @@
       ['dependencies', 'frames'], ['dependencies', 'spec'],
       ['prompter', 'production'], ['prompter', 'frames'], ['prompter', 'screenplay'],
       ['shotlist', 'broll'], ['shotlist', 'storyboard'], ['shotlist', 'frames'],
-      ['checkpoints', 'production'], ['checkpoints', 'frames'], ['checkpoints', 'videos'], ['checkpoints', 'lessons'],
+      ['checkpoints', 'production'], ['checkpoints', 'frames'], ['checkpoints', 'videos'], ['checkpoints', 'pinned-comment'], ['checkpoints', 'lessons'],
       ['studio', 'tools'], ['production', 'tools'], ['production', 'prerequisites'],
       ['frames', 'render'], ['frames', 'feedback'], ['review', 'render'], ['review', 'feedback'], ['review', 'critic'], ['review', 'recommendations'],
-      ['videos', 'ads'], ['ads', 'ads-runbook'], ['ads', 'retro'], ['retro', 'cost'],
+      ['videos', 'pinned-comment'], ['videos', 'ads'], ['ads', 'ads-runbook'], ['ads', 'retro'], ['retro', 'cost'],
       ['lessons', 'spec-updates'], ['spec-updates', 'spec'], ['spec-updates', 'changes'], ['spec', 'workflow'],
       ['review', 'generations'], ['frames', 'generations'],
       ['tools', 'prerequisites'], ['prerequisites', 'kokoro'], ['feedback', 'changes'],

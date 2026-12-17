@@ -29,6 +29,7 @@
       <select id="pick" class="btn"></select>
       <a class="btn primary" id="dl" download>⬇ Download MP4</a>
       <a class="btn" href="/videos">📺 YouTube Publish</a>
+      <a class="btn" href="/pinned-comment">📌 Pinned comment</a>
       <span class="stat" id="meta">Loading…</span>
     </div>
 
@@ -49,7 +50,7 @@
           <b style="display:block;margin-top:12px">📝 Description</b>
           <textarea id="desc" class="copy-field" readonly></textarea>
           <div class="toolbar"><button class="btn" data-copy="title">📋 Copy title</button><button class="btn" data-copy="desc">📋 Copy description</button></div>
-          <p class="stat">Links to the full video: <a id="full" target="_blank" rel="noopener"></a></p>
+          <p class="stat">Links to the full video: <a id="full" target="_blank" rel="noopener"></a> <span id="shortLiveWrap" style="display:none">· Uploaded Short: <a id="shortLive" target="_blank" rel="noopener"></a> · <a id="shortComments" target="_blank" rel="noopener">💬 Studio Comments ↗</a></span></p>
         </div>
         <h2>✂️ Segments <span class="stat">(click a row to jump)</span></h2>
         <div class="card">
@@ -79,6 +80,11 @@
       } else $('thumbCard').style.display = 'none';
       $('title').value = m.title || ''; $('desc').value = m.description || '';
       $('full').href = m.fullVideo || '#'; $('full').textContent = m.fullVideo || '–';
+      if (m.youtubeUrl) {
+        $('shortLive').href = m.youtubeUrl; $('shortLive').textContent = m.youtubeUrl;
+        $('shortComments').href = m.youtubeId ? `https://studio.youtube.com/video/${m.youtubeId}/comments` : '#';
+        $('shortLiveWrap').style.display = '';
+      } else { $('shortLiveWrap').style.display = 'none'; }
       let at = 0;
       $('rows').innerHTML = m.segments.map((s, i) => { const r = `<tr data-t="${at}"><td>${i + 1}</td><td>${mmss(at)}</td><td>${mmss(s.from)}–${mmss(s.to)}</td><td>${esc(s.text || '')}</td><td class="stat">${esc(s.why || '')}</td></tr>`; at += s.dur; return r; }).join('');
       $('rows').querySelectorAll('tr').forEach((tr) => { tr.onclick = () => { $('vid').currentTime = +tr.dataset.t + 0.05; $('vid').play(); }; });

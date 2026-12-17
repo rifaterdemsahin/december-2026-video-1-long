@@ -419,7 +419,15 @@
       "title": "Cut and upload the vertical Short",
       "status": "doing",
       "owner": "both",
-      "note": "Built 45.13s vertical Short claude-architect-short-v1.mp4 (3.1 MB) + 1080x1920 cover from initial-format-v12; ready on /short for YouTube Shorts upload.",
+      "note": "Rendered claude-architect-short-v1.mp4; applied custom 1080x1920 thumbnail, title, and Skool Delivery Pilot description to https://youtube.com/shorts/tdOr_fLd_84 (still private pending claims/public & pinned comment).",
+      "prs": []
+    },
+    {
+      "id": "R44",
+      "title": "Post & pin Skool Delivery Pilot comment on tdOr_fLd_84 + 0MnWa7aAZFs",
+      "status": "doing",
+      "owner": "both",
+      "note": "Built /pinned-comment, /api/pinned-comment, and tools/youtube/pinned-comment.mjs + G3 checks. Needs youtube.force-ssl OAuth consent or Studio /comments post + manual Pin click once Short is unlisted/public.",
       "prs": []
     },
     {

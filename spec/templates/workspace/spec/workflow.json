@@ -222,6 +222,11 @@
           "page": "/short"
         },
         {
+          "id": "pinned-comment",
+          "t": "Post & pin the Skool community comment on both the main video and the Short (/pinned-comment)",
+          "page": "/pinned-comment"
+        },
+        {
           "id": "spec-snapshot",
           "t": "Freeze the spec folder for the final video (npm run spec:snapshot -- --label final)",
           "page": "/why",

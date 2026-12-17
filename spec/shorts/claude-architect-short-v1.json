@@ -5,8 +5,10 @@
   "source": "public/video/renders/initial-format-v12.mp4",
   "layout": "cards",
   "title": "Why clever prompts fail the Claude Architect Exam ❌ #shorts",
-  "description": "Most developers walk into Anthropic's Claude Architect exam memorizing clever prompts and few-shot templates — and fail. The reactive era is over; this exam tests discipline around control flow in production.\n\nFull 12-minute breakdown: https://youtu.be/0MnWa7aAZFs\n\n#ClaudeArchitect #Anthropic #AIAgents #MCP #shorts",
+  "description": "Most developers walk into Anthropic's Claude Architect exam memorizing clever prompts and few-shot templates — and fail. The reactive era is over; this exam tests discipline around control flow in production.\n\n🎓 Practice the exact scenario checklists & working lab in Delivery Pilot on Skool: https://www.skool.com/delivery-pilot\n\n▶ Full 12-minute breakdown: https://youtu.be/0MnWa7aAZFs\n\n#ClaudeArchitect #Anthropic #AIAgents #MCP #DeliveryPilot #shorts",
   "fullVideo": "https://youtu.be/0MnWa7aAZFs",
+  "youtubeId": "tdOr_fLd_84",
+  "youtubeUrl": "https://youtube.com/shorts/tdOr_fLd_84",
   "hook": "Clever prompts and few-shot templates fail this exam.",
   "beats": [
     {
